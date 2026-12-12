@@ -11,8 +11,8 @@ buildscript {
 allprojects {
 
     ext {
-        appName = 'Shattered Pixel Dungeon'
-        appPackageName = 'com.shatteredpixel.shatteredpixeldungeon'
+        appName = 'Voxel Depths'
+        appPackageName = 'com.spd.exp3d'
 
         //Full releases gets +2 on version code, needed for an F-Droid quirk
         appVersionCode = 932

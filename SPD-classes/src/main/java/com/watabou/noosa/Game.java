@@ -163,6 +163,12 @@ public class Game implements ApplicationListener {
 		Gdx.gl.glDisable(Gdx.gl.GL_SCISSOR_TEST);
 		Gdx.gl.glClear(Gdx.gl.GL_COLOR_BUFFER_BIT);
 		draw();
+		//3D pass is additive: if the current scene supplied a 3D camera and
+		// a drawable view, draw it after the 2D pass. Default scenes do nothing here.
+		if (scene != null && scene.camera3D() != null) {
+			scene.draw3D();
+		}
+		ModelBatch3D.resetState();
 
 		Gdx.gl.glDisable( Gdx.gl.GL_SCISSOR_TEST );
 		

@@ -1,0 +1,63 @@
+# Voxel Depths — 3D progress
+
+Short status per part of the 3D plan. Update this file as work lands.
+Nothing here is committed yet; the owner checks at the end.
+
+**The one compile command** (portable JDK in `.jdk/`, never committed):
+
+```
+export JAVA_HOME="$PWD/.jdk"; export PATH="$JAVA_HOME/bin:$PATH"; ./gradlew :core:compileJava :SPD-classes:compileJava
+```
+
+Last result: BUILD SUCCESSFUL in 5s. No APK has been built (no Android
+SDK in this workspace), and the 3D view has not been run in the game.
+
+## Part 0 — assets and setup: done
+
+- Fork renamed "Voxel Depths", package `com.spd.exp3d` (see `FORK.md`).
+- Tile heights live in one file: `core/src/main/resources/tiles3d.json`.
+  Java loads it; the preview copies it. Edit the JSON, never Java/code.
+
+## Part 1 — window into 3D: done, not run
+
+- `Camera3D` + `ModelBatch3D` beside the 2D camera; same tilt presets
+  (15/35/50/60/75/flat). Toggle: Settings → Display → 3D View. 2D view
+  stays default and always works. Tap picking goes through the same
+  `select(cell)` path as 2D (see `docs/gameplay-in-3d.md`).
+
+## Part 2 — standing tiles up: mostly done, not run
+
+- Floor/wall blocks, door thresholds, chasm holes: done.
+- Raised terrain uses its own texture (`raised_terrain.png`): done.
+- Water: flat layer on the level water texture; scroll speed matches
+  the 2D water exactly (−5 px/sec, frozen with emitters): done.
+- Fog: unseen skipped (black void); visited/mapped dimmed to 40% —
+  the same brightness the 2D green/black overlay leaves: done.
+- Mob/item cut-outs face the camera, height cap 1.6 tiles: done.
+- Direction rows: **checked, none exist** in any sprite sheet (full
+  list in `tools/preview3d/README.md`). Sprites keep their current
+  frame + horizontal flip. Open only if new art gains real rows.
+- Not done: per-depth tileset tuning beyond Sewers/Prison defaults,
+  45° camera steps, cut-away walls hiding rooms at low tilt.
+
+## Part 3 — flat effects and particles: done, not run
+
+- Beams and spell sprites: shown as camera-facing cards: done.
+- `Emitter` particles (MagicMissile, sparks): each particle is a small
+  camera-facing card with its colour: done.
+- Hit flash: `CharSprite.flash()` tints the sprite itself, so the
+  cut-out card carries the flash at the same strength: done.
+- Not done: additive/blended particle look (cards are normal-alpha).
+
+## Preview page (`tools/preview3d/`): done
+
+- Sewers and Prison levels, same JSON table, tilt presets, orbit drag,
+  fog demo. Open: `python3 -m http.server 8000 --directory tools/preview3d`
+  then `http://localhost:8000/`. Refresh copies:
+  `sh tools/preview3d/sync-tiles3d.sh`.
+
+## Open items for the owner
+
+- Run the game with 3D on and judge: water speed, fog dim 40%, particle
+  cards, low-tilt wall hiding.
+- Say yes/no to commit. `.jdk/` and build output stay out of git.

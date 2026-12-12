@@ -56,6 +56,8 @@ public class SPDSettings extends GameSettings {
 	public static final String KEY_GRID 	    = "visual_grid";
 	public static final String KEY_CAMERA_FOLLOW= "camera_follow";
 	public static final String KEY_SCREEN_SHAKE = "screen_shake";
+	public static final String KEY_VIEW_3D      = "view_3d";
+	public static final String KEY_TILT_3D      = "tilt_3d";
 	
 	public static void fullscreen( boolean value ) {
 		put( KEY_FULLSCREEN, value );
@@ -116,6 +118,25 @@ public class SPDSettings extends GameSettings {
 
 	public static int screenShake() {
 		return getInt( KEY_SCREEN_SHAKE, 2, 0, 4 );
+	}
+
+	//3D view (optional alternate renderer; 2D stays the default and always works)
+
+	public static void view3D( boolean value ){
+		put( KEY_VIEW_3D, value );
+	}
+
+	public static boolean view3D(){
+		return getBoolean( KEY_VIEW_3D, false );
+	}
+
+	//0=15deg, 1=35deg, 2=50deg, 3=60deg (default), 4=75deg, 5=flat overhead
+	public static void tilt3D( int value ){
+		put( KEY_TILT_3D, value );
+	}
+
+	public static int tilt3D(){
+		return getInt( KEY_TILT_3D, 3, 0, 5 );
 	}
 	
 	//Interface

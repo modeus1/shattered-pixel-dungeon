@@ -229,6 +229,8 @@ public class WndSettings extends WndTabbed {
 		OptionSlider optVisGrid;
 		OptionSlider optFollowIntensity;
 		OptionSlider optScreenShake;
+		CheckBox chkView3D;
+		OptionSlider optTilt3D;
 
 		@Override
 		protected void createChildren() {
@@ -318,6 +320,32 @@ public class WndSettings extends WndTabbed {
 			optScreenShake.setSelectedValue(SPDSettings.screenShake());
 			add(optScreenShake);
 
+			//3D view toggle + tilt preset (see SPDSettings.view3D/tilt3D)
+			chkView3D = new CheckBox(Messages.get(this, "view_3d")) {
+				@Override
+				protected void onClick() {
+					super.onClick();
+					SPDSettings.view3D(checked());
+					GameScene.setView3D(checked());
+				}
+			};
+			chkView3D.checked(SPDSettings.view3D());
+			add(chkView3D);
+
+			optTilt3D = new OptionSlider(Messages.get(this, "tilt_3d"),
+					Messages.get(this, "tilt_low"), Messages.get(this, "tilt_high"), 0, 5) {
+				@Override
+				protected void onChange() {
+					SPDSettings.tilt3D(getSelectedValue());
+					if (GameScene.isView3D()) {
+						//re-apply picks up the new preset on next frame
+						GameScene.setView3D(true);
+					}
+				}
+			};
+			optTilt3D.setSelectedValue(SPDSettings.tilt3D());
+			add(optTilt3D);
+
 		}
 
 		@Override
@@ -349,15 +377,19 @@ public class WndSettings extends WndTabbed {
 
 				optFollowIntensity.setRect(0, optVisGrid.bottom() + GAP, width/2-GAP/2, SLIDER_HEIGHT);
 				optScreenShake.setRect(optFollowIntensity.right() + GAP, optFollowIntensity.top(), width/2-GAP/2, SLIDER_HEIGHT);
+			chkView3D.setRect(0, optScreenShake.bottom() + GAP, width, BTN_HEIGHT);
+			optTilt3D.setRect(0, chkView3D.bottom() + GAP, width, SLIDER_HEIGHT);
 			} else {
 				optBrightness.setRect(0, bottom + GAP, width, SLIDER_HEIGHT);
 				optVisGrid.setRect(0, optBrightness.bottom() + GAP, width, SLIDER_HEIGHT);
 
 				optFollowIntensity.setRect(0, optVisGrid.bottom() + GAP, width, SLIDER_HEIGHT);
 				optScreenShake.setRect(0, optFollowIntensity.bottom() + GAP, width, SLIDER_HEIGHT);
+			chkView3D.setRect(0, optScreenShake.bottom() + GAP, width, BTN_HEIGHT);
+			optTilt3D.setRect(0, chkView3D.bottom() + GAP, width, SLIDER_HEIGHT);
 			}
 
-			height = optScreenShake.bottom();
+			height = optTilt3D.bottom();
 		}
 
 	}

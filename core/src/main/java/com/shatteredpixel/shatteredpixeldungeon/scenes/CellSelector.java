@@ -83,6 +83,18 @@ public class CellSelector extends ScrollArea {
 			
 		} else {
 			
+			//3D view: the tap still means "this tile" — only the picking changes.
+			//Ray to the floor plane, snap to nearest tile centre (see renderer).
+			//No new aiming step and no confirm: select() below is the same call.
+			if (GameScene.isView3D()) {
+				int cell3d = GameScene.screenToTile3D((int) event.current.x, (int) event.current.y);
+				if (cell3d != -1) {
+					select(cell3d, event.button);
+					return;
+				}
+				//missed the level: fall through to the 2D pick so a tap never dead-ends
+			}
+			
 			PointF p = Camera.main.screenToCamera( (int) event.current.x, (int) event.current.y );
 
 			//Prioritizes a sprite if it and a tile overlap, so long as that sprite isn't more than 4 pixels into another tile.

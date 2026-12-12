@@ -68,6 +68,17 @@ public class Scene extends Group {
 		return Camera.main;
 	}
 	
+	/** The optional 3D camera, next to the 2D camera. Null until a scene creates one. */
+	public Camera3D camera3D() {
+		return camera3D;
+	}
+	
+	protected Camera3D camera3D;
+	
+	/** Draw the optional 3D view. Called by Game after the 2D pass. Override in scenes that opt in. */
+	public void draw3D() {
+	}
+	
 	protected void onBackPressed() {
 		Game.instance.finish();
 	}

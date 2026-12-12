@@ -18,3 +18,9 @@ local.properties
 #intellij project files
 *.iml
 *.idea
+
+# portable JDK used for local compiles (never commit)
+/.jdk/
+
+# preview screenshots
+tools/preview3d/preview*.png

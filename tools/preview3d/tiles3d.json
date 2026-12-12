@@ -1,0 +1,1816 @@
+{
+ "tileSize": 16,
+ "sheetColumns": 16,
+ "tiles": [
+  {
+   "index": 0,
+   "name": "FLOOR",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 1,
+   "name": "FLOOR_DECO",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 2,
+   "name": "GRASS",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 3,
+   "name": "EMBERS",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 4,
+   "name": "FLOOR_SP",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 5,
+   "name": "MINE_FLOOR_DECO_HEAVY",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 6,
+   "name": "FLOOR_ALT_1",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 7,
+   "name": "FLOOR_DECO_ALT",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 8,
+   "name": "GRASS_ALT",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 9,
+   "name": "EMBERS_ALT",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 10,
+   "name": "FLOOR_SP_ALT",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 11,
+   "name": "MINE_FLOOR_DECO_HEAVY_ALT",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 12,
+   "name": "FLOOR_ALT_2",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 13,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 14,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 15,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 16,
+   "name": "ENTRANCE",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 17,
+   "name": "EXIT",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 18,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 19,
+   "name": "EMPTY_WELL",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 20,
+   "name": "PEDESTAL",
+   "height": 0.5,
+   "look": "COLUMN",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 21,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 22,
+   "name": "ENTRANCE_SP",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 23,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 24,
+   "name": "CHASM",
+   "height": 0.0,
+   "look": "HOLE",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 25,
+   "name": "CHASM_FLOOR",
+   "height": 0.0,
+   "look": "HOLE",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 26,
+   "name": "CHASM_FLOOR_SP",
+   "height": 0.0,
+   "look": "HOLE",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 27,
+   "name": "CHASM_WALL",
+   "height": 0.0,
+   "look": "HOLE",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 28,
+   "name": "CHASM_WATER",
+   "height": 0.0,
+   "look": "HOLE",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 29,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 30,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 31,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 32,
+   "name": "WATER",
+   "height": 0.225,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 33,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 34,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 35,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 36,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 37,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 38,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 39,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 40,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 41,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 42,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 43,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 44,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 45,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 46,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 47,
+   "name": "",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 48,
+   "name": "FLAT_WALL",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 49,
+   "name": "FLAT_WALL_DECO",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 50,
+   "name": "FLAT_BOOKSHELF",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 51,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 52,
+   "name": "FLAT_WALL_ALT",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 53,
+   "name": "FLAT_WALL_DECO_ALT",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 54,
+   "name": "FLAT_BOOKSHELF_ALT",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 55,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 56,
+   "name": "FLAT_DOOR",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 57,
+   "name": "FLAT_DOOR_OPEN",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 58,
+   "name": "FLAT_DOOR_LOCKED",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 59,
+   "name": "FLAT_DOOR_CRYSTAL",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 60,
+   "name": "UNLOCKED_EXIT",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 61,
+   "name": "LOCKED_EXIT",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 62,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 63,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 64,
+   "name": "FLAT_ALCHEMY_POT",
+   "height": 0.5,
+   "look": "COLUMN",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 65,
+   "name": "FLAT_BARRICADE",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 66,
+   "name": "FLAT_HIGH_GRASS",
+   "height": 0.35,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 67,
+   "name": "FLAT_FURROWED_GRASS",
+   "height": 0.35,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 68,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 69,
+   "name": "FLAT_HIGH_GRASS_ALT",
+   "height": 0.35,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 70,
+   "name": "FLAT_FURROWED_ALT",
+   "height": 0.35,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 71,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 72,
+   "name": "FLAT_STATUE",
+   "height": 0.8,
+   "look": "COLUMN",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 73,
+   "name": "FLAT_STATUE_SP",
+   "height": 0.8,
+   "look": "COLUMN",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 74,
+   "name": "FLAT_REGION_DECO",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 75,
+   "name": "FLAT_REGION_DECO_ALT",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 76,
+   "name": "FLAT_MINE_BOULDER",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 77,
+   "name": "FLAT_MINE_BOULDER_ALT",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 78,
+   "name": "FLAT_MINE_BOULDER_ALT_2",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 79,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 80,
+   "name": "RAISED_WALL",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 81,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 82,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 83,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 84,
+   "name": "RAISED_WALL_DECO",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 85,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 86,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 87,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 88,
+   "name": "RAISED_WALL_DOOR",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 89,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 90,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 91,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 92,
+   "name": "RAISED_WALL_BOOKSHELF",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 93,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 94,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 95,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 96,
+   "name": "RAISED_WALL_ALT",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 97,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 98,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 99,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 100,
+   "name": "RAISED_WALL_DECO_ALT",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 101,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 102,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 103,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 104,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 105,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 106,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 107,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 108,
+   "name": "RAISED_WALL_BOOKSHELF_ALT",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 109,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 110,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 111,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 112,
+   "name": "RAISED_DOOR",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 113,
+   "name": "RAISED_DOOR_OPEN",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 114,
+   "name": "RAISED_DOOR_LOCKED",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 115,
+   "name": "RAISED_DOOR_CRYSTAL",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 116,
+   "name": "RAISED_DOOR_SIDEWAYS",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 117,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 118,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 119,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 120,
+   "name": "RAISED_ALCHEMY_POT",
+   "height": 0.5,
+   "look": "COLUMN",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 121,
+   "name": "RAISED_BARRICADE",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 122,
+   "name": "RAISED_HIGH_GRASS",
+   "height": 0.35,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 123,
+   "name": "RAISED_FURROWED_GRASS",
+   "height": 0.35,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 124,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 125,
+   "name": "RAISED_HIGH_GRASS_ALT",
+   "height": 0.35,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 126,
+   "name": "RAISED_FURROWED_ALT",
+   "height": 0.35,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 127,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 128,
+   "name": "RAISED_STATUE",
+   "height": 0.8,
+   "look": "COLUMN",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 129,
+   "name": "RAISED_STATUE_SP",
+   "height": 0.8,
+   "look": "COLUMN",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 130,
+   "name": "RAISED_REGION_DECO",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 131,
+   "name": "RAISED_REGION_DECO_ALT",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 132,
+   "name": "RAISED_MINE_BOULDER",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 133,
+   "name": "RAISED_MINE_BOULDER_ALT",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 134,
+   "name": "RAISED_MINE_BOULDER_ALT_2",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 135,
+   "name": "RAISED_MINE_CRYSTAL_GREEN_2",
+   "height": 0.5,
+   "look": "COLUMN",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 136,
+   "name": "RAISED_MINE_CRYSTAL_RED_1",
+   "height": 0.5,
+   "look": "COLUMN",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 137,
+   "name": "RAISED_MINE_CRYSTAL_RED_2",
+   "height": 0.5,
+   "look": "COLUMN",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 138,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 139,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 140,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 141,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 142,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 143,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 144,
+   "name": "WALLS_INTERNAL",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 145,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 146,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 147,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 148,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 149,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 150,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 151,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 152,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 153,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 154,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 155,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 156,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 157,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 158,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 159,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 160,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 161,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 162,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 163,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 164,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 165,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 166,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 167,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 168,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 169,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 170,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 171,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 172,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 173,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 174,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 175,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 176,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 177,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 178,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 179,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 180,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 181,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 182,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 183,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 184,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 185,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 186,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 187,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 188,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 189,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 190,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 191,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 192,
+   "name": "WALL_OVERHANG",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 193,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 194,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 195,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 196,
+   "name": "WALL_OVERHANG_DECO",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 197,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 198,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 199,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 200,
+   "name": "WALL_OVERHANG_WOODEN",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 201,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 202,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 203,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 204,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 205,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 206,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 207,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 208,
+   "name": "DOOR_SIDEWAYS_OVERHANG",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 209,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 210,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 211,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 212,
+   "name": "DOOR_SIDEWAYS_OVERHANG_CLOSED",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 213,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 214,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 215,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 216,
+   "name": "DOOR_SIDEWAYS_OVERHANG_LOCKED",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 217,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 218,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 219,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 220,
+   "name": "DOOR_SIDEWAYS_OVERHANG_CRYSTAL",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 221,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 222,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 223,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 224,
+   "name": "DOOR_OVERHANG",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 225,
+   "name": "DOOR_OVERHANG_OPEN",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 226,
+   "name": "DOOR_OVERHANG_CRYSTAL",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 227,
+   "name": "DOOR_SIDEWAYS",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 228,
+   "name": "DOOR_SIDEWAYS_LOCKED",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 229,
+   "name": "DOOR_SIDEWAYS_CRYSTAL",
+   "height": 0.5,
+   "look": "DOOR",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 230,
+   "name": "EXIT_UNDERHANG",
+   "height": 0.25,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 231,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 232,
+   "name": "ALCHEMY_POT_OVERHANG",
+   "height": 0.5,
+   "look": "COLUMN",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 233,
+   "name": "BARRICADE_OVERHANG",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 234,
+   "name": "HIGH_GRASS_OVERHANG",
+   "height": 0.35,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 235,
+   "name": "FURROWED_OVERHANG",
+   "height": 0.35,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 236,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 237,
+   "name": "HIGH_GRASS_OVERHANG_ALT",
+   "height": 0.35,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 238,
+   "name": "FURROWED_OVERHANG_ALT",
+   "height": 0.35,
+   "look": "FLAT",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 239,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 240,
+   "name": "STATUE_OVERHANG",
+   "height": 0.8,
+   "look": "COLUMN",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 241,
+   "name": "STATUE_SP_OVERHANG",
+   "height": 0.8,
+   "look": "COLUMN",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 242,
+   "name": "REGION_DECO_OVERHANG",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 243,
+   "name": "REGION_DECO_ALT_OVERHANG",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 244,
+   "name": "MINE_BOULDER_OVERHANG",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 245,
+   "name": "MINE_BOULDER_OVERHANG_ALT",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 246,
+   "name": "MINE_BOULDER_OVERHANG_ALT_2",
+   "height": 0.5,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 247,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 248,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 249,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 250,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 251,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 252,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 253,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 254,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  },
+  {
+   "index": 255,
+   "name": "",
+   "height": 1.0,
+   "look": "BLOCK",
+   "sideColorSource": "palette"
+  }
+ ],
+ "fallback": {
+  "defaultFloor": {
+   "height": 0.25,
+   "look": "FLAT"
+  },
+  "defaultWall": {
+   "height": 1.0,
+   "look": "BLOCK"
+  },
+  "nullIndex": {
+   "height": 0,
+   "look": "HOLE"
+  },
+  "chasmIndex": 24,
+  "flatWallIndex": 48,
+  "wallsInternalIndex": 144
+ },
+ "source": "core/src/main/resources/tiles3d.json (single source; tools/preview3d/tiles3d.json is a generated copy)"
+}

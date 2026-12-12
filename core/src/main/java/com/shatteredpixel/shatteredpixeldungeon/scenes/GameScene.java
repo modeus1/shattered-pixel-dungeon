@@ -81,6 +81,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.DiscardedItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap;
+import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonLevel3DRenderer;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTerrainTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
@@ -130,6 +131,7 @@ import com.watabou.input.ControllerHandler;
 import com.watabou.input.KeyBindings;
 import com.watabou.input.PointerEvent;
 import com.watabou.noosa.Camera;
+import com.watabou.noosa.Camera3D;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
@@ -169,6 +171,11 @@ public class GameScene extends PixelScene {
 	private ArrayList<Tilemap> customTilemaps = new ArrayList<>();
 	private FogOfWar fog;
 	private HeroSprite hero;
+
+	//3D view: additive alternate renderer beside the 2D groups above.
+	//created lazily, only used when SPDSettings.view3D() is on.
+	private DungeonLevel3DRenderer renderer3D;
+	private boolean view3DActive = false;
 
 	private MenuPane menu;
 	private StatusPane status;
@@ -378,6 +385,14 @@ public class GameScene extends PixelScene {
 		add( emoicons );
 		
 		add( cellSelector = new CellSelector( tiles ) );
+
+		//3D camera + renderer live beside the 2D camera (see Scene.camera3D()).
+		//The 2D groups stay in the scene; toggling 3D only hides/shows them.
+		camera3D = new Camera3D();
+		camera3D.resize(Game.width, Game.height);
+		camera3D.setTiltPreset(SPDSettings.tilt3D());
+		renderer3D = new DungeonLevel3DRenderer();
+		applyView3D(SPDSettings.view3D());
 
 		int uiSize = SPDSettings.interfaceSize();
 
@@ -788,6 +803,11 @@ public class GameScene extends PixelScene {
 		}
 
 		Emitter.freezeEmitters = false;
+		
+		if (renderer3D != null) {
+			renderer3D.dispose();
+			renderer3D = null;
+		}
 		
 		scene = null;
 		Badges.saveGlobal();
@@ -1357,6 +1377,69 @@ public class GameScene extends PixelScene {
 		if (scene != null && scene.status != null) scene.status.updateAvatar();
 	}
 
+	// -------------------------------------------------------
+	// 3D view toggle (additive; 2D groups stay alive underneath)
+
+	/** Show/hide the 2D world groups. HUD/UI groups are untouched and stay on screen. */
+	private void applyView3D(boolean on) {
+		view3DActive = on;
+		//world groups (Gizmo.visible; FogOfWar is an Image with its own visible[])
+		Gizmo[] world = {terrain, levelVisuals, customTerrain, levelWallVisuals, customWalls,
+			floorEmitters, heaps, mobs, emitters, effects, gases, spells, customTiles, ripples, plants, traps};
+		for (Gizmo g : world) {
+			if (g != null) g.visible = !on;
+		}
+		if (tiles != null) tiles.visible = !on;
+		if (water != null) water.visible = !on;
+		if (raisedTerrain != null) raisedTerrain.visible = !on;
+		if (walls != null) walls.visible = !on;
+		if (wallBlocking != null) wallBlocking.visible = !on;
+		if (terrainFeatures != null) terrainFeatures.visible = !on;
+		if (occlusion != null) occlusion.visible = !on;
+		if (visualGrid != null) visualGrid.visible = !on;
+		//FogOfWar has its own per-cell visible[]; use the Gizmo flag via cast
+		if (fog != null) ((Gizmo) fog).visible = !on;
+		//particles/emitters driven by 2D groups are hidden with them;
+		//HUD, menus, log, toolbar, status and windows all stay in 2D on top.
+		if (camera3D != null && on) {
+			camera3D.setTiltPreset(SPDSettings.tilt3D());
+			if (hero != null) {
+				float cx = (Dungeon.hero.pos % Dungeon.level.width() + 0.5f);
+				float cz = (Dungeon.hero.pos / Dungeon.level.width() + 0.5f);
+				camera3D.follow(cx, cz);
+				camera3D.snapToTarget();
+			}
+		}
+	}
+
+	public static void setView3D(boolean on) {
+		if (scene != null) {
+			scene.applyView3D(on);
+		}
+	}
+
+	public static boolean isView3D() {
+		return scene != null && scene.view3DActive;
+	}
+
+	/** Screen tap -> tile in 3D, or -1 if the 3D view is off / tap missed the level. */
+	public static int screenToTile3D(int screenX, int screenY) {
+		if (scene == null || !scene.view3DActive || scene.renderer3D == null || scene.camera3D == null) return -1;
+		return scene.renderer3D.screenToTile3D(scene.camera3D, screenX, screenY);
+	}
+
+	@Override
+	public void draw3D() {
+		if (!view3DActive || renderer3D == null || camera3D == null) return;
+		if (Dungeon.hero == null || Dungeon.level == null) return;
+		renderer3D.rebuildIfNeeded(tiles, walls, raisedTerrain);
+		float cx = (Dungeon.hero.pos % Dungeon.level.width() + 0.5f);
+		float cz = (Dungeon.hero.pos / Dungeon.level.width() + 0.5f);
+		camera3D.follow(cx, cz);
+		camera3D.update();
+		renderer3D.draw(camera3D, effects, spells);
+	}
+	
 	public static void resetMap() {
 		if (scene != null) {
 			scene.tiles.map(Dungeon.level.map, Dungeon.level.width() );
@@ -1365,6 +1448,9 @@ public class GameScene extends PixelScene {
 			scene.terrainFeatures.map(Dungeon.level.map, Dungeon.level.width() );
 			scene.raisedTerrain.map(Dungeon.level.map, Dungeon.level.width() );
 			scene.walls.map(Dungeon.level.map, Dungeon.level.width() );
+			if (scene.renderer3D != null) {
+				scene.renderer3D.dispose();
+			}
 		}
 		updateFog();
 	}

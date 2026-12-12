@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voxel Depths — 3D preview</title>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#111;color:#eee}
+  header{padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:16px;margin:0}
+  #tilt button,#level button{margin-right:4px}
+  #tilt button.active,#level button.active{background:#c92}
+  #view{width:100vw;height:calc(100vh - 96px);display:block;touch-action:none;cursor:grab}
+  #msg{padding:0 16px 10px;color:#bbb;font-size:13px}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header>
+  <h1>Voxel Depths — 3D preview (Sewers)</h1>
+  <div id="level"></div>
+  <div id="tilt"></div>
+  <label><input type="checkbox" id="fog"> fog demo</label>
+  <span>drag to orbit · scroll to zoom</span>
+</header>
+<canvas id="view"></canvas>
+<div id="msg">loading tiles3d.json … heights come from the JSON, not from this page.</div>
+<script type="module" src="./preview3d.js"></script>
+</body>
+</html>
