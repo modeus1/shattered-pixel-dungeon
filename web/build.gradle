@@ -41,29 +41,13 @@ gdxTeaVM {
     // the log shows; keep scanning off for everything else.
     reflectionEnabled = true
     reflectionScan = false
-    // reflectionDebug on so the plugin's reflection pass runs (without it
-    // the plugin only preserves the one named class and TeaVM then fails
-    // fast with missing reflect members).
-    // reflectionDebug on so the plugin logs the named classes (helps
-    // diagnosis; it does not change what gets preserved).
-    reflectionDebug = true
     // With scanning off, this plugin keeps only exact class names from
     // this list (checked in the plugin bytecode: patterns need scanning
     // on). So name the reflect classes the log shows, one by one. The
     // two patterns stay for a future scanning-on build; they preserve
-    // nothing today.
+    // nothing today. (The reflectionDebug line before the list only logs.)
+    reflectionDebug = true
     reflection(
-        'com.badlogic.gdx.utils.reflect.ClassReflection',
-        'com.badlogic.gdx.utils.reflect.Field',
-        'java.lang.reflect.AccessibleObject',
-        'java.lang.reflect.Array',
-        'java.lang.reflect.Constructor',
-        'java.lang.reflect.Field',
-        'java.lang.reflect.Method',
-        'com.badlogic.gdx.utils.SharedLibraryLoader',
-        'com.badlogic.gdx.utils.reflect.**',
-        'java.lang.reflect.**'
-    )
 
     webDefaults {
         mainClass = "com.shatteredpixel.shatteredpixeldungeon.webbench.WebBenchLauncher"
