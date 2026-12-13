@@ -848905,7 +848905,7 @@ cssw_WebBenchLauncher_main = $args => {
         cwn_Game_version = $rt_s(7023);
         cwn_Game_versionCode = 932;
         cbg_Files$FileType_$callClinit();
-        cwu_FileUtils_setDefaultFileProperties(cbg_Files$FileType_Internal, $rt_s(70));
+        cwu_FileUtils_setDefaultFileProperties(cbg_Files$FileType_Local, $rt_s(70));
         $config = cgxgtbw_WebApplicationConfiguration__init_0();
         $config.$width22 = 0;
         $config.$height21 = 0;
