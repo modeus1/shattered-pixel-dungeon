@@ -48,6 +48,17 @@ gdxTeaVM {
     // nothing today. (The reflectionDebug line before the list only logs.)
     reflectionDebug = true
     reflection(
+        'com.badlogic.gdx.utils.reflect.ClassReflection',
+        'com.badlogic.gdx.utils.reflect.Field',
+        'java.lang.reflect.AccessibleObject',
+        'java.lang.reflect.Array',
+        'java.lang.reflect.Constructor',
+        'java.lang.reflect.Field',
+        'java.lang.reflect.Method',
+        'com.badlogic.gdx.utils.SharedLibraryLoader',
+        'com.badlogic.gdx.utils.reflect.**',
+        'java.lang.reflect.**'
+    )
 
     webDefaults {
         mainClass = "com.shatteredpixel.shatteredpixeldungeon.webbench.WebBenchLauncher"
