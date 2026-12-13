@@ -48,16 +48,33 @@ gdxTeaVM {
     // on). So name the reflect classes the log shows, one by one. The
     // two patterns stay for a future scanning-on build; they preserve
     // nothing today. (The reflectionDebug line before the list only logs.)
+    //
+    // Do NOT name com.badlogic.gdx.utils.reflect.Field or
+    // com.badlogic.gdx.utils.SharedLibraryLoader here. backend-web ships
+    // emu/com/badlogic/gdx/utils/{reflect/Field,SharedLibraryLoader}.class
+    // and WebClassTransformer swaps them in for the real classes before
+    // dependency analysis runs, so direct calls resolve. But a named
+    // class also lands in gdx.teavm.reflection.classes, and
+    // TeaReflectionSupplier.linkClass() then stubs the class with only
+    // its reflected metadata (the emu Field exposes just
+    // <init>(java.lang.reflect.Field;)V). Every direct
+    // reflect.Field.getName()/getType()/... call and the
+    // SharedLibraryLoader.os field read then failed with
+    // "was not found" (runner runs 49130793684+ at HEAD 8701332d1,
+    // identical errors locally once the heap cap is lifted; locally the
+    // build OOMs first, which hid this). Dropping those two names
+    // (preservedClasses 8 -> 6) makes the same local build report zero
+    // "was not found". java.lang.reflect.* stay: TeaVM's classlib
+    // reflection runtime needs them named, and the game calls them
+    // directly (DungeonTilemapDataAccessor/DungeonLevel3DRenderer).
     reflectionDebug = true
     reflection(
         'com.badlogic.gdx.utils.reflect.ClassReflection',
-        'com.badlogic.gdx.utils.reflect.Field',
         'java.lang.reflect.AccessibleObject',
         'java.lang.reflect.Array',
         'java.lang.reflect.Constructor',
         'java.lang.reflect.Field',
         'java.lang.reflect.Method',
-        'com.badlogic.gdx.utils.SharedLibraryLoader',
         'com.badlogic.gdx.utils.reflect.**',
         'java.lang.reflect.**'
     )
