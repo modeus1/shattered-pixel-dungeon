@@ -30,6 +30,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell;
 import com.watabou.noosa.Game;
 import com.watabou.utils.Bundlable;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.DeviceCompat;
 import com.watabou.utils.SparseArray;
 
 import java.util.HashSet;
@@ -294,6 +295,8 @@ public abstract class Actor implements Bundlable {
 				if (acting instanceof Char && ((Char) acting).sprite != null) {
 					// If it's character's turn to act, but its sprite
 					// is moving, wait till the movement is over
+					// (WebGL bench: no wait(), TeaVM cannot suspend here)
+					if (!DeviceCompat.isWebGL()) {
 					try {
 						synchronized (((Char)acting).sprite) {
 							if (((Char)acting).sprite.isMoving) {
@@ -302,6 +305,7 @@ public abstract class Actor implements Bundlable {
 						}
 					} catch (InterruptedException e) {
 						interrupted = true;
+					}
 					}
 				}
 				
@@ -322,6 +326,13 @@ public abstract class Actor implements Bundlable {
 			}
 
 			if (!doNext){
+				//WebGL bench: run inline on the render thread, one pass per
+				//GameScene.update() call. Returning here hands control back
+				//for the next frame; wait()/notify() would throw on TeaVM.
+				if (DeviceCompat.isWebGL()){
+					current = null;
+					return;
+				}
 				synchronized (Thread.currentThread()) {
 					
 					interrupted = interrupted || Thread.interrupted();

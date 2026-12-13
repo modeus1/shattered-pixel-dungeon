@@ -52,6 +52,13 @@ public class DeviceCompat {
 			|| Gdx.app.getType() == Application.ApplicationType.HeadlessDesktop;
 	}
 
+	//the TeaVM web bench: no real threads; wait()/notify() based blocking throws
+	//('Suspension point reached from non-threading context'), so web-only paths
+	//that need blocking must run inline instead. Desktop/Android/iOS unaffected.
+	public static boolean isWebGL(){
+		return Gdx.app.getType() == Application.ApplicationType.WebGL;
+	}
+
 	public static boolean hasHardKeyboard(){
 		return Gdx.input.isPeripheralAvailable(Input.Peripheral.HardwareKeyboard);
 	}

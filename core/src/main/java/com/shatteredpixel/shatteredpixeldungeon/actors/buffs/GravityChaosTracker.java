@@ -35,6 +35,7 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.DeviceCompat;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
@@ -72,7 +73,8 @@ public class GravityChaosTracker extends Buff {
 	@Override
 	public boolean act() {
 
-		//wait until all sprites have finished moving
+		//wait until all sprites have finished moving (WebGL bench: no wait(), TeaVM cannot suspend here)
+		if (!DeviceCompat.isWebGL()) {
 		for (Char ch : Actor.chars()){
 			try {
 				synchronized (ch.sprite) {
@@ -80,11 +82,12 @@ public class GravityChaosTracker extends Buff {
 						ch.sprite.wait();
 					}
 				}
-			} catch (InterruptedException e) {
+						} catch (InterruptedException e) {
 
 			}
 		}
-
+		}
+		
 		if (!blocked.isEmpty()){
 			boolean blockedremoved = false;
 			for (Char ch : blocked.toArray(new Char[0])){

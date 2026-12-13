@@ -863,6 +863,8 @@ public class GameScene extends PixelScene {
 	}
 
 	public boolean waitForActorThread(int msToWait, boolean interrupt){
+		//WebGL bench: actors run inline, there is nothing to wait for.
+		if (DeviceCompat.isWebGL()) return !Actor.processing();
 		if (actorThread == null || !actorThread.isAlive()) {
 			return true;
 		}
@@ -935,7 +937,14 @@ public class GameScene extends PixelScene {
 		}
 
 		if (!Actor.processing() && Dungeon.hero.isAlive()) {
-			if (actorThread == null || !actorThread.isAlive()) {
+			if (DeviceCompat.isWebGL()) {
+				//TeaVM bench: no actor thread, process inline. process()
+				//returns when the hero must act next; called again next frame.
+				if (notifyDelay <= 0f) {
+					notifyDelay += 1/60f;
+					Actor.process();
+				}
+			} else if (actorThread == null || !actorThread.isAlive()) {
 				
 				actorThread = new Thread() {
 					@Override
