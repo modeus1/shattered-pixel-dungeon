@@ -56,10 +56,12 @@ gdxTeaVM {
         // ran out of memory in the Gradle daemon heap (2 GiB).
         optimization = org.teavm.gradle.api.OptimizationLevel.NONE
         fastGlobalAnalysis = true
-        // cgroup limit on this box is 8 GiB (memory.limit_in_bytes=8589934592).
-        // Worker heap = 70% of the limit capped at 6000. Daemon stays -Xmx1g.
+        // Diagnostic result: at 4096 the worker reported
+        // OutOfMemoryError: Java heap space. So case 2 holds: TeaVM
+        // needs more than 4 GiB. Try 5500 here; daemon goes to 768 MB
+        // in gradle.properties. The 8 GiB cgroup limit still holds.
         outOfProcess = true
-        processMemory = 6000
+        processMemory = 5500
         debugInformation = false
     }
 }
