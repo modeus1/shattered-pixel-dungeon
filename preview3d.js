@@ -574,7 +574,13 @@ async function main() {
       b.textContent = (i * 45) + '°';
       b.dataset.yaw = String(i);
       if (i === yawStep) b.classList.add('active');
-      b.onclick = () => { yawStep = i; showLevel(current); };
+      b.onclick = () => {
+        yawStep = i;
+        turnDiv.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+        const lab0 = document.getElementById('turnLabel');
+        if (lab0) lab0.textContent = 'step ' + yawStep + ' · ' + (yawStep * 45) + '° · hero centred, tap picking unchanged';
+        showLevel(current);
+      };
       turnDiv.appendChild(b);
     }
     const lab = document.getElementById('turnLabel');
