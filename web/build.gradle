@@ -11,10 +11,12 @@ repositories {
 dependencies {
     implementation project(':core')
     implementation "com.badlogicgames.gdx:gdx:$gdxVersion"
-    // FreeTypeFontGenerator API (compile-time). The TeaVM jar below supplies
-    // the browser implementation at TeaVM time; do not exclude this one.
-    implementation "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
-    implementation "com.github.xpenatan.gdx-teavm:gdx-freetype-teavm:1.2.0"
+    // FreeTypeFontGenerator API is needed at compile time only: SPD-classes'
+    // PlatformSupport (abstract base) names the type and WebPlatformSupport
+    // extends it. The bench never generates fonts, so keep gdx-freetype off
+    // the TeaVM runtime classpath (Attempt C cut); dropping it outright
+    // breaks :web compilation (missing FreeTypeFontGenerator symbol).
+    compileOnly "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
 }
 
 // Attempt 3 cut: drop jars the bench never reaches so TeaVM analyzes less.
