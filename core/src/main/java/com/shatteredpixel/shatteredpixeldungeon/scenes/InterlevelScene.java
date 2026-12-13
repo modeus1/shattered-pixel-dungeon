@@ -443,8 +443,13 @@ public class InterlevelScene extends PixelScene {
 								break;
 						}
 						
-					} catch (Exception e) {
-						
+									} catch (Exception e) {
+					
+						if (DeviceCompat.isDesktop()) {
+							// TeaVM bench diagnostic (web only relevant): the raw
+							// cause is lost when update() rethrows it wrapped.
+							ShatteredPixelDungeon.reportException(e);
+						}
 						error = e;
 						
 					}
