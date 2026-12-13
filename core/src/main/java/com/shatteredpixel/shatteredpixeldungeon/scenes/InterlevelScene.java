@@ -462,11 +462,11 @@ public class InterlevelScene extends PixelScene {
 								StringBuilder sb = new StringBuilder();
 								sb.append("BENCHTRACE ").append(t.getClass().getName());
 								if (t.getMessage() != null) sb.append(": ").append(t.getMessage());
-								try {
-									java.lang.reflect.Field f = t.getClass().getField("javaException");
-									Object je = f.get(t);
-									if (je != null) sb.append("\n javaException=").append(je.toString());
-								} catch (Throwable ignored) {
+																	try {
+										java.lang.reflect.Field f = t.getClass().getField("$jsException");
+										Object je = f.get(t);
+										if (je != null) sb.append("\n $jsException=").append(je.toString());
+									} catch (Throwable ignored) {
 									try {
 										Class<?> c = t.getClass();
 										while (c != null && sb.length() < 8000) {
