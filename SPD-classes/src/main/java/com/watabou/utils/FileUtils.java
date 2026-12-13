@@ -225,7 +225,9 @@ public class FileUtils {
 	
 	private static void bundleToStream( OutputStream output, Bundle bundle ) throws IOException{
 		Bundle.write( bundle, output );
+		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP bundleToStream.bundleWritten");
 		output.close();
+		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP bundleToStream.closed");
 	}
 
 }

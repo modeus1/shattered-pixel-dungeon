@@ -309,6 +309,21 @@ public class Game implements ApplicationListener {
 		tr.printStackTrace(pw);
 		pw.flush();
 		Gdx.app.error("GAME", sw.toString());
+		if (DeviceCompat.isDesktop()) {
+			// TeaVM bench: printStackTrace only prints the message (Error: -5).
+			// Also dump the wrapped JS error TeaVM attaches ($jsException,
+			// a real field on the emu Throwable): its JS stack names the
+			// failing call. Guarded; no such field on desktop.
+			try {
+				for (String fname : new String[]{"$jsException", "jsException"}) {
+					try {
+						java.lang.reflect.Field f = tr.getClass().getField(fname);
+						Object je = f.get(tr);
+						if (je != null) System.err.println("BENCHTRACE " + fname + "=" + je.toString());
+					} catch (Throwable ignored2) { }
+				}
+			} catch (Throwable ignored) { }
+		}
 	}
 	
 	public static void runOnRenderThread(Callback c){
