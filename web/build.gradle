@@ -11,8 +11,18 @@ repositories {
 dependencies {
     implementation project(':core')
     implementation "com.badlogicgames.gdx:gdx:$gdxVersion"
+    // FreeTypeFontGenerator API (compile-time). The TeaVM jar below supplies
+    // the browser implementation at TeaVM time; do not exclude this one.
     implementation "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
     implementation "com.github.xpenatan.gdx-teavm:gdx-freetype-teavm:1.2.0"
+}
+
+// Attempt 3 cut: drop jars the bench never reaches so TeaVM analyzes less.
+// gdx-controllers-core comes from SPD-classes. gdx-jnigen-loader must stay:
+// com.badlogic.gdx.utils.SharedLibraryLoader lives there and TeaVM needs it
+// on the classpath even though the bench never loads native code.
+configurations.all {
+    exclude group: 'com.badlogicgames.gdx-controllers'
 }
 
 gdxTeaVM {
@@ -47,7 +57,7 @@ gdxTeaVM {
         optimization = org.teavm.gradle.api.OptimizationLevel.NONE
         fastGlobalAnalysis = true
         outOfProcess = true
-        processMemory = 6144
+        processMemory = 7000
         debugInformation = false
     }
 }
