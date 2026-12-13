@@ -220,18 +220,34 @@ public class WebPlatformSupport extends PlatformSupport {
 		return pixel != color;
 	}
 
-	private static Matcher smoothMatcher = Pattern.compile("\\p{InHangul_Syllables}|" +
-			"\\p{InCJK_Unified_Ideographs}|\\p{InCJK_Symbols_and_Punctuation}|\\p{InHalfwidth_and_Fullwidth_Forms}|" +
-			"\\p{InArabic}|\\p{InARABIC_PRESENTATION_FORMS_B}").matcher("");
+	// TeaVM's regex engine cannot compile \p{In...} Unicode-block classes
+	// (PatternSyntaxException at boot, index ~183). These web-only patterns
+	// therefore use explicit code-point ranges for the same blocks:
+	// Hiragana 3040-309F, Arabic 0600-06FF, Arabic Presentation Forms-B
+	// FB50-FDFF, CJK Unified 4E00-9FFF, Hangul Syllables AC00-D7AF,
+	// CJK Symbols 3000-303F, Halfwidth/Fullwidth FF00-FFEF. On desktop the
+	// base PlatformSupport patterns are unchanged.
+	private static final String HIRAGANA = "[\u3040-\u309F]";
+	private static final String ARABIC = "[\u0600-\u06FF]";
+	private static final String ARABIC_PF_B = "[\uFB50-\uFDFF]";
+	private static final String CJK_UNIFIED = "[\u4E00-\u9FFF]";
+	private static final String HANGUL = "[\uAC00-\uD7AF]";
+	private static final String CJK_SYMBOLS = "[\u3000-\u303F]";
+	private static final String FULLWIDTH = "[\uFF00-\uFFEF]";
+
+	private static Matcher smoothMatcher = Pattern.compile(HANGUL + "|" +
+			CJK_UNIFIED + "|" + CJK_SYMBOLS + "|" + FULLWIDTH + "|" +
+			ARABIC + "|" + ARABIC_PF_B).matcher("");
 
 	private Pattern regularsplitter = Pattern.compile(
 			"(?<=\\n)|(?=\\n)|(?<=_)|(?=_)|(?<=\\*\\*)|(?=\\*\\*)|(?<=\\))|(?=\\))|(?<=\\()|(?=\\()|" +
-			"(?<=\\p{InHiragana})|(?=\\p{InHiragana})|" +
-			"(?<=\\p{InArabic})|(?=\\p{InArabic})|" +
-			"(?<=\\p{InCJK_Unified_Ideographs})|(?=\\p{InCJK_Unified_Ideographs})|" +
-			"(?<=\\p{InHangul_Syllables})|(?=\\p{InHangul_Syllables})|" +
-			"(?<=\\p{InHalfwidth_and_Fullwidth_Forms})|(?=\\p{InHalfwidth_and_Fullwidth_Forms})|" +
-			"(?<=\\p{InARABIC_PRESENTATION_FORMS_B})|(?=\\p{InARABIC_PRESENTATION_FORMS_B})");
+			"(?<=" + HIRAGANA + ")|(?=" + HIRAGANA + ")|" +
+			"(?<=" + ARABIC + ")|(?=" + ARABIC + ")|" +
+			"(?<=" + CJK_UNIFIED + ")|(?=" + CJK_UNIFIED + ")|" +
+			"(?<=" + HANGUL + ")|(?=" + HANGUL + ")|" +
+			"(?<=" + CJK_SYMBOLS + ")|(?=" + CJK_SYMBOLS + ")|" +
+			"(?<=" + FULLWIDTH + ")|(?=" + FULLWIDTH + ")|" +
+			"(?<=" + ARABIC_PF_B + ")|(?=" + ARABIC_PF_B + ")");
 
 	@Override
 	public String[] splitforTextBlock(String text, boolean multiline) {
@@ -241,10 +257,11 @@ public class WebPlatformSupport extends PlatformSupport {
 
 	private Pattern regularsplitterMultiline = Pattern.compile(
 			"(?<= )|(?= )|(?<=\\n)|(?=\\n)|(?<=_)|(?=_)|(?<=\\*\\*)|(?=\\*\\*)|(?<=\\))|(?=\\))|(?<=\\()|(?=\\()|" +
-			"(?<=\\p{InHiragana})|(?=\\p{InHiragana})|" +
-			"(?<=\\p{InArabic})|(?=\\p{InArabic})|" +
-			"(?<=\\p{InCJK_Unified_Ideographs})|(?=\\p{InCJK_Unified_Ideographs})|" +
-			"(?<=\\p{InHangul_Syllables})|(?=\\p{InHangul_Syllables})|" +
-			"(?<=\\p{InHalfwidth_and_Fullwidth_Forms})|(?=\\p{InHalfwidth_and_Fullwidth_Forms})|" +
-			"(?<=\\p{InARABIC_PRESENTATION_FORMS_B})|(?=\\p{InARABIC_PRESENTATION_FORMS_B})");
+			"(?<=" + HIRAGANA + ")|(?=" + HIRAGANA + ")|" +
+			"(?<=" + ARABIC + ")|(?=" + ARABIC + ")|" +
+			"(?<=" + CJK_UNIFIED + ")|(?=" + CJK_UNIFIED + ")|" +
+			"(?<=" + HANGUL + ")|(?=" + HANGUL + ")|" +
+			"(?<=" + CJK_SYMBOLS + ")|(?=" + CJK_SYMBOLS + ")|" +
+			"(?<=" + FULLWIDTH + ")|(?=" + FULLWIDTH + ")|" +
+			"(?<=" + ARABIC_PF_B + ")|(?=" + ARABIC_PF_B + ")");
 }

@@ -9,7 +9,10 @@ import java.util.regex.Pattern;
 //various functions needed to convert or adjust Arabic text for display
 public class ArabicUtils {
 
-	private static Matcher ARMatcher = Pattern.compile("\\p{InArabic}|\\p{InARABIC_PRESENTATION_FORMS_B}").matcher("");
+	//explicit ranges, not \p{InArabic}: TeaVM's regex engine cannot compile
+	//Unicode-block classes (PatternSyntaxException). On desktop this matches
+	//the same Arabic (0600-06FF) and Presentation Forms-B (FB50-FDFF) blocks.
+	private static Matcher ARMatcher = Pattern.compile("[\\u0600-\\u06FF]|[\\uFB50-\\uFDFF]").matcher("");
 
 	public static boolean containsARChars(String text){
 		return ARMatcher.reset(text).find();
