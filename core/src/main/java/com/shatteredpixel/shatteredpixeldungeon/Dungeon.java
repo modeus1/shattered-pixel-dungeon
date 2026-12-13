@@ -645,6 +645,7 @@ public class Dungeon {
 			bundle.put( CHALLENGES, challenges );
 			bundle.put( MOBS_TO_CHAMPION, mobsToChampion );
 			bundle.put( HERO, hero );
+			if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP saveGame.heroPut");
 			bundle.put( DEPTH, depth );
 			bundle.put( BRANCH, branch );
 
@@ -691,6 +692,7 @@ public class Dungeon {
 			Scroll.save( bundle );
 			Potion.save( bundle );
 			Ring.save( bundle );
+			if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP saveGame.bundleBuilt");
 
 			Actor.storeNextID( bundle );
 			
