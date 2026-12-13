@@ -119,7 +119,7 @@ jobs:
           rm -rf /tmp/webbench-site
           mkdir -p /tmp/webbench-site
           DIST=""
-          for d in web/build/dist web/build/teavm web/build/generated web/build/libs; do
+          for d in web/build/dist/js/webapp web/build/dist web/build/teavm web/build/generated web/build/libs; do
             if [ -f "$d/index.html" ]; then DIST="$d"; break; fi
           done
           if [ -z "$DIST" ]; then echo "::error::No index.html in TeaVM output"; exit 1; fi
