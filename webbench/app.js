@@ -848629,7 +848629,7 @@ cssw_WebBenchLauncher_main = $args => {
         $config.$width22 = 0;
         $config.$height21 = 0;
         $config.$showDownloadLogs = 1;
-        $config.$useGL30 = 1;
+        $config.$useGL30 = 0;
         var$3 = new cgxgtbw_WebApplication;
         var$4 = new cssw_WebBenchLauncher$1;
         var$5 = new cssw_WebPlatformSupport;
