@@ -103293,7 +103293,7 @@ cbgg_GLTexture__clinit_ = () => {
 };
 function cbgg_Texture() {
     cbgg_GLTexture.call(this);
-    this.$data6 = null;
+    this.$data8 = null;
 }
 let cbgg_Texture_managedTextures = null,
 cbgg_Texture_$callClinit = () => {
@@ -103506,9 +103506,9 @@ cbgg_Texture_load = ($this, $data) => {
     }
     main: while (true) { switch ($ptr) {
     case 0:
-        if ($this.$data6 !== null && $data.$isManaged() != $this.$data6.$isManaged())
+        if ($this.$data8 !== null && $data.$isManaged() != $this.$data8.$isManaged())
             $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(727)));
-        $this.$data6 = $data;
+        $this.$data8 = $data;
         if ($data.$isPrepared()) {
             $ptr = 1;
             continue main;
@@ -103575,10 +103575,10 @@ cbgg_Texture_load = ($this, $data) => {
     $rt_nativeThread().push($this, $data, var$2, var$3, var$4, var$5, var$6, $ptr);
 },
 cbgg_Texture_getWidth = $this => {
-    return $this.$data6.$getWidth();
+    return $this.$data8.$getWidth();
 },
 cbgg_Texture_getHeight = $this => {
-    return $this.$data6.$getHeight();
+    return $this.$data8.$getHeight();
 },
 cbgg_Texture_dispose = $this => {
     let var$1, var$2, var$3, $ptr, $tmp;
@@ -103592,7 +103592,7 @@ cbgg_Texture_dispose = $this => {
         if (!$this.$glHandle)
             return;
         $this.$delete();
-        if (!$this.$data6.$isManaged())
+        if (!$this.$data8.$isManaged())
             return;
         var$1 = cbgg_Texture_managedTextures;
         var$2 = cbg_Gdx_app;
@@ -103636,11 +103636,11 @@ cbgg_Texture_toString = $this => {
     }
     main: while (true) { switch ($ptr) {
     case 0:
-        if (!($this.$data6 instanceof cbggg_FileTextureData)) {
+        if (!($this.$data8 instanceof cbggg_FileTextureData)) {
             $ptr = 1;
             continue main;
         }
-        var$1 = $this.$data6;
+        var$1 = $this.$data8;
         $ptr = 2;
         continue main;
     case 1:
@@ -280044,13 +280044,42 @@ jn_FloatBuffer_wrap = ($array, $offset, $length) => {
 jn_FloatBuffer_wrap0 = $array => {
     return jn_FloatBuffer_wrap($array, 0, $array.data.length);
 },
+jn_FloatBuffer_put1 = ($this, $src) => {
+    let $elementsToTransfer, var$3, var$4, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();$elementsToTransfer = $thread.pop();$src = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        if ($this.$isReadOnly())
+            $rt_throw(jn_ReadOnlyBufferException__init_());
+        $elementsToTransfer = jn_Buffer_remaining($src);
+        if (jn_Buffer_remaining($this) < $elementsToTransfer)
+            $rt_throw(jn_BufferOverflowException__init_());
+        var$3 = $this.$position6;
+        var$4 = $src.$position6;
+        $ptr = 1;
+    case 1:
+        $this.$putImpl2(var$3, $src, var$4, $elementsToTransfer);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $this.$position6 = $this.$position6 + $elementsToTransfer | 0;
+        $src.$position6 = $src.$position6 + $elementsToTransfer | 0;
+        return $this;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $src, $elementsToTransfer, var$3, var$4, $ptr);
+},
 jn_FloatBuffer_put0 = ($this, $src, $offset, $length) => {
     if ($this.$isReadOnly())
         $rt_throw(jn_ReadOnlyBufferException__init_());
     if (jn_Buffer_remaining($this) < $length)
         $rt_throw(jn_BufferOverflowException__init_());
     if ($length >= 0 && $offset >= 0 && ($offset + $length | 0) <= $src.data.length) {
-        $this.$putImpl2($this.$position6, $src, $offset, $length);
+        $this.$putImpl3($this.$position6, $src, $offset, $length);
         $this.$position6 = $this.$position6 + $length | 0;
         return $this;
     }
@@ -298334,12 +298363,12 @@ cssia_SkeletonKey$KeyWall_tileDesc = $this => {
 };
 function otrfm_InMemoryVirtualFile() {
     let a = this; otrfm_AbstractInMemoryVirtualFile.call(a);
-    a.$data7 = null;
+    a.$data9 = null;
     a.$size33 = 0;
 }
 let otrfm_InMemoryVirtualFile__init_ = ($this, $name) => {
     otrfm_AbstractInMemoryVirtualFile__init_($this, $name);
-    $this.$data7 = $rt_createByteArray(0);
+    $this.$data9 = $rt_createByteArray(0);
 },
 otrfm_InMemoryVirtualFile__init_0 = var_0 => {
     let var_1 = new otrfm_InMemoryVirtualFile();
@@ -298422,9 +298451,9 @@ otrfm_InMemoryVirtualFile_length = $this => {
 },
 otrfm_InMemoryVirtualFile_expandData = ($this, $newSize) => {
     let $newCapacity;
-    if ($newSize > $this.$data7.data.length) {
-        $newCapacity = (jl_Math_max0($newSize, $this.$data7.data.length) * 3 | 0) / 2 | 0;
-        $this.$data7 = ju_Arrays_copyOf0($this.$data7, $newCapacity);
+    if ($newSize > $this.$data9.data.length) {
+        $newCapacity = (jl_Math_max0($newSize, $this.$data9.data.length) * 3 | 0) / 2 | 0;
+        $this.$data9 = ju_Arrays_copyOf0($this.$data9, $newCapacity);
     }
 };
 function cbgm_Plane() {
@@ -306940,13 +306969,13 @@ csslrqvt_VaultFlamePathRoom_canConnect = ($this, $p) => {
 function jn_FloatBufferOverTypedArray() {
     let a = this; jn_FloatBufferImpl.call(a);
     a.$readOnly1 = 0;
-    a.$data9 = null;
+    a.$data7 = null;
     a.$array12 = null;
 }
 let jn_FloatBufferOverTypedArray__init_ = ($this, $position, $limit, $readOnly, $data, $array) => {
     jn_FloatBufferImpl__init_($this, $position, $limit);
     $this.$readOnly1 = $readOnly;
-    $this.$data9 = $data;
+    $this.$data7 = $data;
     $this.$array12 = $array;
 },
 jn_FloatBufferOverTypedArray__init_0 = (var_0, var_1, var_2, var_3, var_4) => {
@@ -306958,23 +306987,68 @@ jn_FloatBufferOverTypedArray_readOnly = $this => {
     return $this.$readOnly1;
 },
 jn_FloatBufferOverTypedArray_getElement = ($this, $index) => {
-    return $this.$data9[$index];
+    return $this.$data7[$index];
 },
 jn_FloatBufferOverTypedArray_putElement = ($this, $index, $value) => {
-    $this.$data9[$index] = $value;
+    $this.$data7[$index] = $value;
 },
 jn_FloatBufferOverTypedArray_capacityImpl = $this => {
-    return $this.$data9.length;
+    return $this.$data7.length;
 },
 jn_FloatBufferOverTypedArray_putImpl = ($this, $index, $src, $offset, $length) => {
     let var$5, var$6, $slice;
     var$5 = $src.data.buffer;
     var$6 = $offset * 4 | 0;
     $slice = new Float32Array(var$5, var$6, $length);
-    $this.$data9.set($slice, $index);
+    $this.$data7.set($slice, $index);
+},
+jn_FloatBufferOverTypedArray_putImpl0 = ($this, $index, $src, $offset, $length) => {
+    let $srcImpl, $slice, var$7, var$8, var$9, var$10, var$11, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$11 = $thread.pop();var$10 = $thread.pop();var$9 = $thread.pop();var$8 = $thread.pop();var$7 = $thread.pop();$slice = $thread.pop();$srcImpl = $thread.pop();$length = $thread.pop();$offset = $thread.pop();$src = $thread.pop();$index = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        if ($src instanceof jn_FloatBufferOverTypedArray) {
+            $srcImpl = $src;
+            $slice = new Float32Array($srcImpl.$data7.buffer, $srcImpl.$data7.byteOffset + ($index * 4 | 0) | 0, $length);
+            $this.$data7.set($slice, $index);
+        } else {
+            var$7 = $length + (-1) | 0;
+            if ($length > 0) {
+                var$8 = $this.$data7;
+                var$9 = $index + 1 | 0;
+                var$10 = $offset + 1 | 0;
+                $ptr = 1;
+                continue main;
+            }
+        }
+        return;
+    case 1:
+        $tmp = $src.$get16($offset);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$11 = $tmp;
+        var$8[$index] = var$11;
+        $length = var$7;
+        $index = var$9;
+        $offset = var$10;
+        var$7 = $length + (-1) | 0;
+        if ($length <= 0)
+            return;
+        var$8 = $this.$data7;
+        var$9 = $index + 1 | 0;
+        var$10 = $offset + 1 | 0;
+        continue main;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $index, $src, $offset, $length, $srcImpl, $slice, var$7, var$8, var$9, var$10, var$11, $ptr);
 },
 jn_FloatBufferOverTypedArray_getArrayBufferView = $this => {
-    return $this.$data9;
+    return $this.$data7;
 },
 csslrs_SecretArtilleryRoom = $rt_classWithoutFields(csslrs_SecretRoom),
 csslrs_SecretArtilleryRoom__init_ = $this => {
@@ -315326,6 +315400,7 @@ function cwn_NoosaScript() {
     a.$aXY = null;
     a.$aUV = null;
     a.$lastCamera = null;
+    a.$scratchVBO = 0;
 }
 let cwn_NoosaScript_brightnessMulti = 0.0,
 cwn_NoosaScript_$callClinit = () => {
@@ -315348,6 +315423,7 @@ cwn_NoosaScript__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
+        $this.$scratchVBO = 0;
         var$1 = $this.$shader();
         $ptr = 2;
     case 2:
@@ -315483,40 +315559,14 @@ cwn_NoosaScript_drawElements = ($this, $vertices, $indices, $size) => {
     }
     main: while (true) { switch ($ptr) {
     case 0:
+        if (cwn_NoosaScript_webglFallback($this)) {
+            $ptr = 1;
+            continue main;
+        }
         var$4 = 0;
-        $ptr = 1;
-    case 1:
-        $vertices.$position(var$4);
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$5 = $this.$aXY;
-        var$4 = 2;
-        var$6 = 4;
-        $ptr = 2;
-    case 2:
-        var$5.$vertexPointer(var$4, var$6, $vertices);
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$4 = 2;
-        $ptr = 3;
-    case 3:
-        $vertices.$position(var$4);
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$5 = $this.$aUV;
-        var$4 = 2;
-        var$6 = 4;
         $ptr = 4;
-    case 4:
-        var$5.$vertexPointer(var$4, var$6, $vertices);
-        if ($rt_suspending()) {
-            break main;
-        }
-        $ptr = 5;
-    case 5:
+        continue main;
+    case 1:
         cwg_Quad_releaseIndices();
         if ($rt_suspending()) {
             break main;
@@ -315524,22 +315574,161 @@ cwn_NoosaScript_drawElements = ($this, $vertices, $indices, $size) => {
         var$5 = cbg_Gdx_gl20;
         var$4 = 4;
         var$6 = 5123;
-        $ptr = 6;
-    case 6:
+        $ptr = 2;
+    case 2:
         var$5.$glDrawElements(var$4, $size, var$6, $indices);
         if ($rt_suspending()) {
             break main;
         }
+        $ptr = 3;
+    case 3:
+        cwg_Quad_bindIndices();
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    case 4:
+        $vertices.$position(var$4);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$5 = $this.$aXY;
+        var$4 = 2;
+        var$6 = 4;
+        $ptr = 5;
+    case 5:
+        var$5.$vertexPointer(var$4, var$6, $vertices);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$4 = 2;
+        $ptr = 6;
+    case 6:
+        $vertices.$position(var$4);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$5 = $this.$aUV;
+        var$4 = 2;
+        var$6 = 4;
         $ptr = 7;
     case 7:
-        cwg_Quad_bindIndices();
+        var$5.$vertexPointer(var$4, var$6, $vertices);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $ptr = 1;
+        continue main;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $vertices, $indices, $size, var$4, var$5, var$6, $ptr);
+},
+cwn_NoosaScript_webglFallback = $this => {
+    let var$1, var$2;
+    a: {
+        if (cbg_Gdx_app !== null) {
+            var$1 = cbg_Gdx_app.$getType1();
+            cbg_Application$ApplicationType_$callClinit();
+            if (var$1 === cbg_Application$ApplicationType_WebGL) {
+                var$2 = 1;
+                break a;
+            }
+        }
+        var$2 = 0;
+    }
+    return var$2;
+},
+cwn_NoosaScript_drawWithVBO = ($this, $vertices, $vertexCount) => {
+    let var$3, $copy, var$5, var$6, var$7, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$7 = $thread.pop();var$6 = $thread.pop();var$5 = $thread.pop();$copy = $thread.pop();var$3 = $thread.pop();$vertexCount = $thread.pop();$vertices = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        if (!$this.$scratchVBO)
+            $this.$scratchVBO = cbg_Gdx_gl.$glGenBuffer();
+        var$3 = $vertexCount / 4 | 0;
+        $ptr = 1;
+    case 1:
+        $tmp = cwg_Quad_createSet(var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $copy = $tmp;
+        var$3 = 0;
+        $ptr = 2;
+    case 2:
+        $vertices.$position(var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $ptr = 3;
+    case 3:
+        $copy.$put27($vertices);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$3 = 0;
+        $ptr = 4;
+    case 4:
+        $copy.$position(var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$5 = cbg_Gdx_gl;
+        var$3 = 34962;
+        var$6 = $this.$scratchVBO;
+        $ptr = 5;
+    case 5:
+        var$5.$glBindBuffer(var$3, var$6);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$5 = cbg_Gdx_gl;
+        var$6 = 34962;
+        var$3 = $vertexCount * 4 | 0;
+        var$7 = 35048;
+        $ptr = 6;
+    case 6:
+        var$5.$glBufferData(var$6, var$3, $copy, var$7);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$5 = $this.$aXY;
+        var$3 = 2;
+        var$6 = 4;
+        var$7 = 0;
+        $ptr = 7;
+    case 7:
+        var$5.$vertexBuffer(var$3, var$6, var$7);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$5 = $this.$aUV;
+        var$3 = 2;
+        var$6 = 4;
+        var$7 = 2;
+        $ptr = 8;
+    case 8:
+        var$5.$vertexBuffer(var$3, var$6, var$7);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$5 = cbg_Gdx_gl;
+        var$3 = 34962;
+        var$6 = 0;
+        $ptr = 9;
+    case 9:
+        var$5.$glBindBuffer(var$3, var$6);
         if ($rt_suspending()) {
             break main;
         }
         return;
     default: $rt_invalidPointer();
     }}
-    $rt_nativeThread().push($this, $vertices, $indices, $size, var$4, var$5, var$6, $ptr);
+    $rt_nativeThread().push($this, $vertices, $vertexCount, var$3, $copy, var$5, var$6, var$7, $ptr);
 },
 cwn_NoosaScript_drawQuad = ($this, $vertices) => {
     let var$2, var$3, var$4, var$5, var$6, $ptr, $tmp;
@@ -315550,8 +315739,14 @@ cwn_NoosaScript_drawQuad = ($this, $vertices) => {
     }
     main: while (true) { switch ($ptr) {
     case 0:
-        var$2 = 0;
-        $ptr = 1;
+        if (!cwn_NoosaScript_webglFallback($this)) {
+            var$2 = 0;
+            $ptr = 1;
+            continue main;
+        }
+        var$2 = 16;
+        $ptr = 5;
+        continue main;
     case 1:
         $vertices.$position(var$2);
         if ($rt_suspending()) {
@@ -315588,8 +315783,21 @@ cwn_NoosaScript_drawQuad = ($this, $vertices) => {
         var$5 = cwg_Quad_SIZE;
         var$6 = 5123;
         var$2 = 0;
-        $ptr = 5;
+        $ptr = 6;
+        continue main;
     case 5:
+        cwn_NoosaScript_drawWithVBO($this, $vertices, var$2);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$3 = cbg_Gdx_gl20;
+        var$4 = 4;
+        cwg_Quad_$callClinit();
+        var$5 = cwg_Quad_SIZE;
+        var$6 = 5123;
+        var$2 = 0;
+        $ptr = 6;
+    case 6:
         var$3.$glDrawElements0(var$4, var$5, var$6, var$2);
         if ($rt_suspending()) {
             break main;
@@ -315674,8 +315882,14 @@ cwn_NoosaScript_drawQuadSet0 = ($this, $vertices, $size) => {
     case 0:
         if (!$size)
             return;
-        var$3 = 0;
-        $ptr = 1;
+        if (!cwn_NoosaScript_webglFallback($this)) {
+            var$3 = 0;
+            $ptr = 1;
+            continue main;
+        }
+        var$3 = $size * 16 | 0;
+        $ptr = 5;
+        continue main;
     case 1:
         $vertices.$position(var$3);
         if ($rt_suspending()) {
@@ -315712,8 +315926,21 @@ cwn_NoosaScript_drawQuadSet0 = ($this, $vertices, $size) => {
         var$6 = $rt_imul(cwg_Quad_SIZE, $size);
         var$7 = 5123;
         var$5 = 0;
-        $ptr = 5;
+        $ptr = 6;
+        continue main;
     case 5:
+        cwn_NoosaScript_drawWithVBO($this, $vertices, var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$4 = cbg_Gdx_gl20;
+        var$3 = 4;
+        cwg_Quad_$callClinit();
+        var$6 = $rt_imul(cwg_Quad_SIZE, $size);
+        var$7 = 5123;
+        var$5 = 0;
+        $ptr = 6;
+    case 6:
         var$4.$glDrawElements0(var$3, var$6, var$7, var$5);
         if ($rt_suspending()) {
             break main;
@@ -347207,7 +347434,7 @@ jn_CharBuffer_put1 = ($this, $src, $offset, $length) => {
     if (jn_Buffer_remaining($this) < $length)
         $rt_throw(jn_BufferOverflowException__init_());
     if ($length >= 0 && $offset >= 0 && ($offset + $length | 0) <= $src.data.length) {
-        $this.$putImpl3($this.$position6, $src, $offset, $length);
+        $this.$putImpl4($this.$position6, $src, $offset, $length);
         $this.$position6 = $this.$position6 + $length | 0;
         return $this;
     }
@@ -347222,14 +347449,14 @@ jn_CharBuffer_put0 = ($this, $src, $start, $end) => {
         if (jn_Buffer_remaining($this) < $sz)
             $rt_throw(jn_BufferOverflowException__init_());
         $pos = $this.$position6;
-        $this.$putImpl4($pos, $src, $start, $end);
+        $this.$putImpl5($pos, $src, $start, $end);
         $this.$position6 = $this.$position6 + $sz | 0;
         return $this;
     }
     $rt_throw(jl_IndexOutOfBoundsException__init_());
 },
 jn_CharBuffer_put = ($this, $src) => {
-    return $this.$put27($src, 0, jl_String_length($src));
+    return $this.$put28($src, 0, jl_String_length($src));
 },
 jn_CharBuffer_hasArray = $this => {
     return $this.$isArrayPresent();
@@ -367844,7 +368071,7 @@ cgxgtbw_WebGL20_glGetFloatv = ($this, $pname, $params) => {
         var$4 = $this.$gl.getParameter($pname);
         $ptr = 1;
     case 1:
-        $params.$put28(var$3, var$4);
+        $params.$put29(var$3, var$4);
         if ($rt_suspending()) {
             break main;
         }
@@ -421707,7 +421934,7 @@ cbgu_Json_readValue = ($this, $type, $elementType, $jsonData) => {
         var$15 = var$4.$floatValue();
         $ptr = 52;
     case 52:
-        $result.$put30(var$5, var$15);
+        $result.$put31(var$5, var$15);
         if ($rt_suspending()) {
             break main;
         }
@@ -421772,7 +421999,7 @@ cbgu_Json_readValue = ($this, $type, $elementType, $jsonData) => {
             break main;
         }
         var$5 = $tmp;
-        $result.$put31(var$21, var$5);
+        $result.$put32(var$21, var$5);
         $child = $child.$next19;
         if ($child === null)
             return $result;
@@ -421804,7 +422031,7 @@ cbgu_Json_readValue = ($this, $type, $elementType, $jsonData) => {
         var$4 = $tmp;
         $ptr = 62;
     case 62:
-        $result.$put32(var$5, var$4);
+        $result.$put33(var$5, var$4);
         if ($rt_suspending()) {
             break main;
         }
@@ -434193,7 +434420,7 @@ cbggg_VertexBufferObjectWithVAO_deleteVAO = $this => {
             break main;
         }
         jn_IntBuffer_clear(cbggg_VertexBufferObjectWithVAO_tmpHandle);
-        cbggg_VertexBufferObjectWithVAO_tmpHandle.$put33($this.$vaoHandle);
+        cbggg_VertexBufferObjectWithVAO_tmpHandle.$put34($this.$vaoHandle);
         jn_IntBuffer_flip(cbggg_VertexBufferObjectWithVAO_tmpHandle);
         var$1 = cbg_Gdx_gl30;
         var$2 = 1;
@@ -534371,7 +534598,7 @@ cjj_Deflate_deflate = ($this, $flush) => {
         $this.$last_flush = $flush;
         if ($this.$status4 == 42) {
             if ($this.$wrap20 == 2) {
-                (cjj_Deflate_getGZIPHeader($this)).$put35($this);
+                (cjj_Deflate_getGZIPHeader($this)).$put36($this);
                 $this.$status4 = 113;
                 $this.$strm.$adler.$reset();
             } else {
@@ -580328,7 +580555,7 @@ cbgu_ObjectFloatMap_putAll = ($this, $map) => {
         }
         return;
     case 2:
-        $this.$put30($key, var$8);
+        $this.$put31($key, var$8);
         if ($rt_suspending()) {
             break main;
         }
@@ -590006,6 +590233,126 @@ csslrq_MassGraveRoom$MassGraveDeco_desc = ($this, $tileX, $tileY) => {
 csslrq_MassGraveRoom$MassGraveDeco__clinit_ = () => {
     csslrq_MassGraveRoom$MassGraveDeco_render = $rt_createByteArrayFromData([0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1]);
 };
+function csse_TorchHalo() {
+    let a = this; cwn_Halo.call(a);
+    a.$target10 = null;
+    a.$phase3 = 0.0;
+}
+let csse_TorchHalo__init_ = ($this, $sprite) => {
+    let var$2, var$3, var$4, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();$sprite = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        var$2 = 20.0;
+        var$3 = 16768460;
+        var$4 = 0.20000000298023224;
+        $ptr = 1;
+    case 1:
+        cwn_Halo__init_0($this, var$2, var$3, var$4);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $this.$phase3 = 0.0;
+        $this.$target10 = $sprite;
+        $this.$am = 0.0;
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $sprite, var$2, var$3, var$4, $ptr);
+},
+csse_TorchHalo__init_0 = var_0 => {
+    let var_1 = new csse_TorchHalo();
+    csse_TorchHalo__init_(var_1, var_0);
+    return var_1;
+},
+csse_TorchHalo_update = $this => {
+    let var$1, var$2, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $ptr = 1;
+    case 1:
+        cwn_Visual_update($this);
+        if ($rt_suspending()) {
+            break main;
+        }
+        if ($this.$phase3 < 0.0) {
+            var$1 = $this.$phase3;
+            cwn_Game_$callClinit();
+            var$1 = var$1 + cwn_Game_elapsed;
+            $this.$phase3 = var$1;
+            if (var$1 >= 0.0) {
+                $ptr = 2;
+                continue main;
+            }
+            $this.$scale8.$set10((2.0 + $this.$phase3) * $this.$radius1 / 128.0);
+            $this.$am =  -$this.$phase3 * $this.$brightness2;
+        } else if ($this.$phase3 < 1.0) {
+            var$2 = $this.$phase3;
+            cwn_Game_$callClinit();
+            var$1 = var$2 + 2.0 * cwn_Game_elapsed;
+            $this.$phase3 = var$1;
+            if (var$1 >= 1.0)
+                $this.$phase3 = 1.0;
+            $this.$scale8.$set10($this.$phase3 * $this.$radius1 / 128.0);
+            $this.$am = $this.$phase3 * $this.$brightness2;
+        }
+        $this.$point1($this.$target10.$x0 + $this.$target10.$width0() / 2.0, $this.$target10.$y0 + $this.$target10.$height0() / 2.0);
+        return;
+    case 2:
+        $this.$killAndErase();
+        if ($rt_suspending()) {
+            break main;
+        }
+        $this.$point1($this.$target10.$x0 + $this.$target10.$width0() / 2.0, $this.$target10.$y0 + $this.$target10.$height0() / 2.0);
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, var$1, var$2, $ptr);
+},
+csse_TorchHalo_draw = $this => {
+    let $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $ptr = 1;
+    case 1:
+        cwg_Blending_setLightMode();
+        if ($rt_suspending()) {
+            break main;
+        }
+        $ptr = 2;
+    case 2:
+        cwn_Image_draw($this);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $ptr = 3;
+    case 3:
+        cwg_Blending_setNormalMode();
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $ptr);
+},
+csse_TorchHalo_putOut = $this => {
+    $this.$phase3 = (-1.0);
+};
 function cssia_HornOfPlenty$hornRecharge() {
     cssia_Artifact$ArtifactBuff.call(this);
     this.$this$04 = null;
@@ -590270,126 +590617,6 @@ cssia_HornOfPlenty$hornRecharge_gainCharge = ($this, $levelPortion) => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, $levelPortion, var$2, var$3, $chargeGain, var$5, var$6, $ptr);
-};
-function csse_TorchHalo() {
-    let a = this; cwn_Halo.call(a);
-    a.$target10 = null;
-    a.$phase3 = 0.0;
-}
-let csse_TorchHalo__init_ = ($this, $sprite) => {
-    let var$2, var$3, var$4, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();$sprite = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        var$2 = 20.0;
-        var$3 = 16768460;
-        var$4 = 0.20000000298023224;
-        $ptr = 1;
-    case 1:
-        cwn_Halo__init_0($this, var$2, var$3, var$4);
-        if ($rt_suspending()) {
-            break main;
-        }
-        $this.$phase3 = 0.0;
-        $this.$target10 = $sprite;
-        $this.$am = 0.0;
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $sprite, var$2, var$3, var$4, $ptr);
-},
-csse_TorchHalo__init_0 = var_0 => {
-    let var_1 = new csse_TorchHalo();
-    csse_TorchHalo__init_(var_1, var_0);
-    return var_1;
-},
-csse_TorchHalo_update = $this => {
-    let var$1, var$2, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $ptr = 1;
-    case 1:
-        cwn_Visual_update($this);
-        if ($rt_suspending()) {
-            break main;
-        }
-        if ($this.$phase3 < 0.0) {
-            var$1 = $this.$phase3;
-            cwn_Game_$callClinit();
-            var$1 = var$1 + cwn_Game_elapsed;
-            $this.$phase3 = var$1;
-            if (var$1 >= 0.0) {
-                $ptr = 2;
-                continue main;
-            }
-            $this.$scale8.$set10((2.0 + $this.$phase3) * $this.$radius1 / 128.0);
-            $this.$am =  -$this.$phase3 * $this.$brightness2;
-        } else if ($this.$phase3 < 1.0) {
-            var$2 = $this.$phase3;
-            cwn_Game_$callClinit();
-            var$1 = var$2 + 2.0 * cwn_Game_elapsed;
-            $this.$phase3 = var$1;
-            if (var$1 >= 1.0)
-                $this.$phase3 = 1.0;
-            $this.$scale8.$set10($this.$phase3 * $this.$radius1 / 128.0);
-            $this.$am = $this.$phase3 * $this.$brightness2;
-        }
-        $this.$point1($this.$target10.$x0 + $this.$target10.$width0() / 2.0, $this.$target10.$y0 + $this.$target10.$height0() / 2.0);
-        return;
-    case 2:
-        $this.$killAndErase();
-        if ($rt_suspending()) {
-            break main;
-        }
-        $this.$point1($this.$target10.$x0 + $this.$target10.$width0() / 2.0, $this.$target10.$y0 + $this.$target10.$height0() / 2.0);
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, var$1, var$2, $ptr);
-},
-csse_TorchHalo_draw = $this => {
-    let $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $ptr = 1;
-    case 1:
-        cwg_Blending_setLightMode();
-        if ($rt_suspending()) {
-            break main;
-        }
-        $ptr = 2;
-    case 2:
-        cwn_Image_draw($this);
-        if ($rt_suspending()) {
-            break main;
-        }
-        $ptr = 3;
-    case 3:
-        cwg_Blending_setNormalMode();
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $ptr);
-},
-csse_TorchHalo_putOut = $this => {
-    $this.$phase3 = (-1.0);
 };
 function cssu_OptionSlider$1() {
     let a = this; cwn_PointerArea.call(a);
@@ -599288,7 +599515,7 @@ cbgu_LongMap_putAll = ($this, $map) => {
     let $keyTable, var$3, $valueTable, $i, $n, $key;
     $this.$ensureCapacity($map.$size23);
     if ($map.$hasZeroValue0)
-        $this.$put31(Long_ZERO, $map.$zeroValue);
+        $this.$put32(Long_ZERO, $map.$zeroValue);
     $keyTable = $map.$keyTable4;
     var$3 = $keyTable.data;
     $valueTable = $map.$valueTable4;
@@ -599297,7 +599524,7 @@ cbgu_LongMap_putAll = ($this, $map) => {
     while ($i < $n) {
         $key = var$3[$i];
         if (Long_ne($key, Long_ZERO))
-            $this.$put31($key, $valueTable.data[$i]);
+            $this.$put32($key, $valueTable.data[$i]);
         $i = $i + 1 | 0;
     }
 },
@@ -605559,7 +605786,7 @@ cgxgtbw_WebGL30_glGetFloatv = ($this, $pname, $params) => {
         }
         return;
     case 2:
-        $params.$put28(var$3, var$4);
+        $params.$put29(var$3, var$4);
         if ($rt_suspending()) {
             break main;
         }
@@ -628864,7 +629091,7 @@ jn_ShortBuffer_put0 = ($this, $src, $offset, $length) => {
     if (jn_Buffer_remaining($this) < $length)
         $rt_throw(jn_BufferOverflowException__init_());
     if ($length >= 0 && $offset >= 0 && ($offset + $length | 0) <= $src.data.length) {
-        $this.$putImpl5($this.$position6, $src, $offset, $length);
+        $this.$putImpl6($this.$position6, $src, $offset, $length);
         $this.$position6 = $this.$position6 + $length | 0;
         return $this;
     }
@@ -659472,6 +659699,71 @@ cssit_ChaoticCenser__clinit_ = () => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push(var$1, var$2, var$3, $ptr);
+};
+function csse_GlowBlock() {
+    cwn_Gizmo.call(this);
+    this.$target18 = null;
+}
+let csse_GlowBlock__init_ = ($this, $target) => {
+    cwn_Gizmo__init_($this);
+    $this.$target18 = $target;
+},
+csse_GlowBlock__init_0 = var_0 => {
+    let var_1 = new csse_GlowBlock();
+    csse_GlowBlock__init_(var_1, var_0);
+    return var_1;
+},
+csse_GlowBlock_update = $this => {
+    let var$1;
+    cwn_Gizmo_update($this);
+    var$1 = $this.$target18;
+    cwn_Game_$callClinit();
+    var$1.$tint0(1.3300000429153442, 1.3300000429153442, 0.8299999833106995, 0.5 + 0.10000000149011612 * jl_Math_cos(6.283185307179586 * cwn_Game_timeTotal));
+},
+csse_GlowBlock_darken = $this => {
+    let $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $this.$target18.$resetColor();
+        $ptr = 1;
+    case 1:
+        $this.$killAndErase();
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $ptr);
+},
+csse_GlowBlock_lighten = $sprite => {
+    let $glowBlock, var$3, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$3 = $thread.pop();$glowBlock = $thread.pop();$sprite = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $glowBlock = csse_GlowBlock__init_0($sprite);
+        if ($sprite.$parent0 === null)
+            return $glowBlock;
+        var$3 = $sprite.$parent0;
+        $ptr = 1;
+    case 1:
+        var$3.$add1($glowBlock);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return $glowBlock;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($sprite, $glowBlock, var$3, $ptr);
 },
 cssu_HeroIcon = $rt_classWithoutFields(cwn_Image),
 cssu_HeroIcon_film = null,
@@ -659700,71 +659992,6 @@ cssu_HeroIcon__init_3 = var_0 => {
     let var_1 = new cssu_HeroIcon();
     cssu_HeroIcon__init_(var_1, var_0);
     return var_1;
-};
-function csse_GlowBlock() {
-    cwn_Gizmo.call(this);
-    this.$target18 = null;
-}
-let csse_GlowBlock__init_ = ($this, $target) => {
-    cwn_Gizmo__init_($this);
-    $this.$target18 = $target;
-},
-csse_GlowBlock__init_0 = var_0 => {
-    let var_1 = new csse_GlowBlock();
-    csse_GlowBlock__init_(var_1, var_0);
-    return var_1;
-},
-csse_GlowBlock_update = $this => {
-    let var$1;
-    cwn_Gizmo_update($this);
-    var$1 = $this.$target18;
-    cwn_Game_$callClinit();
-    var$1.$tint0(1.3300000429153442, 1.3300000429153442, 0.8299999833106995, 0.5 + 0.10000000149011612 * jl_Math_cos(6.283185307179586 * cwn_Game_timeTotal));
-},
-csse_GlowBlock_darken = $this => {
-    let $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $this.$target18.$resetColor();
-        $ptr = 1;
-    case 1:
-        $this.$killAndErase();
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $ptr);
-},
-csse_GlowBlock_lighten = $sprite => {
-    let $glowBlock, var$3, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$3 = $thread.pop();$glowBlock = $thread.pop();$sprite = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $glowBlock = csse_GlowBlock__init_0($sprite);
-        if ($sprite.$parent0 === null)
-            return $glowBlock;
-        var$3 = $sprite.$parent0;
-        $ptr = 1;
-    case 1:
-        var$3.$add1($glowBlock);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return $glowBlock;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($sprite, $glowBlock, var$3, $ptr);
 };
 function cssw_WndTabbed$LabeledTab() {
     let a = this; cssw_WndTabbed$Tab.call(a);
@@ -683281,7 +683508,7 @@ cwnu_Cursor$Type__clinit_ = () => {
 function jnci_UTF16Decoder() {
     let a = this; jnci_BufferedDecoder.call(a);
     a.$bom = 0;
-    a.$littleEndian0 = 0;
+    a.$littleEndian1 = 0;
 }
 let jnci_UTF16Decoder__init_ = ($this, $cs, $bom, $littleEndian) => {
     let var$4, var$5, $ptr, $tmp;
@@ -683301,7 +683528,7 @@ let jnci_UTF16Decoder__init_ = ($this, $cs, $bom, $littleEndian) => {
             break main;
         }
         $this.$bom = $bom;
-        $this.$littleEndian0 = $littleEndian;
+        $this.$littleEndian1 = $littleEndian;
         return;
     default: $rt_invalidPointer();
     }}
@@ -683333,7 +683560,7 @@ jnci_UTF16Decoder_arrayDecode = ($this, $inArray, $inPos, $inSize, $outArray, $o
                 $inPos = var$10 + (-1) | 0;
             else {
                 $inPos = var$10 + 1 | 0;
-                $this.$littleEndian0 = 1;
+                $this.$littleEndian1 = 1;
             }
         } else if ($b != (-2))
             $inPos = var$10 + (-1) | 0;
@@ -683341,10 +683568,10 @@ jnci_UTF16Decoder_arrayDecode = ($this, $inArray, $inPos, $inSize, $outArray, $o
             $inPos = var$10 + (-1) | 0;
         else {
             $inPos = var$10 + 1 | 0;
-            $this.$littleEndian0 = 0;
+            $this.$littleEndian1 = 0;
         }
     }
-    return !$this.$littleEndian0 ? jnci_UTF16Decoder_decodeBE($this, $inArray, $inPos, $inSize, $outArray, $outPos, $outSize, $controller) : jnci_UTF16Decoder_decodeLE($this, $inArray, $inPos, $inSize, $outArray, $outPos, $outSize, $controller);
+    return !$this.$littleEndian1 ? jnci_UTF16Decoder_decodeBE($this, $inArray, $inPos, $inSize, $outArray, $outPos, $outSize, $controller) : jnci_UTF16Decoder_decodeLE($this, $inArray, $inPos, $inSize, $outArray, $outPos, $outSize, $controller);
 },
 jnci_UTF16Decoder_decodeLE = ($this, $inArray, $inPos, $inSize, $outArray, $outPos, $outSize, $controller) => {
     let $result, var$9, var$10, $b1, $b2, $c, var$14, $next;
@@ -788761,14 +788988,14 @@ cssip_PotionOfParalyticGas_value = $this => {
 function jn_FloatBufferOverDataView() {
     let a = this; jn_FloatBufferImpl.call(a);
     a.$readOnly5 = 0;
-    a.$data8 = null;
-    a.$littleEndian1 = 0;
+    a.$data6 = null;
+    a.$littleEndian = 0;
 }
 let jn_FloatBufferOverDataView__init_ = ($this, $position, $limit, $readOnly, $data, $littleEndian) => {
     jn_FloatBufferImpl__init_($this, $position, $limit);
     $this.$readOnly5 = $readOnly;
-    $this.$data8 = $data;
-    $this.$littleEndian1 = $littleEndian;
+    $this.$data6 = $data;
+    $this.$littleEndian = $littleEndian;
 },
 jn_FloatBufferOverDataView__init_0 = (var_0, var_1, var_2, var_3, var_4) => {
     let var_5 = new jn_FloatBufferOverDataView();
@@ -788779,14 +789006,61 @@ jn_FloatBufferOverDataView_readOnly = $this => {
     return $this.$readOnly5;
 },
 jn_FloatBufferOverDataView_getElement = ($this, $index) => {
-    return $this.$data8.getFloat32($index * 4 | 0, !!$this.$littleEndian1);
+    return $this.$data6.getFloat32($index * 4 | 0, !!$this.$littleEndian);
 },
 jn_FloatBufferOverDataView_putElement = ($this, $index, $value) => {
     let var$3, var$4, var$5;
-    var$3 = $this.$data8;
+    var$3 = $this.$data6;
     var$4 = $index * 4 | 0;
-    var$5 = $this.$littleEndian1;
+    var$5 = $this.$littleEndian;
     var$3.setFloat32(var$4, $value, !!var$5);
+},
+jn_FloatBufferOverDataView_putImpl0 = ($this, $index, $src, $offset, $length) => {
+    let var$5, $srcImpl, $srcArray, $destArray, var$9, var$10, var$11, var$12, var$13, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$13 = $thread.pop();var$12 = $thread.pop();var$11 = $thread.pop();var$10 = $thread.pop();var$9 = $thread.pop();$destArray = $thread.pop();$srcArray = $thread.pop();$srcImpl = $thread.pop();var$5 = $thread.pop();$length = $thread.pop();$offset = $thread.pop();$src = $thread.pop();$index = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        if ($src instanceof jn_FloatBufferOverDataView) {
+            var$5 = $length * 4 | 0;
+            $srcImpl = $src;
+            $srcArray = new Int8Array($srcImpl.$data6.buffer, $srcImpl.$data6.byteOffset + ($offset * 4 | 0) | 0, var$5);
+            $destArray = new Int8Array($this.$data6.buffer, $this.$data6.byteOffset + ($index * 4 | 0) | 0, var$5);
+            $destArray.set($srcArray, 0);
+        } else {
+            var$5 = $index * 4 | 0;
+            var$9 = $length + (-1) | 0;
+            if ($length > 0) {
+                var$10 = $this.$data6;
+                var$11 = $offset + 1 | 0;
+                $ptr = 1;
+                continue main;
+            }
+        }
+        return;
+    case 1:
+        $tmp = $src.$get16($offset);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$12 = $tmp;
+        var$13 = $this.$littleEndian;
+        var$10.setFloat32(var$5, var$12, !!var$13);
+        var$5 = var$5 + 4 | 0;
+        $length = var$9;
+        $offset = var$11;
+        var$9 = $length + (-1) | 0;
+        if ($length <= 0)
+            return;
+        var$10 = $this.$data6;
+        var$11 = $offset + 1 | 0;
+        continue main;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $index, $src, $offset, $length, var$5, $srcImpl, $srcArray, $destArray, var$9, var$10, var$11, var$12, var$13, $ptr);
 },
 jn_FloatBufferOverDataView_putImpl = ($this, $index, $src, $offset, $length) => {
     let var$5, var$6, var$7, var$8, var$9, var$10, var$11;
@@ -788796,10 +789070,10 @@ jn_FloatBufferOverDataView_putImpl = ($this, $index, $src, $offset, $length) => 
         if ($length <= 0)
             break;
         var$7 = $src.data;
-        var$8 = $this.$data8;
+        var$8 = $this.$data6;
         var$9 = $offset + 1 | 0;
         var$10 = var$7[$offset];
-        var$11 = $this.$littleEndian1;
+        var$11 = $this.$littleEndian;
         var$8.setFloat32(var$5, var$10, !!var$11);
         var$5 = var$5 + 4 | 0;
         $length = var$6;
@@ -788807,10 +789081,10 @@ jn_FloatBufferOverDataView_putImpl = ($this, $index, $src, $offset, $length) => 
     }
 },
 jn_FloatBufferOverDataView_capacityImpl = $this => {
-    return $this.$data8.byteLength / 4 | 0;
+    return $this.$data6.byteLength / 4 | 0;
 },
 jn_FloatBufferOverDataView_getArrayBufferView = $this => {
-    return $this.$data8;
+    return $this.$data6;
 },
 cssp_BlandfruitBush$Seed = $rt_classWithoutFields(cssp_Plant$Seed),
 cssp_BlandfruitBush$Seed__init_0 = $this => {
@@ -789732,14 +790006,14 @@ otrfm_InMemoryVirtualFile$1_read = ($this, $buffer, $offset, $limit) => {
     let var$4;
     var$4 = jl_Math_max0(0, jl_Math_min($this.$this$084.$size33 - $this.$pos16 | 0, $limit));
     if (var$4 > 0) {
-        jl_System_fastArraycopy($this.$this$084.$data7, $this.$pos16, $buffer, $offset, var$4);
+        jl_System_fastArraycopy($this.$this$084.$data9, $this.$pos16, $buffer, $offset, var$4);
         $this.$pos16 = $this.$pos16 + var$4 | 0;
     }
     return var$4;
 },
 otrfm_InMemoryVirtualFile$1_write = ($this, $buffer, $offset, $limit) => {
     otrfm_InMemoryVirtualFile_expandData($this.$this$084, $this.$pos16 + $limit | 0);
-    jl_System_fastArraycopy($buffer, $offset, $this.$this$084.$data7, $this.$pos16, $limit);
+    jl_System_fastArraycopy($buffer, $offset, $this.$this$084.$data9, $this.$pos16, $limit);
     $this.$pos16 = $this.$pos16 + $limit | 0;
     if ($this.$pos16 > $this.$this$084.$size33)
         $this.$this$084.$size33 = $this.$pos16;
@@ -862022,7 +862296,7 @@ css_Rankings_save = $this => {
         $ptr = 9;
         continue main;
     case 7:
-        $bundle.$put36(var$2, $dates);
+        $bundle.$put37(var$2, $dates);
         if ($rt_suspending()) {
             break main;
         }
@@ -862565,7 +862839,7 @@ otcic_JsConsolePrintStream$ByteEncoder_write0 = ($this, $b) => {
     case 0:
         $this.$postponeFlush();
         if (jn_Buffer_hasRemaining($this.$buffer3)) {
-            $this.$buffer3.$put37($b << 24 >> 24);
+            $this.$buffer3.$put38($b << 24 >> 24);
             return;
         }
         $ptr = 1;
@@ -862574,7 +862848,7 @@ otcic_JsConsolePrintStream$ByteEncoder_write0 = ($this, $b) => {
         if ($rt_suspending()) {
             break main;
         }
-        $this.$buffer3.$put37($b << 24 >> 24);
+        $this.$buffer3.$put38($b << 24 >> 24);
         return;
     default: $rt_invalidPointer();
     }}
@@ -892324,7 +892598,7 @@ css_Badges_store = ($bundle, $badges) => {
         $ptr = 5;
         continue main;
     case 4:
-        $bundle.$put39(var$5, $names);
+        $bundle.$put40(var$5, $names);
         if ($rt_suspending()) {
             break main;
         }
@@ -907844,7 +908118,7 @@ oj_JSONObject_put0 = ($this, $key, $value) => {
         }
         $ptr = 1;
     case 1:
-        $this.$put40($key, var$3);
+        $this.$put41($key, var$3);
         if ($rt_suspending()) {
             break main;
         }
@@ -907865,7 +908139,7 @@ oj_JSONObject_put1 = ($this, $key, $value) => {
         var$3 = jl_Double__init_($value);
         $ptr = 1;
     case 1:
-        $this.$put40($key, var$3);
+        $this.$put41($key, var$3);
         if ($rt_suspending()) {
             break main;
         }
@@ -907886,7 +908160,7 @@ oj_JSONObject_put3 = ($this, $key, $value) => {
         var$3 = jl_Integer__init_($value);
         $ptr = 1;
     case 1:
-        $this.$put40($key, var$3);
+        $this.$put41($key, var$3);
         if ($rt_suspending()) {
             break main;
         }
@@ -907907,7 +908181,7 @@ oj_JSONObject_put = ($this, $key, $value) => {
         var$3 = jl_Long__init_1($value);
         $ptr = 1;
     case 1:
-        $this.$put40($key, var$3);
+        $this.$put41($key, var$3);
         if ($rt_suspending()) {
             break main;
         }
@@ -907980,7 +908254,7 @@ oj_JSONObject_putOnce = ($this, $key, $value) => {
         $ptr = 3;
         continue main;
     case 2:
-        $this.$put40($key, $value);
+        $this.$put41($key, $value);
         if ($rt_suspending()) {
             break main;
         }
@@ -921821,7 +922095,7 @@ cssiwm_MissileWeapon$UpgradedSetTracker_storeInBundle = ($this, $bundle) => {
         $ptr = 5;
         continue main;
     case 3:
-        $bundle.$put36(var$7, $IDs);
+        $bundle.$put37(var$7, $IDs);
         if ($rt_suspending()) {
             break main;
         }
@@ -921874,7 +922148,7 @@ cssiwm_MissileWeapon$UpgradedSetTracker_storeInBundle = ($this, $bundle) => {
         $ptr = 10;
         continue main;
     case 8:
-        $bundle.$put36(var$7, var$9);
+        $bundle.$put37(var$7, var$9);
         if ($rt_suspending()) {
             break main;
         }
@@ -922844,13 +923118,13 @@ function jn_ShortBufferOverDataView() {
     let a = this; jn_ShortBufferImpl.call(a);
     a.$readOnly4 = 0;
     a.$data12 = null;
-    a.$littleEndian = 0;
+    a.$littleEndian0 = 0;
 }
 let jn_ShortBufferOverDataView__init_ = ($this, $position, $limit, $readOnly, $data, $littleEndian) => {
     jn_ShortBufferImpl__init_($this, $position, $limit);
     $this.$readOnly4 = $readOnly;
     $this.$data12 = $data;
-    $this.$littleEndian = $littleEndian;
+    $this.$littleEndian0 = $littleEndian;
 },
 jn_ShortBufferOverDataView__init_0 = (var_0, var_1, var_2, var_3, var_4) => {
     let var_5 = new jn_ShortBufferOverDataView();
@@ -922861,13 +923135,13 @@ jn_ShortBufferOverDataView_readOnly = $this => {
     return $this.$readOnly4;
 },
 jn_ShortBufferOverDataView_getElement = ($this, $index) => {
-    return $this.$data12.getInt16($index * 2 | 0, !!$this.$littleEndian);
+    return $this.$data12.getInt16($index * 2 | 0, !!$this.$littleEndian0);
 },
 jn_ShortBufferOverDataView_putElement = ($this, $index, $value) => {
     let var$3, var$4, var$5;
     var$3 = $this.$data12;
     var$4 = $index * 2 | 0;
-    var$5 = $this.$littleEndian;
+    var$5 = $this.$littleEndian0;
     var$3.setInt16(var$4, $value, !!var$5);
 },
 jn_ShortBufferOverDataView_putImpl = ($this, $index, $src, $offset, $length) => {
@@ -922881,7 +923155,7 @@ jn_ShortBufferOverDataView_putImpl = ($this, $index, $src, $offset, $length) => 
         var$8 = $this.$data12;
         var$9 = $offset + 1 | 0;
         var$10 = var$7[$offset];
-        var$11 = $this.$littleEndian;
+        var$11 = $this.$littleEndian0;
         var$8.setInt16(var$5, var$10, !!var$11);
         var$5 = var$5 + 2 | 0;
         $length = var$6;
@@ -964720,11 +964994,11 @@ let csse_Flare__init_ = ($this, $nRays, $radius) => {
             var$7[0] = jl_Math_cos(var$12) * $radius;
             var$7[1] = jl_Math_sin(var$12) * $radius;
             jn_FloatBuffer_put($this.$vertices12, $v);
-            $this.$indices2.$put41(0);
+            $this.$indices2.$put42(0);
             var$4 = $this.$indices2;
             var$13 = $i * 2 | 0;
-            var$4.$put41((1 + var$13 | 0) << 16 >> 16);
-            $this.$indices2.$put41((2 + var$13 | 0) << 16 >> 16);
+            var$4.$put42((1 + var$13 | 0) << 16 >> 16);
+            $this.$indices2.$put42((2 + var$13 | 0) << 16 >> 16);
             $i = $i + 1 | 0;
         }
         var$4 = $this.$indices2;
@@ -972098,11 +972372,11 @@ csse_CircleArc_updateTriangles = $this => {
             $this.$vertices8.data[0] = jl_Math_cos(var$6) * $this.$rad;
             $this.$vertices8.data[1] = jl_Math_sin(var$6) * $this.$rad;
             jn_FloatBuffer_put($this.$verticesBuffer0, $this.$vertices8);
-            $this.$indices1.$put41(0);
+            $this.$indices1.$put42(0);
             var$1 = $this.$indices1;
             var$7 = $i * 2 | 0;
-            var$1.$put41((1 + var$7 | 0) << 16 >> 16);
-            $this.$indices1.$put41((2 + var$7 | 0) << 16 >> 16);
+            var$1.$put42((1 + var$7 | 0) << 16 >> 16);
+            $this.$indices1.$put42((2 + var$7 | 0) << 16 >> 16);
             $i = $i + 1 | 0;
         }
         var$1 = $this.$indices1;
@@ -989816,7 +990090,7 @@ cwu_Bundle_put7 = ($this, $key, $value) => {
     case 1:
         a: {
             try {
-                var$3.$put42($key, $value);
+                var$3.$put43($key, $value);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -989868,7 +990142,7 @@ cwu_Bundle_put = ($this, $key, $value) => {
     case 1:
         a: {
             try {
-                var$3.$put43($key, $value);
+                var$3.$put44($key, $value);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -989920,7 +990194,7 @@ cwu_Bundle_put0 = ($this, $key, $value) => {
     case 1:
         a: {
             try {
-                var$3.$put44($key, $value);
+                var$3.$put45($key, $value);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -989973,7 +990247,7 @@ cwu_Bundle_put5 = ($this, $key, $value) => {
     case 1:
         a: {
             try {
-                var$3.$put45($key, var$4);
+                var$3.$put46($key, var$4);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -990025,7 +990299,7 @@ cwu_Bundle_put8 = ($this, $key, $value) => {
     case 1:
         a: {
             try {
-                var$3.$put40($key, $value);
+                var$3.$put41($key, $value);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -990077,7 +990351,7 @@ cwu_Bundle_put9 = ($this, $key, $value) => {
     case 1:
         a: {
             try {
-                var$3.$put40($key, $value);
+                var$3.$put41($key, $value);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -990130,7 +990404,7 @@ cwu_Bundle_put2 = ($this, $key, $bundle) => {
     case 1:
         a: {
             try {
-                var$3.$put40($key, var$4);
+                var$3.$put41($key, var$4);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -990240,7 +990514,7 @@ cwu_Bundle_put3 = ($this, $key, $object) => {
     case 4:
         a: {
             try {
-                var$4.$put40($key, var$5);
+                var$4.$put41($key, var$5);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -990295,7 +990569,7 @@ cwu_Bundle_put14 = ($this, $key, $value) => {
     case 1:
         a: {
             try {
-                var$3.$put40($key, var$4);
+                var$3.$put41($key, var$4);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -990337,67 +990611,6 @@ cwu_Bundle_put13 = ($this, $key, $array) => {
                 var$5 = $array.data;
                 if ($i >= var$5.length)
                     break;
-                $jsonArray.$put46($i, var$5[$i]);
-                $i = $i + 1 | 0;
-            }
-            var$6 = $this.$data1;
-            $ptr = 2;
-            continue main;
-        } catch ($$e) {
-            $$je = $rt_wrapException($$e);
-            if ($$je instanceof oj_JSONException) {
-                $e = $$je;
-                $ptr = 1;
-            } else {
-                throw $$e;
-            }
-        }
-    case 1:
-        cwn_Game_reportException($e);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    case 2:
-        a: {
-            try {
-                var$6.$put40($key, $jsonArray);
-                if ($rt_suspending()) {
-                    break main;
-                }
-            } catch ($$e) {
-                $$je = $rt_wrapException($$e);
-                if ($$je instanceof oj_JSONException) {
-                    $e = $$je;
-                    break a;
-                } else {
-                    throw $$e;
-                }
-            }
-            return;
-        }
-        $ptr = 1;
-        continue main;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $key, $array, $jsonArray, $i, var$5, var$6, $e, $ptr);
-},
-cwu_Bundle_put12 = ($this, $key, $array) => {
-    let $jsonArray, $i, var$5, var$6, $e, $$je, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();$e = $thread.pop();var$6 = $thread.pop();var$5 = $thread.pop();$i = $thread.pop();$jsonArray = $thread.pop();$array = $thread.pop();$key = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        try {
-            $jsonArray = oj_JSONArray__init_();
-            $i = 0;
-            while (true) {
-                var$5 = $array.data;
-                if ($i >= var$5.length)
-                    break;
                 $jsonArray.$put47($i, var$5[$i]);
                 $i = $i + 1 | 0;
             }
@@ -990422,7 +990635,7 @@ cwu_Bundle_put12 = ($this, $key, $array) => {
     case 2:
         a: {
             try {
-                var$6.$put40($key, $jsonArray);
+                var$6.$put41($key, $jsonArray);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -990443,7 +990656,7 @@ cwu_Bundle_put12 = ($this, $key, $array) => {
     }}
     $rt_nativeThread().push($this, $key, $array, $jsonArray, $i, var$5, var$6, $e, $ptr);
 },
-cwu_Bundle_put11 = ($this, $key, $array) => {
+cwu_Bundle_put12 = ($this, $key, $array) => {
     let $jsonArray, $i, var$5, var$6, $e, $$je, $ptr, $tmp;
     $ptr = 0;
     if ($rt_resuming()) {
@@ -990483,7 +990696,7 @@ cwu_Bundle_put11 = ($this, $key, $array) => {
     case 2:
         a: {
             try {
-                var$6.$put40($key, $jsonArray);
+                var$6.$put41($key, $jsonArray);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -990504,7 +990717,7 @@ cwu_Bundle_put11 = ($this, $key, $array) => {
     }}
     $rt_nativeThread().push($this, $key, $array, $jsonArray, $i, var$5, var$6, $e, $ptr);
 },
-cwu_Bundle_put1 = ($this, $key, $array) => {
+cwu_Bundle_put11 = ($this, $key, $array) => {
     let $jsonArray, $i, var$5, var$6, $e, $$je, $ptr, $tmp;
     $ptr = 0;
     if ($rt_resuming()) {
@@ -990544,7 +990757,68 @@ cwu_Bundle_put1 = ($this, $key, $array) => {
     case 2:
         a: {
             try {
-                var$6.$put40($key, $jsonArray);
+                var$6.$put41($key, $jsonArray);
+                if ($rt_suspending()) {
+                    break main;
+                }
+            } catch ($$e) {
+                $$je = $rt_wrapException($$e);
+                if ($$je instanceof oj_JSONException) {
+                    $e = $$je;
+                    break a;
+                } else {
+                    throw $$e;
+                }
+            }
+            return;
+        }
+        $ptr = 1;
+        continue main;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $key, $array, $jsonArray, $i, var$5, var$6, $e, $ptr);
+},
+cwu_Bundle_put1 = ($this, $key, $array) => {
+    let $jsonArray, $i, var$5, var$6, $e, $$je, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();$e = $thread.pop();var$6 = $thread.pop();var$5 = $thread.pop();$i = $thread.pop();$jsonArray = $thread.pop();$array = $thread.pop();$key = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        try {
+            $jsonArray = oj_JSONArray__init_();
+            $i = 0;
+            while (true) {
+                var$5 = $array.data;
+                if ($i >= var$5.length)
+                    break;
+                $jsonArray.$put50($i, var$5[$i]);
+                $i = $i + 1 | 0;
+            }
+            var$6 = $this.$data1;
+            $ptr = 2;
+            continue main;
+        } catch ($$e) {
+            $$je = $rt_wrapException($$e);
+            if ($$je instanceof oj_JSONException) {
+                $e = $$je;
+                $ptr = 1;
+            } else {
+                throw $$e;
+            }
+        }
+    case 1:
+        cwn_Game_reportException($e);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    case 2:
+        a: {
+            try {
+                var$6.$put41($key, $jsonArray);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -990605,7 +990879,7 @@ cwu_Bundle_put10 = ($this, $key, $array) => {
     case 2:
         a: {
             try {
-                var$6.$put40($key, $jsonArray);
+                var$6.$put41($key, $jsonArray);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -990665,7 +990939,7 @@ cwu_Bundle_put4 = ($this, $key, $array) => {
     case 2:
         a: {
             try {
-                var$6.$put40($key, $jsonArray);
+                var$6.$put41($key, $jsonArray);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -990752,7 +991026,7 @@ cwu_Bundle_put6 = ($this, $key, $collection) => {
     case 2:
         a: {
             try {
-                var$6.$put40($key, $array);
+                var$6.$put41($key, $array);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -991071,7 +991345,7 @@ cwu_Bundle_read = $stream => {
     case 10:
         a: {
             try {
-                $tmp = var$2.$put40(var$7, $json);
+                $tmp = var$2.$put41(var$7, $json);
                 if ($rt_suspending()) {
                     break main;
                 }
@@ -996915,7 +997189,7 @@ jn_Buffer, "Buffer", 144, jl_Object, [], 1025, [0,0,0], 0, ["$_init_0", $rt_wrap
 $rt_wrapFunction0(jn_Buffer_remaining), "$hasRemaining", $rt_wrapFunction0(jn_Buffer_hasRemaining)],
 jn_IntBuffer, "IntBuffer", 144, jn_Buffer, [jl_Comparable], 1025, [0,0,0], 0, ["$_init_7", $rt_wrapFunction2(jn_IntBuffer__init_), "$toString", $rt_wrapFunction0(jn_IntBuffer_toString), "$hashCode", $rt_wrapFunction0(jn_IntBuffer_hashCode), "$equals", $rt_wrapFunction1(jn_IntBuffer_equals), "$compareTo1", $rt_wrapFunction1(jn_IntBuffer_compareTo), "$clear2", $rt_wrapFunction0(jn_IntBuffer_clear), "$flip0", $rt_wrapFunction0(jn_IntBuffer_flip), "$limit0", $rt_wrapFunction1(jn_IntBuffer_limit), "$position0", $rt_wrapFunction1(jn_IntBuffer_position),
 "$flip", $rt_wrapFunction0(jn_IntBuffer_flip0), "$clear1", $rt_wrapFunction0(jn_IntBuffer_clear0), "$limit", $rt_wrapFunction1(jn_IntBuffer_limit0), "$position", $rt_wrapFunction1(jn_IntBuffer_position0), "$compareTo4", $rt_wrapFunction1(jn_IntBuffer_compareTo0)],
-jn_IntBufferImpl, "IntBufferImpl", 144, jn_IntBuffer, [], 1024, [0,0,0], 0, ["$_init_7", $rt_wrapFunction2(jn_IntBufferImpl__init_), "$get43", $rt_wrapFunction0(jn_IntBufferImpl_get0), "$put33", $rt_wrapFunction1(jn_IntBufferImpl_put0), "$get5", $rt_wrapFunction1(jn_IntBufferImpl_get), "$put25", $rt_wrapFunction2(jn_IntBufferImpl_put), "$isDirect", $rt_wrapFunction0(jn_IntBufferImpl_isDirect), "$isReadOnly", $rt_wrapFunction0(jn_IntBufferImpl_isReadOnly)],
+jn_IntBufferImpl, "IntBufferImpl", 144, jn_IntBuffer, [], 1024, [0,0,0], 0, ["$_init_7", $rt_wrapFunction2(jn_IntBufferImpl__init_), "$get43", $rt_wrapFunction0(jn_IntBufferImpl_get0), "$put34", $rt_wrapFunction1(jn_IntBufferImpl_put0), "$get5", $rt_wrapFunction1(jn_IntBufferImpl_get), "$put25", $rt_wrapFunction2(jn_IntBufferImpl_put), "$isDirect", $rt_wrapFunction0(jn_IntBufferImpl_isDirect), "$isReadOnly", $rt_wrapFunction0(jn_IntBufferImpl_isReadOnly)],
 cwn_Scene, "Scene", 131, cwn_Group, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cwn_Scene__init_), "$create2", $rt_wrapFunction0(cwn_Scene_create), "$destroy", $rt_wrapFunction0(cwn_Scene_destroy), "$onPause", $rt_wrapFunction0(cwn_Scene_onPause), "$update0", $rt_wrapFunction0(cwn_Scene_update), "$camera", $rt_wrapFunction0(cwn_Scene_camera), "$camera3D", $rt_wrapFunction0(cwn_Scene_camera3D), "$draw3D", $rt_wrapFunction0(cwn_Scene_draw3D), "$onBackPressed", $rt_wrapFunction0(cwn_Scene_onBackPressed)],
 csss_PixelScene, "PixelScene", 35, cwn_Scene, [], 1, [0,0,0], () => csss_PixelScene_$callClinit(), ["$_init_0", $rt_wrapFunction0(csss_PixelScene__init_), "$create2", $rt_wrapFunction0(csss_PixelScene_create), "$update0", $rt_wrapFunction0(csss_PixelScene_update), "$draw", $rt_wrapFunction0(csss_PixelScene_draw), "$saveWindows", $rt_wrapFunction0(csss_PixelScene_saveWindows), "$restoreWindows", $rt_wrapFunction0(csss_PixelScene_restoreWindows), "$destroy", $rt_wrapFunction0(csss_PixelScene_destroy), "$fadeIn0",
 $rt_wrapFunction0(csss_PixelScene_fadeIn0), "$fadeIn", $rt_wrapFunction2(csss_PixelScene_fadeIn), "$getCommonInsets", $rt_wrapFunction0(csss_PixelScene_getCommonInsets)],
@@ -997002,7 +997276,7 @@ cbguv_ScreenViewport, "ScreenViewport", 104, cbguv_Viewport, [], 1, [0,0,0], 0, 
 $rt_metadata([cwnt_Tweener, "Tweener", 132, cwn_Gizmo, [], 1025, [0,0,0], 0, ["$_init_265", $rt_wrapFunction2(cwnt_Tweener__init_), "$update0", $rt_wrapFunction0(cwnt_Tweener_update), "$stop", $rt_wrapFunction1(cwnt_Tweener_stop), "$onComplete0", $rt_wrapFunction0(cwnt_Tweener_onComplete)],
 csss_InterlevelScene$3$1, "InterlevelScene$3$1", 35, cwnt_Tweener, [], 0, [csss_InterlevelScene$3,0,0], 0, ["$_init_1052", $rt_wrapFunction3(csss_InterlevelScene$3$1__init_), "$updateValues", $rt_wrapFunction1(csss_InterlevelScene$3$1_updateValues)],
 cssw_WndJournal$AlchemyTab$1, "WndJournal$AlchemyTab$1", 8, cssu_RedButton, [], 0, [cssw_WndJournal$AlchemyTab,0,0], 0, ["$_init_366", $rt_wrapFunction3(cssw_WndJournal$AlchemyTab$1__init_), "$onClick", $rt_wrapFunction0(cssw_WndJournal$AlchemyTab$1_onClick)],
-cbgu_IntIntMap, "IntIntMap", 102, jl_Object, [jl_Iterable], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cbgu_IntIntMap__init_0), "$_init_18", $rt_wrapFunction1(cbgu_IntIntMap__init_2), "$_init_40", $rt_wrapFunction2(cbgu_IntIntMap__init_), "$_init_174", $rt_wrapFunction1(cbgu_IntIntMap__init_1), "$place0", $rt_wrapFunction1(cbgu_IntIntMap_place), "$put18", $rt_wrapFunction2(cbgu_IntIntMap_put0), "$put50", $rt_wrapFunction3(cbgu_IntIntMap_put), "$putMissing", $rt_wrapFunction2(cbgu_IntIntMap_putMissing0), "$putMissing0",
+cbgu_IntIntMap, "IntIntMap", 102, jl_Object, [jl_Iterable], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cbgu_IntIntMap__init_0), "$_init_18", $rt_wrapFunction1(cbgu_IntIntMap__init_2), "$_init_40", $rt_wrapFunction2(cbgu_IntIntMap__init_), "$_init_174", $rt_wrapFunction1(cbgu_IntIntMap__init_1), "$place0", $rt_wrapFunction1(cbgu_IntIntMap_place), "$put18", $rt_wrapFunction2(cbgu_IntIntMap_put0), "$put51", $rt_wrapFunction3(cbgu_IntIntMap_put), "$putMissing", $rt_wrapFunction2(cbgu_IntIntMap_putMissing0), "$putMissing0",
 $rt_wrapFunction3(cbgu_IntIntMap_putMissing), "$putAll2", $rt_wrapFunction1(cbgu_IntIntMap_putAll), "$get21", $rt_wrapFunction2(cbgu_IntIntMap_get), "$getAndIncrement", $rt_wrapFunction3(cbgu_IntIntMap_getAndIncrement), "$remove23", $rt_wrapFunction2(cbgu_IntIntMap_remove), "$notEmpty", $rt_wrapFunction0(cbgu_IntIntMap_notEmpty), "$isEmpty", $rt_wrapFunction0(cbgu_IntIntMap_isEmpty), "$shrink3", $rt_wrapFunction1(cbgu_IntIntMap_shrink), "$clear0", $rt_wrapFunction1(cbgu_IntIntMap_clear), "$clear", $rt_wrapFunction0(cbgu_IntIntMap_clear0),
 "$containsValue1", $rt_wrapFunction1(cbgu_IntIntMap_containsValue), "$containsKey0", $rt_wrapFunction1(cbgu_IntIntMap_containsKey), "$findKey0", $rt_wrapFunction2(cbgu_IntIntMap_findKey), "$ensureCapacity", $rt_wrapFunction1(cbgu_IntIntMap_ensureCapacity), "$hashCode", $rt_wrapFunction0(cbgu_IntIntMap_hashCode), "$equals", $rt_wrapFunction1(cbgu_IntIntMap_equals), "$toString", $rt_wrapFunction0(cbgu_IntIntMap_toString), "$iterator", $rt_wrapFunction0(cbgu_IntIntMap_iterator), "$entries", $rt_wrapFunction0(cbgu_IntIntMap_entries),
 "$values40", $rt_wrapFunction0(cbgu_IntIntMap_values), "$keys2", $rt_wrapFunction0(cbgu_IntIntMap_keys)],
@@ -997179,8 +997453,8 @@ cgxgtbwa_AssetDownloadImpl$loadBinaryInternally$lambda$_4_4, "AssetDownloadImpl$
 cgxgtbwa_AssetDownloadImpl$loadBinaryInternally$lambda$_4_3, "AssetDownloadImpl$loadBinaryInternally$lambda$_4_3", 91, jl_Object, [jl_Runnable], 1, [0,0,0], 0, ["$_init_815", function(var_1, var_2, var_3, var_4, var_5, var_6, var_7) { cgxgtbwa_AssetDownloadImpl$loadBinaryInternally$lambda$_4_3__init_(this, var_1, var_2, var_3, var_4, var_5, var_6, var_7); }, "$run", $rt_wrapFunction0(cgxgtbwa_AssetDownloadImpl$loadBinaryInternally$lambda$_4_3_run)],
 jur_NonCapFSet, "NonCapFSet", 143, jur_FSet, [], 0, [0,0,0], 0, ["$_init_18", $rt_wrapFunction1(jur_NonCapFSet__init_), "$matches", $rt_wrapFunction3(jur_NonCapFSet_matches), "$getName", $rt_wrapFunction0(jur_NonCapFSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_NonCapFSet_hasConsumed)],
 oj_JSONArray, "JSONArray", 173, jl_Object, [jl_Iterable], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(oj_JSONArray__init_0), "$_init_1093", $rt_wrapFunction1(oj_JSONArray__init_3), "$_init_17", $rt_wrapFunction1(oj_JSONArray__init_2), "$_init_2", $rt_wrapFunction1(oj_JSONArray__init_1), "$iterator", $rt_wrapFunction0(oj_JSONArray_iterator), "$get0", $rt_wrapFunction1(oj_JSONArray_get), "$getBoolean1", $rt_wrapFunction1(oj_JSONArray_getBoolean), "$getDouble", $rt_wrapFunction1(oj_JSONArray_getDouble), "$getInt2",
-$rt_wrapFunction1(oj_JSONArray_getInt), "$getJSONObject", $rt_wrapFunction1(oj_JSONArray_getJSONObject), "$getLong3", $rt_wrapFunction1(oj_JSONArray_getLong), "$getString3", $rt_wrapFunction1(oj_JSONArray_getString), "$length", $rt_wrapFunction0(oj_JSONArray_length), "$opt", $rt_wrapFunction1(oj_JSONArray_opt), "$optDouble0", $rt_wrapFunction2(oj_JSONArray_optDouble), "$put20", $rt_wrapFunction1(oj_JSONArray_put2), "$put49", $rt_wrapFunction2(oj_JSONArray_put), "$put48", $rt_wrapFunction2(oj_JSONArray_put3),
-"$put46", $rt_wrapFunction2(oj_JSONArray_put1), "$put47", $rt_wrapFunction2(oj_JSONArray_put4), "$put21", $rt_wrapFunction2(oj_JSONArray_put0), "$toString", $rt_wrapFunction0(oj_JSONArray_toString0), "$toString0", $rt_wrapFunction1(oj_JSONArray_toString), "$write7", $rt_wrapFunction3(oj_JSONArray_write)],
+$rt_wrapFunction1(oj_JSONArray_getInt), "$getJSONObject", $rt_wrapFunction1(oj_JSONArray_getJSONObject), "$getLong3", $rt_wrapFunction1(oj_JSONArray_getLong), "$getString3", $rt_wrapFunction1(oj_JSONArray_getString), "$length", $rt_wrapFunction0(oj_JSONArray_length), "$opt", $rt_wrapFunction1(oj_JSONArray_opt), "$optDouble0", $rt_wrapFunction2(oj_JSONArray_optDouble), "$put20", $rt_wrapFunction1(oj_JSONArray_put2), "$put50", $rt_wrapFunction2(oj_JSONArray_put), "$put49", $rt_wrapFunction2(oj_JSONArray_put3),
+"$put47", $rt_wrapFunction2(oj_JSONArray_put1), "$put48", $rt_wrapFunction2(oj_JSONArray_put4), "$put21", $rt_wrapFunction2(oj_JSONArray_put0), "$toString", $rt_wrapFunction0(oj_JSONArray_toString0), "$toString0", $rt_wrapFunction1(oj_JSONArray_toString), "$write7", $rt_wrapFunction3(oj_JSONArray_write)],
 cjj_Checksum, "Checksum", 137, jl_Object, [], 1536, [0,0,0], 0, 0,
 cjj_Adler32, "Adler32", 137, jl_Object, [cjj_Checksum], 17, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cjj_Adler32__init_), "$reset0", $rt_wrapFunction1(cjj_Adler32_reset), "$reset", $rt_wrapFunction0(cjj_Adler32_reset0), "$getValue", $rt_wrapFunction0(cjj_Adler32_getValue), "$update", $rt_wrapFunction3(cjj_Adler32_update)],
 cgxgtbwa_AssetDownloadImpl$loadBinaryInternally$lambda$_4_2, "AssetDownloadImpl$loadBinaryInternally$lambda$_4_2", 91, jl_Object, [otjde_EventListener], 1, [0,0,0], 0, ["$_init_814", function(var_1, var_2, var_3, var_4, var_5, var_6) { cgxgtbwa_AssetDownloadImpl$loadBinaryInternally$lambda$_4_2__init_(this, var_1, var_2, var_3, var_4, var_5, var_6); }, "$handleEvent1", $rt_wrapFunction1(cgxgtbwa_AssetDownloadImpl$loadBinaryInternally$lambda$_4_2_handleEvent0), "$handleEvent2", $rt_wrapFunction1(cgxgtbwa_AssetDownloadImpl$loadBinaryInternally$lambda$_4_2_handleEvent)],
@@ -997319,7 +997593,7 @@ cbgssa_RotateByAction, "RotateByAction", 109, cbgssa_RelativeTemporalAction, [],
 cssab_StenchGas, "StenchGas", 17, cssab_Blob, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssab_StenchGas__init_), "$evolve", $rt_wrapFunction0(cssab_StenchGas_evolve), "$use", $rt_wrapFunction1(cssab_StenchGas_use), "$tileDesc0", $rt_wrapFunction0(cssab_StenchGas_tileDesc)],
 jn_ArrayBufferViewProvider, "ArrayBufferViewProvider", 144, jl_Object, [], 1537, [0,0,0], 0, 0,
 jn_ByteBufferJsImpl, "ByteBufferJsImpl", 144, jn_ByteBuffer, [jn_ArrayBufferViewProvider], 0, [0,0,0], 0, ["$_init_318", function(var_1, var_2, var_3, var_4, var_5) { jn_ByteBufferJsImpl__init_0(this, var_1, var_2, var_3, var_4, var_5); }, "$arrayImpl", $rt_wrapFunction0(jn_ByteBufferJsImpl_arrayImpl), "$hasArrayImpl", $rt_wrapFunction0(jn_ByteBufferJsImpl_hasArrayImpl), "$capacityImpl", $rt_wrapFunction0(jn_ByteBufferJsImpl_capacityImpl), "$getImpl", $rt_wrapFunction4(jn_ByteBufferJsImpl_getImpl), "$putImpl1",
-$rt_wrapFunction4(jn_ByteBufferJsImpl_putImpl), "$put37", $rt_wrapFunction1(jn_ByteBufferJsImpl_put), "$get27", $rt_wrapFunction1(jn_ByteBufferJsImpl_get), "$compact0", $rt_wrapFunction0(jn_ByteBufferJsImpl_compact), "$isDirect", $rt_wrapFunction0(jn_ByteBufferJsImpl_isDirect), "$isReadOnly", $rt_wrapFunction0(jn_ByteBufferJsImpl_isReadOnly), "$asShortBuffer", $rt_wrapFunction0(jn_ByteBufferJsImpl_asShortBuffer), "$asIntBuffer", $rt_wrapFunction0(jn_ByteBufferJsImpl_asIntBuffer), "$asFloatBuffer", $rt_wrapFunction0(jn_ByteBufferJsImpl_asFloatBuffer),
+$rt_wrapFunction4(jn_ByteBufferJsImpl_putImpl), "$put38", $rt_wrapFunction1(jn_ByteBufferJsImpl_put), "$get27", $rt_wrapFunction1(jn_ByteBufferJsImpl_get), "$compact0", $rt_wrapFunction0(jn_ByteBufferJsImpl_compact), "$isDirect", $rt_wrapFunction0(jn_ByteBufferJsImpl_isDirect), "$isReadOnly", $rt_wrapFunction0(jn_ByteBufferJsImpl_isReadOnly), "$asShortBuffer", $rt_wrapFunction0(jn_ByteBufferJsImpl_asShortBuffer), "$asIntBuffer", $rt_wrapFunction0(jn_ByteBufferJsImpl_asIntBuffer), "$asFloatBuffer", $rt_wrapFunction0(jn_ByteBufferJsImpl_asFloatBuffer),
 "$getArrayBufferView", $rt_wrapFunction0(jn_ByteBufferJsImpl_getArrayBufferView)],
 cssab_Buff$DOTbuff, "Buff$DOTbuff", 27, jl_Object, [], 1537, [cssab_Buff,cssab_Buff,"DOTbuff"], 0, 0,
 cssab_Bleeding, "Bleeding", 27, cssab_Buff, [cssab_Buff$DOTbuff], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssab_Bleeding__init_), "$level4", $rt_wrapFunction0(cssab_Bleeding_level), "$storeInBundle", $rt_wrapFunction1(cssab_Bleeding_storeInBundle), "$restoreFromBundle", $rt_wrapFunction1(cssab_Bleeding_restoreFromBundle), "$set29", $rt_wrapFunction1(cssab_Bleeding_set0), "$set6", $rt_wrapFunction2(cssab_Bleeding_set), "$extend", $rt_wrapFunction1(cssab_Bleeding_extend), "$icon0", $rt_wrapFunction0(cssab_Bleeding_icon),
@@ -997701,9 +997975,9 @@ jur_UCIDecomposedCharSet, "UCIDecomposedCharSet", 143, jur_DecomposedCharSet, []
 jt_DateFormatSymbols, "DateFormatSymbols", 149, jl_Object, [ji_Serializable, jl_Cloneable], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(jt_DateFormatSymbols__init_0), "$_init_214", $rt_wrapFunction1(jt_DateFormatSymbols__init_), "$clone1", $rt_wrapFunction0(jt_DateFormatSymbols_clone), "$equals", $rt_wrapFunction1(jt_DateFormatSymbols_equals), "$getAmPmStrings", $rt_wrapFunction0(jt_DateFormatSymbols_getAmPmStrings), "$getEras", $rt_wrapFunction0(jt_DateFormatSymbols_getEras), "$getMonths", $rt_wrapFunction0(jt_DateFormatSymbols_getMonths),
 "$getShortMonths", $rt_wrapFunction0(jt_DateFormatSymbols_getShortMonths), "$getShortWeekdays", $rt_wrapFunction0(jt_DateFormatSymbols_getShortWeekdays), "$getWeekdays", $rt_wrapFunction0(jt_DateFormatSymbols_getWeekdays), "$hashCode", $rt_wrapFunction0(jt_DateFormatSymbols_hashCode)],
 csslt_DisintegrationTrap, "DisintegrationTrap", 68, csslt_Trap, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(csslt_DisintegrationTrap__init_), "$activate", $rt_wrapFunction0(csslt_DisintegrationTrap_activate)],
-jn_FloatBuffer, "FloatBuffer", 144, jn_Buffer, [jl_Comparable], 1025, [0,0,0], 0, ["$_init_7", $rt_wrapFunction2(jn_FloatBuffer__init_), "$put26", $rt_wrapFunction3(jn_FloatBuffer_put0), "$put7", $rt_wrapFunction1(jn_FloatBuffer_put), "$toString", $rt_wrapFunction0(jn_FloatBuffer_toString), "$hashCode", $rt_wrapFunction0(jn_FloatBuffer_hashCode), "$equals", $rt_wrapFunction1(jn_FloatBuffer_equals), "$compareTo6", $rt_wrapFunction1(jn_FloatBuffer_compareTo), "$clear6", $rt_wrapFunction0(jn_FloatBuffer_clear),
-"$flip3", $rt_wrapFunction0(jn_FloatBuffer_flip), "$limit3", $rt_wrapFunction1(jn_FloatBuffer_limit), "$position4", $rt_wrapFunction1(jn_FloatBuffer_position0), "$flip", $rt_wrapFunction0(jn_FloatBuffer_flip0), "$clear1", $rt_wrapFunction0(jn_FloatBuffer_clear0), "$limit", $rt_wrapFunction1(jn_FloatBuffer_limit0), "$position", $rt_wrapFunction1(jn_FloatBuffer_position), "$compareTo4", $rt_wrapFunction1(jn_FloatBuffer_compareTo0)],
-jn_FloatBufferImpl, "FloatBufferImpl", 144, jn_FloatBuffer, [], 1024, [0,0,0], 0, ["$_init_7", $rt_wrapFunction2(jn_FloatBufferImpl__init_), "$get16", $rt_wrapFunction1(jn_FloatBufferImpl_get), "$put28", $rt_wrapFunction2(jn_FloatBufferImpl_put), "$isDirect", $rt_wrapFunction0(jn_FloatBufferImpl_isDirect), "$isReadOnly", $rt_wrapFunction0(jn_FloatBufferImpl_isReadOnly)],
+jn_FloatBuffer, "FloatBuffer", 144, jn_Buffer, [jl_Comparable], 1025, [0,0,0], 0, ["$_init_7", $rt_wrapFunction2(jn_FloatBuffer__init_), "$put27", $rt_wrapFunction1(jn_FloatBuffer_put1), "$put26", $rt_wrapFunction3(jn_FloatBuffer_put0), "$put7", $rt_wrapFunction1(jn_FloatBuffer_put), "$toString", $rt_wrapFunction0(jn_FloatBuffer_toString), "$hashCode", $rt_wrapFunction0(jn_FloatBuffer_hashCode), "$equals", $rt_wrapFunction1(jn_FloatBuffer_equals), "$compareTo6", $rt_wrapFunction1(jn_FloatBuffer_compareTo), "$clear6",
+$rt_wrapFunction0(jn_FloatBuffer_clear), "$flip3", $rt_wrapFunction0(jn_FloatBuffer_flip), "$limit3", $rt_wrapFunction1(jn_FloatBuffer_limit), "$position4", $rt_wrapFunction1(jn_FloatBuffer_position0), "$flip", $rt_wrapFunction0(jn_FloatBuffer_flip0), "$clear1", $rt_wrapFunction0(jn_FloatBuffer_clear0), "$limit", $rt_wrapFunction1(jn_FloatBuffer_limit0), "$position", $rt_wrapFunction1(jn_FloatBuffer_position), "$compareTo4", $rt_wrapFunction1(jn_FloatBuffer_compareTo0)],
+jn_FloatBufferImpl, "FloatBufferImpl", 144, jn_FloatBuffer, [], 1024, [0,0,0], 0, ["$_init_7", $rt_wrapFunction2(jn_FloatBufferImpl__init_), "$get16", $rt_wrapFunction1(jn_FloatBufferImpl_get), "$put29", $rt_wrapFunction2(jn_FloatBufferImpl_put), "$isDirect", $rt_wrapFunction0(jn_FloatBufferImpl_isDirect), "$isReadOnly", $rt_wrapFunction0(jn_FloatBufferImpl_isReadOnly)],
 ju_Hashtable$5$iterator$lambda$_4_0, "Hashtable$5$iterator$lambda$_4_0", 140, jl_Object, [ju_MapEntry$Type], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(ju_Hashtable$5$iterator$lambda$_4_0__init_), "$get61", $rt_wrapFunction1(ju_Hashtable$5$iterator$lambda$_4_0_get)],
 otrf_VirtualFileSystem, "VirtualFileSystem", 169, jl_Object, [], 1537, [0,0,0], 0, 0,
 otrfm_InMemoryVirtualFileSystem, "InMemoryVirtualFileSystem", 170, jl_Object, [otrf_VirtualFileSystem], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(otrfm_InMemoryVirtualFileSystem__init_), "$getFile", $rt_wrapFunction1(otrfm_InMemoryVirtualFileSystem_getFile), "$getUserDir", $rt_wrapFunction0(otrfm_InMemoryVirtualFileSystem_getUserDir), "$isWindows", $rt_wrapFunction0(otrfm_InMemoryVirtualFileSystem_isWindows)],
@@ -997893,7 +998167,7 @@ cssamn_VaultMirror, "VaultMirror", 14, cssamn_NPC, [], 1, [0,0,0], 0, ["$_init_0
 $rt_wrapFunction0(cssamn_VaultMirror_reset), "$storeInBundle", $rt_wrapFunction1(cssamn_VaultMirror_storeInBundle), "$restoreFromBundle", $rt_wrapFunction1(cssamn_VaultMirror_restoreFromBundle)],
 csslrqvt_VaultFlamePathRoom, "VaultFlamePathRoom", 80, csslrqvt_VaultTreasureRoom, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(csslrqvt_VaultFlamePathRoom__init_), "$paint", $rt_wrapFunction1(csslrqvt_VaultFlamePathRoom_paint), "$fillGroup", $rt_wrapFunction3(csslrqvt_VaultFlamePathRoom_fillGroup), "$canConnect", $rt_wrapFunction1(csslrqvt_VaultFlamePathRoom_canConnect)],
 jn_FloatBufferOverTypedArray, "FloatBufferOverTypedArray", 144, jn_FloatBufferImpl, [jn_ArrayBufferViewProvider], 0, [0,0,0], 0, ["$_init_334", function(var_1, var_2, var_3, var_4, var_5) { jn_FloatBufferOverTypedArray__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$readOnly", $rt_wrapFunction0(jn_FloatBufferOverTypedArray_readOnly), "$getElement0", $rt_wrapFunction1(jn_FloatBufferOverTypedArray_getElement), "$putElement0", $rt_wrapFunction2(jn_FloatBufferOverTypedArray_putElement), "$capacityImpl", $rt_wrapFunction0(jn_FloatBufferOverTypedArray_capacityImpl),
-"$putImpl2", $rt_wrapFunction4(jn_FloatBufferOverTypedArray_putImpl), "$getArrayBufferView", $rt_wrapFunction0(jn_FloatBufferOverTypedArray_getArrayBufferView)],
+"$putImpl3", $rt_wrapFunction4(jn_FloatBufferOverTypedArray_putImpl), "$putImpl2", $rt_wrapFunction4(jn_FloatBufferOverTypedArray_putImpl0), "$getArrayBufferView", $rt_wrapFunction0(jn_FloatBufferOverTypedArray_getArrayBufferView)],
 csslrs_SecretArtilleryRoom, "SecretArtilleryRoom", 77, csslrs_SecretRoom, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(csslrs_SecretArtilleryRoom__init_), "$paint", $rt_wrapFunction1(csslrs_SecretArtilleryRoom_paint)],
 cbgssu_Drawable, "Drawable", 108, jl_Object, [], 1537, [0,0,0], 0, ["$setPadding", $rt_wrapFunction4(cbgssu_Drawable_setPadding1), "$setPadding0", $rt_wrapFunction1(cbgssu_Drawable_setPadding), "$setPadding1", $rt_wrapFunction1(cbgssu_Drawable_setPadding0), "$setMinSize", $rt_wrapFunction2(cbgssu_Drawable_setMinSize)],
 csslt_FlashingTrap, "FlashingTrap", 68, csslt_Trap, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(csslt_FlashingTrap__init_), "$activate", $rt_wrapFunction0(csslt_FlashingTrap_activate)],
@@ -998153,13 +998427,13 @@ csse_MagicMissile$WardParticle, "MagicMissile$WardParticle", 28, cwnp_PixelParti
 $rt_metadata([csslt_AlarmTrap, "AlarmTrap", 68, csslt_Trap, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(csslt_AlarmTrap__init_), "$activate", $rt_wrapFunction0(csslt_AlarmTrap_activate)],
 cssipe_ExoticPotion, "ExoticPotion", 61, cssip_Potion, [], 1, [0,0,0], () => cssipe_ExoticPotion_$callClinit(), ["$_init_0", $rt_wrapFunction0(cssipe_ExoticPotion__init_), "$isKnown", $rt_wrapFunction0(cssipe_ExoticPotion_isKnown), "$setKnown", $rt_wrapFunction0(cssipe_ExoticPotion_setKnown), "$reset", $rt_wrapFunction0(cssipe_ExoticPotion_reset), "$value", $rt_wrapFunction0(cssipe_ExoticPotion_value), "$energyVal", $rt_wrapFunction0(cssipe_ExoticPotion_energyVal)],
 cssipe_PotionOfMagicalSight, "PotionOfMagicalSight", 61, cssipe_ExoticPotion, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssipe_PotionOfMagicalSight__init_), "$apply0", $rt_wrapFunction1(cssipe_PotionOfMagicalSight_apply)],
-jn_CharBuffer, "CharBuffer", 144, jn_Buffer, [jl_Comparable, jl_Appendable, jl_CharSequence, jl_Readable], 1025, [0,0,0], 0, ["$_init_7", $rt_wrapFunction2(jn_CharBuffer__init_), "$get20", $rt_wrapFunction3(jn_CharBuffer_get0), "$get66", $rt_wrapFunction1(jn_CharBuffer_get), "$put23", $rt_wrapFunction3(jn_CharBuffer_put1), "$put27", $rt_wrapFunction3(jn_CharBuffer_put0), "$put22", $rt_wrapFunction1(jn_CharBuffer_put), "$hasArray", $rt_wrapFunction0(jn_CharBuffer_hasArray), "$array0", $rt_wrapFunction0(jn_CharBuffer_array),
+jn_CharBuffer, "CharBuffer", 144, jn_Buffer, [jl_Comparable, jl_Appendable, jl_CharSequence, jl_Readable], 1025, [0,0,0], 0, ["$_init_7", $rt_wrapFunction2(jn_CharBuffer__init_), "$get20", $rt_wrapFunction3(jn_CharBuffer_get0), "$get66", $rt_wrapFunction1(jn_CharBuffer_get), "$put23", $rt_wrapFunction3(jn_CharBuffer_put1), "$put28", $rt_wrapFunction3(jn_CharBuffer_put0), "$put22", $rt_wrapFunction1(jn_CharBuffer_put), "$hasArray", $rt_wrapFunction0(jn_CharBuffer_hasArray), "$array0", $rt_wrapFunction0(jn_CharBuffer_array),
 "$arrayOffset", $rt_wrapFunction0(jn_CharBuffer_arrayOffset), "$hashCode", $rt_wrapFunction0(jn_CharBuffer_hashCode), "$equals", $rt_wrapFunction1(jn_CharBuffer_equals), "$compareTo9", $rt_wrapFunction1(jn_CharBuffer_compareTo0), "$toString", $rt_wrapFunction0(jn_CharBuffer_toString), "$length", $rt_wrapFunction0(jn_CharBuffer_length), "$charAt", $rt_wrapFunction1(jn_CharBuffer_charAt), "$append34", $rt_wrapFunction1(jn_CharBuffer_append0), "$clear7", $rt_wrapFunction0(jn_CharBuffer_clear), "$flip2", $rt_wrapFunction0(jn_CharBuffer_flip),
 "$rewind0", $rt_wrapFunction0(jn_CharBuffer_rewind), "$limit4", $rt_wrapFunction1(jn_CharBuffer_limit0), "$position2", $rt_wrapFunction1(jn_CharBuffer_position0), "$flip", $rt_wrapFunction0(jn_CharBuffer_flip0), "$clear1", $rt_wrapFunction0(jn_CharBuffer_clear0), "$limit", $rt_wrapFunction1(jn_CharBuffer_limit), "$position", $rt_wrapFunction1(jn_CharBuffer_position), "$compareTo4", $rt_wrapFunction1(jn_CharBuffer_compareTo), "$append38", $rt_wrapFunction1(jn_CharBuffer_append), "$subSequence", $rt_wrapFunction2(jn_CharBuffer_subSequence)],
 jn_CharBufferImpl, "CharBufferImpl", 144, jn_CharBuffer, [], 1024, [0,0,0], 0, ["$_init_7", $rt_wrapFunction2(jn_CharBufferImpl__init_), "$get48", $rt_wrapFunction0(jn_CharBufferImpl_get), "$get47", $rt_wrapFunction1(jn_CharBufferImpl_get0), "$compact", $rt_wrapFunction0(jn_CharBufferImpl_compact), "$isDirect", $rt_wrapFunction0(jn_CharBufferImpl_isDirect), "$isReadOnly", $rt_wrapFunction0(jn_CharBufferImpl_isReadOnly), "$subSequence0", $rt_wrapFunction2(jn_CharBufferImpl_subSequence0), "$subSequence", $rt_wrapFunction2(jn_CharBufferImpl_subSequence)],
 jn_CharBufferOverTypedArray, "CharBufferOverTypedArray", 144, jn_CharBufferImpl, [jn_ArrayBufferViewProvider], 0, [0,0,0], 0, ["$_init_492", function(var_1, var_2, var_3, var_4, var_5) { jn_CharBufferOverTypedArray__init_0(this, var_1, var_2, var_3, var_4, var_5); }, "$duplicate1", function(var_1, var_2, var_3, var_4, var_5) { return jn_CharBufferOverTypedArray_duplicate(this, var_1, var_2, var_3, var_4, var_5); }, "$readOnly", $rt_wrapFunction0(jn_CharBufferOverTypedArray_readOnly), "$getChar", $rt_wrapFunction1(jn_CharBufferOverTypedArray_getChar),
-"$putChar", $rt_wrapFunction2(jn_CharBufferOverTypedArray_putChar), "$isArrayPresent", $rt_wrapFunction0(jn_CharBufferOverTypedArray_isArrayPresent), "$getArray", $rt_wrapFunction0(jn_CharBufferOverTypedArray_getArray), "$getArrayOffset", $rt_wrapFunction0(jn_CharBufferOverTypedArray_getArrayOffset), "$capacityImpl", $rt_wrapFunction0(jn_CharBufferOverTypedArray_capacityImpl), "$getImpl0", $rt_wrapFunction4(jn_CharBufferOverTypedArray_getImpl), "$putImpl3", $rt_wrapFunction4(jn_CharBufferOverTypedArray_putImpl0),
-"$putImpl4", $rt_wrapFunction4(jn_CharBufferOverTypedArray_putImpl), "$getArrayBufferView", $rt_wrapFunction0(jn_CharBufferOverTypedArray_getArrayBufferView)],
+"$putChar", $rt_wrapFunction2(jn_CharBufferOverTypedArray_putChar), "$isArrayPresent", $rt_wrapFunction0(jn_CharBufferOverTypedArray_isArrayPresent), "$getArray", $rt_wrapFunction0(jn_CharBufferOverTypedArray_getArray), "$getArrayOffset", $rt_wrapFunction0(jn_CharBufferOverTypedArray_getArrayOffset), "$capacityImpl", $rt_wrapFunction0(jn_CharBufferOverTypedArray_capacityImpl), "$getImpl0", $rt_wrapFunction4(jn_CharBufferOverTypedArray_getImpl), "$putImpl4", $rt_wrapFunction4(jn_CharBufferOverTypedArray_putImpl0),
+"$putImpl5", $rt_wrapFunction4(jn_CharBufferOverTypedArray_putImpl), "$getArrayBufferView", $rt_wrapFunction0(jn_CharBufferOverTypedArray_getArrayBufferView)],
 cssif_Pasty$FishLeftover, "Pasty$FishLeftover", 45, cssif_Food, [], 1, [cssif_Pasty,cssif_Pasty,"FishLeftover"], 0, ["$_init_0", $rt_wrapFunction0(cssif_Pasty$FishLeftover__init_), "$value", $rt_wrapFunction0(cssif_Pasty$FishLeftover_value)],
 cbgssu_Value$10, "Value$10", 107, cbgssu_Value, [], 0, [cbgssu_Value,0,0], 0, ["$_init_389", $rt_wrapFunction2(cbgssu_Value$10__init_), "$get12", $rt_wrapFunction1(cbgssu_Value$10_get)],
 cssise_ScrollOfMetamorphosis$1, "ScrollOfMetamorphosis$1", 47, cssw_WndOptions, [], 0, [cssise_ScrollOfMetamorphosis,0,0], 0, ["$_init_923", function(var_1, var_2, var_3, var_4, var_5, var_6) { cssise_ScrollOfMetamorphosis$1__init_(this, var_1, var_2, var_3, var_4, var_5, var_6); }, "$onSelect", $rt_wrapFunction1(cssise_ScrollOfMetamorphosis$1_onSelect), "$onBackPressed", $rt_wrapFunction0(cssise_ScrollOfMetamorphosis$1_onBackPressed)],
@@ -998441,7 +998715,7 @@ cssep_LeafParticle$2, "LeafParticle$2", 29, cwnp_Emitter$Factory, [], 0, [cssep_
 cssm_Languages, "Languages", 36, jl_Enum, [], 65553, [0,0,0], () => cssm_Languages_$callClinit(), ["$nativeName", $rt_wrapFunction0(cssm_Languages_nativeName), "$code", $rt_wrapFunction0(cssm_Languages_code), "$status0", $rt_wrapFunction0(cssm_Languages_status), "$reviewers", $rt_wrapFunction0(cssm_Languages_reviewers), "$translators", $rt_wrapFunction0(cssm_Languages_translators)],
 cssahs_MindForm, "MindForm", 26, cssahs_ClericSpell, [], 1, [0,0,0], () => cssahs_MindForm_$callClinit(), ["$_init_0", $rt_wrapFunction0(cssahs_MindForm__init_), "$icon0", $rt_wrapFunction0(cssahs_MindForm_icon), "$desc", $rt_wrapFunction0(cssahs_MindForm_desc), "$chargeUse", $rt_wrapFunction1(cssahs_MindForm_chargeUse), "$canCast", $rt_wrapFunction1(cssahs_MindForm_canCast), "$onCast0", $rt_wrapFunction2(cssahs_MindForm_onCast)],
 cbgu_ArrayMap, "ArrayMap", 102, jl_Object, [jl_Iterable], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cbgu_ArrayMap__init_2), "$_init_18", $rt_wrapFunction1(cbgu_ArrayMap__init_3), "$_init_19", $rt_wrapFunction2(cbgu_ArrayMap__init_0), "$_init_541", $rt_wrapFunction4(cbgu_ArrayMap__init_), "$_init_1213", $rt_wrapFunction2(cbgu_ArrayMap__init_4), "$_init_542", $rt_wrapFunction4(cbgu_ArrayMap__init_1), "$_init_1214", $rt_wrapFunction2(cbgu_ArrayMap__init_6), "$_init_543", $rt_wrapFunction1(cbgu_ArrayMap__init_5),
-"$put32", $rt_wrapFunction2(cbgu_ArrayMap_put0), "$put51", $rt_wrapFunction3(cbgu_ArrayMap_put), "$putMissing1", $rt_wrapFunction2(cbgu_ArrayMap_putMissing), "$putAll1", $rt_wrapFunction1(cbgu_ArrayMap_putAll0), "$putAll0", $rt_wrapFunction3(cbgu_ArrayMap_putAll), "$get", $rt_wrapFunction1(cbgu_ArrayMap_get), "$get38", $rt_wrapFunction2(cbgu_ArrayMap_get0), "$getKey1", $rt_wrapFunction2(cbgu_ArrayMap_getKey), "$getKeyAt", $rt_wrapFunction1(cbgu_ArrayMap_getKeyAt), "$getValueAt", $rt_wrapFunction1(cbgu_ArrayMap_getValueAt),
+"$put33", $rt_wrapFunction2(cbgu_ArrayMap_put0), "$put52", $rt_wrapFunction3(cbgu_ArrayMap_put), "$putMissing1", $rt_wrapFunction2(cbgu_ArrayMap_putMissing), "$putAll1", $rt_wrapFunction1(cbgu_ArrayMap_putAll0), "$putAll0", $rt_wrapFunction3(cbgu_ArrayMap_putAll), "$get", $rt_wrapFunction1(cbgu_ArrayMap_get), "$get38", $rt_wrapFunction2(cbgu_ArrayMap_get0), "$getKey1", $rt_wrapFunction2(cbgu_ArrayMap_getKey), "$getKeyAt", $rt_wrapFunction1(cbgu_ArrayMap_getKeyAt), "$getValueAt", $rt_wrapFunction1(cbgu_ArrayMap_getValueAt),
 "$firstKey", $rt_wrapFunction0(cbgu_ArrayMap_firstKey), "$firstValue", $rt_wrapFunction0(cbgu_ArrayMap_firstValue), "$setKey", $rt_wrapFunction2(cbgu_ArrayMap_setKey), "$setValue0", $rt_wrapFunction2(cbgu_ArrayMap_setValue), "$insert32", $rt_wrapFunction3(cbgu_ArrayMap_insert), "$containsKey", $rt_wrapFunction1(cbgu_ArrayMap_containsKey), "$containsValue0", $rt_wrapFunction2(cbgu_ArrayMap_containsValue), "$indexOfKey", $rt_wrapFunction1(cbgu_ArrayMap_indexOfKey), "$indexOfValue", $rt_wrapFunction2(cbgu_ArrayMap_indexOfValue),
 "$removeKey", $rt_wrapFunction1(cbgu_ArrayMap_removeKey), "$removeValue", $rt_wrapFunction2(cbgu_ArrayMap_removeValue), "$removeIndex0", $rt_wrapFunction1(cbgu_ArrayMap_removeIndex), "$notEmpty", $rt_wrapFunction0(cbgu_ArrayMap_notEmpty), "$isEmpty", $rt_wrapFunction0(cbgu_ArrayMap_isEmpty), "$peekKey", $rt_wrapFunction0(cbgu_ArrayMap_peekKey), "$peekValue", $rt_wrapFunction0(cbgu_ArrayMap_peekValue), "$clear0", $rt_wrapFunction1(cbgu_ArrayMap_clear0), "$clear", $rt_wrapFunction0(cbgu_ArrayMap_clear), "$shrink4",
 $rt_wrapFunction0(cbgu_ArrayMap_shrink), "$ensureCapacity", $rt_wrapFunction1(cbgu_ArrayMap_ensureCapacity), "$resize2", $rt_wrapFunction1(cbgu_ArrayMap_resize), "$reverse", $rt_wrapFunction0(cbgu_ArrayMap_reverse), "$shuffle", $rt_wrapFunction0(cbgu_ArrayMap_shuffle), "$truncate", $rt_wrapFunction1(cbgu_ArrayMap_truncate), "$hashCode", $rt_wrapFunction0(cbgu_ArrayMap_hashCode), "$equals", $rt_wrapFunction1(cbgu_ArrayMap_equals), "$equalsIdentity", $rt_wrapFunction1(cbgu_ArrayMap_equalsIdentity), "$toString",
@@ -999155,7 +999429,7 @@ jt_DateFormatElement$ConstantText, "DateFormatElement$ConstantText", 149, jt_Dat
 cssab_Combo$RiposteTracker$1, "Combo$RiposteTracker$1", 27, jl_Object, [cwu_Callback], 0, [cssab_Combo$RiposteTracker,0,0], 0, ["$_init_747", $rt_wrapFunction1(cssab_Combo$RiposteTracker$1__init_), "$call", $rt_wrapFunction0(cssab_Combo$RiposteTracker$1_call)],
 cssu_TalentsPane$TalentTierPane$2, "TalentsPane$TalentTierPane$2", 31, cssu_TalentButton, [], 0, [cssu_TalentsPane$TalentTierPane,0,0], 0, ["$_init_574", function(var_1, var_2, var_3, var_4, var_5) { cssu_TalentsPane$TalentTierPane$2__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$upgradeTalent0", $rt_wrapFunction0(cssu_TalentsPane$TalentTierPane$2_upgradeTalent)],
 cssiwe_Grim, "Grim", 51, cssiw_Weapon$Enchantment, [], 1, [0,0,0], () => cssiwe_Grim_$callClinit(), ["$_init_0", $rt_wrapFunction0(cssiwe_Grim__init_), "$proc3", $rt_wrapFunction4(cssiwe_Grim_proc), "$glowing", $rt_wrapFunction0(cssiwe_Grim_glowing)],
-cgxjc_JPlatformMap, "JPlatformMap", 85, jl_Object, [], 17, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cgxjc_JPlatformMap__init_), "$put38", $rt_wrapFunction2(cgxjc_JPlatformMap_put)],
+cgxjc_JPlatformMap, "JPlatformMap", 85, jl_Object, [], 17, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cgxjc_JPlatformMap__init_), "$put39", $rt_wrapFunction2(cgxjc_JPlatformMap_put)],
 cssu_TalentsPane$TalentTierPane$1, "TalentsPane$TalentTierPane$1", 31, cssu_IconButton, [], 0, [cssu_TalentsPane$TalentTierPane,0,0], 0, ["$_init_573", $rt_wrapFunction3(cssu_TalentsPane$TalentTierPane$1__init_), "$onClick", $rt_wrapFunction0(cssu_TalentsPane$TalentTierPane$1_onClick), "$update0", $rt_wrapFunction0(cssu_TalentsPane$TalentTierPane$1_update)],
 csse_Effects, 0, jl_Object, [], 1, 0, 0, 0,
 cssab_HoldFast, "HoldFast", 27, cssab_Buff, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssab_HoldFast__init_), "$act", $rt_wrapFunction0(cssab_HoldFast_act), "$armorBonus", $rt_wrapFunction0(cssab_HoldFast_armorBonus), "$icon0", $rt_wrapFunction0(cssab_HoldFast_icon), "$tintIcon", $rt_wrapFunction1(cssab_HoldFast_tintIcon), "$desc", $rt_wrapFunction0(cssab_HoldFast_desc), "$storeInBundle", $rt_wrapFunction1(cssab_HoldFast_storeInBundle), "$restoreFromBundle", $rt_wrapFunction1(cssab_HoldFast_restoreFromBundle)],
@@ -999420,7 +999694,7 @@ cbgggs_DefaultShader$Setters$9, "DefaultShader$Setters$9", 119, cbgggs_BaseShade
 cssw_IconTitle, "IconTitle", 8, cwnu_Component, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssw_IconTitle__init_0), "$_init_66", $rt_wrapFunction1(cssw_IconTitle__init_1), "$_init_227", $rt_wrapFunction1(cssw_IconTitle__init_2), "$_init_57", $rt_wrapFunction2(cssw_IconTitle__init_), "$createChildren", $rt_wrapFunction0(cssw_IconTitle_createChildren), "$layout", $rt_wrapFunction0(cssw_IconTitle_layout), "$reqWidth", $rt_wrapFunction0(cssw_IconTitle_reqWidth), "$icon", $rt_wrapFunction1(cssw_IconTitle_icon),
 "$label0", $rt_wrapFunction1(cssw_IconTitle_label0), "$label2", $rt_wrapFunction2(cssw_IconTitle_label), "$color1", $rt_wrapFunction1(cssw_IconTitle_color), "$alpha0", $rt_wrapFunction0(cssw_IconTitle_alpha0), "$alpha", $rt_wrapFunction1(cssw_IconTitle_alpha)],
 csss_AlchemyScene$8, "AlchemyScene$8", 35, cssw_IconTitle, [], 0, [csss_AlchemyScene,0,0], 0, ["$_init_434", $rt_wrapFunction2(csss_AlchemyScene$8__init_), "$update0", $rt_wrapFunction0(csss_AlchemyScene$8_update)],
-cbgu_ObjectFloatMap, "ObjectFloatMap", 102, jl_Object, [jl_Iterable], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cbgu_ObjectFloatMap__init_0), "$_init_18", $rt_wrapFunction1(cbgu_ObjectFloatMap__init_2), "$_init_40", $rt_wrapFunction2(cbgu_ObjectFloatMap__init_), "$_init_496", $rt_wrapFunction1(cbgu_ObjectFloatMap__init_1), "$place1", $rt_wrapFunction1(cbgu_ObjectFloatMap_place), "$locateKey0", $rt_wrapFunction1(cbgu_ObjectFloatMap_locateKey), "$put30", $rt_wrapFunction2(cbgu_ObjectFloatMap_put), "$put52",
+cbgu_ObjectFloatMap, "ObjectFloatMap", 102, jl_Object, [jl_Iterable], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cbgu_ObjectFloatMap__init_0), "$_init_18", $rt_wrapFunction1(cbgu_ObjectFloatMap__init_2), "$_init_40", $rt_wrapFunction2(cbgu_ObjectFloatMap__init_), "$_init_496", $rt_wrapFunction1(cbgu_ObjectFloatMap__init_1), "$place1", $rt_wrapFunction1(cbgu_ObjectFloatMap_place), "$locateKey0", $rt_wrapFunction1(cbgu_ObjectFloatMap_locateKey), "$put31", $rt_wrapFunction2(cbgu_ObjectFloatMap_put), "$put53",
 $rt_wrapFunction3(cbgu_ObjectFloatMap_put0), "$putMissing3", $rt_wrapFunction2(cbgu_ObjectFloatMap_putMissing), "$putMissing4", $rt_wrapFunction3(cbgu_ObjectFloatMap_putMissing0), "$putAll5", $rt_wrapFunction1(cbgu_ObjectFloatMap_putAll), "$get62", $rt_wrapFunction2(cbgu_ObjectFloatMap_get), "$getAndIncrement0", $rt_wrapFunction3(cbgu_ObjectFloatMap_getAndIncrement), "$remove24", $rt_wrapFunction2(cbgu_ObjectFloatMap_remove), "$notEmpty", $rt_wrapFunction0(cbgu_ObjectFloatMap_notEmpty), "$isEmpty", $rt_wrapFunction0(cbgu_ObjectFloatMap_isEmpty),
 "$shrink3", $rt_wrapFunction1(cbgu_ObjectFloatMap_shrink), "$clear0", $rt_wrapFunction1(cbgu_ObjectFloatMap_clear0), "$clear", $rt_wrapFunction0(cbgu_ObjectFloatMap_clear), "$containsValue2", $rt_wrapFunction1(cbgu_ObjectFloatMap_containsValue0), "$containsValue3", $rt_wrapFunction2(cbgu_ObjectFloatMap_containsValue), "$containsKey", $rt_wrapFunction1(cbgu_ObjectFloatMap_containsKey), "$findKey2", $rt_wrapFunction1(cbgu_ObjectFloatMap_findKey0), "$findKey3", $rt_wrapFunction2(cbgu_ObjectFloatMap_findKey), "$ensureCapacity",
 $rt_wrapFunction1(cbgu_ObjectFloatMap_ensureCapacity), "$resize2", $rt_wrapFunction1(cbgu_ObjectFloatMap_resize), "$hashCode", $rt_wrapFunction0(cbgu_ObjectFloatMap_hashCode), "$equals", $rt_wrapFunction1(cbgu_ObjectFloatMap_equals), "$toString11", $rt_wrapFunction1(cbgu_ObjectFloatMap_toString0), "$toString", $rt_wrapFunction0(cbgu_ObjectFloatMap_toString1), "$iterator6", $rt_wrapFunction0(cbgu_ObjectFloatMap_iterator), "$entries3", $rt_wrapFunction0(cbgu_ObjectFloatMap_entries), "$values42", $rt_wrapFunction0(cbgu_ObjectFloatMap_values),
@@ -999485,8 +999759,8 @@ cssis_PhaseShift$Recipe, "PhaseShift$Recipe", 64, cssi_Recipe$SimpleRecipe, [], 
 cbgu_LongMap$Values, "LongMap$Values", 102, cbgu_LongMap$MapIterator, [jl_Iterable, ju_Iterator], 1, [cbgu_LongMap,cbgu_LongMap,"Values"], 0, ["$_init_483", $rt_wrapFunction1(cbgu_LongMap$Values__init_0), "$hasNext", $rt_wrapFunction0(cbgu_LongMap$Values_hasNext), "$next", $rt_wrapFunction0(cbgu_LongMap$Values_next), "$iterator", $rt_wrapFunction0(cbgu_LongMap$Values_iterator), "$toArray0", $rt_wrapFunction0(cbgu_LongMap$Values_toArray), "$remove9", $rt_wrapFunction0(cbgu_LongMap$Values_remove), "$reset", $rt_wrapFunction0(cbgu_LongMap$Values_reset)],
 cssi_Stylus, "Stylus", 37, cssi_Item, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssi_Stylus__init_), "$actions", $rt_wrapFunction1(cssi_Stylus_actions), "$execute", $rt_wrapFunction2(cssi_Stylus_execute), "$isUpgradable", $rt_wrapFunction0(cssi_Stylus_isUpgradable), "$isIdentified", $rt_wrapFunction0(cssi_Stylus_isIdentified), "$value", $rt_wrapFunction0(cssi_Stylus_value)],
 csslrq_MassGraveRoom$MassGraveDeco, "MassGraveRoom$MassGraveDeco", 78, csst_CustomTilemap, [], 1, [csslrq_MassGraveRoom,csslrq_MassGraveRoom,"MassGraveDeco"], () => csslrq_MassGraveRoom$MassGraveDeco_$callClinit(), ["$_init_0", $rt_wrapFunction0(csslrq_MassGraveRoom$MassGraveDeco__init_), "$create1", $rt_wrapFunction0(csslrq_MassGraveRoom$MassGraveDeco_create), "$name1", $rt_wrapFunction2(csslrq_MassGraveRoom$MassGraveDeco_name), "$desc0", $rt_wrapFunction2(csslrq_MassGraveRoom$MassGraveDeco_desc)],
-cssia_HornOfPlenty$hornRecharge, "HornOfPlenty$hornRecharge", 65, cssia_Artifact$ArtifactBuff, [], 1, [cssia_HornOfPlenty,cssia_HornOfPlenty,"hornRecharge"], 0, ["$_init_745", $rt_wrapFunction1(cssia_HornOfPlenty$hornRecharge__init_), "$gainCharge", $rt_wrapFunction1(cssia_HornOfPlenty$hornRecharge_gainCharge)],
 csse_TorchHalo, "TorchHalo", 28, cwn_Halo, [], 1, [0,0,0], 0, ["$_init_39", $rt_wrapFunction1(csse_TorchHalo__init_), "$update0", $rt_wrapFunction0(csse_TorchHalo_update), "$draw", $rt_wrapFunction0(csse_TorchHalo_draw), "$putOut", $rt_wrapFunction0(csse_TorchHalo_putOut)],
+cssia_HornOfPlenty$hornRecharge, "HornOfPlenty$hornRecharge", 65, cssia_Artifact$ArtifactBuff, [], 1, [cssia_HornOfPlenty,cssia_HornOfPlenty,"hornRecharge"], 0, ["$_init_745", $rt_wrapFunction1(cssia_HornOfPlenty$hornRecharge__init_), "$gainCharge", $rt_wrapFunction1(cssia_HornOfPlenty$hornRecharge_gainCharge)],
 cssu_OptionSlider$1, "OptionSlider$1", 31, cwn_PointerArea, [], 0, [cssu_OptionSlider,0,0], 0, ["$_init_437", function(var_1, var_2, var_3, var_4, var_5) { cssu_OptionSlider$1__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$onPointerDown0", $rt_wrapFunction1(cssu_OptionSlider$1_onPointerDown), "$onPointerUp0", $rt_wrapFunction1(cssu_OptionSlider$1_onPointerUp), "$onDrag", $rt_wrapFunction1(cssu_OptionSlider$1_onDrag)],
 oj_JSONObject$Null, "JSONObject$Null", 173, jl_Object, [], 16, [oj_JSONObject,oj_JSONObject,"Null"], 0, ["$equals", $rt_wrapFunction1(oj_JSONObject$Null_equals), "$toString", $rt_wrapFunction0(oj_JSONObject$Null_toString), "$_init_1098", $rt_wrapFunction1(oj_JSONObject$Null__init_0)],
 jur_LowHighSurrogateRangeSet, "LowHighSurrogateRangeSet", 143, jur_JointSet, [], 0, [0,0,0], 0, ["$_init_588", $rt_wrapFunction1(jur_LowHighSurrogateRangeSet__init_), "$setNext", $rt_wrapFunction1(jur_LowHighSurrogateRangeSet_setNext), "$matches", $rt_wrapFunction3(jur_LowHighSurrogateRangeSet_matches), "$getName", $rt_wrapFunction0(jur_LowHighSurrogateRangeSet_getName), "$first", $rt_wrapFunction1(jur_LowHighSurrogateRangeSet_first), "$hasConsumed", $rt_wrapFunction1(jur_LowHighSurrogateRangeSet_hasConsumed)],
@@ -999551,7 +999825,7 @@ csse_MagicMissile$SlowParticle, "MagicMissile$SlowParticle", 28, cwnp_PixelParti
 cwnu_Cursor, 0, jl_Object, [], 1, 0, () => cwnu_Cursor_$callClinit(), 0,
 cbgssu_TextArea$TextAreaListener, "TextArea$TextAreaListener", 107, cbgssu_TextField$TextFieldClickListener, [], 1, [cbgssu_TextArea,cbgssu_TextArea,"TextAreaListener"], 0, ["$_init_181", $rt_wrapFunction1(cbgssu_TextArea$TextAreaListener__init_), "$setCursorPosition0", $rt_wrapFunction2(cbgssu_TextArea$TextAreaListener_setCursorPosition), "$keyDown", $rt_wrapFunction2(cbgssu_TextArea$TextAreaListener_keyDown), "$checkFocusTraversal", $rt_wrapFunction1(cbgssu_TextArea$TextAreaListener_checkFocusTraversal), "$keyTyped",
 $rt_wrapFunction2(cbgssu_TextArea$TextAreaListener_keyTyped), "$goHome", $rt_wrapFunction1(cbgssu_TextArea$TextAreaListener_goHome), "$goEnd", $rt_wrapFunction1(cbgssu_TextArea$TextAreaListener_goEnd)],
-cbgu_LongMap, "LongMap", 102, jl_Object, [jl_Iterable], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cbgu_LongMap__init_0), "$_init_18", $rt_wrapFunction1(cbgu_LongMap__init_1), "$_init_40", $rt_wrapFunction2(cbgu_LongMap__init_), "$_init_483", $rt_wrapFunction1(cbgu_LongMap__init_2), "$place2", $rt_wrapFunction1(cbgu_LongMap_place), "$put31", $rt_wrapFunction2(cbgu_LongMap_put), "$putMissing5", $rt_wrapFunction2(cbgu_LongMap_putMissing), "$putAll6", $rt_wrapFunction1(cbgu_LongMap_putAll), "$get63", $rt_wrapFunction1(cbgu_LongMap_get0),
+cbgu_LongMap, "LongMap", 102, jl_Object, [jl_Iterable], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cbgu_LongMap__init_0), "$_init_18", $rt_wrapFunction1(cbgu_LongMap__init_1), "$_init_40", $rt_wrapFunction2(cbgu_LongMap__init_), "$_init_483", $rt_wrapFunction1(cbgu_LongMap__init_2), "$place2", $rt_wrapFunction1(cbgu_LongMap_place), "$put32", $rt_wrapFunction2(cbgu_LongMap_put), "$putMissing5", $rt_wrapFunction2(cbgu_LongMap_putMissing), "$putAll6", $rt_wrapFunction1(cbgu_LongMap_putAll), "$get63", $rt_wrapFunction1(cbgu_LongMap_get0),
 "$get64", $rt_wrapFunction2(cbgu_LongMap_get), "$remove25", $rt_wrapFunction1(cbgu_LongMap_remove), "$notEmpty", $rt_wrapFunction0(cbgu_LongMap_notEmpty), "$isEmpty", $rt_wrapFunction0(cbgu_LongMap_isEmpty), "$shrink3", $rt_wrapFunction1(cbgu_LongMap_shrink), "$clear0", $rt_wrapFunction1(cbgu_LongMap_clear), "$clear", $rt_wrapFunction0(cbgu_LongMap_clear0), "$containsValue0", $rt_wrapFunction2(cbgu_LongMap_containsValue), "$containsKey1", $rt_wrapFunction1(cbgu_LongMap_containsKey), "$findKey4", $rt_wrapFunction3(cbgu_LongMap_findKey),
 "$ensureCapacity", $rt_wrapFunction1(cbgu_LongMap_ensureCapacity), "$hashCode", $rt_wrapFunction0(cbgu_LongMap_hashCode), "$equals", $rt_wrapFunction1(cbgu_LongMap_equals), "$equalsIdentity", $rt_wrapFunction1(cbgu_LongMap_equalsIdentity), "$toString", $rt_wrapFunction0(cbgu_LongMap_toString), "$iterator", $rt_wrapFunction0(cbgu_LongMap_iterator), "$entries4", $rt_wrapFunction0(cbgu_LongMap_entries), "$values43", $rt_wrapFunction0(cbgu_LongMap_values), "$keys5", $rt_wrapFunction0(cbgu_LongMap_keys)],
 cssir_RingOfTenacity$Tenacity, "RingOfTenacity$Tenacity", 58, cssir_Ring$RingBuff, [], 1, [cssir_RingOfTenacity,cssir_RingOfTenacity,"Tenacity"], 0, ["$_init_675", $rt_wrapFunction1(cssir_RingOfTenacity$Tenacity__init_)],
@@ -999719,7 +999993,7 @@ cssia_EtherealChains, "EtherealChains", 65, cssia_Artifact, [], 1, [0,0,0], 0, [
 csss_GooSprite$GooParticle, "GooSprite$GooParticle", 9, cwnp_PixelParticle$Shrinking, [], 1, [csss_GooSprite,csss_GooSprite,"GooParticle"], () => csss_GooSprite$GooParticle_$callClinit(), ["$_init_0", $rt_wrapFunction0(csss_GooSprite$GooParticle__init_), "$reset3", $rt_wrapFunction2(csss_GooSprite$GooParticle_reset), "$update0", $rt_wrapFunction0(csss_GooSprite$GooParticle_update)],
 cssis_StoneOfIntuition$WndGuess, "StoneOfIntuition$WndGuess", 63, cssu_Window, [], 1, [cssis_StoneOfIntuition,cssis_StoneOfIntuition,"WndGuess"], 0, ["$_init_51", $rt_wrapFunction2(cssis_StoneOfIntuition$WndGuess__init_)],
 cgxgtbw_WebPreloadApplicationListener$Step, "WebPreloadApplicationListener$Step", 90, jl_Enum, [], 65552, [cgxgtbw_WebPreloadApplicationListener,cgxgtbw_WebPreloadApplicationListener,"Step"], () => cgxgtbw_WebPreloadApplicationListener$Step_$callClinit(), 0,
-jn_ShortBuffer, "ShortBuffer", 144, jn_Buffer, [jl_Comparable], 1025, [0,0,0], 0, ["$_init_7", $rt_wrapFunction2(jn_ShortBuffer__init_), "$put19", $rt_wrapFunction3(jn_ShortBuffer_put0), "$put29", $rt_wrapFunction1(jn_ShortBuffer_put), "$toString", $rt_wrapFunction0(jn_ShortBuffer_toString), "$hashCode", $rt_wrapFunction0(jn_ShortBuffer_hashCode), "$equals", $rt_wrapFunction1(jn_ShortBuffer_equals), "$compareTo18", $rt_wrapFunction1(jn_ShortBuffer_compareTo), "$clear8", $rt_wrapFunction0(jn_ShortBuffer_clear),
+jn_ShortBuffer, "ShortBuffer", 144, jn_Buffer, [jl_Comparable], 1025, [0,0,0], 0, ["$_init_7", $rt_wrapFunction2(jn_ShortBuffer__init_), "$put19", $rt_wrapFunction3(jn_ShortBuffer_put0), "$put30", $rt_wrapFunction1(jn_ShortBuffer_put), "$toString", $rt_wrapFunction0(jn_ShortBuffer_toString), "$hashCode", $rt_wrapFunction0(jn_ShortBuffer_hashCode), "$equals", $rt_wrapFunction1(jn_ShortBuffer_equals), "$compareTo18", $rt_wrapFunction1(jn_ShortBuffer_compareTo), "$clear8", $rt_wrapFunction0(jn_ShortBuffer_clear),
 "$flip5", $rt_wrapFunction0(jn_ShortBuffer_flip), "$limit5", $rt_wrapFunction1(jn_ShortBuffer_limit0), "$position5", $rt_wrapFunction1(jn_ShortBuffer_position), "$flip", $rt_wrapFunction0(jn_ShortBuffer_flip0), "$clear1", $rt_wrapFunction0(jn_ShortBuffer_clear0), "$limit", $rt_wrapFunction1(jn_ShortBuffer_limit), "$position", $rt_wrapFunction1(jn_ShortBuffer_position0), "$compareTo4", $rt_wrapFunction1(jn_ShortBuffer_compareTo0)],
 csss_WandmakerSprite, "WandmakerSprite", 9, csss_MobSprite, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(csss_WandmakerSprite__init_), "$link0", $rt_wrapFunction1(csss_WandmakerSprite_link), "$die0", $rt_wrapFunction0(csss_WandmakerSprite_die)],
 cssuc_ChangeIcons, "ChangeIcons", 32, jl_Enum, [], 65553, [0,0,0], () => cssuc_ChangeIcons_$callClinit(), ["$get1", $rt_wrapFunction0(cssuc_ChangeIcons_get)],
@@ -999873,8 +1000147,8 @@ cssiq_GooBlob, "GooBlob", 44, cssi_Item, [], 1, [0,0,0], 0, ["$_init_0", $rt_wra
 cssif_MeatPie, "MeatPie", 45, cssif_Food, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssif_MeatPie__init_), "$satisfy", $rt_wrapFunction1(cssif_MeatPie_satisfy), "$value", $rt_wrapFunction0(cssif_MeatPie_value)],
 cgxgtbwa_WebBlob, "WebBlob", 91, jl_Object, [], 17, [0,0,0], 0, ["$_init_816", $rt_wrapFunction2(cgxgtbwa_WebBlob__init_), "$getData0", $rt_wrapFunction0(cgxgtbwa_WebBlob_getData)],
 cssit_ChaoticCenser, "ChaoticCenser", 40, cssit_Trinket, [], 1, [0,0,0], () => cssit_ChaoticCenser_$callClinit(), ["$_init_0", $rt_wrapFunction0(cssit_ChaoticCenser__init_), "$upgradeEnergyCost", $rt_wrapFunction0(cssit_ChaoticCenser_upgradeEnergyCost), "$statsDesc", $rt_wrapFunction0(cssit_ChaoticCenser_statsDesc)],
-cssu_HeroIcon, "HeroIcon", 31, cwn_Image, [], 1, [0,0,0], 0, ["$_init_692", $rt_wrapFunction1(cssu_HeroIcon__init_2), "$_init_100", $rt_wrapFunction1(cssu_HeroIcon__init_1), "$_init_183", $rt_wrapFunction1(cssu_HeroIcon__init_0), "$_init_484", $rt_wrapFunction1(cssu_HeroIcon__init_)],
 csse_GlowBlock, "GlowBlock", 28, cwn_Gizmo, [], 1, [0,0,0], 0, ["$_init_39", $rt_wrapFunction1(csse_GlowBlock__init_), "$update0", $rt_wrapFunction0(csse_GlowBlock_update), "$darken0", $rt_wrapFunction0(csse_GlowBlock_darken)],
+cssu_HeroIcon, "HeroIcon", 31, cwn_Image, [], 1, [0,0,0], 0, ["$_init_692", $rt_wrapFunction1(cssu_HeroIcon__init_2), "$_init_100", $rt_wrapFunction1(cssu_HeroIcon__init_1), "$_init_183", $rt_wrapFunction1(cssu_HeroIcon__init_0), "$_init_484", $rt_wrapFunction1(cssu_HeroIcon__init_)],
 cssw_WndTabbed$LabeledTab, "WndTabbed$LabeledTab", 8, cssw_WndTabbed$Tab, [], 1, [cssw_WndTabbed,cssw_WndTabbed,"LabeledTab"], 0, ["$_init_874", $rt_wrapFunction2(cssw_WndTabbed$LabeledTab__init_), "$createChildren", $rt_wrapFunction0(cssw_WndTabbed$LabeledTab_createChildren), "$layout", $rt_wrapFunction0(cssw_WndTabbed$LabeledTab_layout), "$select0", $rt_wrapFunction1(cssw_WndTabbed$LabeledTab_select)],
 cssik_WornKey, "WornKey", 39, cssik_Key, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssik_WornKey__init_0), "$_init_18", $rt_wrapFunction1(cssik_WornKey__init_), "$doPickUp", $rt_wrapFunction2(cssik_WornKey_doPickUp)],
 csss_GameScene, "GameScene", 35, csss_PixelScene, [], 1, [0,0,0], () => csss_GameScene_$callClinit(), ["$_init_0", $rt_wrapFunction0(csss_GameScene__init_), "$create2", $rt_wrapFunction0(csss_GameScene_create), "$destroy", $rt_wrapFunction0(csss_GameScene_destroy), "$waitForActorThread", $rt_wrapFunction2(csss_GameScene_waitForActorThread), "$onPause", $rt_wrapFunction0(csss_GameScene_onPause), "$update0", $rt_wrapFunction0(csss_GameScene_update), "$erase", $rt_wrapFunction1(csss_GameScene_erase), "$onBackPressed",
@@ -1000487,7 +1000761,7 @@ cssib_FrostBomb, "FrostBomb", 41, cssib_Bomb, [], 1, [0,0,0], 0, ["$_init_0", $r
 ju_TemplateCollections$SingleElementSet$1, "TemplateCollections$SingleElementSet$1", 140, jl_Object, [ju_Iterator], 0, [ju_TemplateCollections$SingleElementSet,0,0], 0, ["$_init_715", $rt_wrapFunction1(ju_TemplateCollections$SingleElementSet$1__init_), "$hasNext", $rt_wrapFunction0(ju_TemplateCollections$SingleElementSet$1_hasNext), "$next", $rt_wrapFunction0(ju_TemplateCollections$SingleElementSet$1_next), "$remove9", $rt_wrapFunction0(ju_TemplateCollections$SingleElementSet$1_remove)],
 cssuc_WndChanges, "WndChanges", 32, cssw_WndTitledMessage, [], 1, [0,0,0], 0, ["$_init_59", $rt_wrapFunction3(cssuc_WndChanges__init_)]]);
 $rt_metadata([cssiw_CursedWand$HealthTransfer, "CursedWand$HealthTransfer", 42, cssiw_CursedWand$CursedEffect, [], 1, [cssiw_CursedWand,cssiw_CursedWand,"HealthTransfer"], 0, ["$_init_0", $rt_wrapFunction0(cssiw_CursedWand$HealthTransfer__init_), "$valid", $rt_wrapFunction4(cssiw_CursedWand$HealthTransfer_valid), "$effect1", $rt_wrapFunction4(cssiw_CursedWand$HealthTransfer_effect)],
-cbgu_ObjectIntMap, "ObjectIntMap", 102, jl_Object, [jl_Iterable], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cbgu_ObjectIntMap__init_1), "$_init_18", $rt_wrapFunction1(cbgu_ObjectIntMap__init_2), "$_init_40", $rt_wrapFunction2(cbgu_ObjectIntMap__init_0), "$_init_308", $rt_wrapFunction1(cbgu_ObjectIntMap__init_3), "$place1", $rt_wrapFunction1(cbgu_ObjectIntMap_place), "$locateKey0", $rt_wrapFunction1(cbgu_ObjectIntMap_locateKey), "$put24", $rt_wrapFunction2(cbgu_ObjectIntMap_put), "$put53", $rt_wrapFunction3(cbgu_ObjectIntMap_put0),
+cbgu_ObjectIntMap, "ObjectIntMap", 102, jl_Object, [jl_Iterable], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cbgu_ObjectIntMap__init_1), "$_init_18", $rt_wrapFunction1(cbgu_ObjectIntMap__init_2), "$_init_40", $rt_wrapFunction2(cbgu_ObjectIntMap__init_0), "$_init_308", $rt_wrapFunction1(cbgu_ObjectIntMap__init_3), "$place1", $rt_wrapFunction1(cbgu_ObjectIntMap_place), "$locateKey0", $rt_wrapFunction1(cbgu_ObjectIntMap_locateKey), "$put24", $rt_wrapFunction2(cbgu_ObjectIntMap_put), "$put54", $rt_wrapFunction3(cbgu_ObjectIntMap_put0),
 "$putMissing6", $rt_wrapFunction2(cbgu_ObjectIntMap_putMissing), "$putMissing7", $rt_wrapFunction3(cbgu_ObjectIntMap_putMissing0), "$putAll7", $rt_wrapFunction1(cbgu_ObjectIntMap_putAll), "$get35", $rt_wrapFunction2(cbgu_ObjectIntMap_get), "$getAndIncrement1", $rt_wrapFunction3(cbgu_ObjectIntMap_getAndIncrement), "$remove26", $rt_wrapFunction2(cbgu_ObjectIntMap_remove), "$notEmpty", $rt_wrapFunction0(cbgu_ObjectIntMap_notEmpty), "$isEmpty", $rt_wrapFunction0(cbgu_ObjectIntMap_isEmpty), "$shrink3", $rt_wrapFunction1(cbgu_ObjectIntMap_shrink),
 "$clear0", $rt_wrapFunction1(cbgu_ObjectIntMap_clear0), "$clear", $rt_wrapFunction0(cbgu_ObjectIntMap_clear), "$containsValue1", $rt_wrapFunction1(cbgu_ObjectIntMap_containsValue), "$containsKey", $rt_wrapFunction1(cbgu_ObjectIntMap_containsKey), "$findKey5", $rt_wrapFunction1(cbgu_ObjectIntMap_findKey), "$ensureCapacity", $rt_wrapFunction1(cbgu_ObjectIntMap_ensureCapacity), "$resize2", $rt_wrapFunction1(cbgu_ObjectIntMap_resize), "$hashCode", $rt_wrapFunction0(cbgu_ObjectIntMap_hashCode), "$equals", $rt_wrapFunction1(cbgu_ObjectIntMap_equals),
 "$toString11", $rt_wrapFunction1(cbgu_ObjectIntMap_toString1), "$toString", $rt_wrapFunction0(cbgu_ObjectIntMap_toString0), "$iterator9", $rt_wrapFunction0(cbgu_ObjectIntMap_iterator), "$entries5", $rt_wrapFunction0(cbgu_ObjectIntMap_entries), "$values44", $rt_wrapFunction0(cbgu_ObjectIntMap_values), "$keys6", $rt_wrapFunction0(cbgu_ObjectIntMap_keys), "$iterator", $rt_wrapFunction0(cbgu_ObjectIntMap_iterator0)],
@@ -1000535,8 +1000809,8 @@ cssl_PrisonBossLevel$ExitVisual, "PrisonBossLevel$ExitVisual", 66, csst_CustomTi
 ju_LinkedList$Entry, "LinkedList$Entry", 140, jl_Object, [], 0, [ju_LinkedList,ju_LinkedList,0], 0, ["$_init_0", $rt_wrapFunction0(ju_LinkedList$Entry__init_0)],
 cbggg_TextureAtlas$TextureAtlasData$Page, "TextureAtlas$TextureAtlasData$Page", 115, jl_Object, [], 1, [cbggg_TextureAtlas$TextureAtlasData,cbggg_TextureAtlas$TextureAtlasData,"Page"], 0, ["$_init_0", $rt_wrapFunction0(cbggg_TextureAtlas$TextureAtlasData$Page__init_0)],
 cssip_PotionOfParalyticGas, "PotionOfParalyticGas", 59, cssip_Potion, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssip_PotionOfParalyticGas__init_), "$shatter", $rt_wrapFunction1(cssip_PotionOfParalyticGas_shatter), "$value", $rt_wrapFunction0(cssip_PotionOfParalyticGas_value)],
-jn_FloatBufferOverDataView, "FloatBufferOverDataView", 144, jn_FloatBufferImpl, [jn_ArrayBufferViewProvider], 0, [0,0,0], 0, ["$_init_333", function(var_1, var_2, var_3, var_4, var_5) { jn_FloatBufferOverDataView__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$readOnly", $rt_wrapFunction0(jn_FloatBufferOverDataView_readOnly), "$getElement0", $rt_wrapFunction1(jn_FloatBufferOverDataView_getElement), "$putElement0", $rt_wrapFunction2(jn_FloatBufferOverDataView_putElement), "$putImpl2", $rt_wrapFunction4(jn_FloatBufferOverDataView_putImpl),
-"$capacityImpl", $rt_wrapFunction0(jn_FloatBufferOverDataView_capacityImpl), "$getArrayBufferView", $rt_wrapFunction0(jn_FloatBufferOverDataView_getArrayBufferView)],
+jn_FloatBufferOverDataView, "FloatBufferOverDataView", 144, jn_FloatBufferImpl, [jn_ArrayBufferViewProvider], 0, [0,0,0], 0, ["$_init_333", function(var_1, var_2, var_3, var_4, var_5) { jn_FloatBufferOverDataView__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$readOnly", $rt_wrapFunction0(jn_FloatBufferOverDataView_readOnly), "$getElement0", $rt_wrapFunction1(jn_FloatBufferOverDataView_getElement), "$putElement0", $rt_wrapFunction2(jn_FloatBufferOverDataView_putElement), "$putImpl2", $rt_wrapFunction4(jn_FloatBufferOverDataView_putImpl0),
+"$putImpl3", $rt_wrapFunction4(jn_FloatBufferOverDataView_putImpl), "$capacityImpl", $rt_wrapFunction0(jn_FloatBufferOverDataView_capacityImpl), "$getArrayBufferView", $rt_wrapFunction0(jn_FloatBufferOverDataView_getArrayBufferView)],
 cssp_BlandfruitBush$Seed, "BlandfruitBush$Seed", 33, cssp_Plant$Seed, [], 1, [cssp_BlandfruitBush,cssp_BlandfruitBush,"Seed"], 0, ["$_init_0", $rt_wrapFunction0(cssp_BlandfruitBush$Seed__init_0)],
 cssab_ToxicImbue, "ToxicImbue", 27, cssab_Buff, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssab_ToxicImbue__init_), "$storeInBundle", $rt_wrapFunction1(cssab_ToxicImbue_storeInBundle), "$restoreFromBundle", $rt_wrapFunction1(cssab_ToxicImbue_restoreFromBundle), "$set29", $rt_wrapFunction1(cssab_ToxicImbue_set), "$extend", $rt_wrapFunction1(cssab_ToxicImbue_extend), "$act", $rt_wrapFunction0(cssab_ToxicImbue_act), "$icon0", $rt_wrapFunction0(cssab_ToxicImbue_icon), "$tintIcon", $rt_wrapFunction1(cssab_ToxicImbue_tintIcon),
 "$iconFadePercent", $rt_wrapFunction0(cssab_ToxicImbue_iconFadePercent), "$iconTextDisplay", $rt_wrapFunction0(cssab_ToxicImbue_iconTextDisplay), "$desc", $rt_wrapFunction0(cssab_ToxicImbue_desc), "$attachTo", $rt_wrapFunction1(cssab_ToxicImbue_attachTo)],
@@ -1000646,7 +1000920,7 @@ cbgssu_ButtonGroup, "ButtonGroup", 107, jl_Object, [], 1, [0,0,0], 0, ["$_init_0
 "$canCheck", $rt_wrapFunction2(cbgssu_ButtonGroup_canCheck), "$uncheckAll", $rt_wrapFunction0(cbgssu_ButtonGroup_uncheckAll), "$getChecked", $rt_wrapFunction0(cbgssu_ButtonGroup_getChecked), "$getCheckedIndex", $rt_wrapFunction0(cbgssu_ButtonGroup_getCheckedIndex), "$getAllChecked", $rt_wrapFunction0(cbgssu_ButtonGroup_getAllChecked), "$getButtons", $rt_wrapFunction0(cbgssu_ButtonGroup_getButtons), "$setMinCheckCount", $rt_wrapFunction1(cbgssu_ButtonGroup_setMinCheckCount), "$setMaxCheckCount", $rt_wrapFunction1(cbgssu_ButtonGroup_setMaxCheckCount),
 "$setUncheckLast", $rt_wrapFunction1(cbgssu_ButtonGroup_setUncheckLast)],
 cssiac_Corrosion, "Corrosion", 56, cssia_Armor$Glyph, [], 1, [0,0,0], () => cssiac_Corrosion_$callClinit(), ["$_init_0", $rt_wrapFunction0(cssiac_Corrosion__init_), "$proc2", $rt_wrapFunction4(cssiac_Corrosion_proc), "$glowing", $rt_wrapFunction0(cssiac_Corrosion_glowing), "$curse", $rt_wrapFunction0(cssiac_Corrosion_curse)],
-cgxgtbw_WebGLBufferUpload$RangeCache, "WebGLBufferUpload$RangeCache", 90, jl_Object, [], 16, [cgxgtbw_WebGLBufferUpload,cgxgtbw_WebGLBufferUpload,"RangeCache"], 0, ["$get60", $rt_wrapFunction3(cgxgtbw_WebGLBufferUpload$RangeCache_get), "$put34", $rt_wrapFunction4(cgxgtbw_WebGLBufferUpload$RangeCache_put)],
+cgxgtbw_WebGLBufferUpload$RangeCache, "WebGLBufferUpload$RangeCache", 90, jl_Object, [], 16, [cgxgtbw_WebGLBufferUpload,cgxgtbw_WebGLBufferUpload,"RangeCache"], 0, ["$get60", $rt_wrapFunction3(cgxgtbw_WebGLBufferUpload$RangeCache_get), "$put35", $rt_wrapFunction4(cgxgtbw_WebGLBufferUpload$RangeCache_put)],
 cgxgtbwa_AssetLoadImpl$downloadDroppedFile$lambda$_3_1, "AssetLoadImpl$downloadDroppedFile$lambda$_3_1", 91, jl_Object, [otjf_JSMapping], 1, [0,0,0], 0, ["$_init_777", $rt_wrapFunction1(cgxgtbwa_AssetLoadImpl$downloadDroppedFile$lambda$_3_1__init_0), "$apply8", $rt_wrapFunction1(cgxgtbwa_AssetLoadImpl$downloadDroppedFile$lambda$_3_1_apply0), "$apply7", $rt_wrapFunction1(cgxgtbwa_AssetLoadImpl$downloadDroppedFile$lambda$_3_1_apply)],
 jl_Thread$start$lambda$_4_0, "Thread$start$lambda$_4_0", 150, jl_Object, [otp_PlatformRunnable], 1, [0,0,0], 0, ["$_init_400", $rt_wrapFunction1(jl_Thread$start$lambda$_4_0__init_), "$run", $rt_wrapFunction0(jl_Thread$start$lambda$_4_0_run)],
 cbggga_TextureAttribute, "TextureAttribute", 121, cbggg_Attribute, [], 1, [0,0,0], () => cbggga_TextureAttribute_$callClinit(), ["$_init_300", $rt_wrapFunction1(cbggga_TextureAttribute__init_), "$_init_974", $rt_wrapFunction2(cbggga_TextureAttribute__init_0), "$_init_975", function(var_1, var_2, var_3, var_4, var_5, var_6, var_7) { cbggga_TextureAttribute__init_1(this, var_1, var_2, var_3, var_4, var_5, var_6, var_7); }, "$_init_973", $rt_wrapFunction2(cbggga_TextureAttribute__init_2), "$_init_976", $rt_wrapFunction1(cbggga_TextureAttribute__init_3),
@@ -1000822,7 +1001096,7 @@ cssi_Heap, "Heap", 37, jl_Object, [cwu_Bundlable], 1, [0,0,0], 0, ["$_init_0", $
 cssia_AlchemistsToolkit$1, "AlchemistsToolkit$1", 65, cssw_WndOptions, [], 0, [cssia_AlchemistsToolkit,0,0], 0, ["$_init_225", function(var_1, var_2, var_3, var_4, var_5, var_6) { cssia_AlchemistsToolkit$1__init_(this, var_1, var_2, var_3, var_4, var_5, var_6); }, "$onSelect", $rt_wrapFunction1(cssia_AlchemistsToolkit$1_onSelect), "$hasIcon", $rt_wrapFunction1(cssia_AlchemistsToolkit$1_hasIcon), "$getIcon", $rt_wrapFunction1(cssia_AlchemistsToolkit$1_getIcon)],
 cbgm_Interpolation$BounceIn, "Interpolation$BounceIn", 123, cbgm_Interpolation$BounceOut, [], 1, [cbgm_Interpolation,cbgm_Interpolation,"BounceIn"], 0, ["$_init_18", $rt_wrapFunction1(cbgm_Interpolation$BounceIn__init_), "$apply", $rt_wrapFunction1(cbgm_Interpolation$BounceIn_apply)],
 cssl_PrisonBossLevel$2, "PrisonBossLevel$2", 66, jl_Object, [cwu_Callback], 0, [cssl_PrisonBossLevel,0,0], 0, ["$_init_497", $rt_wrapFunction1(cssl_PrisonBossLevel$2__init_), "$call", $rt_wrapFunction0(cssl_PrisonBossLevel$2_call)],
-cjj_GZIPHeader, "GZIPHeader", 137, jl_Object, [jl_Cloneable], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cjj_GZIPHeader__init_), "$setCRC", $rt_wrapFunction1(cjj_GZIPHeader_setCRC), "$put35", $rt_wrapFunction1(cjj_GZIPHeader_put)],
+cjj_GZIPHeader, "GZIPHeader", 137, jl_Object, [jl_Cloneable], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cjj_GZIPHeader__init_), "$setCRC", $rt_wrapFunction1(cjj_GZIPHeader_setCRC), "$put36", $rt_wrapFunction1(cjj_GZIPHeader_put)],
 cgxgtbwd_FileReaderWrapper, 0, jl_Object, [otjde_EventTarget, otj_JSObject], 1025, 0, 0, ["$_init_0", $rt_wrapFunctionVararg(cgxgtbwd_FileReaderWrapper__init_)],
 cssu_QuickRecipe$arrow, "QuickRecipe$arrow", 31, cssu_IconButton, [], 1, [cssu_QuickRecipe,cssu_QuickRecipe,"arrow"], 0, ["$_init_734", $rt_wrapFunction2(cssu_QuickRecipe$arrow__init_0), "$_init_735", $rt_wrapFunction3(cssu_QuickRecipe$arrow__init_), "$layout", $rt_wrapFunction0(cssu_QuickRecipe$arrow_layout), "$onPointerUp", $rt_wrapFunction0(cssu_QuickRecipe$arrow_onPointerUp), "$onClick", $rt_wrapFunction0(cssu_QuickRecipe$arrow_onClick), "$hardlightText", $rt_wrapFunction1(cssu_QuickRecipe$arrow_hardlightText)],
 csss_ElementalSprite$Chaos, "ElementalSprite$Chaos", 9, csss_ElementalSprite, [], 1, [csss_ElementalSprite,csss_ElementalSprite,"Chaos"], 0, ["$_init_0", $rt_wrapFunction0(csss_ElementalSprite$Chaos__init_), "$zap", $rt_wrapFunction1(csss_ElementalSprite$Chaos_zap), "$texOffset", $rt_wrapFunction0(csss_ElementalSprite$Chaos_texOffset), "$createEmitter", $rt_wrapFunction0(csss_ElementalSprite$Chaos_createEmitter), "$blood", $rt_wrapFunction0(csss_ElementalSprite$Chaos_blood)],
@@ -1001119,7 +1001393,7 @@ cssep_ShadowParticle$3, "ShadowParticle$3", 29, cwnp_Emitter$Factory, [], 0, [cs
 ji_BufferedWriter, "BufferedWriter", 147, ji_Writer, [], 1, [0,0,0], 0, ["$_init_635", $rt_wrapFunction1(ji_BufferedWriter__init_), "$close", $rt_wrapFunction0(ji_BufferedWriter_close), "$flush", $rt_wrapFunction0(ji_BufferedWriter_flush), "$write1", $rt_wrapFunction3(ji_BufferedWriter_write1), "$write0", $rt_wrapFunction1(ji_BufferedWriter_write), "$write3", $rt_wrapFunction3(ji_BufferedWriter_write0)],
 cssep_ShadowParticle$1, "ShadowParticle$1", 29, cwnp_Emitter$Factory, [], 0, [cssep_ShadowParticle,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssep_ShadowParticle$1__init_), "$emit0", $rt_wrapFunction4(cssep_ShadowParticle$1_emit)],
 cssip_Potion$PlaceHolder, "Potion$PlaceHolder", 59, cssip_Potion, [], 1, [cssip_Potion,cssip_Potion,"PlaceHolder"], 0, ["$_init_0", $rt_wrapFunction0(cssip_Potion$PlaceHolder__init_), "$isSimilar", $rt_wrapFunction1(cssip_Potion$PlaceHolder_isSimilar), "$info", $rt_wrapFunction0(cssip_Potion$PlaceHolder_info)],
-jn_ShortBufferImpl, "ShortBufferImpl", 144, jn_ShortBuffer, [], 1024, [0,0,0], 0, ["$_init_7", $rt_wrapFunction2(jn_ShortBufferImpl__init_), "$put41", $rt_wrapFunction1(jn_ShortBufferImpl_put), "$isDirect", $rt_wrapFunction0(jn_ShortBufferImpl_isDirect), "$isReadOnly", $rt_wrapFunction0(jn_ShortBufferImpl_isReadOnly)],
+jn_ShortBufferImpl, "ShortBufferImpl", 144, jn_ShortBuffer, [], 1024, [0,0,0], 0, ["$_init_7", $rt_wrapFunction2(jn_ShortBufferImpl__init_), "$put42", $rt_wrapFunction1(jn_ShortBufferImpl_put), "$isDirect", $rt_wrapFunction0(jn_ShortBufferImpl_isDirect), "$isReadOnly", $rt_wrapFunction0(jn_ShortBufferImpl_isReadOnly)],
 cssit_WondrousResin, "WondrousResin", 40, cssit_Trinket, [], 1, [0,0,0], () => cssit_WondrousResin_$callClinit(), ["$_init_0", $rt_wrapFunction0(cssit_WondrousResin__init_), "$upgradeEnergyCost", $rt_wrapFunction0(cssit_WondrousResin_upgradeEnergyCost), "$statsDesc", $rt_wrapFunction0(cssit_WondrousResin_statsDesc)]]);
 $rt_metadata([cssu_ItemSlot$3, "ItemSlot$3", 31, cssi_Item, [], 0, [cssu_ItemSlot,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssu_ItemSlot$3__init_), "$image2", $rt_wrapFunction0(cssu_ItemSlot$3_image), "$name", $rt_wrapFunction0(cssu_ItemSlot$3_name)],
 cssu_ItemSlot$2, "ItemSlot$2", 31, cssi_Item, [], 0, [cssu_ItemSlot,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssu_ItemSlot$2__init_), "$image2", $rt_wrapFunction0(cssu_ItemSlot$2_image), "$name", $rt_wrapFunction0(cssu_ItemSlot$2_name)],
@@ -1001257,8 +1001531,8 @@ cssahs_Smite$SmiteTracker, "Smite$SmiteTracker", 26, cssab_FlavourBuff, [], 1, [
 cssah_HeroSubClass, "HeroSubClass", 18, jl_Enum, [], 65553, [0,0,0], () => cssah_HeroSubClass_$callClinit(), ["$title", $rt_wrapFunction0(cssah_HeroSubClass_title), "$shortDesc", $rt_wrapFunction0(cssah_HeroSubClass_shortDesc), "$desc", $rt_wrapFunction0(cssah_HeroSubClass_desc), "$icon0", $rt_wrapFunction0(cssah_HeroSubClass_icon)],
 oj_JSONObject, "JSONObject", 173, jl_Object, [], 1, [0,0,0], () => oj_JSONObject_$callClinit(), ["$_init_0", $rt_wrapFunction0(oj_JSONObject__init_), "$_init_1093", $rt_wrapFunction1(oj_JSONObject__init_1), "$_init_340", $rt_wrapFunction1(oj_JSONObject__init_0), "$_init_2", $rt_wrapFunction1(oj_JSONObject__init_2), "$get100", $rt_wrapFunction1(oj_JSONObject_get), "$getBoolean", $rt_wrapFunction1(oj_JSONObject_getBoolean), "$getDouble0", $rt_wrapFunction1(oj_JSONObject_getDouble), "$getInt", $rt_wrapFunction1(oj_JSONObject_getInt),
 "$getJSONArray", $rt_wrapFunction1(oj_JSONObject_getJSONArray), "$getLong", $rt_wrapFunction1(oj_JSONObject_getLong), "$getString", $rt_wrapFunction1(oj_JSONObject_getString), "$isNull0", $rt_wrapFunction1(oj_JSONObject_isNull), "$keys1", $rt_wrapFunction0(oj_JSONObject_keys), "$keySet", $rt_wrapFunction0(oj_JSONObject_keySet), "$length", $rt_wrapFunction0(oj_JSONObject_length), "$opt0", $rt_wrapFunction1(oj_JSONObject_opt), "$optBoolean0", $rt_wrapFunction1(oj_JSONObject_optBoolean0), "$optBoolean", $rt_wrapFunction2(oj_JSONObject_optBoolean),
-"$optDouble", $rt_wrapFunction2(oj_JSONObject_optDouble), "$optInt0", $rt_wrapFunction1(oj_JSONObject_optInt0), "$optInt", $rt_wrapFunction2(oj_JSONObject_optInt), "$optJSONObject", $rt_wrapFunction1(oj_JSONObject_optJSONObject), "$optLong0", $rt_wrapFunction1(oj_JSONObject_optLong), "$optLong", $rt_wrapFunction2(oj_JSONObject_optLong0), "$optString0", $rt_wrapFunction1(oj_JSONObject_optString), "$optString", $rt_wrapFunction2(oj_JSONObject_optString0), "$put42", $rt_wrapFunction2(oj_JSONObject_put0), "$put45",
-$rt_wrapFunction2(oj_JSONObject_put1), "$put43", $rt_wrapFunction2(oj_JSONObject_put3), "$put44", $rt_wrapFunction2(oj_JSONObject_put), "$put40", $rt_wrapFunction2(oj_JSONObject_put2), "$putOnce", $rt_wrapFunction2(oj_JSONObject_putOnce), "$remove22", $rt_wrapFunction1(oj_JSONObject_remove), "$toString", $rt_wrapFunction0(oj_JSONObject_toString0), "$toString0", $rt_wrapFunction1(oj_JSONObject_toString), "$write7", $rt_wrapFunction3(oj_JSONObject_write)],
+"$optDouble", $rt_wrapFunction2(oj_JSONObject_optDouble), "$optInt0", $rt_wrapFunction1(oj_JSONObject_optInt0), "$optInt", $rt_wrapFunction2(oj_JSONObject_optInt), "$optJSONObject", $rt_wrapFunction1(oj_JSONObject_optJSONObject), "$optLong0", $rt_wrapFunction1(oj_JSONObject_optLong), "$optLong", $rt_wrapFunction2(oj_JSONObject_optLong0), "$optString0", $rt_wrapFunction1(oj_JSONObject_optString), "$optString", $rt_wrapFunction2(oj_JSONObject_optString0), "$put43", $rt_wrapFunction2(oj_JSONObject_put0), "$put46",
+$rt_wrapFunction2(oj_JSONObject_put1), "$put44", $rt_wrapFunction2(oj_JSONObject_put3), "$put45", $rt_wrapFunction2(oj_JSONObject_put), "$put41", $rt_wrapFunction2(oj_JSONObject_put2), "$putOnce", $rt_wrapFunction2(oj_JSONObject_putOnce), "$remove22", $rt_wrapFunction1(oj_JSONObject_remove), "$toString", $rt_wrapFunction0(oj_JSONObject_toString0), "$toString0", $rt_wrapFunction1(oj_JSONObject_toString), "$write7", $rt_wrapFunction3(oj_JSONObject_write)],
 cssir_RingOfMight, "RingOfMight", 58, cssir_Ring, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssir_RingOfMight__init_), "$buff0", $rt_wrapFunction0(cssir_RingOfMight_buff), "$statsInfo", $rt_wrapFunction0(cssir_RingOfMight_statsInfo), "$upgradeStat1", $rt_wrapFunction1(cssir_RingOfMight_upgradeStat1), "$upgradeStat2", $rt_wrapFunction1(cssir_RingOfMight_upgradeStat2), "$doEquip", $rt_wrapFunction1(cssir_RingOfMight_doEquip), "$doUnequip0", $rt_wrapFunction3(cssir_RingOfMight_doUnequip), "$upgrade", $rt_wrapFunction0(cssir_RingOfMight_upgrade),
 "$level0", $rt_wrapFunction1(cssir_RingOfMight_level)],
 cssia_PlateArmor, "PlateArmor", 55, cssia_Armor, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssia_PlateArmor__init_)],
@@ -1001315,7 +1001589,7 @@ $rt_metadata([csss_HeroSelectScene$GameOptions$3$1, "HeroSelectScene$GameOptions
 cssw_WndChooseSubclass, "WndChooseSubclass", 8, cssu_Window, [], 1, [0,0,0], 0, ["$_init_768", $rt_wrapFunction2(cssw_WndChooseSubclass__init_)],
 cbgg_OrthographicCamera, "OrthographicCamera", 113, cbgg_Camera, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cbgg_OrthographicCamera__init_), "$update0", $rt_wrapFunction0(cbgg_OrthographicCamera_update0), "$update2", $rt_wrapFunction1(cbgg_OrthographicCamera_update)],
 cssib_ArcaneBomb$ArcaneBombFuse$1, "ArcaneBomb$ArcaneBombFuse$1", 41, cssa_Actor, [], 0, [cssib_ArcaneBomb$ArcaneBombFuse,0,0], 0, ["$_init_679", $rt_wrapFunction2(cssib_ArcaneBomb$ArcaneBombFuse$1__init_), "$act", $rt_wrapFunction0(cssib_ArcaneBomb$ArcaneBombFuse$1_act)],
-jn_ShortBufferOverDataView, "ShortBufferOverDataView", 144, jn_ShortBufferImpl, [jn_ArrayBufferViewProvider], 0, [0,0,0], 0, ["$_init_333", function(var_1, var_2, var_3, var_4, var_5) { jn_ShortBufferOverDataView__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$readOnly", $rt_wrapFunction0(jn_ShortBufferOverDataView_readOnly), "$getElement1", $rt_wrapFunction1(jn_ShortBufferOverDataView_getElement), "$putElement1", $rt_wrapFunction2(jn_ShortBufferOverDataView_putElement), "$putImpl5", $rt_wrapFunction4(jn_ShortBufferOverDataView_putImpl),
+jn_ShortBufferOverDataView, "ShortBufferOverDataView", 144, jn_ShortBufferImpl, [jn_ArrayBufferViewProvider], 0, [0,0,0], 0, ["$_init_333", function(var_1, var_2, var_3, var_4, var_5) { jn_ShortBufferOverDataView__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$readOnly", $rt_wrapFunction0(jn_ShortBufferOverDataView_readOnly), "$getElement1", $rt_wrapFunction1(jn_ShortBufferOverDataView_getElement), "$putElement1", $rt_wrapFunction2(jn_ShortBufferOverDataView_putElement), "$putImpl6", $rt_wrapFunction4(jn_ShortBufferOverDataView_putImpl),
 "$capacityImpl", $rt_wrapFunction0(jn_ShortBufferOverDataView_capacityImpl), "$getArrayBufferView", $rt_wrapFunction0(jn_ShortBufferOverDataView_getArrayBufferView)],
 jur_CharClass$3, "CharClass$3", 143, jur_AbstractCharClass, [], 0, [jur_CharClass,0,0], 0, ["$_init_253", $rt_wrapFunction3(jur_CharClass$3__init_), "$contains5", $rt_wrapFunction1(jur_CharClass$3_contains)],
 cssab_LockedFloor, "LockedFloor", 27, cssab_Buff, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssab_LockedFloor__init_), "$act", $rt_wrapFunction0(cssab_LockedFloor_act), "$addTime", $rt_wrapFunction1(cssab_LockedFloor_addTime), "$removeTime", $rt_wrapFunction1(cssab_LockedFloor_removeTime), "$regenOn", $rt_wrapFunction0(cssab_LockedFloor_regenOn), "$storeInBundle", $rt_wrapFunction1(cssab_LockedFloor_storeInBundle), "$restoreFromBundle", $rt_wrapFunction1(cssab_LockedFloor_restoreFromBundle), "$icon0",
@@ -1001488,7 +1001762,7 @@ cssw_WndGame$1, "WndGame$1", 8, cssu_RedButton, [], 0, [cssw_WndGame,0,0], 0, ["
 cssw_WndGame$2, "WndGame$2", 8, cssu_RedButton, [], 0, [cssw_WndGame,0,0], 0, ["$_init_175", $rt_wrapFunction2(cssw_WndGame$2__init_), "$onClick", $rt_wrapFunction0(cssw_WndGame$2_onClick)],
 cssw_WndGame$5, "WndGame$5", 8, cssu_RedButton, [], 0, [cssw_WndGame,0,0], 0, ["$_init_175", $rt_wrapFunction2(cssw_WndGame$5__init_), "$onClick", $rt_wrapFunction0(cssw_WndGame$5_onClick)]]);
 $rt_metadata([jn_ShortBufferOverTypedArray, "ShortBufferOverTypedArray", 144, jn_ShortBufferImpl, [jn_ArrayBufferViewProvider], 0, [0,0,0], 0, ["$_init_332", function(var_1, var_2, var_3, var_4, var_5) { jn_ShortBufferOverTypedArray__init_0(this, var_1, var_2, var_3, var_4, var_5); }, "$readOnly", $rt_wrapFunction0(jn_ShortBufferOverTypedArray_readOnly), "$getElement1", $rt_wrapFunction1(jn_ShortBufferOverTypedArray_getElement), "$putElement1", $rt_wrapFunction2(jn_ShortBufferOverTypedArray_putElement), "$capacityImpl",
-$rt_wrapFunction0(jn_ShortBufferOverTypedArray_capacityImpl), "$putImpl5", $rt_wrapFunction4(jn_ShortBufferOverTypedArray_putImpl), "$getArrayBufferView", $rt_wrapFunction0(jn_ShortBufferOverTypedArray_getArrayBufferView)],
+$rt_wrapFunction0(jn_ShortBufferOverTypedArray_capacityImpl), "$putImpl6", $rt_wrapFunction4(jn_ShortBufferOverTypedArray_putImpl), "$getArrayBufferView", $rt_wrapFunction0(jn_ShortBufferOverTypedArray_getArrayBufferView)],
 cbgu_Scaling$8, "Scaling$8", 102, cbgu_Scaling, [], 0, [cbgu_Scaling,0,0], 0, ["$_init_0", $rt_wrapFunction0(cbgu_Scaling$8__init_), "$apply6", $rt_wrapFunction4(cbgu_Scaling$8_apply)],
 cbgu_Scaling$7, "Scaling$7", 102, cbgu_Scaling, [], 0, [cbgu_Scaling,0,0], 0, ["$_init_0", $rt_wrapFunction0(cbgu_Scaling$7__init_), "$apply6", $rt_wrapFunction4(cbgu_Scaling$7_apply)],
 csslp_CavesPainter, "CavesPainter", 81, csslp_RegularPainter, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(csslp_CavesPainter__init_), "$decorate", $rt_wrapFunction2(csslp_CavesPainter_decorate), "$generateGold", $rt_wrapFunction2(csslp_CavesPainter_generateGold)],
@@ -1001676,7 +1001950,7 @@ css_Badges$BadgeType, "Badges$BadgeType", 2, jl_Enum, [], 65553, [css_Badges,css
 cwu_Bundle, "Bundle", 129, jl_Object, [], 1, [0,0,0], () => cwu_Bundle_$callClinit(), ["$_init_0", $rt_wrapFunction0(cwu_Bundle__init_2), "$toString", $rt_wrapFunction0(cwu_Bundle_toString), "$isNull", $rt_wrapFunction0(cwu_Bundle_isNull), "$contains1", $rt_wrapFunction1(cwu_Bundle_contains), "$getKeys", $rt_wrapFunction0(cwu_Bundle_getKeys), "$getBoolean", $rt_wrapFunction1(cwu_Bundle_getBoolean), "$getInt", $rt_wrapFunction1(cwu_Bundle_getInt), "$getLong", $rt_wrapFunction1(cwu_Bundle_getLong), "$getFloat",
 $rt_wrapFunction1(cwu_Bundle_getFloat), "$getString", $rt_wrapFunction1(cwu_Bundle_getString), "$getClass0", $rt_wrapFunction1(cwu_Bundle_getClass), "$getBundle", $rt_wrapFunction1(cwu_Bundle_getBundle), "$get8", $rt_wrapFunction1(cwu_Bundle_get0), "$getEnum", $rt_wrapFunction2(cwu_Bundle_getEnum), "$getIntArray", $rt_wrapFunction1(cwu_Bundle_getIntArray), "$getLongArray", $rt_wrapFunction1(cwu_Bundle_getLongArray), "$getFloatArray", $rt_wrapFunction1(cwu_Bundle_getFloatArray), "$getBooleanArray", $rt_wrapFunction1(cwu_Bundle_getBooleanArray),
 "$getStringArray", $rt_wrapFunction1(cwu_Bundle_getStringArray), "$getClassArray", $rt_wrapFunction1(cwu_Bundle_getClassArray), "$getCollection", $rt_wrapFunction1(cwu_Bundle_getCollection), "$put1", $rt_wrapFunction2(cwu_Bundle_put7), "$put0", $rt_wrapFunction2(cwu_Bundle_put), "$put10", $rt_wrapFunction2(cwu_Bundle_put0), "$put2", $rt_wrapFunction2(cwu_Bundle_put5), "$put6", $rt_wrapFunction2(cwu_Bundle_put8), "$put14", $rt_wrapFunction2(cwu_Bundle_put9), "$put15", $rt_wrapFunction2(cwu_Bundle_put2), "$put8",
-$rt_wrapFunction2(cwu_Bundle_put3), "$put9", $rt_wrapFunction2(cwu_Bundle_put14), "$put4", $rt_wrapFunction2(cwu_Bundle_put13), "$put36", $rt_wrapFunction2(cwu_Bundle_put12), "$put13", $rt_wrapFunction2(cwu_Bundle_put11), "$put11", $rt_wrapFunction2(cwu_Bundle_put1), "$put39", $rt_wrapFunction2(cwu_Bundle_put10), "$put12", $rt_wrapFunction2(cwu_Bundle_put4), "$put5", $rt_wrapFunction2(cwu_Bundle_put6)],
+$rt_wrapFunction2(cwu_Bundle_put3), "$put9", $rt_wrapFunction2(cwu_Bundle_put14), "$put4", $rt_wrapFunction2(cwu_Bundle_put13), "$put37", $rt_wrapFunction2(cwu_Bundle_put12), "$put13", $rt_wrapFunction2(cwu_Bundle_put11), "$put11", $rt_wrapFunction2(cwu_Bundle_put1), "$put40", $rt_wrapFunction2(cwu_Bundle_put10), "$put12", $rt_wrapFunction2(cwu_Bundle_put4), "$put5", $rt_wrapFunction2(cwu_Bundle_put6)],
 cssep_WindParticle$1, "WindParticle$1", 29, cwnp_Emitter$Factory, [], 0, [cssep_WindParticle,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssep_WindParticle$1__init_), "$emit0", $rt_wrapFunction4(cssep_WindParticle$1_emit)],
 cbgssu_Touchpad$TouchpadStyle, "Touchpad$TouchpadStyle", 107, jl_Object, [], 1, [cbgssu_Touchpad,cbgssu_Touchpad,"TouchpadStyle"], 0, ["$_init_0", $rt_wrapFunction0(cbgssu_Touchpad$TouchpadStyle__init_), "$_init_130", $rt_wrapFunction2(cbgssu_Touchpad$TouchpadStyle__init_1), "$_init_1240", $rt_wrapFunction1(cbgssu_Touchpad$TouchpadStyle__init_0)],
 jl_Object$NotifyListenerImpl$onTimer$lambda$_2_1, "Object$NotifyListenerImpl$onTimer$lambda$_2_1", 150, jl_Object, [otp_PlatformRunnable], 1, [0,0,0], 0, ["$_init_835", $rt_wrapFunction1(jl_Object$NotifyListenerImpl$onTimer$lambda$_2_1__init_), "$run", $rt_wrapFunction0(jl_Object$NotifyListenerImpl$onTimer$lambda$_2_1_run)],
@@ -1003063,7 +1003337,7 @@ $rt_reflection([
             ["place", 4, $rt_intcls, [$rt_intcls], o => o.$place0],
             ["locateKey", 2, $rt_intcls, [$rt_intcls], cbgu_IntIntMap_locateKey],
             ["put", 1, $rt_voidcls, [$rt_intcls, $rt_intcls], o => o.$put18],
-            ["put", 1, $rt_intcls, [$rt_intcls, $rt_intcls, $rt_intcls], o => o.$put50],
+            ["put", 1, $rt_intcls, [$rt_intcls, $rt_intcls, $rt_intcls], o => o.$put51],
             ["putMissing", 1, $rt_voidcls, [$rt_intcls, $rt_intcls], o => o.$putMissing],
             ["putMissing", 1, $rt_intcls, [$rt_intcls, $rt_intcls, $rt_intcls], o => o.$putMissing0],
             ["putAll", 1, $rt_voidcls, [cbgu_IntIntMap], o => o.$putAll2],
@@ -1007575,8 +1007849,8 @@ $rt_reflection([
             ["<init>", 1, $rt_voidcls, [$rt_booleancls, $rt_intcls, jl_Class, jl_Class], cbgu_ArrayMap__init_1, {a: [[jl_Deprecated$$_impl_create]]}],
             ["<init>", 1, $rt_voidcls, [jl_Class, jl_Class], cbgu_ArrayMap__init_6, {a: [[jl_Deprecated$$_impl_create]]}],
             ["<init>", 1, $rt_voidcls, [cbgu_ArrayMap], cbgu_ArrayMap__init_5],
-            ["put", 1, $rt_intcls, [jl_Object, jl_Object], o => o.$put32, {r: [6, $rt_intcls]}],
-            ["put", 1, $rt_intcls, [jl_Object, jl_Object, $rt_intcls], o => o.$put51, {r: [6, $rt_intcls]}],
+            ["put", 1, $rt_intcls, [jl_Object, jl_Object], o => o.$put33, {r: [6, $rt_intcls]}],
+            ["put", 1, $rt_intcls, [jl_Object, jl_Object, $rt_intcls], o => o.$put52, {r: [6, $rt_intcls]}],
             ["putMissing", 1, jl_Object, [jl_Object, jl_Object], o => o.$putMissing1, {r: [1, 1, 1]}],
             ["putAll", 1, $rt_voidcls, [cbgu_ArrayMap], o => o.$putAll1, {r: [6, $rt_voidcls]}],
             ["putAll", 1, $rt_voidcls, [cbgu_ArrayMap, $rt_intcls, $rt_intcls], o => o.$putAll0, {r: [6, $rt_voidcls]}],
@@ -1010708,8 +1010982,8 @@ $rt_reflection([
             ["<init>", 1, $rt_voidcls, [cbgu_ObjectFloatMap], cbgu_ObjectFloatMap__init_1],
             ["place", 4, $rt_intcls, [jl_Object], o => o.$place1, {r: [6, $rt_intcls]}],
             ["locateKey", 0, $rt_intcls, [jl_Object], o => o.$locateKey0, {r: [6, $rt_intcls]}],
-            ["put", 1, $rt_voidcls, [jl_Object, $rt_floatcls], o => o.$put30, {r: [6, $rt_voidcls]}],
-            ["put", 1, $rt_floatcls, [jl_Object, $rt_floatcls, $rt_floatcls], o => o.$put52, {r: [6, $rt_floatcls]}],
+            ["put", 1, $rt_voidcls, [jl_Object, $rt_floatcls], o => o.$put31, {r: [6, $rt_voidcls]}],
+            ["put", 1, $rt_floatcls, [jl_Object, $rt_floatcls, $rt_floatcls], o => o.$put53, {r: [6, $rt_floatcls]}],
             ["putMissing", 1, $rt_voidcls, [jl_Object, $rt_floatcls], o => o.$putMissing3, {r: [6, $rt_voidcls]}],
             ["putMissing", 1, $rt_floatcls, [jl_Object, $rt_floatcls, $rt_floatcls], o => o.$putMissing4, {r: [6, $rt_floatcls]}],
             ["putAll", 1, $rt_voidcls, [cbgu_ObjectFloatMap], o => o.$putAll5, {r: [6, $rt_voidcls]}],
@@ -1011088,10 +1011362,10 @@ $rt_reflection([
     csslrq_MassGraveRoom$MassGraveDeco, {
 
     }, 
-    cssia_HornOfPlenty$hornRecharge, {
+    csse_TorchHalo, {
 
     }, 
-    csse_TorchHalo, {
+    cssia_HornOfPlenty$hornRecharge, {
 
     }, 
     cssu_OptionSlider$1, {
@@ -1011333,7 +1011607,7 @@ $rt_reflection([
             ["<init>", 1, $rt_voidcls, [cbgu_LongMap], cbgu_LongMap__init_2],
             ["place", 4, $rt_intcls, [$rt_longcls], o => o.$place2],
             ["locateKey", 2, $rt_intcls, [$rt_longcls], cbgu_LongMap_locateKey],
-            ["put", 1, jl_Object, [$rt_longcls, jl_Object], o => o.$put31, {r: [1, 0, 1]}],
+            ["put", 1, jl_Object, [$rt_longcls, jl_Object], o => o.$put32, {r: [1, 0, 1]}],
             ["putMissing", 1, jl_Object, [$rt_longcls, jl_Object], o => o.$putMissing5, {r: [1, 0, 1]}],
             ["putAll", 1, $rt_voidcls, [cbgu_LongMap], o => o.$putAll6, {r: [6, $rt_voidcls]}],
             ["putResize", 2, $rt_voidcls, [$rt_longcls, jl_Object], cbgu_LongMap_putResize, {r: [6, $rt_voidcls]}],
@@ -1012441,10 +1012715,10 @@ $rt_reflection([
     cssit_ChaoticCenser, {
 
     }, 
-    cssu_HeroIcon, {
+    csse_GlowBlock, {
 
     }, 
-    csse_GlowBlock, {
+    cssu_HeroIcon, {
 
     }, 
     cssw_WndTabbed$LabeledTab, {
@@ -1014657,7 +1014931,7 @@ $rt_reflection([
             ["place", 4, $rt_intcls, [jl_Object], o => o.$place1, {r: [6, $rt_intcls]}],
             ["locateKey", 0, $rt_intcls, [jl_Object], o => o.$locateKey0, {r: [6, $rt_intcls]}],
             ["put", 1, $rt_voidcls, [jl_Object, $rt_intcls], o => o.$put24, {r: [6, $rt_voidcls]}],
-            ["put", 1, $rt_intcls, [jl_Object, $rt_intcls, $rt_intcls], o => o.$put53, {r: [6, $rt_intcls]}],
+            ["put", 1, $rt_intcls, [jl_Object, $rt_intcls, $rt_intcls], o => o.$put54, {r: [6, $rt_intcls]}],
             ["putMissing", 1, $rt_voidcls, [jl_Object, $rt_intcls], o => o.$putMissing6, {r: [6, $rt_voidcls]}],
             ["putMissing", 1, $rt_intcls, [jl_Object, $rt_intcls, $rt_intcls], o => o.$putMissing7, {r: [6, $rt_intcls]}],
             ["putAll", 1, $rt_voidcls, [cbgu_ObjectIntMap], o => o.$putAll7, {r: [6, $rt_voidcls]}],
@@ -1019840,7 +1020114,7 @@ cssw_WndSettings$WndArabicWarn__init_, csse_ShadowBox, csse_ShadowBox__init_, cw
 cgxgtbwu_Timer__init_, css_GamesInProgress$Info, css_GamesInProgress$Info__init_, csslf_LevelTransition, csslf_LevelTransition__init_1, cwu_Rect, cwu_Rect__init_1, cwn_MovieClip, cwn_MovieClip__init_0, cbgi_NativeInputConfiguration$_init_$lambda$_0_0, cbgi_NativeInputConfiguration$_init_$lambda$_0_0__init_, csssn_NewsService$NewsResultCallback, csssn_NewsService$NewsResultCallback__init_, csssu_UpdateService$UpdateResultCallback, csssu_UpdateService$UpdateResultCallback__init_, cbgu_I18NBundle, cbgu_I18NBundle__init_,
 ju_Formatter, ju_Formatter__init_, cssah_Hero, cssah_Hero__init_, cssa_Char, cssa_Char__init_, ju_LinkedHashSet, ju_LinkedHashSet__init_1, cssam_CrystalSpire$SpireSpike, cssam_CrystalSpire$SpireSpike__init_, cssam_GnollGeomancer$Boulder, cssam_GnollGeomancer$Boulder__init_, cssam_GnollGeomancer$GnollRockFall, cssam_GnollGeomancer$GnollRockFall__init_, csslt_GnollRockfallTrap, csslt_GnollRockfallTrap__init_, cssam_DwarfKing$KingDamager, cssam_DwarfKing$KingDamager__init_, cssam_DwarfKing$Summoning, cssam_DwarfKing$Summoning__init_,
 cssab_LifeLink, cssab_LifeLink__init_, csslf_Chasm, csslf_Chasm__init_, cssiw_WandOfBlastWave$Knockback, cssiw_WandOfBlastWave$Knockback__init_, cssi_Heap, cssi_Heap__init_, cssam_Necromancer$SummoningBlockDamage, cssam_Necromancer$SummoningBlockDamage__init_, cssia_DriedRose$GhostHero$NoRoseDamage, cssia_DriedRose$GhostHero$NoRoseDamage__init_, cwn_RenderedText, cwn_RenderedText__init_, jnci_AsciiCharset, jnci_AsciiCharset__init_, jnci_Iso8859Charset, jnci_Iso8859Charset__init_, ju_FormatterClosedException,
-ju_FormatterClosedException__init_, cssam_DelayedRockFall, cssam_DelayedRockFall__init_, cssab_FlavourBuff, cssab_FlavourBuff__init_, cssab_Buff, cssab_Buff__init_, csslt_RockfallTrap, csslt_RockfallTrap__init_, csslt_Trap, csslt_Trap__init_, cssi_EquipableItem, cssi_EquipableItem__init_, cssia_ClassArmor, cssia_ClassArmor__init_, cssw_WndSettings, cssw_WndSettings__init_, cssw_WndTabbed, cssw_WndTabbed__init_, csssn_NewsService, csssn_NewsService__init_, csssu_UpdateService, csssu_UpdateService__init_, cbgu_SerializationException,
+ju_FormatterClosedException__init_, cssam_DelayedRockFall, cssam_DelayedRockFall__init_, cssab_FlavourBuff, cssab_FlavourBuff__init_, cssab_Buff, cssab_Buff__init_, csslt_RockfallTrap, csslt_RockfallTrap__init_, csslt_Trap, csslt_Trap__init_, cssi_EquipableItem, cssi_EquipableItem__init_, cssia_ClassArmor, cssia_ClassArmor__init_, cssw_WndSettings, cssw_WndSettings__init_, cssw_WndTabbed, cssw_WndTabbed__init_, csssu_UpdateService, csssu_UpdateService__init_, csssn_NewsService, csssn_NewsService__init_, cbgu_SerializationException,
 cbgu_SerializationException__init_3, cssu_HealthBar, cssu_HealthBar__init_, cbgu_JsonValue$PrettyPrintSettings, cbgu_JsonValue$PrettyPrintSettings__init_, cssam_CrystalSpire, cssam_CrystalSpire__init_, cssam_Mob, cssam_Mob__init_, cssam_GnollGeomancer, cssam_GnollGeomancer__init_, cssam_DwarfKing, cssam_DwarfKing__init_, cssiw_WandOfBlastWave, cssiw_WandOfBlastWave__init_, cssiw_DamageWand, cssiw_DamageWand__init_, cssiw_Wand, cssiw_Wand__init_, cssam_Necromancer, cssam_Necromancer__init_, cssia_DriedRose$GhostHero,
 cssia_DriedRose$GhostHero__init_0, cssamn_DirectableAlly, cssamn_DirectableAlly__init_, cssamn_NPC, cssamn_NPC__init_, jl_NoSuchMethodException, jl_NoSuchMethodException__init_0, jl_NoSuchFieldException, jl_NoSuchFieldException__init_, cbgu_Sort, cbgu_Sort__init_, cbgu_Select, cbgu_Select__init_, cbggg_ParticleEmitter, cbggg_ParticleEmitter__init_0, ji_UnsupportedEncodingException, ji_UnsupportedEncodingException__init_0, jt_DecimalFormat, jt_DecimalFormat__init_0, jt_DecimalFormatSymbols, jt_DecimalFormatSymbols__init_0,
 cssl_Level, cssl_Level__init_, csse_Ripple, csse_Ripple__init_, jt_NumberFormat, jt_NumberFormat__init_, csss_HeroSelectScene, csss_HeroSelectScene__init_, csst_DungeonTerrainTilemap, csst_DungeonTerrainTilemap__init_, csst_GridTileMap, csst_GridTileMap__init_, csst_WallOcclusionTilemap, csst_WallOcclusionTilemap__init_, csss_HeroSprite, csss_HeroSprite__init_, csst_RaisedTerrainTilemap, csst_RaisedTerrainTilemap__init_, csst_DungeonWallsTilemap, csst_DungeonWallsTilemap__init_, csst_WallBlockingTilemap, csst_WallBlockingTilemap__init_,
@@ -1019934,14 +1020208,14 @@ csslrs_CircleBasinRoom, csslrs_CircleBasinRoom__init_, csslrs_RegionDecoLineRoom
 csslrs_CircleWallRoom, csslrs_CircleWallRoom__init_, csslrs_HallwayRoom, csslrs_HallwayRoom__init_, csslrs_LibraryHallRoom, csslrs_LibraryHallRoom__init_, csslrs_LibraryRingRoom, csslrs_LibraryRingRoom__init_, csslrs_StatuesRoom, csslrs_StatuesRoom__init_, csslrs_SegmentedLibraryRoom, csslrs_SegmentedLibraryRoom__init_, csslrs_RuinsRoom, csslrs_RuinsRoom__init_, csslrs_ChasmRoom, csslrs_ChasmRoom__init_, csslrs_SkullsRoom, csslrs_SkullsRoom__init_, csslrs_RitualRoom, csslrs_RitualRoom__init_, csslrs_PlantsRoom,
 csslrs_PlantsRoom__init_, csslrs_AquariumRoom, csslrs_AquariumRoom__init_, csslrs_PlatformRoom, csslrs_PlatformRoom__init_, csslrs_BurnedRoom, csslrs_BurnedRoom__init_, csslrs_FissureRoom, csslrs_FissureRoom__init_, csslrs_GrassyGraveRoom, csslrs_GrassyGraveRoom__init_, csslrs_StripedRoom, csslrs_StripedRoom__init_, csslrs_StudyRoom, csslrs_StudyRoom__init_, csslrs_SuspiciousChestRoom, csslrs_SuspiciousChestRoom__init_, csslrs_MinefieldRoom, csslrs_MinefieldRoom__init_, cssahs_AuraOfProtection$AuraBuff, cssahs_AuraOfProtection$AuraBuff__init_,
 cssahs_LifeLinkSpell$LifeLinkSpellBuff, cssahs_LifeLinkSpell$LifeLinkSpellBuff__init_, cbgggs_DefaultShader$Config, cbgggs_DefaultShader$Config__init_, csslrs_StandardBridgeRoom, csslrs_StandardBridgeRoom__init_, csslrs_PatchRoom, csslrs_PatchRoom__init_, csslrs_StatueLineRoom, csslrs_StatueLineRoom__init_, cbgggm_Node, cbgggm_Node__init_, cbgggm_NodePart, cbgggm_NodePart__init_, cssah_Talent$LethalMomentumTracker, cssah_Talent$LethalMomentumTracker__init_, cssah_Talent$LethalHasteCooldown, cssah_Talent$LethalHasteCooldown__init_,
-cssab_GreaterHaste, cssab_GreaterHaste__init_, cssab_Corruption, cssab_Corruption__init_, cssiwe_Crystal$CrystalRepair, cssiwe_Crystal$CrystalRepair__init_, cssia_LloydsBeacon, cssia_LloydsBeacon__init_, cssahad_Challenge$SpectatorFreeze, cssahad_Challenge$SpectatorFreeze__init_, cssahad_Challenge$EliminationMatchTracker, cssahad_Challenge$EliminationMatchTracker__init_, cssib_Bomb$DoubleBomb, cssib_Bomb$DoubleBomb__init_, cbgggs_BaseShader, cbgggs_BaseShader__init_, cssiwe_Corrupting$CorruptingTracker, cssiwe_Corrupting$CorruptingTracker__init_,
-cssam_Brute$BruteRage, cssam_Brute$BruteRage__init_, cssiw_WandOfLivingEarth$RockArmor, cssiw_WandOfLivingEarth$RockArmor__init_, cssp_Earthroot$Armor, cssp_Earthroot$Armor__init_, cssahs_ShieldOfLight$ShieldOfLightTracker, cssahs_ShieldOfLight$ShieldOfLightTracker__init_, cssahs_HolyWard$HolyArmBuff, cssahs_HolyWard$HolyArmBuff__init_, ju_Hashtable$4$iterator$lambda$_5_0, ju_Hashtable$4$iterator$lambda$_5_0__init_, cssia_DriedRose$Petal, cssia_DriedRose$Petal__init_, cssah_Talent$CachedRationsDropped, cssah_Talent$CachedRationsDropped__init_,
+cssab_GreaterHaste, cssab_GreaterHaste__init_, cssab_Corruption, cssab_Corruption__init_, cssiwe_Crystal$CrystalRepair, cssiwe_Crystal$CrystalRepair__init_, cssia_LloydsBeacon, cssia_LloydsBeacon__init_, cssam_Brute$BruteRage, cssam_Brute$BruteRage__init_, cbgggs_BaseShader, cbgggs_BaseShader__init_, cssahad_Challenge$SpectatorFreeze, cssahad_Challenge$SpectatorFreeze__init_, cssahad_Challenge$EliminationMatchTracker, cssahad_Challenge$EliminationMatchTracker__init_, cssiw_WandOfLivingEarth$RockArmor, cssiw_WandOfLivingEarth$RockArmor__init_,
+cssp_Earthroot$Armor, cssp_Earthroot$Armor__init_, cssahs_ShieldOfLight$ShieldOfLightTracker, cssahs_ShieldOfLight$ShieldOfLightTracker__init_, cssahs_HolyWard$HolyArmBuff, cssahs_HolyWard$HolyArmBuff__init_, cssiwe_Corrupting$CorruptingTracker, cssiwe_Corrupting$CorruptingTracker__init_, cssib_Bomb$DoubleBomb, cssib_Bomb$DoubleBomb__init_, ju_Hashtable$4$iterator$lambda$_5_0, ju_Hashtable$4$iterator$lambda$_5_0__init_, cssia_DriedRose$Petal, cssia_DriedRose$Petal__init_, cssah_Talent$CachedRationsDropped, cssah_Talent$CachedRationsDropped__init_,
 cssij_GuidePage, cssij_GuidePage__init_, csslp_CavesPainter, csslp_CavesPainter__init_, cssl_CavesBossLevel$CityEntrance, cssl_CavesBossLevel$CityEntrance__init_, cssl_CavesBossLevel$EntranceTerrain, cssl_CavesBossLevel$EntranceTerrain__init_, cssl_CavesBossLevel$EntranceOverhang, cssl_CavesBossLevel$EntranceOverhang__init_, cssl_CavesBossLevel$ArenaVisuals, cssl_CavesBossLevel$ArenaVisuals__init_, csslrs_ImpShopRoom, csslrs_ImpShopRoom__init_, csslp_CityPainter, csslp_CityPainter__init_, cssl_CityBossLevel$CustomGroundVisuals,
 cssl_CityBossLevel$CustomGroundVisuals__init_, cssl_CityBossLevel$CustomTerrainVisuals, cssl_CityBossLevel$CustomTerrainVisuals__init_, cssl_CityBossLevel$CustomWallVisuals, cssl_CityBossLevel$CustomWallVisuals__init_, cssl_HallsBossLevel$CenterPieceVisuals, cssl_HallsBossLevel$CenterPieceVisuals__init_, cssl_HallsBossLevel$CenterPieceWalls, cssl_HallsBossLevel$CenterPieceWalls__init_, cssl_LastLevel$CustomFloor, cssl_LastLevel$CustomFloor__init_, cssl_LastLevel$CenterPieceVisuals, cssl_LastLevel$CenterPieceVisuals__init_,
 cssl_LastLevel$CenterPieceWalls, cssl_LastLevel$CenterPieceWalls__init_, cssl_MiningLevel$BorderTopDarken, cssl_MiningLevel$BorderTopDarken__init_, cssl_MiningLevel$BorderWallsDarken, cssl_MiningLevel$BorderWallsDarken__init_, cssis_BeaconOfReturning$BeaconTracker, cssis_BeaconOfReturning$BeaconTracker__init_, cssahs_HolyWeapon$HolyWepBuff, cssahs_HolyWeapon$HolyWepBuff__init_, cssamqv_VaultBossElemental$PinCushionRemover, cssamqv_VaultBossElemental$PinCushionRemover__init_, cssis_ReclaimTrap$ReclaimedTrap,
 cssis_ReclaimTrap$ReclaimedTrap__init_, cssab_TimeStasis, cssab_TimeStasis__init_, cssipe_PotionOfCleansing$Cleanse, cssipe_PotionOfCleansing$Cleanse__init_, cssab_Combo, cssab_Combo__init_, cssiwm_Sai$ComboStrikeTracker, cssiwm_Sai$ComboStrikeTracker__init_, cssw_WndGame, cssw_WndGame__init_, cssipe_PotionOfDivineInspiration$DivineInspirationTracker, cssipe_PotionOfDivineInspiration$DivineInspirationTracker__init_, cssipe_ElixirOfMight$HTBoost, cssipe_ElixirOfMight$HTBoost__init_, cssahad_Challenge, cssahad_Challenge__init_,
-cssahs_BodyForm$BodyFormBuff, cssahs_BodyForm$BodyFormBuff__init_, cssu_KeyDisplay, cssu_KeyDisplay__init_, cssab_Preparation, cssab_Preparation__init_, cssiwm_RoundShield$GuardTracker, cssiwm_RoundShield$GuardTracker__init_, cssahar_DeathMark$DeathMarkTracker, cssahar_DeathMark$DeathMarkTracker__init_, cssep_ShadowParticle, cssep_ShadowParticle__init_, cssep_ElmoParticle, cssep_ElmoParticle__init_, cssep_SparkParticle, cssep_SparkParticle__init_, cwn_Halo, cwn_Halo__init_, cssep_SnowParticle, cssep_SnowParticle__init_,
-cssep_FlameParticle, cssep_FlameParticle__init_, cssep_PoisonParticle, cssep_PoisonParticle__init_, cssep_WebParticle, cssep_WebParticle__init_, css_Rankings$Record, css_Rankings$Record__init_, csslrs_ShopRoom, csslrs_ShopRoom__init_, cssij_RegionLorePage$Sewers, cssij_RegionLorePage$Sewers__init_, cssij_RegionLorePage$Prison, cssij_RegionLorePage$Prison__init_, cssij_RegionLorePage$Caves, cssij_RegionLorePage$Caves__init_, cssij_RegionLorePage$City, cssij_RegionLorePage$City__init_, cssij_RegionLorePage$Halls,
+cssahs_BodyForm$BodyFormBuff, cssahs_BodyForm$BodyFormBuff__init_, cssu_KeyDisplay, cssu_KeyDisplay__init_, cssab_Preparation, cssab_Preparation__init_, cssiwm_RoundShield$GuardTracker, cssiwm_RoundShield$GuardTracker__init_, cssahar_DeathMark$DeathMarkTracker, cssahar_DeathMark$DeathMarkTracker__init_, cssep_ShadowParticle, cssep_ShadowParticle__init_, cssep_SnowParticle, cssep_SnowParticle__init_, cwn_Halo, cwn_Halo__init_, cssep_FlameParticle, cssep_FlameParticle__init_, cssep_ElmoParticle, cssep_ElmoParticle__init_,
+cssep_PoisonParticle, cssep_PoisonParticle__init_, cssep_SparkParticle, cssep_SparkParticle__init_, cssep_WebParticle, cssep_WebParticle__init_, css_Rankings$Record, css_Rankings$Record__init_, csslrs_ShopRoom, csslrs_ShopRoom__init_, cssij_RegionLorePage$Sewers, cssij_RegionLorePage$Sewers__init_, cssij_RegionLorePage$Prison, cssij_RegionLorePage$Prison__init_, cssij_RegionLorePage$Caves, cssij_RegionLorePage$Caves__init_, cssij_RegionLorePage$City, cssij_RegionLorePage$City__init_, cssij_RegionLorePage$Halls,
 cssij_RegionLorePage$Halls__init_, cssam_Tengu$BombAbility$BombItem, cssam_Tengu$BombAbility$BombItem__init_, cssam_Tengu$ShockerAbility$ShockerItem, cssam_Tengu$ShockerAbility$ShockerItem__init_, csslp_RegularPainter, csslp_RegularPainter__init_, csslrqv_VaultFinalRoom, csslrqv_VaultFinalRoom__init_, cssw_WndJournal, cssw_WndJournal__init_, cssw_WndJournal$BadgesTab, cssw_WndJournal$BadgesTab__init_, cssib_Bomb$Fuse, cssib_Bomb$Fuse__init_, cssam_GnollGeomancer$RockArmor, cssam_GnollGeomancer$RockArmor__init_,
 cssep_ChallengeParticle, cssep_ChallengeParticle__init_, csslr_Room$Door, csslr_Room$Door__init_0, csslrs_EmptyRoom, csslrs_EmptyRoom__init_0, csss_GooSprite$GooParticle, csss_GooSprite$GooParticle__init_, cssep_EarthParticle, cssep_EarthParticle__init_, cssah_HeroAction, cssah_HeroAction__init_, cbgggu_MeshBuilder, cbgggu_MeshBuilder__init_, cbgggm_Animation, cbgggm_Animation__init_, cbggg_Renderable, cbggg_Renderable__init_, csse_MagicMissile$MagicParticle, csse_MagicMissile$MagicParticle__init_, cssiwc_Explosive$ExplosiveCurseBomb,
 cssiwc_Explosive$ExplosiveCurseBomb__init_, cssib_Bomb$ConjuredBomb, cssib_Bomb$ConjuredBomb__init_, csslrq_MassGraveRoom, csslrq_MassGraveRoom__init_, cssiq_CorpseDust$DustGhostSpawner, cssiq_CorpseDust$DustGhostSpawner__init_, csslrq_RotGardenRoom, csslrq_RotGardenRoom__init_, csslrq_RitualSiteRoom, csslrq_RitualSiteRoom__init_, cbgggu_MeshPartBuilder$VertexInfo, cbgggu_MeshPartBuilder$VertexInfo__init_0, cbgu_ShortArray, cbgu_ShortArray__init_, cbgm_Matrix3, cbgm_Matrix3__init_0, cbgmc_BoundingBox, cbgmc_BoundingBox__init_,
@@ -1019950,16 +1020224,16 @@ cssiw_CursedWand$RandomPlant, cssiw_CursedWand$RandomPlant__init_, cssiw_CursedW
 cssiw_CursedWand$SheepPolymorph, cssiw_CursedWand$SheepPolymorph__init_, cssiw_CursedWand$CurseEquipment, cssiw_CursedWand$CurseEquipment__init_, cssiw_CursedWand$InterFloorTeleport, cssiw_CursedWand$InterFloorTeleport__init_, cssiw_CursedWand$SummonMonsters, cssiw_CursedWand$SummonMonsters__init_, cssiw_CursedWand$FireBall, cssiw_CursedWand$FireBall__init_, cssiw_CursedWand$ConeOfColors, cssiw_CursedWand$ConeOfColors__init_, cssiw_CursedWand$MassInvuln, cssiw_CursedWand$MassInvuln__init_, cssiw_CursedWand$Petrify,
 cssiw_CursedWand$Petrify__init_, cssiw_CursedWand$ForestFire, cssiw_CursedWand$ForestFire__init_, cssiw_CursedWand$SpawnGoldenMimic, cssiw_CursedWand$SpawnGoldenMimic__init_, cssiw_CursedWand$AbortRetryFail, cssiw_CursedWand$AbortRetryFail__init_, cssiw_CursedWand$RandomTransmogrify, cssiw_CursedWand$RandomTransmogrify__init_, cssiw_CursedWand$HeroShapeShift, cssiw_CursedWand$HeroShapeShift__init_, cssiw_CursedWand$SuperNova, cssiw_CursedWand$SuperNova__init_, cssiw_CursedWand$SinkHole, cssiw_CursedWand$SinkHole__init_,
 cssiw_CursedWand$GravityChaos, cssiw_CursedWand$GravityChaos__init_, cbgggm_MeshPart, cbgggm_MeshPart__init_, cssiw_CursedWand$CursedEffect, cssiw_CursedWand$CursedEffect__init_, cssab_Barrier, cssab_Barrier__init_, cssia_TalismanOfForesight$CharDetectTracker, cssia_TalismanOfForesight$CharDetectTracker__init_, cssise_ScrollOfEnchantment$WndEnchantSelect, cssise_ScrollOfEnchantment$WndEnchantSelect__init_0, cssise_ScrollOfEnchantment$WndGlyphSelect, cssise_ScrollOfEnchantment$WndGlyphSelect__init_, cssise_ScrollOfSirensSong$Enthralled,
-cssise_ScrollOfSirensSong$Enthralled__init_, cssab_HoldFast, cssab_HoldFast__init_, cssah_Talent$PatientStrikeTracker, cssah_Talent$PatientStrikeTracker__init_, cssah_Talent$ProtectiveShadowsTracker, cssah_Talent$ProtectiveShadowsTracker__init_, cssir_RingOfForce$BrawlersStance, cssir_RingOfForce$BrawlersStance__init_, cssab_ArtifactRecharge, cssab_ArtifactRecharge__init_, cssab_Recharging, cssab_Recharging__init_, cssit_ChaoticCenser$CenserGasTracker, cssit_ChaoticCenser$CenserGasTracker__init_, cssab_Adrenaline,
+cssise_ScrollOfSirensSong$Enthralled__init_, cssab_HoldFast, cssab_HoldFast__init_, cssah_Talent$PatientStrikeTracker, cssah_Talent$PatientStrikeTracker__init_, cssah_Talent$ProtectiveShadowsTracker, cssah_Talent$ProtectiveShadowsTracker__init_, cssit_ChaoticCenser$CenserGasTracker, cssit_ChaoticCenser$CenserGasTracker__init_, cssir_RingOfForce$BrawlersStance, cssir_RingOfForce$BrawlersStance__init_, cssab_ArtifactRecharge, cssab_ArtifactRecharge__init_, cssab_Recharging, cssab_Recharging__init_, cssab_Adrenaline,
 cssab_Adrenaline__init_, cssia_MasterThievesArmband$StolenTracker, cssia_MasterThievesArmband$StolenTracker__init_, cssiwe_Lucky$LuckProc, cssiwe_Lucky$LuckProc__init_, cssab_MonkEnergy$MonkAbility$UnarmedAbilityTracker, cssab_MonkEnergy$MonkAbility$UnarmedAbilityTracker__init_, cssahs_GuidingLight$Illuminated, cssahs_GuidingLight$Illuminated__init_, cssah_Talent$BountyHunterTracker, cssah_Talent$BountyHunterTracker__init_, cssab_Fury, cssab_Fury__init_, cssahs_BeamingRay$BeamingRayBoost, cssahs_BeamingRay$BeamingRayBoost__init_,
 cssahaw_Endure$EndureTracker, cssahaw_Endure$EndureTracker__init_, cssab_MonkEnergy$MonkAbility$Meditate$MeditateResistance, cssab_MonkEnergy$MonkAbility$Meditate$MeditateResistance__init_, cssiag_Viscosity$ViscosityTracker, cssiag_Viscosity$ViscosityTracker__init_, cssab_FireImbue, cssab_FireImbue__init_, cssab_FrostImbue, cssab_FrostImbue__init_, cssah_Talent$CombinedLethalityAbilityTracker, cssah_Talent$CombinedLethalityAbilityTracker__init_, cssab_MonkEnergy, cssab_MonkEnergy__init_, cssu_CurrencyIndicator,
-cssu_CurrencyIndicator__init_, cssahar_DeathMark, cssahar_DeathMark__init_, cssp_Sungrass$Health, cssp_Sungrass$Health__init_, cssab_ToxicImbue, cssab_ToxicImbue__init_, cssab_Haste, cssab_Haste__init_, cssab_Levitation, cssab_Levitation__init_, cssab_Bless, cssab_Bless__init_, cssab_EnhancedRings, cssab_EnhancedRings__init_, cssl_CavesBossLevel$PylonEnergy, cssl_CavesBossLevel$PylonEnergy__init_, csslt_PitfallTrap$DelayedPit, csslt_PitfallTrap$DelayedPit__init_, cssab_WellFed, cssab_WellFed__init_, cssam_ArmoredBrute$ArmoredRage,
-cssam_ArmoredBrute$ArmoredRage__init_, cssiwm_Sickle$HarvestBleedTracker, cssiwm_Sickle$HarvestBleedTracker__init_, cssab_ArcaneArmor, cssab_ArcaneArmor__init_, cssiwe_Grim$GrimTracker, cssiwe_Grim$GrimTracker__init_, cssiwe_Kinetic$KineticTracker, cssiwe_Kinetic$KineticTracker__init_, cssiwe_Kinetic$ConservedDamage, cssiwe_Kinetic$ConservedDamage__init_, cssiwe_Vorpal$VorpalTracker, cssiwe_Vorpal$VorpalTracker__init_, cssiag_Viscosity$DeferedDamage, cssiag_Viscosity$DeferedDamage__init_, cssam_DwarfKing$DKBarrior,
+cssu_CurrencyIndicator__init_, cssahar_DeathMark, cssahar_DeathMark__init_, cssab_EnhancedRings, cssab_EnhancedRings__init_, cssp_Sungrass$Health, cssp_Sungrass$Health__init_, cssab_ToxicImbue, cssab_ToxicImbue__init_, cssab_Haste, cssab_Haste__init_, cssab_Levitation, cssab_Levitation__init_, cssab_Bless, cssab_Bless__init_, cssl_CavesBossLevel$PylonEnergy, cssl_CavesBossLevel$PylonEnergy__init_, csslt_PitfallTrap$DelayedPit, csslt_PitfallTrap$DelayedPit__init_, cssam_ArmoredBrute$ArmoredRage, cssam_ArmoredBrute$ArmoredRage__init_,
+cssab_WellFed, cssab_WellFed__init_, cssiwm_Sickle$HarvestBleedTracker, cssiwm_Sickle$HarvestBleedTracker__init_, cssab_ArcaneArmor, cssab_ArcaneArmor__init_, cssiwe_Grim$GrimTracker, cssiwe_Grim$GrimTracker__init_, cssiwe_Kinetic$KineticTracker, cssiwe_Kinetic$KineticTracker__init_, cssiwe_Kinetic$ConservedDamage, cssiwe_Kinetic$ConservedDamage__init_, cssiwe_Vorpal$VorpalTracker, cssiwe_Vorpal$VorpalTracker__init_, cssiag_Viscosity$DeferedDamage, cssiag_Viscosity$DeferedDamage__init_, cssam_DwarfKing$DKBarrior,
 cssam_DwarfKing$DKBarrior__init_, cssam_FungalSpinner, cssam_FungalSpinner__init_, csslb_FigureEightBuilder, csslb_FigureEightBuilder__init_0, csslb_LoopBuilder, csslb_LoopBuilder__init_, csslb_GridBuilder, csslb_GridBuilder__init_, csslrs_SewerBossEntranceRoom, csslrs_SewerBossEntranceRoom__init_, csslrs_SewerBossExitRoom, csslrs_SewerBossExitRoom__init_, csslrs_RatKingRoom, csslrs_RatKingRoom__init_, csslrs_DemonSpawnerRoom, csslrs_DemonSpawnerRoom__init_, csslrq_MineEntrance, csslrq_MineEntrance__init_, csslrq_MineGiantRoom,
 csslrq_MineGiantRoom__init_, csslrq_MineLargeRoom, csslrq_MineLargeRoom__init_, csslrq_MineSmallRoom, csslrq_MineSmallRoom__init_0, csslrq_MineSecretRoom, csslrq_MineSecretRoom__init_, csslrqv_VaultEntranceRoom, csslrqv_VaultEntranceRoom__init_, csslrqv_VaultTokensRoom, csslrqv_VaultTokensRoom__init_, csslrqv_VaultSimpleEnemyTreasureRoom, csslrqv_VaultSimpleEnemyTreasureRoom__init_, csslp_SewerPainter, csslp_SewerPainter__init_, csslp_PrisonPainter, csslp_PrisonPainter__init_, csslp_HallsPainter, csslp_HallsPainter__init_,
-csslp_MiningLevelPainter, csslp_MiningLevelPainter__init_, cssiwm_Scimitar$SwordDance, cssiwm_Scimitar$SwordDance__init_, csss_SupporterScene, csss_SupporterScene__init_, csss_RankingsScene, csss_RankingsScene__init_, csss_JournalScene, csss_JournalScene__init_, csss_NewsScene, csss_NewsScene__init_, csss_ChangesScene, csss_ChangesScene__init_, csss_AboutScene, csss_AboutScene__init_, cssah_Talent$WandPreservationCounter, cssah_Talent$WandPreservationCounter__init_, cbgggm_NodeAnimation, cbgggm_NodeAnimation__init_,
+csslp_MiningLevelPainter, csslp_MiningLevelPainter__init_, cssah_Talent$WandPreservationCounter, cssah_Talent$WandPreservationCounter__init_, csss_SupporterScene, csss_SupporterScene__init_, csss_RankingsScene, csss_RankingsScene__init_, csss_JournalScene, csss_JournalScene__init_, csss_NewsScene, csss_NewsScene__init_, csss_ChangesScene, csss_ChangesScene__init_, csss_AboutScene, csss_AboutScene__init_, cssiwm_Scimitar$SwordDance, cssiwm_Scimitar$SwordDance__init_, cbgggm_NodeAnimation, cbgggm_NodeAnimation__init_,
 cssah_Talent$PreciseAssaultTracker, cssah_Talent$PreciseAssaultTracker__init_, cssah_Talent$LiquidAgilACCTracker, cssah_Talent$LiquidAgilACCTracker__init_, cssab_SnipersMark, cssab_SnipersMark__init_, cssah_Talent$FollowupStrikeTracker, cssah_Talent$FollowupStrikeTracker__init_, cssah_Talent$DeadlyFollowupTracker, cssah_Talent$DeadlyFollowupTracker__init_, cssab_Foresight, cssab_Foresight__init_, cssahad_Feint$AfterImage$FeintConfusion, cssahad_Feint$AfterImage$FeintConfusion__init_, cssam_Monk$Focus, cssam_Monk$Focus__init_,
-cssep_CorrosionParticle, cssep_CorrosionParticle__init_, cssep_RainbowParticle, cssep_RainbowParticle__init_, cssep_ShaftParticle, cssep_ShaftParticle__init_, cssah_Talent$SearingLightCooldown, cssah_Talent$SearingLightCooldown__init_, csse_CheckedCell, csse_CheckedCell__init_, cssah_Talent$LiquidAgilEVATracker, cssah_Talent$LiquidAgilEVATracker__init_, cssw_WndJournal$GuideTab, cssw_WndJournal$GuideTab__init_, cssw_WndJournal$AlchemyTab, cssw_WndJournal$AlchemyTab__init_, cssw_WndJournal$CatalogTab, cssw_WndJournal$CatalogTab__init_,
+cssep_ShaftParticle, cssep_ShaftParticle__init_, cssep_CorrosionParticle, cssep_CorrosionParticle__init_, cssep_RainbowParticle, cssep_RainbowParticle__init_, cssah_Talent$SearingLightCooldown, cssah_Talent$SearingLightCooldown__init_, csse_CheckedCell, csse_CheckedCell__init_, cssah_Talent$LiquidAgilEVATracker, cssah_Talent$LiquidAgilEVATracker__init_, cssw_WndJournal$GuideTab, cssw_WndJournal$GuideTab__init_, cssw_WndJournal$AlchemyTab, cssw_WndJournal$AlchemyTab__init_, cssw_WndJournal$CatalogTab, cssw_WndJournal$CatalogTab__init_,
 cssaha_Ratmogrify, cssaha_Ratmogrify__init_, cssep_BlastParticle, cssep_BlastParticle__init_, csse_MagicMissile$WardParticle, csse_MagicMissile$WardParticle__init_, cssir_RingOfWealth$TriesToDropTracker, cssir_RingOfWealth$TriesToDropTracker__init_, cssir_RingOfWealth$DropsToEquipTracker, cssir_RingOfWealth$DropsToEquipTracker__init_, cssab_WandEmpower, cssab_WandEmpower__init_, cssab_PhysicalEmpower, cssab_PhysicalEmpower__init_, cssah_Talent$SatiatedSpellsTracker, cssah_Talent$SatiatedSpellsTracker__init_,
 cssab_MonkEnergy$MonkAbility$Focus$FocusBuff, cssab_MonkEnergy$MonkAbility$Focus$FocusBuff__init_, cssia_TimekeepersHourglass$sandBag, cssia_TimekeepersHourglass$sandBag__init_, csse_Wound, csse_Wound__init_, cssep_PitfallParticle, cssep_PitfallParticle__init_, cssah_Talent$ProvokedAngerTracker, cssah_Talent$ProvokedAngerTracker__init_, cssiwm_RunicBlade$RunicSlashTracker, cssiwm_RunicBlade$RunicSlashTracker__init_, cssahs_Smite$SmiteTracker, cssahs_Smite$SmiteTracker__init_, cssahad_ElementalStrike$DirectedPowerTracker,
 cssahad_ElementalStrike$DirectedPowerTracker__init_, cssah_Talent$SpiritBladesTracker, cssah_Talent$SpiritBladesTracker__init_, cssah_Talent$StrikingWaveTracker, cssah_Talent$StrikingWaveTracker__init_, csss_FungalSpinnerSprite, csss_FungalSpinnerSprite__init_, cssab_ChampionEnemy$Blazing, cssab_ChampionEnemy$Blazing__init_, cssab_ChampionEnemy$Projecting, cssab_ChampionEnemy$Projecting__init_, cssab_ChampionEnemy$AntiMagic, cssab_ChampionEnemy$AntiMagic__init_, cssab_ChampionEnemy$Blessed, cssab_ChampionEnemy$Blessed__init_,
@@ -1019975,8 +1020249,8 @@ csslrse_StatuesExitRoom__init_, csslrse_LibraryHallExitRoom, csslrse_LibraryHall
 csslrqv_VaultRingsRoom__init_, csslrqv_VaultEnemyCenterRoom, csslrqv_VaultEnemyCenterRoom__init_, csslrqv_VaultHallwayRoom, csslrqv_VaultHallwayRoom__init_, csslrqv_VaultLongRingsRoom, csslrqv_VaultLongRingsRoom__init_, csslrqv_VaultCircleRoom, csslrqv_VaultCircleRoom__init_, csslrqv_VaultAlternatingFireRoom, csslrqv_VaultAlternatingFireRoom__init_, csslrqv_VaultLasersRoom, csslrqv_VaultLasersRoom__init_, csslrqvt_VaultFlamePathRoom, csslrqvt_VaultFlamePathRoom__init_, csslrqvt_VaultLaserTreasureRoom, csslrqvt_VaultLaserTreasureRoom__init_,
 csslrqvt_VaultCircleScanTreasureRoom, csslrqvt_VaultCircleScanTreasureRoom__init_, csslrqvt_VaultSingleEnemyTreasureRoom, csslrqvt_VaultSingleEnemyTreasureRoom__init_, csslrqvt_VaultBookcaseTreasureRoom, csslrqvt_VaultBookcaseTreasureRoom__init_, csslrqvt_VaultFlamesTreasureRoom, csslrqvt_VaultFlamesTreasureRoom__init_, csslrqvt_VaultManyScansRoom, csslrqvt_VaultManyScansRoom__init_, csslrqvt_VaultMultipleEnemyTreasureRoom, csslrqvt_VaultMultipleEnemyTreasureRoom__init_, csslrqvt_VaultHardLaserTreasureRoom,
 csslrqvt_VaultHardLaserTreasureRoom__init_, cssl_PrisonBossLevel$FadingTraps, cssl_PrisonBossLevel$FadingTraps__init_, cbggg_ParticleEmitter$ParticleValue, cbggg_ParticleEmitter$ParticleValue__init_, cssep_EnergyParticle, cssep_EnergyParticle__init_, cssab_Stamina, cssab_Stamina__init_, csslrse_StatueLineEntranceRoom, csslrse_StatueLineEntranceRoom__init_, csslrse_StatueLineExitRoom, csslrse_StatueLineExitRoom__init_, cssiag_Flow$FlowTracker, cssiag_Flow$FlowTracker__init_, cssahaw_HeroicLeap, cssahaw_HeroicLeap__init_,
-cssahaw_Shockwave, cssahaw_Shockwave__init_, cssahaw_Endure, cssahaw_Endure__init_, cssaham_WildMagic, cssaham_WildMagic__init_, cssahah_SpectralBlades, cssahah_SpectralBlades__init_, cssahah_NaturesPower, cssahah_NaturesPower__init_, cssahad_Feint, cssahad_Feint__init_, cssahac_AscendedForm, cssahac_AscendedForm__init_, cssahac_Trinity, cssahac_Trinity__init_, cwu_PathFinder$Path, cwu_PathFinder$Path__init_, cssu_ScrollingGridPane, cssu_ScrollingGridPane__init_, cssia_CapeOfThorns, cssia_CapeOfThorns__init_,
-csse_MagicMissile, csse_MagicMissile__init_, cssl_SewerLevel$WaterParticle, cssl_SewerLevel$WaterParticle__init_, cssl_CityLevel$SmokeParticle, cssl_CityLevel$SmokeParticle__init_, cssl_CityLevel$GreenFlameParticle, cssl_CityLevel$GreenFlameParticle__init_, cssiwe_Blocking$BlockBuff, cssiwe_Blocking$BlockBuff__init_, cssl_CavesLevel$Sparkle, cssl_CavesLevel$Sparkle__init_, cssl_HallsLevel$FireParticle, cssl_HallsLevel$FireParticle__init_, cssab_MonkEnergy$MonkAbility, cssab_MonkEnergy$MonkAbility__init_, cssab_MonkEnergy$MonkAbility$Meditate,
+cssahaw_Shockwave, cssahaw_Shockwave__init_, cssahaw_Endure, cssahaw_Endure__init_, cssaham_WildMagic, cssaham_WildMagic__init_, cssahah_SpectralBlades, cssahah_SpectralBlades__init_, cssahah_NaturesPower, cssahah_NaturesPower__init_, cssahad_Feint, cssahad_Feint__init_, cssahac_AscendedForm, cssahac_AscendedForm__init_, cssahac_Trinity, cssahac_Trinity__init_, cwu_PathFinder$Path, cwu_PathFinder$Path__init_, cssia_CapeOfThorns, cssia_CapeOfThorns__init_, cssu_ScrollingGridPane, cssu_ScrollingGridPane__init_,
+csse_MagicMissile, csse_MagicMissile__init_, cssl_SewerLevel$WaterParticle, cssl_SewerLevel$WaterParticle__init_, cssl_CityLevel$SmokeParticle, cssl_CityLevel$SmokeParticle__init_, cssl_CityLevel$GreenFlameParticle, cssl_CityLevel$GreenFlameParticle__init_, cssiwe_Blocking$BlockBuff, cssiwe_Blocking$BlockBuff__init_, cssl_HallsLevel$FireParticle, cssl_HallsLevel$FireParticle__init_, cssl_CavesLevel$Sparkle, cssl_CavesLevel$Sparkle__init_, cssab_MonkEnergy$MonkAbility, cssab_MonkEnergy$MonkAbility__init_, cssab_MonkEnergy$MonkAbility$Meditate,
 cssab_MonkEnergy$MonkAbility$Meditate__init_, cssahad_Feint$AfterImage, cssahad_Feint$AfterImage__init_, cssab_Invulnerability, cssab_Invulnerability__init_, cssab_MonkEnergy$MonkAbility$Focus, cssab_MonkEnergy$MonkAbility$Focus__init_, cssamn_MirrorImage$MirrorInvis, cssamn_MirrorImage$MirrorInvis__init_, cssab_Combo$ParryTracker, cssab_Combo$ParryTracker__init_, cssahad_ElementalStrike$ElementalStrikeFurrowCounter, cssahad_ElementalStrike$ElementalStrikeFurrowCounter__init_, cssahs_HallowedGround$HallowedFurrowTracker,
 cssahs_HallowedGround$HallowedFurrowTracker__init_, csslrs_WeakFloorRoom$HiddenWell, csslrs_WeakFloorRoom$HiddenWell__init_, csslrs_WeakFloorRoom$WellID, csslrs_WeakFloorRoom$WellID__init_, cssab_Foliage, cssab_Foliage__init_, cssp_BlandfruitBush$Seed, cssp_BlandfruitBush$Seed__init_0, csslrs_ToxicGasRoom$ToxicVent, csslrs_ToxicGasRoom$ToxicVent__init_, csslrs_ToxicGasRoom$ToxicGasSeed, csslrs_ToxicGasRoom$ToxicGasSeed__init_, cssiw_WandOfRegrowth$Seedpod$Seed, cssiw_WandOfRegrowth$Seedpod$Seed__init_0, cssiw_WandOfRegrowth$Dewcatcher$Seed,
 cssiw_WandOfRegrowth$Dewcatcher$Seed__init_0, cssab_Alchemy, cssab_Alchemy__init_, csstc_Carpet, csstc_Carpet__init_0, cssamn_ImpShopkeeper, cssamn_ImpShopkeeper__init_, cssab_Paralysis$ParalysisResist, cssab_Paralysis$ParalysisResist__init_, cssahac_AscendedForm$AscendBuff, cssahac_AscendedForm$AscendBuff__init_, cssaham_WildMagic$WildMagicTracker, cssaham_WildMagic$WildMagicTracker__init_, cssab_SwarmIntelTracker, cssab_SwarmIntelTracker__init_, cssis_StoneOfAggression$Aggression, cssis_StoneOfAggression$Aggression__init_,
@@ -1019986,13 +1020260,13 @@ csslrqv_VaultFinalRoom$FinalRoomDoor, csslrqv_VaultFinalRoom$FinalRoomDoor__init
 cssah_Talent$LingeringMagicTracker, cssah_Talent$LingeringMagicTracker__init_, cssah_Talent$SuckerPunchTracker, cssah_Talent$SuckerPunchTracker__init_, cssis_StoneOfIntuition$IntuitionUseTracker, cssis_StoneOfIntuition$IntuitionUseTracker__init_, cssiw_WandOfLightning$LightningCharge, cssiw_WandOfLightning$LightningCharge__init_, csse_MagicMissile$EarthParticle, csse_MagicMissile$EarthParticle__init_, cssib_Noisemaker$NoisemakerFuse, cssib_Noisemaker$NoisemakerFuse__init_, cssahs_HolyLance$HolyLanceVFX, cssahs_HolyLance$HolyLanceVFX__init_,
 csslrc_TunnelRoom, csslrc_TunnelRoom__init_, csslrc_BridgeRoom, csslrc_BridgeRoom__init_, csslrc_PerimeterRoom, csslrc_PerimeterRoom__init_, csslrc_WalkwayRoom, csslrc_WalkwayRoom__init_, csslrc_RingTunnelRoom, csslrc_RingTunnelRoom__init_, csslrc_RingBridgeRoom, csslrc_RingBridgeRoom__init_, cssit_ShardOfOblivion$WandUseTracker, cssit_ShardOfOblivion$WandUseTracker__init_, cssit_ShardOfOblivion$ThrownUseTracker, cssit_ShardOfOblivion$ThrownUseTracker__init_, cssab_MonkEnergy$MonkAbility$Flurry, cssab_MonkEnergy$MonkAbility$Flurry__init_,
 cssab_MonkEnergy$MonkAbility$Dash, cssab_MonkEnergy$MonkAbility$Dash__init_, cssab_MonkEnergy$MonkAbility$DragonKick, cssab_MonkEnergy$MonkAbility$DragonKick__init_, cbggge_AmbientCubemap, cbggge_AmbientCubemap__init_, cbggge_DirectionalLight, cbggge_DirectionalLight__init_, cbggge_PointLight, cbggge_PointLight__init_, cbggge_SpotLight, cbggge_SpotLight__init_, cbggge_BaseLight, cbggge_BaseLight__init_, cbgggs_BaseShader$LocalSetter, cbgggs_BaseShader$LocalSetter__init_, cbgggs_BaseShader$GlobalSetter, cbgggs_BaseShader$GlobalSetter__init_,
-cssw_WndDailies, cssw_WndDailies__init_, csslrq_BlacksmithRoom$QuestEntrance, csslrq_BlacksmithRoom$QuestEntrance__init_, csslrq_BlacksmithRoom$SmithyVisuals, csslrq_BlacksmithRoom$SmithyVisuals__init_, csslrq_BlacksmithRoom$FurnaceOverhang, csslrq_BlacksmithRoom$FurnaceOverhang__init_, csslrq_RitualSiteRoom$Table, csslrq_RitualSiteRoom$Table__init_, csslrq_RitualSiteRoom$RitualMarker, csslrq_RitualSiteRoom$RitualMarker__init_, csslrs_RatKingRoom$RatKingRoomDeco, csslrs_RatKingRoom$RatKingRoomDeco__init_, csslrs_RatKingRoom$RatKingStatues,
-csslrs_RatKingRoom$RatKingStatues__init_, csslrs_RatKingRoom$StatueOverhang, csslrs_RatKingRoom$StatueOverhang__init_, cssij_AlchemyPage, cssij_AlchemyPage__init_, csslrq_MassGraveRoom$MassGraveDeco, csslrq_MassGraveRoom$MassGraveDeco__init_, csslrq_MassGraveRoom$StatueRaised, csslrq_MassGraveRoom$StatueRaised__init_, csslrs_DemonSpawnerRoom$CustomFloor, csslrs_DemonSpawnerRoom$CustomFloor__init_, csslrq_AmbitiousImpRoom$QuestEntrance, csslrq_AmbitiousImpRoom$QuestEntrance__init_, csslrq_AmbitiousImpRoom$EntranceBarrier,
-csslrq_AmbitiousImpRoom$EntranceBarrier__init_, csslrq_AmbitiousImpRoom$WallBanners, csslrq_AmbitiousImpRoom$WallBanners__init_, csslrqv_VaultEntranceRoom$QuestEntranceInternal, csslrqv_VaultEntranceRoom$QuestEntranceInternal__init_, csslrs_SewerBossExitRoom$SewerExit, csslrs_SewerBossExitRoom$SewerExit__init_, csslrs_SewerBossExitRoom$SewerExitOverhang, csslrs_SewerBossExitRoom$SewerExitOverhang__init_, cssamn_VaultTokenDoor, cssamn_VaultTokenDoor__init_, csslrqv_VaultTokensRoom$TokenDoorFloor, csslrqv_VaultTokensRoom$TokenDoorFloor__init_,
-cssamn_VaultMirror, cssamn_VaultMirror__init_, csslrq_MineEntrance$QuestExit, csslrq_MineEntrance$QuestExit__init_, cssam_FungalSentry, cssam_FungalSentry__init_, cssam_FungalCore, cssam_FungalCore__init_, cssah_Talent$SeerShotCooldown, cssah_Talent$SeerShotCooldown__init_, cssiw_WandOfMagicMissile$MagicCharge, cssiw_WandOfMagicMissile$MagicCharge__init_, cssah_Talent$SwiftEquipCooldown, cssah_Talent$SwiftEquipCooldown__init_, cssiwm_Shuriken$ShurikenInstantTracker, cssiwm_Shuriken$ShurikenInstantTracker__init_,
+cssw_WndDailies, cssw_WndDailies__init_, csslrqv_VaultEntranceRoom$QuestEntranceInternal, csslrqv_VaultEntranceRoom$QuestEntranceInternal__init_, csslrq_AmbitiousImpRoom$WallBanners, csslrq_AmbitiousImpRoom$WallBanners__init_, csslrq_RitualSiteRoom$Table, csslrq_RitualSiteRoom$Table__init_, csslrq_RitualSiteRoom$RitualMarker, csslrq_RitualSiteRoom$RitualMarker__init_, csslrq_BlacksmithRoom$QuestEntrance, csslrq_BlacksmithRoom$QuestEntrance__init_, csslrq_BlacksmithRoom$SmithyVisuals, csslrq_BlacksmithRoom$SmithyVisuals__init_,
+csslrq_BlacksmithRoom$FurnaceOverhang, csslrq_BlacksmithRoom$FurnaceOverhang__init_, cssamn_VaultTokenDoor, cssamn_VaultTokenDoor__init_, csslrqv_VaultTokensRoom$TokenDoorFloor, csslrqv_VaultTokensRoom$TokenDoorFloor__init_, cssamn_VaultMirror, cssamn_VaultMirror__init_, csslrs_RatKingRoom$RatKingRoomDeco, csslrs_RatKingRoom$RatKingRoomDeco__init_, csslrs_RatKingRoom$RatKingStatues, csslrs_RatKingRoom$RatKingStatues__init_, csslrs_RatKingRoom$StatueOverhang, csslrs_RatKingRoom$StatueOverhang__init_, csslrs_DemonSpawnerRoom$CustomFloor,
+csslrs_DemonSpawnerRoom$CustomFloor__init_, cssij_AlchemyPage, cssij_AlchemyPage__init_, csslrq_AmbitiousImpRoom$QuestEntrance, csslrq_AmbitiousImpRoom$QuestEntrance__init_, csslrq_AmbitiousImpRoom$EntranceBarrier, csslrq_AmbitiousImpRoom$EntranceBarrier__init_, csslrq_MassGraveRoom$MassGraveDeco, csslrq_MassGraveRoom$MassGraveDeco__init_, csslrq_MassGraveRoom$StatueRaised, csslrq_MassGraveRoom$StatueRaised__init_, csslrs_SewerBossExitRoom$SewerExit, csslrs_SewerBossExitRoom$SewerExit__init_, csslrs_SewerBossExitRoom$SewerExitOverhang,
+csslrs_SewerBossExitRoom$SewerExitOverhang__init_, cssam_FungalCore, cssam_FungalCore__init_, cssam_FungalSentry, cssam_FungalSentry__init_, csslrq_MineEntrance$QuestExit, csslrq_MineEntrance$QuestExit__init_, cssah_Talent$SeerShotCooldown, cssah_Talent$SeerShotCooldown__init_, cssiw_WandOfMagicMissile$MagicCharge, cssiw_WandOfMagicMissile$MagicCharge__init_, cssah_Talent$SwiftEquipCooldown, cssah_Talent$SwiftEquipCooldown__init_, cssiwm_Shuriken$ShurikenInstantTracker, cssiwm_Shuriken$ShurikenInstantTracker__init_,
 cssahs_GuidingLight$GuidingLightPriestCooldown, cssahs_GuidingLight$GuidingLightPriestCooldown__init_, cssahs_WallOfLight$LightWall, cssahs_WallOfLight$LightWall__init_, cssahs_GuidingLight$WasIlluminatedTracker, cssahs_GuidingLight$WasIlluminatedTracker__init_, cssahs_DivineIntervention$DivineShield, cssahs_DivineIntervention$DivineShield__init_, csslrc_MazeConnectionRoom, csslrc_MazeConnectionRoom__init_, cssah_Talent$EmpoweredStrikeTracker, cssah_Talent$EmpoweredStrikeTracker__init_, cssamqv_VaultBossElemental$FrostCone,
 cssamqv_VaultBossElemental$FrostCone__init_, cssamqv_VaultBossElemental$ShockResist, cssamqv_VaultBossElemental$ShockResist__init_, csse_MagicMissile$WhiteParticle, csse_MagicMissile$WhiteParticle__init_, csse_MagicMissile$SlowParticle, csse_MagicMissile$SlowParticle__init_, csse_MagicMissile$ForceParticle, csse_MagicMissile$ForceParticle__init_, csse_MagicMissile$ShamanParticle, csse_MagicMissile$ShamanParticle__init_, cssia_SkeletonKey$KeyWall, cssia_SkeletonKey$KeyWall__init_, cwnt_Delayer, cwnt_Delayer__init_0,
-cssit_ChaoticCenser$GasSpewer, cssit_ChaoticCenser$GasSpewer__init_, cssl_VaultLevel$VaultFlameTrap, cssl_VaultLevel$VaultFlameTrap__init_, csss_VaultTokenDoorSprite, csss_VaultTokenDoorSprite__init_, csss_VaultMirrorSprite, csss_VaultMirrorSprite__init_, csss_FungalSentrySprite, csss_FungalSentrySprite__init_, csss_FungalCoreSprite, csss_FungalCoreSprite__init_, csss_AmuletScene, csss_AmuletScene__init_, cssam_Tengu$BombAbility, cssam_Tengu$BombAbility__init_, cssam_Tengu$ShockerAbility, cssam_Tengu$ShockerAbility__init_,
+cssit_ChaoticCenser$GasSpewer, cssit_ChaoticCenser$GasSpewer__init_, cssl_VaultLevel$VaultFlameTrap, cssl_VaultLevel$VaultFlameTrap__init_, csss_VaultTokenDoorSprite, csss_VaultTokenDoorSprite__init_, csss_VaultMirrorSprite, csss_VaultMirrorSprite__init_, csss_FungalCoreSprite, csss_FungalCoreSprite__init_, csss_FungalSentrySprite, csss_FungalSentrySprite__init_, csss_AmuletScene, csss_AmuletScene__init_, cssam_Tengu$BombAbility, cssam_Tengu$BombAbility__init_, cssam_Tengu$ShockerAbility, cssam_Tengu$ShockerAbility__init_,
 cssip_Potion$SeedToPotion, cssip_Potion$SeedToPotion__init_, cssp_Plant$Seed$PlaceHolder, cssp_Plant$Seed$PlaceHolder__init_, cssis_Scroll$ScrollToStone, cssis_Scroll$ScrollToStone__init_, cssif_StewedMeat$oneMeat, cssif_StewedMeat$oneMeat__init_, cssif_StewedMeat$twoMeat, cssif_StewedMeat$twoMeat__init_, cssif_StewedMeat$threeMeat, cssif_StewedMeat$threeMeat__init_, cssif_MeatPie$Recipe, cssif_MeatPie$Recipe__init_, cssif_MysteryMeat$PlaceHolder, cssif_MysteryMeat$PlaceHolder__init_, cssif_Blandfruit$CookFruit,
 cssif_Blandfruit$CookFruit__init_, cssipe_ExoticPotion$PotionToExotic, cssipe_ExoticPotion$PotionToExotic__init_, cssise_ExoticScroll$ScrollToExotic, cssise_ExoticScroll$ScrollToExotic__init_, cssib_Bomb$EnhanceBomb, cssib_Bomb$EnhanceBomb__init_, cssi_LiquidMetal$Recipe, cssi_LiquidMetal$Recipe__init_, cssiwm_MissileWeapon$PlaceHolder, cssiwm_MissileWeapon$PlaceHolder__init_, cssi_ArcaneResin$Recipe, cssi_ArcaneResin$Recipe__init_, cssiw_Wand$PlaceHolder, cssiw_Wand$PlaceHolder__init_, cssipb_UnstableBrew$Recipe,
 cssipb_UnstableBrew$Recipe__init_, cssip_Potion$PlaceHolder, cssip_Potion$PlaceHolder__init_, cssipb_CausticBrew$Recipe, cssipb_CausticBrew$Recipe__init_, cssipb_BlizzardBrew$Recipe, cssipb_BlizzardBrew$Recipe__init_, cssipb_ShockingBrew$Recipe, cssipb_ShockingBrew$Recipe__init_, cssipb_InfernalBrew$Recipe, cssipb_InfernalBrew$Recipe__init_, cssipb_AquaBrew$Recipe, cssipb_AquaBrew$Recipe__init_, cssipe_ElixirOfHoneyedHealing$Recipe, cssipe_ElixirOfHoneyedHealing$Recipe__init_, cssipe_ElixirOfAquaticRejuvenation$Recipe,
@@ -1020007,7 +1020281,7 @@ cssah_Talent$CombinedEnergyAbilityTracker__init_, cssif_Blandfruit$Chunks, cssif
 cssahad_Feint$AfterImage$AfterImageSprite, cssahad_Feint$AfterImage$AfterImageSprite__init_, cssab_SuperNovaTracker$NovaBombImmune, cssab_SuperNovaTracker$NovaBombImmune__init_, cssw_WndScoreBreakdown, cssw_WndScoreBreakdown__init_, cssahs_Sunray$SunRayUsedTracker, cssahs_Sunray$SunRayUsedTracker__init_, cssahs_Sunray$SunRayRecentlyBlindedTracker, cssahs_Sunray$SunRayRecentlyBlindedTracker__init_, cssahs_HallowedGround$HallowedTerrain, cssahs_HallowedGround$HallowedTerrain__init_, cssib_ArcaneBomb$ArcaneBombFuse,
 cssib_ArcaneBomb$ArcaneBombFuse__init_, cbgggm_NodePart$set$lambda$_4_0, cbgggm_NodePart$set$lambda$_4_0__init_, cbgggm_NodePart$set$lambda$_4_1, cbgggm_NodePart$set$lambda$_4_1__init_, cssahs_MindForm$targetSelector, cssahs_MindForm$targetSelector__init_, cssahad_ElementalStrike$ElementalStrikeLuckyTracker, cssahad_ElementalStrike$ElementalStrikeLuckyTracker__init_]);
 $rt_classAnnotationMetadata([ju_Comparator, [[jl_FunctionalInterface$$_impl_create]], cjj_ZStream, [[jl_Deprecated$$_impl_create]], jl_Double, [[oti_NoSideEffects$$_impl_create]], oti_Unmanaged, [[jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [4, 7]]], jl_Deprecated, [[jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [1, 2, 3, 4, 5, 6, 7]]], jla_Target, [[jla_Documented$$_impl_create], [jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [0]]], jla_Retention, [[jla_Retention$$_impl_create,
-1], [jla_Target$$_impl_create, [0]]], jla_Documented, [[jla_Documented$$_impl_create], [jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [0]]], oti_NoSideEffects, [[jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [4, 7, 1]]], jl_FunctionalInterface, [[jla_Documented$$_impl_create], [jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [7]]]]);
+1], [jla_Target$$_impl_create, [0]]], jla_Documented, [[jla_Documented$$_impl_create], [jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [0]]], jl_FunctionalInterface, [[jla_Documented$$_impl_create], [jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [7]]], oti_NoSideEffects, [[jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [4, 7, 1]]]]);
 let $rt_booleanArrayCls = $rt_arraycls($rt_booleancls),
 $rt_charArrayCls = $rt_arraycls($rt_charcls),
 $rt_byteArrayCls = $rt_arraycls($rt_bytecls),
@@ -1020207,46 +1020481,46 @@ $rt_stringPool(["Can\'t enter monitor from another thread synchronously", "sound
 "HOUR_OF_DAY", "MINUTE=", "SECOND=", "MILLISECOND=", "ZONE_OFFSET=", "DST_OFFSET=", "sprites/yog.png", "shuffles", "feels", "NonCapJointSet", "PosLookaheadJointSet", "alarm", "open", "not_yet", "backup", "music/prison_boss.ogg", "environment/tiles_prison.png", "environment/water1.png", "tengu", "storeditems", "empty_deco_desc", "value cannot be null.", "PosBehindJointSet", "desc_locked", "sounds/degrade.mp3", "SHATTER", "sounds/bee.mp3", "left_click", "right_click", "middle_click", "keybinds.dat", "first_keys",
 "second_keys", "third_keys", "first_keys_controller", "second_keys_controller", "third_keys_controller", "n", "e", "nw", "ne", "sw", "se", "wait_or_pickup", "inventory_selector", "quickslot_selector", "quickslot_1", "quickslot_2", "quickslot_3", "quickslot_4", "quickslot_5", "quickslot_6", "bag_1", "bag_2", "bag_3", "bag_4", "bag_5", "rest", "tag_attack", "tag_action", "tag_loot", "tag_resume", "cycle", "hero_info", "zoom_in", "zoom_out", "default-", "horizontal", "vertical", "minAmount has to be >= 0 and <= 1",
 "maxAmount has to be >= 0 and <= 1", "Use SplitPane#setWidget.", "sprites/avatars.png", "levels_to_ID", "stats", "typical_stats", "combined_stats", "glGetFloat not supported by WebGL backend", "glGetInteger not supported by WebGL backend", "not implemented, vertex arrays aren\'t support in WebGL it seems", "GL error: ", "teleport_away", "restore_file_error", "restore_confirm_body", "restore", "restore_confirm_body_old", "backup_confirm_body", "Shattered Backups", "EMPTY", "TUNNEL", "REGULAR", "UNLOCKED", "HIDDEN",
-"BARRICADE", "LOCKED", "CRYSTAL", "WALL", "sprites/crystal_guardian.png", "HEAP", "FOR_SALE", "CHEST", "LOCKED_CHEST", "CRYSTAL_CHEST", "TOMB", "SKELETON", "REMAINS", "shielding", "AtomicFSet", "This buffer is not allocated in linear memory and does not wrap native JS buffer", "children", "it_is", "quickslot_", "select_item", "partial_heal", "//", "/*", "\\t", "\\n", "\\r", "json", "javascript", "minimal", "^[a-zA-Z_$][a-zA-Z_$0-9]*$", "^[^\":,}/ ][^:]*$", "^[^\":,{}\\[\\]/ ][^}\\],]*$", "i:b:/interfaces/toolbar.png:1792:1",
-"i:b:/interfaces/chrome.png:1186:1", "i:b:/interfaces/arcs2.png:180:1", "i:b:/interfaces/radial_menu.png:2336:1", "i:b:/interfaces/boss_hp.png:871:1", "i:b:/interfaces/locked_badge.png:146:1", "i:b:/interfaces/large_buffs.png:4285:1", "i:b:/interfaces/surface.png:1599:1", "i:b:/interfaces/banners.png:29452:1", "i:b:/interfaces/talent_button.png:324:1", "i:b:/interfaces/shadow.png:74:1", "i:b:/interfaces/badges.png:6273:1", "i:b:/interfaces/menu_button.png:406:1", "i:b:/interfaces/arcs1.png:121:1", "i:b:/interfaces/buffs.png:1879:1",
-"i:b:/interfaces/menu_pane.png:247:1", "i:b:/interfaces/status_pane.png:1101:1", "i:b:/interfaces/talent_icons.png:7636:1", "i:b:/interfaces/hero_icons.png:3925:1", "i:b:/interfaces/icons.png:20684:1", "i:b:/interfaces/change_icons.png:31886:1", "i:b:/splashes/title/front_small.png:24401:1", "i:b:/splashes/title/back_clusters.png:6025:1", "i:b:/splashes/title/mid_mixed.png:213587:1", "i:b:/splashes/title/archs.png:74297:1", "i:b:/splashes/mage.jpg:190989:1", "i:b:/splashes/cleric.jpg:245302:1", "i:b:/splashes/warrior.jpg:197751:1",
-"i:b:/splashes/sewers.jpg:190104:1", "i:b:/splashes/huntress.jpg:209130:1", "i:b:/splashes/city.jpg:286910:1", "i:b:/splashes/prison.jpg:219784:1", "i:b:/splashes/caves.jpg:193438:1", "i:b:/splashes/halls.jpg:172282:1", "i:b:/splashes/rogue.jpg:152491:1", "i:b:/splashes/duelist.jpg:223447:1", "i:b:/sounds/burning.mp3:4702:1", "i:b:/sounds/read.mp3:6176:1", "i:b:/sounds/degrade.mp3:8352:1", "i:b:/sounds/trample.mp3:3072:1", "i:b:/sounds/hit_magic.mp3:4824:1", "i:b:/sounds/sturdy.mp3:1704:1", "i:b:/sounds/beacon.mp3:5329:1",
-"i:b:/sounds/grass.mp3:1536:1", "i:b:/sounds/puff.mp3:2664:1", "i:b:/sounds/miss.mp3:8414:1", "i:b:/sounds/mine.mp3:4896:1", "i:b:/sounds/hit_parry.mp3:3600:1", "i:b:/sounds/gold.mp3:9099:1", "i:b:/sounds/death.mp3:10972:1", "i:b:/sounds/chargeup.mp3:7848:1", "i:b:/sounds/bee.mp3:13008:1", "i:b:/sounds/bones.mp3:5172:1", "i:b:/sounds/plant.mp3:1045:1", "i:b:/sounds/step.mp3:3807:1", "i:b:/sounds/lullaby.mp3:5760:1", "i:b:/sounds/item.mp3:3552:1", "i:b:/sounds/mimic.mp3:5360:1", "i:b:/sounds/blast.mp3:4221:1",
-"i:b:/sounds/trap.mp3:783:1", "i:b:/sounds/evoke.mp3:2736:1", "i:b:/sounds/unlock.mp3:8616:1", "i:b:/sounds/debuff.mp3:9120:1", "i:b:/sounds/scan.mp3:11256:1", "i:b:/sounds/atk_spiritbow.mp3:4248:1", "i:b:/sounds/hit_stab.mp3:3168:1", "i:b:/sounds/shatter.mp3:7218:1", "i:b:/sounds/hit_arrow.mp3:4152:1", "i:b:/sounds/eat.mp3:12113:1", "i:b:/sounds/badge.mp3:5956:1", "i:b:/sounds/challenge.mp3:10800:1", "i:b:/sounds/mastery.mp3:4232:1", "i:b:/sounds/sheep.mp3:5640:1", "i:b:/sounds/door_open.mp3:8161:1", "i:b:/sounds/hit.mp3:3072:1",
-"i:b:/sounds/boss.mp3:13375:1", "i:b:/sounds/teleport.mp3:5224:1", "i:b:/sounds/rocks.mp3:7776:1", "i:b:/sounds/ghost.mp3:12384:1", "i:b:/sounds/hit_crush.mp3:3864:1", "i:b:/sounds/chains.mp3:3356:1", "i:b:/sounds/health_critical.mp3:9648:1", "i:b:/sounds/hit_slash.mp3:3192:1", "i:b:/sounds/lightning.mp3:10427:1", "i:b:/sounds/zap.mp3:7842:1", "i:b:/sounds/tomb.mp3:1149:1", "i:b:/sounds/meld.mp3:2090:1", "i:b:/sounds/charms.mp3:4232:1", "i:b:/sounds/hit_strong.mp3:6744:1", "i:b:/sounds/drink.mp3:7433:1", "i:b:/sounds/cursed.mp3:1656:1",
-"i:b:/sounds/atk_crossbow.mp3:4656:1", "i:b:/sounds/falling.mp3:8463:1", "i:b:/sounds/click.mp3:418:1", "i:b:/sounds/alert.mp3:9927:1", "i:b:/sounds/secret.mp3:10656:1", "i:b:/sounds/gas.mp3:10728:1", "i:b:/sounds/levelup.mp3:17130:1", "i:b:/sounds/ray.mp3:6583:1", "i:b:/sounds/dewdrop.mp3:3696:1", "i:b:/sounds/health_warn.mp3:8424:1", "i:b:/sounds/descend.mp3:19506:1", "i:b:/sounds/water.mp3:6176:1", "i:b:/sprites/avatars.png:2224:1", "i:b:/sprites/scorpio.png:1296:1", "i:b:/sprites/pet.png:416:1", "i:b:/sprites/bat.png:351:1",
-"i:b:/sprites/rot_heart.png:865:1", "i:b:/sprites/brute.png:781:1", "i:b:/sprites/cleric.png:3512:1", "i:b:/sprites/wandmaker.png:364:1", "i:b:/sprites/slime.png:367:1", "i:b:/sprites/eye.png:712:1", "i:b:/sprites/ratking.png:678:1", "i:b:/sprites/vault_tokens_door.png:369:1", "i:b:/sprites/crab.png:2000:1", "i:b:/sprites/items.png:27186:1", "i:b:/sprites/gnoll_geomancer.png:1190:1", "i:b:/sprites/dm200.png:1192:1", "i:b:/sprites/warlock.png:536:1", "i:b:/sprites/crystal_spire.png:2084:1", "i:b:/sprites/rat.png:1690:1",
-"i:b:/sprites/golem.png:522:1", "i:b:/sprites/mage.png:3611:1", "i:b:/sprites/goo.png:491:1", "i:b:/sprites/bee.png:598:1", "i:b:/sprites/fungal_spinner.png:698:1", "i:b:/sprites/skeleton.png:827:1", "i:b:/sprites/tengu.png:783:1", "i:b:/sprites/larva.png:276:1", "i:b:/sprites/snake.png:390:1", "i:b:/sprites/duelist.png:3592:1", "i:b:/sprites/blacksmith.png:350:1", "i:b:/sprites/spawner.png:2735:1", "i:b:/sprites/vault_boss_elemental.png:2735:1", "i:b:/sprites/guardian.png:1023:1", "i:b:/sprites/undead.png:606:1",
-"i:b:/sprites/thief.png:1010:1", "i:b:/sprites/necromancer.png:712:1", "i:b:/sprites/spirit_hawk.png:350:1", "i:b:/sprites/wards.png:283:1", "i:b:/sprites/mimic.png:3139:1", "i:b:/sprites/ninja_log.png:452:1", "i:b:/sprites/sheep.png:280:1", "i:b:/sprites/shopkeeper.png:279:1", "i:b:/sprites/item_icons.png:1614:1", "i:b:/sprites/fungal_core.png:221:1", "i:b:/sprites/shaman.png:1235:1", "i:b:/sprites/rogue.png:3479:1", "i:b:/sprites/gnoll_guard.png:664:1", "i:b:/sprites/amulet.png:423:1", "i:b:/sprites/rot_lasher.png:382:1",
-"i:b:/sprites/guard.png:702:1", "i:b:/sprites/ghost.png:299:1", "i:b:/sprites/monk.png:1385:1", "i:b:/sprites/fungal_sentry.png:199:1", "i:b:/sprites/elemental.png:1708:1", "i:b:/sprites/dm100.png:736:1", "i:b:/sprites/sentry.png:216:1", "i:b:/sprites/huntress.png:3680:1", "i:b:/sprites/vault_mirror.png:517:1", "i:b:/sprites/crystal_guardian.png:2734:1", "i:b:/sprites/warrior.png:3517:1", "i:b:/sprites/ripper.png:727:1", "i:b:/sprites/gnoll_sapper.png:559:1", "i:b:/sprites/spinner.png:716:1", "i:b:/sprites/dm300.png:843:1",
-"i:b:/sprites/piranha.png:9583:1", "i:b:/sprites/gnoll.png:1516:1", "i:b:/sprites/king.png:1306:1", "i:b:/sprites/wraith.png:491:1", "i:b:/sprites/yog.png:941:1", "i:b:/sprites/swarm.png:2105:1", "i:b:/sprites/lotus.png:258:1", "i:b:/sprites/succubus.png:576:1", "i:b:/sprites/yog_fists.png:3976:1", "i:b:/sprites/statue.png:2817:1", "i:b:/sprites/ghoul.png:553:1", "i:b:/sprites/crystal_wisp.png:872:1", "i:b:/sprites/pylon.png:254:1", "i:b:/sprites/imp.png:289:1", "i:b:/music/city_3.ogg:464064:1", "i:b:/music/sewers_1.ogg:174614:1",
-"i:b:/music/city_2.ogg:446524:1", "i:b:/music/caves_boss.ogg:791684:1", "i:b:/music/city_boss.ogg:803165:1", "i:b:/music/caves_1.ogg:288835:1", "i:b:/music/halls_3.ogg:554503:1", "i:b:/music/prison_boss.ogg:380055:1", "i:b:/music/caves_tense.ogg:812660:1", "i:b:/music/city_tense.ogg:937141:1", "i:b:/music/city_boss_finale.ogg:723583:1", "i:b:/music/prison_tense.ogg:906890:1", "i:b:/music/halls_tense.ogg:1040996:1", "i:b:/music/prison_2.ogg:451453:1", "i:b:/music/halls_boss_finale.ogg:867350:1", "i:b:/music/city_1.ogg:221914:1",
-"i:b:/music/theme_finale.ogg:749594:1", "i:b:/music/sewers_3.ogg:358992:1", "i:b:/music/prison_1.ogg:341702:1", "i:b:/music/halls_boss.ogg:1071184:1", "i:b:/music/sewers_boss.ogg:635993:1", "i:b:/music/halls_1.ogg:483192:1", "i:b:/music/prison_3.ogg:500639:1", "i:b:/music/theme_1.ogg:403310:1", "i:b:/music/sewers_2.ogg:413297:1", "i:b:/music/theme_2.ogg:374767:1", "i:b:/music/sewers_tense.ogg:891633:1", "i:b:/music/halls_2.ogg:676008:1", "i:b:/music/caves_boss_finale.ogg:799517:1", "i:b:/music/caves_3.ogg:409797:1",
-"i:b:/music/caves_2.ogg:520347:1", "i:b:/environment/water1.png:283:1", "i:b:/environment/tiles_sewers.png:20866:1", "i:b:/environment/visual_grid.png:158:1", "i:b:/environment/water0.png:328:1", "i:b:/environment/terrain_features.png:24827:1", "i:b:/environment/raised_terrain.png:4165:1", "i:b:/environment/tiles_halls.png:16011:1", "i:b:/environment/tiles_city.png:18715:1", "i:b:/environment/water3.png:329:1", "i:b:/environment/tiles_caves_gnoll.png:19631:1", "i:b:/environment/water2.png:315:1", "i:b:/environment/custom_tiles/prison_quest.png:6411:1",
-"i:b:/environment/custom_tiles/city_boss.png:7653:1", "i:b:/environment/custom_tiles/sewer_boss.png:1656:1", "i:b:/environment/custom_tiles/weak_floor.png:1235:1", "i:b:/environment/custom_tiles/carpet.png:3994:1", "i:b:/environment/custom_tiles/city_quest.png:17881:1", "i:b:/environment/custom_tiles/rat_king_room.png:608:1", "i:b:/environment/custom_tiles/caves_quest.png:2575:1", "i:b:/environment/custom_tiles/caves_boss.png:5277:1", "i:b:/environment/custom_tiles/prison_exit.png:10761:1", "i:b:/environment/custom_tiles/halls_special.png:4856:1",
-"i:b:/environment/wall_blocking.png:90:1", "i:b:/environment/water4.png:354:1", "i:b:/environment/tiles_caves_crystal.png:19578:1", "i:b:/environment/tiles_caves.png:18247:1", "i:b:/environment/occlusion_shadows.png:833:1", "i:b:/environment/tiles_prison.png:24187:1", "i:b:/messages/items/items_hu.properties:269886:1", "i:b:/messages/items/items_uk.properties:374616:1", "i:b:/messages/items/items_pt.properties:264892:1", "i:b:/messages/items/items_ko.properties:291096:1", "i:b:/messages/items/items_sv.properties:259960:1",
-"i:b:/messages/items/items_zh-hant.properties:228360:1", "i:b:/messages/items/items_el.properties:408076:1", "i:b:/messages/items/items_cs.properties:259602:1", "i:b:/messages/items/items_ru.properties:385943:1", "i:b:/messages/items/items_zh.properties:235091:1", "i:b:/messages/items/items.properties:244329:1", "i:b:/messages/items/items_pl.properties:266118:1", "i:b:/messages/items/items_ar.properties:325773:1", "i:b:/messages/items/items_ja.properties:286646:1", "i:b:/messages/items/items_fr.properties:271524:1",
-"i:b:/messages/items/items_it.properties:267140:1", "i:b:/messages/items/items_eo.properties:250961:1", "i:b:/messages/items/items_tr.properties:260644:1", "i:b:/messages/items/items_vi.properties:324208:1", "i:b:/messages/items/items_es.properties:264862:1", "i:b:/messages/items/items_de.properties:281908:1", "i:b:/messages/items/items_in.properties:261156:1", "i:b:/messages/items/items_nl.properties:266530:1", "i:b:/messages/items/items_be.properties:350676:1", "i:b:/messages/levels/levels_nl.properties:26570:1",
-"i:b:/messages/levels/levels_vi.properties:31922:1", "i:b:/messages/levels/levels_pt.properties:26907:1", "i:b:/messages/levels/levels_ru.properties:38842:1", "i:b:/messages/levels/levels_uk.properties:36084:1", "i:b:/messages/levels/levels_el.properties:40287:1", "i:b:/messages/levels/levels_tr.properties:26122:1", "i:b:/messages/levels/levels.properties:24889:1", "i:b:/messages/levels/levels_pl.properties:26707:1", "i:b:/messages/levels/levels_ko.properties:28315:1", "i:b:/messages/levels/levels_fr.properties:27207:1",
-"i:b:/messages/levels/levels_es.properties:26791:1", "i:b:/messages/levels/levels_hu.properties:26656:1", "i:b:/messages/levels/levels_ar.properties:31390:1", "i:b:/messages/levels/levels_zh-hant.properties:22953:1", "i:b:/messages/levels/levels_be.properties:35041:1", "i:b:/messages/levels/levels_zh.properties:23717:1", "i:b:/messages/levels/levels_in.properties:26405:1", "i:b:/messages/levels/levels_eo.properties:25383:1", "i:b:/messages/levels/levels_cs.properties:26330:1", "i:b:/messages/levels/levels_ja.properties:28640:1",
-"i:b:/messages/levels/levels_de.properties:27899:1", "i:b:/messages/levels/levels_sv.properties:26027:1", "i:b:/messages/levels/levels_it.properties:27337:1", "i:b:/messages/journal/journal_uk.properties:61258:1", "i:b:/messages/journal/journal_in.properties:40889:1", "i:b:/messages/journal/journal_it.properties:40219:1", "i:b:/messages/journal/journal_ko.properties:46167:1", "i:b:/messages/journal/journal_pl.properties:41746:1", "i:b:/messages/journal/journal_tr.properties:39943:1", "i:b:/messages/journal/journal_ja.properties:44430:1",
-"i:b:/messages/journal/journal_eo.properties:37633:1", "i:b:/messages/journal/journal_zh.properties:37221:1", "i:b:/messages/journal/journal_ar.properties:51639:1", "i:b:/messages/journal/journal_cs.properties:40152:1", "i:b:/messages/journal/journal_zh-hant.properties:35153:1", "i:b:/messages/journal/journal_hu.properties:41987:1", "i:b:/messages/journal/journal_pt.properties:40378:1", "i:b:/messages/journal/journal_el.properties:67476:1", "i:b:/messages/journal/journal_be.properties:60499:1", "i:b:/messages/journal/journal_de.properties:45199:1",
-"i:b:/messages/journal/journal_nl.properties:41385:1", "i:b:/messages/journal/journal_ru.properties:66333:1", "i:b:/messages/journal/journal_vi.properties:51818:1", "i:b:/messages/journal/journal_sv.properties:40354:1", "i:b:/messages/journal/journal_fr.properties:42619:1", "i:b:/messages/journal/journal_es.properties:40948:1", "i:b:/messages/journal/journal.properties:37113:1", "i:b:/messages/plants/plants_ar.properties:8347:1", "i:b:/messages/plants/plants_cs.properties:6612:1", "i:b:/messages/plants/plants_hu.properties:6664:1",
-"i:b:/messages/plants/plants_nl.properties:6739:1", "i:b:/messages/plants/plants_ru.properties:10952:1", "i:b:/messages/plants/plants_el.properties:10813:1", "i:b:/messages/plants/plants_sv.properties:6538:1", "i:b:/messages/plants/plants_ko.properties:7133:1", "i:b:/messages/plants/plants_zh-hant.properties:5893:1", "i:b:/messages/plants/plants_in.properties:6439:1", "i:b:/messages/plants/plants_tr.properties:6772:1", "i:b:/messages/plants/plants_pl.properties:7015:1", "i:b:/messages/plants/plants_pt.properties:6813:1",
-"i:b:/messages/plants/plants_be.properties:10428:1", "i:b:/messages/plants/plants_es.properties:6924:1", "i:b:/messages/plants/plants_it.properties:6882:1", "i:b:/messages/plants/plants_ja.properties:7045:1", "i:b:/messages/plants/plants_de.properties:7214:1", "i:b:/messages/plants/plants_eo.properties:6305:1", "i:b:/messages/plants/plants_fr.properties:7177:1", "i:b:/messages/plants/plants_zh.properties:5823:1", "i:b:/messages/plants/plants_vi.properties:8199:1", "i:b:/messages/plants/plants.properties:6285:1",
-"i:b:/messages/plants/plants_uk.properties:10090:1", "i:b:/messages/windows/windows_in.properties:29485:1", "i:b:/messages/windows/windows_hu.properties:31454:1", "i:b:/messages/windows/windows_el.properties:38570:1", "i:b:/messages/windows/windows_fr.properties:30800:1", "i:b:/messages/windows/windows_be.properties:34244:1", "i:b:/messages/windows/windows_pl.properties:27660:1", "i:b:/messages/windows/windows_ru.properties:40388:1", "i:b:/messages/windows/windows_tr.properties:29471:1", "i:b:/messages/windows/windows_uk.properties:36776:1",
-"i:b:/messages/windows/windows_ja.properties:33154:1", "i:b:/messages/windows/windows_de.properties:28982:1", "i:b:/messages/windows/windows.properties:27817:1", "i:b:/messages/windows/windows_cs.properties:29246:1", "i:b:/messages/windows/windows_es.properties:29265:1", "i:b:/messages/windows/windows_pt.properties:29845:1", "i:b:/messages/windows/windows_it.properties:29674:1", "i:b:/messages/windows/windows_eo.properties:28735:1", "i:b:/messages/windows/windows_ko.properties:28617:1", "i:b:/messages/windows/windows_nl.properties:29921:1",
-"i:b:/messages/windows/windows_zh.properties:27817:1", "i:b:/messages/windows/windows_vi.properties:34454:1", "i:b:/messages/windows/windows_ar.properties:35758:1", "i:b:/messages/windows/windows_sv.properties:27116:1", "i:b:/messages/windows/windows_zh-hant.properties:26751:1", "i:b:/messages/actors/actors_ar.properties:374886:1", "i:b:/messages/actors/actors_zh-hant.properties:244932:1", "i:b:/messages/actors/actors_ko.properties:320106:1", "i:b:/messages/actors/actors_pt.properties:296220:1", "i:b:/messages/actors/actors_ja.properties:316117:1",
-"i:b:/messages/actors/actors_uk.properties:437837:1", "i:b:/messages/actors/actors_be.properties:377867:1", "i:b:/messages/actors/actors_in.properties:296035:1", "i:b:/messages/actors/actors_eo.properties:281655:1", "i:b:/messages/actors/actors_zh.properties:256375:1", "i:b:/messages/actors/actors_pl.properties:297526:1", "i:b:/messages/actors/actors_nl.properties:299797:1", "i:b:/messages/actors/actors_vi.properties:367918:1", "i:b:/messages/actors/actors_es.properties:296811:1", "i:b:/messages/actors/actors_it.properties:300761:1",
-"i:b:/messages/actors/actors_hu.properties:313371:1", "i:b:/messages/actors/actors_cs.properties:289778:1", "i:b:/messages/actors/actors_sv.properties:280988:1", "i:b:/messages/actors/actors.properties:270751:1", "i:b:/messages/actors/actors_fr.properties:306429:1", "i:b:/messages/actors/actors_el.properties:467753:1", "i:b:/messages/actors/actors_tr.properties:292386:1", "i:b:/messages/actors/actors_de.properties:315230:1", "i:b:/messages/actors/actors_ru.properties:446903:1", "i:b:/messages/misc/misc_pl.properties:19292:1",
-"i:b:/messages/misc/misc_zh.properties:16978:1", "i:b:/messages/misc/misc_sv.properties:18101:1", "i:b:/messages/misc/misc_uk.properties:25415:1", "i:b:/messages/misc/misc_cs.properties:19122:1", "i:b:/messages/misc/misc_fr.properties:19354:1", "i:b:/messages/misc/misc_pt.properties:18972:1", "i:b:/messages/misc/misc.properties:17483:1", "i:b:/messages/misc/misc_ja.properties:20515:1", "i:b:/messages/misc/misc_ar.properties:22333:1", "i:b:/messages/misc/misc_nl.properties:18793:1", "i:b:/messages/misc/misc_it.properties:19085:1",
-"i:b:/messages/misc/misc_in.properties:18466:1", "i:b:/messages/misc/misc_be.properties:24544:1", "i:b:/messages/misc/misc_eo.properties:18797:1", "i:b:/messages/misc/misc_vi.properties:22650:1", "i:b:/messages/misc/misc_de.properties:19398:1", "i:b:/messages/misc/misc_zh-hant.properties:16128:1", "i:b:/messages/misc/misc_hu.properties:19633:1", "i:b:/messages/misc/misc_tr.properties:18579:1", "i:b:/messages/misc/misc_es.properties:18938:1", "i:b:/messages/misc/misc_ru.properties:27156:1", "i:b:/messages/misc/misc_el.properties:27971:1",
-"i:b:/messages/misc/misc_ko.properties:19746:1", "i:b:/messages/ui/ui_tr.properties:3625:1", "i:b:/messages/ui/ui_eo.properties:3510:1", "i:b:/messages/ui/ui_pt.properties:3823:1", "i:b:/messages/ui/ui_be.properties:5186:1", "i:b:/messages/ui/ui_hu.properties:3966:1", "i:b:/messages/ui/ui_el.properties:5401:1", "i:b:/messages/ui/ui_uk.properties:5244:1", "i:b:/messages/ui/ui_ja.properties:4325:1", "i:b:/messages/ui/ui_it.properties:3802:1", "i:b:/messages/ui/ui_in.properties:3558:1", "i:b:/messages/ui/ui_zh-hant.properties:3143:1",
-"i:b:/messages/ui/ui_ru.properties:5452:1", "i:b:/messages/ui/ui_de.properties:3932:1", "i:b:/messages/ui/ui.properties:3372:1", "i:b:/messages/ui/ui_fr.properties:3904:1", "i:b:/messages/ui/ui_nl.properties:3655:1", "i:b:/messages/ui/ui_sv.properties:3770:1", "i:b:/messages/ui/ui_pl.properties:3632:1", "i:b:/messages/ui/ui_vi.properties:4300:1", "i:b:/messages/ui/ui_zh.properties:3238:1", "i:b:/messages/ui/ui_ko.properties:3940:1", "i:b:/messages/ui/ui_ar.properties:4578:1", "i:b:/messages/ui/ui_cs.properties:3572:1",
-"i:b:/messages/ui/ui_es.properties:3669:1", "i:b:/messages/scenes/scenes.properties:13429:1", "i:b:/messages/scenes/scenes_zh-hant.properties:12573:1", "i:b:/messages/scenes/scenes_hu.properties:15096:1", "i:b:/messages/scenes/scenes_sv.properties:14316:1", "i:b:/messages/scenes/scenes_el.properties:23312:1", "i:b:/messages/scenes/scenes_es.properties:14768:1", "i:b:/messages/scenes/scenes_nl.properties:14627:1", "i:b:/messages/scenes/scenes_fr.properties:15570:1", "i:b:/messages/scenes/scenes_ja.properties:17112:1",
-"i:b:/messages/scenes/scenes_cs.properties:14251:1", "i:b:/messages/scenes/scenes_in.properties:14356:1", "i:b:/messages/scenes/scenes_eo.properties:14012:1", "i:b:/messages/scenes/scenes_ko.properties:15774:1", "i:b:/messages/scenes/scenes_pt.properties:14747:1", "i:b:/messages/scenes/scenes_tr.properties:14466:1", "i:b:/messages/scenes/scenes_ar.properties:18482:1", "i:b:/messages/scenes/scenes_de.properties:15487:1", "i:b:/messages/scenes/scenes_uk.properties:21025:1", "i:b:/messages/scenes/scenes_ru.properties:21879:1",
-"i:b:/messages/scenes/scenes_vi.properties:17606:1", "i:b:/messages/scenes/scenes_be.properties:20680:1", "i:b:/messages/scenes/scenes_zh.properties:13323:1", "i:b:/messages/scenes/scenes_pl.properties:14632:1", "i:b:/messages/scenes/scenes_it.properties:14643:1", "i:b:/fonts/pixel_font.png:797:1", "i:b:/fonts/pixel_font.ttf:67260:1", "i:b:/effects/spell_icons.png:488:1", "i:b:/effects/effects.png:365:1", "i:b:/effects/text_icons.png:931:1", "i:b:/effects/fireball-tall.png:88688:1", "i:b:/effects/fireball-short.png:49725:1",
-"i:b:/effects/specks.png:513:1", "i:b:/gdx/textfield.atlas:275:1", "i:b:/gdx/cursor_controller.png:128:1", "i:b:/gdx/textfield.png:81:1", "i:b:/gdx/cursor_mouse.png:127:1", "i:b:/gdx/textfield.json:141:1", "c:b:/com/badlogic/gdx/utils/lsans-15.fnt:17711:1", "c:b:/com/badlogic/gdx/utils/lsans-15.png:10270:1", "c:b:/com/badlogic/gdx/graphics/g3d/particles/particles.fragment.glsl:820:1", "c:b:/com/badlogic/gdx/graphics/g3d/particles/particles.vertex.glsl:2886:1", "c:b:/com/badlogic/gdx/graphics/g3d/shaders/default.fragment.glsl:5874:1",
+"BARRICADE", "LOCKED", "CRYSTAL", "WALL", "sprites/crystal_guardian.png", "HEAP", "FOR_SALE", "CHEST", "LOCKED_CHEST", "CRYSTAL_CHEST", "TOMB", "SKELETON", "REMAINS", "shielding", "AtomicFSet", "This buffer is not allocated in linear memory and does not wrap native JS buffer", "children", "it_is", "quickslot_", "select_item", "partial_heal", "//", "/*", "\\t", "\\n", "\\r", "json", "javascript", "minimal", "^[a-zA-Z_$][a-zA-Z_$0-9]*$", "^[^\":,}/ ][^:]*$", "^[^\":,{}\\[\\]/ ][^}\\],]*$", "i:b:/effects/specks.png:513:1",
+"i:b:/effects/spell_icons.png:488:1", "i:b:/effects/fireball-short.png:49725:1", "i:b:/effects/text_icons.png:931:1", "i:b:/effects/fireball-tall.png:88688:1", "i:b:/effects/effects.png:365:1", "i:b:/music/sewers_1.ogg:174614:1", "i:b:/music/city_1.ogg:221914:1", "i:b:/music/prison_tense.ogg:906890:1", "i:b:/music/theme_2.ogg:374767:1", "i:b:/music/halls_3.ogg:554503:1", "i:b:/music/caves_boss.ogg:791684:1", "i:b:/music/city_3.ogg:464064:1", "i:b:/music/caves_3.ogg:409797:1", "i:b:/music/city_boss_finale.ogg:723583:1",
+"i:b:/music/halls_2.ogg:676008:1", "i:b:/music/halls_boss_finale.ogg:867350:1", "i:b:/music/prison_boss.ogg:380055:1", "i:b:/music/sewers_3.ogg:358992:1", "i:b:/music/prison_3.ogg:500639:1", "i:b:/music/sewers_2.ogg:413297:1", "i:b:/music/halls_boss.ogg:1071184:1", "i:b:/music/halls_tense.ogg:1040996:1", "i:b:/music/city_tense.ogg:937141:1", "i:b:/music/theme_1.ogg:403310:1", "i:b:/music/halls_1.ogg:483192:1", "i:b:/music/caves_1.ogg:288835:1", "i:b:/music/sewers_tense.ogg:891633:1", "i:b:/music/prison_2.ogg:451453:1",
+"i:b:/music/caves_boss_finale.ogg:799517:1", "i:b:/music/prison_1.ogg:341702:1", "i:b:/music/theme_finale.ogg:749594:1", "i:b:/music/city_boss.ogg:803165:1", "i:b:/music/caves_tense.ogg:812660:1", "i:b:/music/sewers_boss.ogg:635993:1", "i:b:/music/city_2.ogg:446524:1", "i:b:/music/caves_2.ogg:520347:1", "i:b:/sprites/skeleton.png:827:1", "i:b:/sprites/yog_fists.png:3976:1", "i:b:/sprites/items.png:27186:1", "i:b:/sprites/fungal_spinner.png:698:1", "i:b:/sprites/wandmaker.png:364:1", "i:b:/sprites/scorpio.png:1296:1",
+"i:b:/sprites/king.png:1306:1", "i:b:/sprites/item_icons.png:1614:1", "i:b:/sprites/sheep.png:280:1", "i:b:/sprites/larva.png:276:1", "i:b:/sprites/dm100.png:736:1", "i:b:/sprites/lotus.png:258:1", "i:b:/sprites/spinner.png:716:1", "i:b:/sprites/guardian.png:1023:1", "i:b:/sprites/statue.png:2817:1", "i:b:/sprites/sentry.png:216:1", "i:b:/sprites/vault_mirror.png:517:1", "i:b:/sprites/rogue.png:3479:1", "i:b:/sprites/vault_boss_elemental.png:2735:1", "i:b:/sprites/eye.png:712:1", "i:b:/sprites/golem.png:522:1",
+"i:b:/sprites/slime.png:367:1", "i:b:/sprites/succubus.png:576:1", "i:b:/sprites/duelist.png:3592:1", "i:b:/sprites/crystal_guardian.png:2734:1", "i:b:/sprites/crystal_spire.png:2084:1", "i:b:/sprites/pylon.png:254:1", "i:b:/sprites/snake.png:390:1", "i:b:/sprites/vault_tokens_door.png:369:1", "i:b:/sprites/gnoll.png:1516:1", "i:b:/sprites/pet.png:416:1", "i:b:/sprites/yog.png:941:1", "i:b:/sprites/cleric.png:3512:1", "i:b:/sprites/rot_lasher.png:382:1", "i:b:/sprites/avatars.png:2224:1", "i:b:/sprites/bat.png:351:1",
+"i:b:/sprites/spawner.png:2735:1", "i:b:/sprites/swarm.png:2105:1", "i:b:/sprites/dm200.png:1192:1", "i:b:/sprites/guard.png:702:1", "i:b:/sprites/ghost.png:299:1", "i:b:/sprites/shaman.png:1235:1", "i:b:/sprites/mimic.png:3139:1", "i:b:/sprites/tengu.png:783:1", "i:b:/sprites/thief.png:1010:1", "i:b:/sprites/monk.png:1385:1", "i:b:/sprites/amulet.png:423:1", "i:b:/sprites/gnoll_geomancer.png:1190:1", "i:b:/sprites/warrior.png:3517:1", "i:b:/sprites/mage.png:3611:1", "i:b:/sprites/fungal_core.png:221:1", "i:b:/sprites/wards.png:283:1",
+"i:b:/sprites/rat.png:1690:1", "i:b:/sprites/brute.png:781:1", "i:b:/sprites/crystal_wisp.png:872:1", "i:b:/sprites/ripper.png:727:1", "i:b:/sprites/ghoul.png:553:1", "i:b:/sprites/warlock.png:536:1", "i:b:/sprites/ninja_log.png:452:1", "i:b:/sprites/piranha.png:9583:1", "i:b:/sprites/spirit_hawk.png:350:1", "i:b:/sprites/undead.png:606:1", "i:b:/sprites/blacksmith.png:350:1", "i:b:/sprites/shopkeeper.png:279:1", "i:b:/sprites/imp.png:289:1", "i:b:/sprites/gnoll_sapper.png:559:1", "i:b:/sprites/gnoll_guard.png:664:1",
+"i:b:/sprites/crab.png:2000:1", "i:b:/sprites/fungal_sentry.png:199:1", "i:b:/sprites/elemental.png:1708:1", "i:b:/sprites/goo.png:491:1", "i:b:/sprites/wraith.png:491:1", "i:b:/sprites/dm300.png:843:1", "i:b:/sprites/huntress.png:3680:1", "i:b:/sprites/ratking.png:678:1", "i:b:/sprites/necromancer.png:712:1", "i:b:/sprites/bee.png:598:1", "i:b:/sprites/rot_heart.png:865:1", "i:b:/messages/misc/misc_ru.properties:27156:1", "i:b:/messages/misc/misc_pl.properties:19292:1", "i:b:/messages/misc/misc_pt.properties:18972:1",
+"i:b:/messages/misc/misc_ja.properties:20515:1", "i:b:/messages/misc/misc_ar.properties:22333:1", "i:b:/messages/misc/misc_sv.properties:18101:1", "i:b:/messages/misc/misc_it.properties:19085:1", "i:b:/messages/misc/misc_vi.properties:22650:1", "i:b:/messages/misc/misc_ko.properties:19746:1", "i:b:/messages/misc/misc_de.properties:19398:1", "i:b:/messages/misc/misc_nl.properties:18793:1", "i:b:/messages/misc/misc_es.properties:18938:1", "i:b:/messages/misc/misc_in.properties:18466:1", "i:b:/messages/misc/misc_be.properties:24544:1",
+"i:b:/messages/misc/misc_zh-hant.properties:16128:1", "i:b:/messages/misc/misc_uk.properties:25415:1", "i:b:/messages/misc/misc_tr.properties:18579:1", "i:b:/messages/misc/misc_zh.properties:16978:1", "i:b:/messages/misc/misc.properties:17483:1", "i:b:/messages/misc/misc_fr.properties:19354:1", "i:b:/messages/misc/misc_cs.properties:19122:1", "i:b:/messages/misc/misc_eo.properties:18797:1", "i:b:/messages/misc/misc_hu.properties:19633:1", "i:b:/messages/misc/misc_el.properties:27971:1", "i:b:/messages/journal/journal_pl.properties:41746:1",
+"i:b:/messages/journal/journal_be.properties:60499:1", "i:b:/messages/journal/journal_zh-hant.properties:35153:1", "i:b:/messages/journal/journal_ja.properties:44430:1", "i:b:/messages/journal/journal_nl.properties:41385:1", "i:b:/messages/journal/journal_ru.properties:66333:1", "i:b:/messages/journal/journal_zh.properties:37221:1", "i:b:/messages/journal/journal_de.properties:45199:1", "i:b:/messages/journal/journal_es.properties:40948:1", "i:b:/messages/journal/journal_hu.properties:41987:1", "i:b:/messages/journal/journal_cs.properties:40152:1",
+"i:b:/messages/journal/journal_el.properties:67476:1", "i:b:/messages/journal/journal_in.properties:40889:1", "i:b:/messages/journal/journal_vi.properties:51818:1", "i:b:/messages/journal/journal_uk.properties:61258:1", "i:b:/messages/journal/journal_pt.properties:40378:1", "i:b:/messages/journal/journal_eo.properties:37633:1", "i:b:/messages/journal/journal_sv.properties:40354:1", "i:b:/messages/journal/journal_ar.properties:51639:1", "i:b:/messages/journal/journal_it.properties:40219:1", "i:b:/messages/journal/journal.properties:37113:1",
+"i:b:/messages/journal/journal_tr.properties:39943:1", "i:b:/messages/journal/journal_ko.properties:46167:1", "i:b:/messages/journal/journal_fr.properties:42619:1", "i:b:/messages/plants/plants_ru.properties:10952:1", "i:b:/messages/plants/plants_ja.properties:7045:1", "i:b:/messages/plants/plants_vi.properties:8199:1", "i:b:/messages/plants/plants_ko.properties:7133:1", "i:b:/messages/plants/plants_cs.properties:6612:1", "i:b:/messages/plants/plants_hu.properties:6664:1", "i:b:/messages/plants/plants_es.properties:6924:1",
+"i:b:/messages/plants/plants_it.properties:6882:1", "i:b:/messages/plants/plants.properties:6285:1", "i:b:/messages/plants/plants_de.properties:7214:1", "i:b:/messages/plants/plants_zh-hant.properties:5893:1", "i:b:/messages/plants/plants_be.properties:10428:1", "i:b:/messages/plants/plants_ar.properties:8347:1", "i:b:/messages/plants/plants_nl.properties:6739:1", "i:b:/messages/plants/plants_pl.properties:7015:1", "i:b:/messages/plants/plants_tr.properties:6772:1", "i:b:/messages/plants/plants_uk.properties:10090:1",
+"i:b:/messages/plants/plants_el.properties:10813:1", "i:b:/messages/plants/plants_eo.properties:6305:1", "i:b:/messages/plants/plants_pt.properties:6813:1", "i:b:/messages/plants/plants_sv.properties:6538:1", "i:b:/messages/plants/plants_in.properties:6439:1", "i:b:/messages/plants/plants_zh.properties:5823:1", "i:b:/messages/plants/plants_fr.properties:7177:1", "i:b:/messages/scenes/scenes_de.properties:15487:1", "i:b:/messages/scenes/scenes_uk.properties:21025:1", "i:b:/messages/scenes/scenes_pt.properties:14747:1",
+"i:b:/messages/scenes/scenes_zh.properties:13323:1", "i:b:/messages/scenes/scenes_cs.properties:14251:1", "i:b:/messages/scenes/scenes_sv.properties:14316:1", "i:b:/messages/scenes/scenes_ko.properties:15774:1", "i:b:/messages/scenes/scenes_es.properties:14768:1", "i:b:/messages/scenes/scenes_hu.properties:15096:1", "i:b:/messages/scenes/scenes.properties:13429:1", "i:b:/messages/scenes/scenes_tr.properties:14466:1", "i:b:/messages/scenes/scenes_pl.properties:14632:1", "i:b:/messages/scenes/scenes_in.properties:14356:1",
+"i:b:/messages/scenes/scenes_it.properties:14643:1", "i:b:/messages/scenes/scenes_el.properties:23312:1", "i:b:/messages/scenes/scenes_be.properties:20680:1", "i:b:/messages/scenes/scenes_ja.properties:17112:1", "i:b:/messages/scenes/scenes_vi.properties:17606:1", "i:b:/messages/scenes/scenes_ru.properties:21879:1", "i:b:/messages/scenes/scenes_fr.properties:15570:1", "i:b:/messages/scenes/scenes_eo.properties:14012:1", "i:b:/messages/scenes/scenes_ar.properties:18482:1", "i:b:/messages/scenes/scenes_zh-hant.properties:12573:1",
+"i:b:/messages/scenes/scenes_nl.properties:14627:1", "i:b:/messages/levels/levels_fr.properties:27207:1", "i:b:/messages/levels/levels_es.properties:26791:1", "i:b:/messages/levels/levels_nl.properties:26570:1", "i:b:/messages/levels/levels_eo.properties:25383:1", "i:b:/messages/levels/levels_de.properties:27899:1", "i:b:/messages/levels/levels_pl.properties:26707:1", "i:b:/messages/levels/levels_tr.properties:26122:1", "i:b:/messages/levels/levels_cs.properties:26330:1", "i:b:/messages/levels/levels_uk.properties:36084:1",
+"i:b:/messages/levels/levels_el.properties:40287:1", "i:b:/messages/levels/levels_zh-hant.properties:22953:1", "i:b:/messages/levels/levels_hu.properties:26656:1", "i:b:/messages/levels/levels.properties:24889:1", "i:b:/messages/levels/levels_ar.properties:31390:1", "i:b:/messages/levels/levels_vi.properties:31922:1", "i:b:/messages/levels/levels_ko.properties:28315:1", "i:b:/messages/levels/levels_be.properties:35041:1", "i:b:/messages/levels/levels_in.properties:26405:1", "i:b:/messages/levels/levels_pt.properties:26907:1",
+"i:b:/messages/levels/levels_sv.properties:26027:1", "i:b:/messages/levels/levels_ja.properties:28640:1", "i:b:/messages/levels/levels_it.properties:27337:1", "i:b:/messages/levels/levels_ru.properties:38842:1", "i:b:/messages/levels/levels_zh.properties:23717:1", "i:b:/messages/windows/windows_de.properties:28982:1", "i:b:/messages/windows/windows_zh.properties:27817:1", "i:b:/messages/windows/windows_be.properties:34244:1", "i:b:/messages/windows/windows_nl.properties:29921:1", "i:b:/messages/windows/windows_uk.properties:36776:1",
+"i:b:/messages/windows/windows.properties:27817:1", "i:b:/messages/windows/windows_in.properties:29485:1", "i:b:/messages/windows/windows_it.properties:29674:1", "i:b:/messages/windows/windows_pt.properties:29845:1", "i:b:/messages/windows/windows_tr.properties:29471:1", "i:b:/messages/windows/windows_ko.properties:28617:1", "i:b:/messages/windows/windows_ar.properties:35758:1", "i:b:/messages/windows/windows_eo.properties:28735:1", "i:b:/messages/windows/windows_pl.properties:27660:1", "i:b:/messages/windows/windows_zh-hant.properties:26751:1",
+"i:b:/messages/windows/windows_vi.properties:34454:1", "i:b:/messages/windows/windows_cs.properties:29246:1", "i:b:/messages/windows/windows_sv.properties:27116:1", "i:b:/messages/windows/windows_el.properties:38570:1", "i:b:/messages/windows/windows_ja.properties:33154:1", "i:b:/messages/windows/windows_ru.properties:40388:1", "i:b:/messages/windows/windows_hu.properties:31454:1", "i:b:/messages/windows/windows_fr.properties:30800:1", "i:b:/messages/windows/windows_es.properties:29265:1", "i:b:/messages/items/items_tr.properties:260644:1",
+"i:b:/messages/items/items_sv.properties:259960:1", "i:b:/messages/items/items_vi.properties:324208:1", "i:b:/messages/items/items_nl.properties:266530:1", "i:b:/messages/items/items.properties:244329:1", "i:b:/messages/items/items_hu.properties:269886:1", "i:b:/messages/items/items_be.properties:350676:1", "i:b:/messages/items/items_pt.properties:264892:1", "i:b:/messages/items/items_es.properties:264862:1", "i:b:/messages/items/items_ar.properties:325773:1", "i:b:/messages/items/items_in.properties:261156:1",
+"i:b:/messages/items/items_de.properties:281908:1", "i:b:/messages/items/items_cs.properties:259602:1", "i:b:/messages/items/items_eo.properties:250961:1", "i:b:/messages/items/items_ru.properties:385943:1", "i:b:/messages/items/items_uk.properties:374616:1", "i:b:/messages/items/items_ko.properties:291096:1", "i:b:/messages/items/items_zh-hant.properties:228360:1", "i:b:/messages/items/items_el.properties:408076:1", "i:b:/messages/items/items_ja.properties:286646:1", "i:b:/messages/items/items_it.properties:267140:1",
+"i:b:/messages/items/items_zh.properties:235091:1", "i:b:/messages/items/items_fr.properties:271524:1", "i:b:/messages/items/items_pl.properties:266118:1", "i:b:/messages/ui/ui_ar.properties:4578:1", "i:b:/messages/ui/ui_hu.properties:3966:1", "i:b:/messages/ui/ui_eo.properties:3510:1", "i:b:/messages/ui/ui_in.properties:3558:1", "i:b:/messages/ui/ui_fr.properties:3904:1", "i:b:/messages/ui/ui_el.properties:5401:1", "i:b:/messages/ui/ui_zh.properties:3238:1", "i:b:/messages/ui/ui_cs.properties:3572:1", "i:b:/messages/ui/ui_de.properties:3932:1",
+"i:b:/messages/ui/ui_pt.properties:3823:1", "i:b:/messages/ui/ui_nl.properties:3655:1", "i:b:/messages/ui/ui_vi.properties:4300:1", "i:b:/messages/ui/ui_zh-hant.properties:3143:1", "i:b:/messages/ui/ui_ko.properties:3940:1", "i:b:/messages/ui/ui_pl.properties:3632:1", "i:b:/messages/ui/ui_it.properties:3802:1", "i:b:/messages/ui/ui_sv.properties:3770:1", "i:b:/messages/ui/ui_ja.properties:4325:1", "i:b:/messages/ui/ui_be.properties:5186:1", "i:b:/messages/ui/ui_uk.properties:5244:1", "i:b:/messages/ui/ui_es.properties:3669:1",
+"i:b:/messages/ui/ui_tr.properties:3625:1", "i:b:/messages/ui/ui_ru.properties:5452:1", "i:b:/messages/ui/ui.properties:3372:1", "i:b:/messages/actors/actors_sv.properties:280988:1", "i:b:/messages/actors/actors_de.properties:315230:1", "i:b:/messages/actors/actors_nl.properties:299797:1", "i:b:/messages/actors/actors_ar.properties:374886:1", "i:b:/messages/actors/actors_uk.properties:437837:1", "i:b:/messages/actors/actors_fr.properties:306429:1", "i:b:/messages/actors/actors_vi.properties:367918:1", "i:b:/messages/actors/actors_be.properties:377867:1",
+"i:b:/messages/actors/actors_ru.properties:446903:1", "i:b:/messages/actors/actors_pl.properties:297526:1", "i:b:/messages/actors/actors_cs.properties:289778:1", "i:b:/messages/actors/actors_tr.properties:292386:1", "i:b:/messages/actors/actors_es.properties:296811:1", "i:b:/messages/actors/actors_zh.properties:256375:1", "i:b:/messages/actors/actors_in.properties:296035:1", "i:b:/messages/actors/actors_ko.properties:320106:1", "i:b:/messages/actors/actors_ja.properties:316117:1", "i:b:/messages/actors/actors_el.properties:467753:1",
+"i:b:/messages/actors/actors_pt.properties:296220:1", "i:b:/messages/actors/actors_it.properties:300761:1", "i:b:/messages/actors/actors_zh-hant.properties:244932:1", "i:b:/messages/actors/actors_hu.properties:313371:1", "i:b:/messages/actors/actors_eo.properties:281655:1", "i:b:/messages/actors/actors.properties:270751:1", "i:b:/gdx/textfield.atlas:275:1", "i:b:/gdx/textfield.png:81:1", "i:b:/gdx/cursor_mouse.png:127:1", "i:b:/gdx/textfield.json:141:1", "i:b:/gdx/cursor_controller.png:128:1", "i:b:/interfaces/toolbar.png:1792:1",
+"i:b:/interfaces/change_icons.png:31886:1", "i:b:/interfaces/chrome.png:1186:1", "i:b:/interfaces/icons.png:20684:1", "i:b:/interfaces/arcs1.png:121:1", "i:b:/interfaces/arcs2.png:180:1", "i:b:/interfaces/surface.png:1599:1", "i:b:/interfaces/talent_button.png:324:1", "i:b:/interfaces/shadow.png:74:1", "i:b:/interfaces/talent_icons.png:7636:1", "i:b:/interfaces/radial_menu.png:2336:1", "i:b:/interfaces/menu_button.png:406:1", "i:b:/interfaces/boss_hp.png:871:1", "i:b:/interfaces/status_pane.png:1101:1", "i:b:/interfaces/badges.png:6273:1",
+"i:b:/interfaces/locked_badge.png:146:1", "i:b:/interfaces/banners.png:29452:1", "i:b:/interfaces/hero_icons.png:3925:1", "i:b:/interfaces/large_buffs.png:4285:1", "i:b:/interfaces/buffs.png:1879:1", "i:b:/interfaces/menu_pane.png:247:1", "i:b:/fonts/pixel_font.png:797:1", "i:b:/fonts/pixel_font.ttf:67260:1", "i:b:/splashes/duelist.jpg:223447:1", "i:b:/splashes/halls.jpg:172282:1", "i:b:/splashes/city.jpg:286910:1", "i:b:/splashes/rogue.jpg:152491:1", "i:b:/splashes/cleric.jpg:245302:1", "i:b:/splashes/caves.jpg:193438:1",
+"i:b:/splashes/mage.jpg:190989:1", "i:b:/splashes/title/back_clusters.png:6025:1", "i:b:/splashes/title/mid_mixed.png:213587:1", "i:b:/splashes/title/front_small.png:24401:1", "i:b:/splashes/title/archs.png:74297:1", "i:b:/splashes/sewers.jpg:190104:1", "i:b:/splashes/huntress.jpg:209130:1", "i:b:/splashes/prison.jpg:219784:1", "i:b:/splashes/warrior.jpg:197751:1", "i:b:/environment/water2.png:315:1", "i:b:/environment/terrain_features.png:24827:1", "i:b:/environment/raised_terrain.png:4165:1", "i:b:/environment/occlusion_shadows.png:833:1",
+"i:b:/environment/water0.png:328:1", "i:b:/environment/tiles_city.png:18715:1", "i:b:/environment/tiles_caves_gnoll.png:19631:1", "i:b:/environment/visual_grid.png:158:1", "i:b:/environment/tiles_caves.png:18247:1", "i:b:/environment/tiles_caves_crystal.png:19578:1", "i:b:/environment/water1.png:283:1", "i:b:/environment/custom_tiles/caves_quest.png:2575:1", "i:b:/environment/custom_tiles/rat_king_room.png:608:1", "i:b:/environment/custom_tiles/city_boss.png:7653:1", "i:b:/environment/custom_tiles/caves_boss.png:5277:1",
+"i:b:/environment/custom_tiles/sewer_boss.png:1656:1", "i:b:/environment/custom_tiles/city_quest.png:17881:1", "i:b:/environment/custom_tiles/halls_special.png:4856:1", "i:b:/environment/custom_tiles/prison_exit.png:10761:1", "i:b:/environment/custom_tiles/carpet.png:3994:1", "i:b:/environment/custom_tiles/prison_quest.png:6411:1", "i:b:/environment/custom_tiles/weak_floor.png:1235:1", "i:b:/environment/tiles_halls.png:16011:1", "i:b:/environment/wall_blocking.png:90:1", "i:b:/environment/tiles_prison.png:24187:1",
+"i:b:/environment/water4.png:354:1", "i:b:/environment/tiles_sewers.png:20866:1", "i:b:/environment/water3.png:329:1", "i:b:/sounds/chains.mp3:3356:1", "i:b:/sounds/levelup.mp3:17130:1", "i:b:/sounds/gold.mp3:9099:1", "i:b:/sounds/drink.mp3:7433:1", "i:b:/sounds/sturdy.mp3:1704:1", "i:b:/sounds/trap.mp3:783:1", "i:b:/sounds/health_warn.mp3:8424:1", "i:b:/sounds/hit_strong.mp3:6744:1", "i:b:/sounds/ray.mp3:6583:1", "i:b:/sounds/evoke.mp3:2736:1", "i:b:/sounds/sheep.mp3:5640:1", "i:b:/sounds/teleport.mp3:5224:1",
+"i:b:/sounds/water.mp3:6176:1", "i:b:/sounds/meld.mp3:2090:1", "i:b:/sounds/click.mp3:418:1", "i:b:/sounds/unlock.mp3:8616:1", "i:b:/sounds/grass.mp3:1536:1", "i:b:/sounds/zap.mp3:7842:1", "i:b:/sounds/cursed.mp3:1656:1", "i:b:/sounds/hit_magic.mp3:4824:1", "i:b:/sounds/scan.mp3:11256:1", "i:b:/sounds/descend.mp3:19506:1", "i:b:/sounds/hit_crush.mp3:3864:1", "i:b:/sounds/shatter.mp3:7218:1", "i:b:/sounds/atk_crossbow.mp3:4656:1", "i:b:/sounds/charms.mp3:4232:1", "i:b:/sounds/item.mp3:3552:1", "i:b:/sounds/hit_parry.mp3:3600:1",
+"i:b:/sounds/lullaby.mp3:5760:1", "i:b:/sounds/chargeup.mp3:7848:1", "i:b:/sounds/challenge.mp3:10800:1", "i:b:/sounds/plant.mp3:1045:1", "i:b:/sounds/lightning.mp3:10427:1", "i:b:/sounds/hit_stab.mp3:3168:1", "i:b:/sounds/falling.mp3:8463:1", "i:b:/sounds/death.mp3:10972:1", "i:b:/sounds/bones.mp3:5172:1", "i:b:/sounds/mimic.mp3:5360:1", "i:b:/sounds/tomb.mp3:1149:1", "i:b:/sounds/trample.mp3:3072:1", "i:b:/sounds/alert.mp3:9927:1", "i:b:/sounds/ghost.mp3:12384:1", "i:b:/sounds/read.mp3:6176:1", "i:b:/sounds/burning.mp3:4702:1",
+"i:b:/sounds/beacon.mp3:5329:1", "i:b:/sounds/step.mp3:3807:1", "i:b:/sounds/dewdrop.mp3:3696:1", "i:b:/sounds/hit_arrow.mp3:4152:1", "i:b:/sounds/gas.mp3:10728:1", "i:b:/sounds/mine.mp3:4896:1", "i:b:/sounds/door_open.mp3:8161:1", "i:b:/sounds/hit_slash.mp3:3192:1", "i:b:/sounds/eat.mp3:12113:1", "i:b:/sounds/badge.mp3:5956:1", "i:b:/sounds/puff.mp3:2664:1", "i:b:/sounds/secret.mp3:10656:1", "i:b:/sounds/hit.mp3:3072:1", "i:b:/sounds/health_critical.mp3:9648:1", "i:b:/sounds/rocks.mp3:7776:1", "i:b:/sounds/degrade.mp3:8352:1",
+"i:b:/sounds/debuff.mp3:9120:1", "i:b:/sounds/blast.mp3:4221:1", "i:b:/sounds/bee.mp3:13008:1", "i:b:/sounds/boss.mp3:13375:1", "i:b:/sounds/atk_spiritbow.mp3:4248:1", "i:b:/sounds/miss.mp3:8414:1", "i:b:/sounds/mastery.mp3:4232:1", "c:b:/com/badlogic/gdx/utils/lsans-15.fnt:17711:1", "c:b:/com/badlogic/gdx/utils/lsans-15.png:10270:1", "c:b:/com/badlogic/gdx/graphics/g3d/particles/particles.fragment.glsl:820:1", "c:b:/com/badlogic/gdx/graphics/g3d/particles/particles.vertex.glsl:2886:1", "c:b:/com/badlogic/gdx/graphics/g3d/shaders/default.fragment.glsl:5874:1",
 "c:b:/com/badlogic/gdx/graphics/g3d/shaders/default.vertex.glsl:9096:1", "c:b:/com/badlogic/gdx/graphics/g3d/shaders/depth.fragment.glsl:869:1", "c:b:/com/badlogic/gdx/graphics/g3d/shaders/depth.vertex.glsl:2931:1", "<MultiLine $>", "sprites/rogue.png", "jsonClassTags", "resources", "pool", "no_rose", "no_room", "maxlevel", "sounds/dewdrop.mp3", "actions", "captureListeners", "listeners", "Unknown mode: ", "weapon_easier", "armor_easier", "talents_tier_", ".rat_title", ".meta_desc", ".refunded", "replacements",
 "HEARTY_MEAL", "VETERANS_INTUITION", "PROVOKED_ANGER", "IRON_WILL", "IRON_STOMACH", "LIQUID_WILLPOWER", "RUNIC_TRANSFERENCE", "LETHAL_MOMENTUM", "IMPROVISED_PROJECTILES", "HOLD_FAST", "STRONGMAN", "ENDLESS_RAGE", "DEATHLESS_FURY", "ENRAGED_CATALYST", "CLEAVE", "LETHAL_DEFENSE", "ENHANCED_COMBO", "BODY_SLAM", "IMPACT_WAVE", "DOUBLE_JUMP", "EXPANDING_WAVE", "STRIKING_WAVE", "SHOCK_FORCE", "SUSTAINED_RETRIBUTION", "SHRUG_IT_OFF", "EVEN_THE_ODDS", "EMPOWERING_MEAL", "SCHOLARS_INTUITION", "LINGERING_MAGIC", "BACKUP_BARRIER",
 "ENERGIZING_MEAL", "INSCRIBED_POWER", "WAND_PRESERVATION", "ARCANE_VISION", "SHIELD_BATTERY", "DESPERATE_POWER", "ALLY_WARP", "EMPOWERED_STRIKE", "MYSTICAL_CHARGE", "EXCESS_CHARGE", "SOUL_EATER", "SOUL_SIPHON", "NECROMANCERS_MINIONS", "BLAST_RADIUS", "ELEMENTAL_POWER", "REACTIVE_BARRIER", "WILD_POWER", "FIRE_EVERYTHING", "CONSERVED_MAGIC", "TELEFRAG", "REMOTE_BEACON", "LONGRANGE_WARP", "CACHED_RATIONS", "THIEFS_INTUITION", "SUCKER_PUNCH", "PROTECTIVE_SHADOWS", "MYSTICAL_MEAL", "INSCRIBED_STEALTH", "WIDE_SEARCH",
