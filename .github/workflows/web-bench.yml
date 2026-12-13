@@ -148,14 +148,7 @@ jobs:
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish web bench game under /webbench/ (run ${{ github.run_id }})" || echo "nothing to commit"
           git push origin gh-pages
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: /tmp/gh-pages-checkout
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      # No separate Pages deploy step: this repo's Pages source is the
+      # gh-pages branch, so the push above is the publish. (The old
+      # configure-pages/upload-pages-artifact/deploy-pages steps failed
+      # with 'Missing environment' and only duplicated the push.)

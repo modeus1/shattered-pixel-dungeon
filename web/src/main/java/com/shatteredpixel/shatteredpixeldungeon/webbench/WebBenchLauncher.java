@@ -20,14 +20,13 @@ public class WebBenchLauncher {
 
 	public static void main(String[] args) {
 		Game.version = "4.0.3-webbench";
-		Game.versionCode = 932;
+		Game.versionCode = 932; // bench id only; settings write later needs app
 
-		// Bench defaults: 3D on so the look under test is what loads.
-		SPDSettings.view3D(true);
-		SPDSettings.tilt3D(3);
-		SPDSettings.yaw3D(0);
-		SPDSettings.music(false);
-		SPDSettings.soundFx(false);
+		// Bench defaults are written in create() (below), after
+		// ShatteredPixelDungeon.create() has set up the app. The settings
+		// store needs the running app (Gdx.app.getPreferences): writing
+		// them here, before the WebApplication starts, threw NullPointer
+		// in GameSettings.get and the game never booted (black canvas).
 
 		WebApplicationConfiguration config = new WebApplicationConfiguration();
 		config.width = 0;   // fill the page canvas (example pattern)
@@ -39,11 +38,17 @@ public class WebBenchLauncher {
 			@Override
 			public void create() {
 				super.create();
+				// Bench defaults: 3D on so the look under test is what loads.
+				// (Settings need the running app; see note in main above.)
+				SPDSettings.view3D(true);
+				SPDSettings.tilt3D(3);
+				SPDSettings.yaw3D(0);
+				SPDSettings.music(false);
+				SPDSettings.soundFx(false);
 				// Silence the audio engine paths that need native/web-audio plumbing.
 				try { Music.INSTANCE.enable(false); } catch (Throwable t) { }
 				try { Sample.INSTANCE.enable(false); } catch (Throwable t) { }
-				startBenchRun();
-			}
+				startBenchRun();			}
 		}, config);
 	}
 
