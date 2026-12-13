@@ -1266,7 +1266,7 @@ jl_Object_toString = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append0(var$1, 64);
+        var$1 = jl_StringBuilder_append1(var$1, 64);
         $ptr = 3;
     case 3:
         jl_StringBuilder_append(var$1, var$2);
@@ -17147,7 +17147,7 @@ cssa_Char_damage = ($this, $dmg, $src) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, 32), var$10);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, 32), var$10);
         $ptr = 76;
     case 76:
         $tmp = jl_StringBuilder_toString(var$19);
@@ -33574,7 +33574,7 @@ cssia_Armor_info = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append0(var$7, 32);
+        var$7 = jl_StringBuilder_append1(var$7, 32);
         $ptr = 18;
     case 18:
         jl_StringBuilder_append(var$7, var$2);
@@ -33669,7 +33669,7 @@ cssia_Armor_info = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append0(var$7, 32);
+        var$7 = jl_StringBuilder_append1(var$7, 32);
         $ptr = 22;
     case 22:
         jl_StringBuilder_append(var$7, var$2);
@@ -33764,7 +33764,7 @@ cssia_Armor_info = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append0(var$7, 32);
+        var$7 = jl_StringBuilder_append1(var$7, 32);
         $ptr = 26;
     case 26:
         jl_StringBuilder_append(var$7, var$3);
@@ -33838,7 +33838,7 @@ cssia_Armor_info = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append0(var$7, 32);
+        var$7 = jl_StringBuilder_append1(var$7, 32);
         $ptr = 30;
     case 30:
         jl_StringBuilder_append(var$7, var$3);
@@ -34092,7 +34092,7 @@ cssia_Armor_info = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, 32);
+        var$2 = jl_StringBuilder_append1(var$2, 32);
         $ptr = 47;
     case 47:
         jl_StringBuilder_append(var$2, var$3);
@@ -34185,7 +34185,7 @@ cssia_Armor_info = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append0(var$7, 32);
+        var$7 = jl_StringBuilder_append1(var$7, 32);
         $ptr = 59;
     case 59:
         jl_StringBuilder_append(var$7, var$2);
@@ -34229,7 +34229,7 @@ cssia_Armor_info = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, 32);
+        var$2 = jl_StringBuilder_append1(var$2, 32);
         $ptr = 63;
     case 63:
         jl_StringBuilder_append(var$2, var$3);
@@ -35614,7 +35614,7 @@ cssia_ClassArmor_desc = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 95);
+        jl_StringBuilder_append1(var$2, 95);
         $ptr = 7;
     case 7:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -35697,7 +35697,7 @@ cssia_ClassArmor_desc = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append0(var$7, 32);
+        var$7 = jl_StringBuilder_append1(var$7, 32);
         $ptr = 17;
     case 17:
         jl_StringBuilder_append(var$7, var$2);
@@ -39600,7 +39600,7 @@ jur_AbstractSet_getQualifiedName = $this => {
         }
         var$2 = $tmp;
         var$3 = jl_StringBuilder__init_();
-        var$4 = jl_StringBuilder_append0(var$3, 60);
+        var$4 = jl_StringBuilder_append1(var$3, 60);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_append(var$4, var$1);
@@ -39608,7 +39608,7 @@ jur_AbstractSet_getQualifiedName = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append0(var$1, 58);
+        var$1 = jl_StringBuilder_append1(var$1, 58);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_append(var$1, var$2);
@@ -39616,7 +39616,7 @@ jur_AbstractSet_getQualifiedName = $this => {
             break main;
         }
         var$1 = $tmp;
-        jl_StringBuilder_append0(var$1, 62);
+        jl_StringBuilder_append1(var$1, 62);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -41066,7 +41066,7 @@ cssahs_ClericSpell_shortDesc = $this => {
             break main;
         }
         var$3 = $tmp;
-        var$3 = jl_StringBuilder_append0(var$3, 32);
+        var$3 = jl_StringBuilder_append1(var$3, 32);
         $ptr = 5;
     case 5:
         jl_StringBuilder_append(var$3, var$1);
@@ -63541,7 +63541,7 @@ cssiwm_MissileWeapon_info = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append0(var$8, 32);
+        var$8 = jl_StringBuilder_append1(var$8, 32);
         $ptr = 20;
     case 20:
         jl_StringBuilder_append(var$8, var$2);
@@ -63649,7 +63649,7 @@ cssiwm_MissileWeapon_info = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append0(var$8, 32);
+        var$8 = jl_StringBuilder_append1(var$8, 32);
         $ptr = 25;
     case 25:
         jl_StringBuilder_append(var$8, var$2);
@@ -63717,7 +63717,7 @@ cssiwm_MissileWeapon_info = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append0(var$8, 32);
+        var$8 = jl_StringBuilder_append1(var$8, 32);
         $ptr = 30;
     case 30:
         jl_StringBuilder_append(var$8, var$2);
@@ -63880,7 +63880,7 @@ cssiwm_MissileWeapon_info = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, 32);
+        var$2 = jl_StringBuilder_append1(var$2, 32);
         $ptr = 46;
     case 46:
         jl_StringBuilder_append(var$2, var$3);
@@ -63927,7 +63927,7 @@ cssiwm_MissileWeapon_info = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, 32);
+        var$2 = jl_StringBuilder_append1(var$2, 32);
         $ptr = 51;
     case 51:
         jl_StringBuilder_append(var$2, var$8);
@@ -64083,7 +64083,7 @@ cssiwm_MissileWeapon_info = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(var$3, 32);
+        jl_StringBuilder_append1(var$3, 32);
         $ptr = 70;
     case 70:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -64165,7 +64165,7 @@ cssiwm_MissileWeapon_info = $this => {
             break main;
         }
         var$3 = $tmp;
-        var$3 = jl_StringBuilder_append0(var$3, 32);
+        var$3 = jl_StringBuilder_append1(var$3, 32);
         $ptr = 77;
     case 77:
         jl_StringBuilder_append(var$3, var$2);
@@ -64200,7 +64200,7 @@ cssiwm_MissileWeapon_info = $this => {
             break main;
         }
         var$3 = $tmp;
-        var$3 = jl_StringBuilder_append0(var$3, 32);
+        var$3 = jl_StringBuilder_append1(var$3, 32);
         $ptr = 81;
     case 81:
         jl_StringBuilder_append(var$3, var$2);
@@ -68843,7 +68843,7 @@ cssiwm_MeleeWeapon_info = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append0(var$8, 32);
+        var$8 = jl_StringBuilder_append1(var$8, 32);
         $ptr = 22;
     case 22:
         jl_StringBuilder_append(var$8, var$2);
@@ -68891,7 +68891,7 @@ cssiwm_MeleeWeapon_info = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append0(var$8, 32);
+        var$8 = jl_StringBuilder_append1(var$8, 32);
         $ptr = 27;
     case 27:
         jl_StringBuilder_append(var$8, var$2);
@@ -69024,7 +69024,7 @@ cssiwm_MeleeWeapon_info = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append0(var$8, 32);
+        var$8 = jl_StringBuilder_append1(var$8, 32);
         $ptr = 36;
     case 36:
         jl_StringBuilder_append(var$8, var$2);
@@ -69054,7 +69054,7 @@ cssiwm_MeleeWeapon_info = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append0(var$8, 32);
+        var$8 = jl_StringBuilder_append1(var$8, 32);
         $ptr = 40;
     case 40:
         jl_StringBuilder_append(var$8, var$2);
@@ -69128,7 +69128,7 @@ cssiwm_MeleeWeapon_info = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append0(var$8, 32);
+        var$8 = jl_StringBuilder_append1(var$8, 32);
         $ptr = 44;
     case 44:
         jl_StringBuilder_append(var$8, var$2);
@@ -69382,7 +69382,7 @@ cssiwm_MeleeWeapon_info = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, 32);
+        var$2 = jl_StringBuilder_append1(var$2, 32);
         $ptr = 61;
     case 61:
         jl_StringBuilder_append(var$2, var$3);
@@ -69475,7 +69475,7 @@ cssiwm_MeleeWeapon_info = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append0(var$8, 32);
+        var$8 = jl_StringBuilder_append1(var$8, 32);
         $ptr = 73;
     case 73:
         jl_StringBuilder_append(var$8, var$2);
@@ -69519,7 +69519,7 @@ cssiwm_MeleeWeapon_info = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, 32);
+        var$2 = jl_StringBuilder_append1(var$2, 32);
         $ptr = 77;
     case 77:
         jl_StringBuilder_append(var$2, var$3);
@@ -69890,7 +69890,7 @@ cssiwm_MeleeWeapon_status = $this => {
         var$4 = $buff.$charges;
         var$5 = $buff.$chargeCap();
         var$1 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$1, var$4), 47), var$5);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$1, var$4), 47), var$5);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -71634,7 +71634,7 @@ cssam_DwarfKing_lifeLinkSubject = $this => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append1(var$5, var$3);
+        jl_StringBuilder_append0(var$5, var$3);
         $ptr = 8;
     case 8:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -71906,7 +71906,7 @@ cssam_DwarfKing_teleportSubject = $this => {
             break main;
         }
         var$8 = $tmp;
-        jl_StringBuilder_append1(var$8, var$3);
+        jl_StringBuilder_append0(var$8, var$3);
         $ptr = 11;
     case 11:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -76917,9 +76917,9 @@ cssw_WndSettings$UITab_createChildren = $this => {
         var$12 = 2.0 * cwn_Game_density;
         var$3 = jl_Math_ceil(var$12) | 0;
         var$9 = jl_StringBuilder__init_();
-        var$10 = jl_StringBuilder_append1(var$9, var$3);
+        var$10 = jl_StringBuilder_append0(var$9, var$3);
         var$11 = 88;
-        jl_StringBuilder_append0(var$10, var$11);
+        jl_StringBuilder_append1(var$10, var$11);
         $ptr = 15;
     case 15:
         $tmp = jl_StringBuilder_toString(var$9);
@@ -76929,7 +76929,7 @@ cssw_WndSettings$UITab_createChildren = $this => {
         var$9 = $tmp;
         var$3 = csss_PixelScene_maxDefaultZoom;
         var$10 = jl_StringBuilder__init_();
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$10, var$3), var$11);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$10, var$3), var$11);
         $ptr = 16;
     case 16:
         $tmp = jl_StringBuilder_toString(var$10);
@@ -100809,7 +100809,7 @@ cssu_Toolbar$7_onClick = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 10);
+        jl_StringBuilder_append1(var$2, 10);
         $ptr = 15;
     case 15:
         $tmp = jl_StringBuilder_toString(var$12);
@@ -100927,7 +100927,7 @@ cssu_Toolbar$7_onClick = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 10);
+        jl_StringBuilder_append1(var$2, 10);
         $ptr = 29;
     case 29:
         $tmp = jl_StringBuilder_toString(var$10);
@@ -101619,7 +101619,7 @@ cssu_Toolbar$1_onClick = $this => {
         }
         var$2 = $tmp;
         var$15 = 10;
-        jl_StringBuilder_append0(var$2, var$15);
+        jl_StringBuilder_append1(var$2, var$15);
         $ptr = 12;
     case 12:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -101677,7 +101677,7 @@ cssu_Toolbar$1_onClick = $this => {
             break main;
         }
         var$1 = $tmp;
-        jl_StringBuilder_append0(var$1, var$15);
+        jl_StringBuilder_append1(var$1, var$15);
         $ptr = 19;
     case 19:
         $tmp = jl_StringBuilder_toString(var$13);
@@ -101796,7 +101796,7 @@ cssu_Toolbar$1_onClick = $this => {
         }
         var$1 = $tmp;
         var$15 = 10;
-        jl_StringBuilder_append0(var$1, var$15);
+        jl_StringBuilder_append1(var$1, var$15);
         $ptr = 33;
     case 33:
         $tmp = jl_StringBuilder_toString(var$13);
@@ -101854,7 +101854,7 @@ cssu_Toolbar$1_onClick = $this => {
             break main;
         }
         var$1 = $tmp;
-        jl_StringBuilder_append0(var$1, var$15);
+        jl_StringBuilder_append1(var$1, var$15);
         $ptr = 40;
     case 40:
         $tmp = jl_StringBuilder_toString(var$13);
@@ -103883,7 +103883,7 @@ cssiw_WandOfWarding$Ward_name = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -104611,7 +104611,7 @@ cssiw_WandOfWarding$Ward_description = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$2);
+        jl_StringBuilder_append0(var$3, var$2);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -110638,7 +110638,7 @@ let ju_IllegalFormatCodePointException__init_ = ($this, $codePoint) => {
             break main;
         }
         var$3 = $tmp;
-        var$3 = jl_StringBuilder_append1(var$3, $codePoint);
+        var$3 = jl_StringBuilder_append0(var$3, $codePoint);
         var$4 = $rt_s(766);
         $ptr = 2;
     case 2:
@@ -112362,7 +112362,7 @@ cssiq_Pickaxe_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 },
 cssiq_Pickaxe_access$000 = ($x0, $x1, $x2) => {
@@ -139022,7 +139022,7 @@ cssu_MenuPane_createChildren = $this => {
         cwn_Game_$callClinit();
         var$2 = cwn_Game_version;
         var$11 = jl_StringBuilder__init_();
-        var$12 = jl_StringBuilder_append0(var$11, 118);
+        var$12 = jl_StringBuilder_append1(var$11, 118);
         $ptr = 6;
     case 6:
         jl_StringBuilder_append(var$12, var$2);
@@ -146157,7 +146157,7 @@ cssw_WndHardNotification__init_0 = ($this, $titlebar, $message, $btnMessage, $ti
             break main;
         }
         var$7 = $tmp;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$7, $time), 41);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$7, $time), 41);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -146279,7 +146279,7 @@ cssw_WndHardNotification_update = $this => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$4, var$3), 41);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$4, var$3), 41);
         $ptr = 6;
     case 6:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -148578,7 +148578,7 @@ jn_Buffer_position0 = ($this, $newPosition) => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append1(var$5, $newPosition);
+        var$5 = jl_StringBuilder_append0(var$5, $newPosition);
         var$6 = $rt_s(1074);
         $ptr = 2;
     case 2:
@@ -148587,7 +148587,7 @@ jn_Buffer_position0 = ($this, $newPosition) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 93);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 93);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -148685,7 +148685,7 @@ jn_IntBuffer_toString = $this => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, var$4);
+        jl_StringBuilder_append0(var$6, var$4);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -148702,7 +148702,7 @@ jn_IntBuffer_toString = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$8 = jl_StringBuilder_append1(var$7, var$1);
+        var$8 = jl_StringBuilder_append0(var$7, var$1);
         var$7 = $rt_s(1078);
         $ptr = 4;
     case 4:
@@ -148711,7 +148711,7 @@ jn_IntBuffer_toString = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, var$2);
+        var$7 = jl_StringBuilder_append0(var$7, var$2);
         var$8 = $rt_s(1079);
         $ptr = 5;
     case 5:
@@ -148720,7 +148720,7 @@ jn_IntBuffer_toString = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, var$3);
+        var$7 = jl_StringBuilder_append0(var$7, var$3);
         var$8 = $rt_s(1080);
         $ptr = 6;
     case 6:
@@ -148736,7 +148736,7 @@ jn_IntBuffer_toString = $this => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, 93);
+        jl_StringBuilder_append1(var$5, 93);
         $ptr = 8;
     case 8:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -148921,7 +148921,7 @@ jn_IntBufferImpl_get = ($this, $index) => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append1(var$5, $index);
+        var$5 = jl_StringBuilder_append0(var$5, $index);
         var$6 = $rt_s(1074);
         $ptr = 2;
     case 2:
@@ -148930,7 +148930,7 @@ jn_IntBufferImpl_get = ($this, $index) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 41);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 41);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -148970,7 +148970,7 @@ jn_IntBufferImpl_put = ($this, $index, $b) => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = jl_StringBuilder_append1(var$6, $index);
+        var$6 = jl_StringBuilder_append0(var$6, $index);
         var$7 = $rt_s(1074);
         $ptr = 2;
     case 2:
@@ -148979,7 +148979,7 @@ jn_IntBufferImpl_put = ($this, $index, $b) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$6, var$4), 41);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$6, var$4), 41);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -162199,7 +162199,7 @@ cssiw_Wand_status = $this => {
             break main;
         }
         var$1 = $tmp;
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$1, 47), var$2);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$1, 47), var$2);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -163718,7 +163718,7 @@ cssiw_DamageWand_upgradeStat1 = ($this, $level) => {
         }
         var$3 = $tmp;
         var$4 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$4, var$2), 45), var$3);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$4, var$2), 45), var$3);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -166381,7 +166381,7 @@ ju_MapEntry_toString = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append0(var$1, 61);
+        var$1 = jl_StringBuilder_append1(var$1, 61);
         $ptr = 4;
     case 4:
         jl_StringBuilder_append(var$1, var$2);
@@ -166520,7 +166520,7 @@ ju_Hashtable$Entry_toString = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append0(var$1, 61);
+        var$1 = jl_StringBuilder_append1(var$1, 61);
         $ptr = 4;
     case 4:
         jl_StringBuilder_append(var$1, var$2);
@@ -176037,7 +176037,7 @@ csss_GameScene$12_onRightClick = ($this, $cell) => {
         var$8 = var$8;
         var$9 = jl_StringBuilder__init_();
         var$10 = 95;
-        var$11 = jl_StringBuilder_append0(var$9, var$10);
+        var$11 = jl_StringBuilder_append1(var$9, var$10);
         $ptr = 27;
     case 27:
         $tmp = jl_StringBuilder_append(var$11, var$8);
@@ -176045,7 +176045,7 @@ csss_GameScene$12_onRightClick = ($this, $cell) => {
             break main;
         }
         var$8 = $tmp;
-        jl_StringBuilder_append0(var$8, var$10);
+        jl_StringBuilder_append1(var$8, var$10);
         $ptr = 28;
     case 28:
         $tmp = jl_StringBuilder_toString(var$9);
@@ -176066,7 +176066,7 @@ csss_GameScene$12_onRightClick = ($this, $cell) => {
         }
         var$8 = $tmp;
         var$9 = jl_StringBuilder__init_();
-        var$11 = jl_StringBuilder_append0(var$9, var$10);
+        var$11 = jl_StringBuilder_append1(var$9, var$10);
         $ptr = 30;
     case 30:
         $tmp = jl_StringBuilder_append(var$11, var$8);
@@ -176074,7 +176074,7 @@ csss_GameScene$12_onRightClick = ($this, $cell) => {
             break main;
         }
         var$8 = $tmp;
-        jl_StringBuilder_append0(var$8, var$10);
+        jl_StringBuilder_append1(var$8, var$10);
         $ptr = 31;
     case 31:
         $tmp = jl_StringBuilder_toString(var$9);
@@ -176105,7 +176105,7 @@ csss_GameScene$12_onRightClick = ($this, $cell) => {
         var$9 = var$9;
         var$11 = jl_StringBuilder__init_();
         var$10 = 95;
-        var$13 = jl_StringBuilder_append0(var$11, var$10);
+        var$13 = jl_StringBuilder_append1(var$11, var$10);
         $ptr = 34;
     case 34:
         $tmp = jl_StringBuilder_append(var$13, var$8);
@@ -176444,7 +176444,7 @@ csss_GameScene$12_onRightClick = ($this, $cell) => {
         var$9 = $tmp;
         var$9 = var$9;
         var$11 = jl_StringBuilder__init_();
-        var$13 = jl_StringBuilder_append0(var$11, var$10);
+        var$13 = jl_StringBuilder_append1(var$11, var$10);
         $ptr = 58;
     case 58:
         $tmp = jl_StringBuilder_append(var$13, var$8);
@@ -176787,7 +176787,7 @@ ju_UUID_randomUUID = () => {
         }
         var$2 = $tmp;
         var$10 = 45;
-        var$2 = jl_StringBuilder_append0(var$2, var$10);
+        var$2 = jl_StringBuilder_append1(var$2, var$10);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_append(var$2, var$3);
@@ -176795,7 +176795,7 @@ ju_UUID_randomUUID = () => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, var$10);
+        var$2 = jl_StringBuilder_append1(var$2, var$10);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_append(var$2, var$4);
@@ -176803,7 +176803,7 @@ ju_UUID_randomUUID = () => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, var$10);
+        var$2 = jl_StringBuilder_append1(var$2, var$10);
         $ptr = 5;
     case 5:
         $tmp = jl_StringBuilder_append(var$2, var$5);
@@ -176811,7 +176811,7 @@ ju_UUID_randomUUID = () => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, var$10);
+        var$2 = jl_StringBuilder_append1(var$2, var$10);
         $ptr = 6;
     case 6:
         $tmp = jl_StringBuilder_append(var$2, var$6);
@@ -179405,7 +179405,7 @@ cssam_Elemental$NewbornFireElemental_description = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append0(var$5, 32);
+        var$5 = jl_StringBuilder_append1(var$5, 32);
         $ptr = 4;
     case 4:
         jl_StringBuilder_append(var$5, var$2);
@@ -179434,7 +179434,7 @@ cssam_Elemental$NewbornFireElemental_description = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append0(var$5, 32);
+        var$5 = jl_StringBuilder_append1(var$5, 32);
         $ptr = 8;
     case 8:
         jl_StringBuilder_append(var$5, var$2);
@@ -181314,7 +181314,7 @@ ji_OutputStreamWriter_write1 = ($this, $str, $offset, $count) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, $count);
+        jl_StringBuilder_append0(var$6, $count);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -182386,7 +182386,7 @@ cssw_WndVictoryCongrats__init_ = $this => {
             break main;
         }
         var$4 = $tmp;
-        var$4 = jl_StringBuilder_append0(var$4, 32);
+        var$4 = jl_StringBuilder_append1(var$4, 32);
         $ptr = 38;
     case 38:
         jl_StringBuilder_append(var$4, var$5);
@@ -184958,7 +184958,7 @@ otcit_StorableDateTimeZone_read = ($id, $text) => {
             break main;
         }
         var$7 = $tmp;
-        jl_StringBuilder_append1(var$7, $type);
+        jl_StringBuilder_append0(var$7, $type);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -194985,7 +194985,7 @@ csslp_RegularPainter_paint = ($this, $level, $rooms) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, var$7);
+        jl_StringBuilder_append0(var$6, var$7);
         $ptr = 16;
     case 16:
         $tmp = jl_StringBuilder_toString(var$12);
@@ -197992,7 +197992,7 @@ cssm_Messages_get0 = ($c, $k, $args) => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append0(var$7, 46);
+        var$7 = jl_StringBuilder_append1(var$7, 46);
         $ptr = 5;
     case 5:
         jl_StringBuilder_append(var$7, $k);
@@ -199712,7 +199712,7 @@ ji_BufferedOutputStream_write = ($this, $buffer, $offset, $length) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append1(var$5, $offset);
+        jl_StringBuilder_append0(var$5, $offset);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$7);
@@ -199728,7 +199728,7 @@ ji_BufferedOutputStream_write = ($this, $buffer, $offset, $length) => {
             break main;
         }
         var$7 = $tmp;
-        jl_StringBuilder_append1(var$7, $length);
+        jl_StringBuilder_append0(var$7, $length);
         $ptr = 6;
     case 6:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -200081,7 +200081,7 @@ let cssw_WndGameInProgress__init_ = ($this, $slot) => {
         var$3 = $tmp;
         var$6 = $info.$str;
         var$5 = jl_StringBuilder__init_();
-        var$16 = jl_StringBuilder_append1(var$5, var$6);
+        var$16 = jl_StringBuilder_append0(var$5, var$6);
         var$17 = $rt_s(54);
         $ptr = 21;
     case 21:
@@ -200090,7 +200090,7 @@ let cssw_WndGameInProgress__init_ = ($this, $slot) => {
             break main;
         }
         var$16 = $tmp;
-        jl_StringBuilder_append1(var$16, $strBonus);
+        jl_StringBuilder_append0(var$16, $strBonus);
         $ptr = 22;
     case 22:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -200146,7 +200146,7 @@ let cssw_WndGameInProgress__init_ = ($this, $slot) => {
         var$6 = $info.$str;
         var$18 =  -$strBonus | 0;
         var$5 = jl_StringBuilder__init_();
-        var$16 = jl_StringBuilder_append1(var$5, var$6);
+        var$16 = jl_StringBuilder_append0(var$5, var$6);
         var$17 = $rt_s(1399);
         $ptr = 27;
     case 27:
@@ -200155,7 +200155,7 @@ let cssw_WndGameInProgress__init_ = ($this, $slot) => {
             break main;
         }
         var$16 = $tmp;
-        jl_StringBuilder_append1(var$16, var$18);
+        jl_StringBuilder_append0(var$16, var$18);
         $ptr = 28;
     case 28:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -200188,7 +200188,7 @@ let cssw_WndGameInProgress__init_ = ($this, $slot) => {
         var$6 = $info.$hp1;
         var$18 = $info.$ht;
         var$5 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$6), 47), var$18);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$6), 47), var$18);
         $ptr = 31;
     case 31:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -200216,7 +200216,7 @@ let cssw_WndGameInProgress__init_ = ($this, $slot) => {
         var$18 = $info.$shld;
         var$19 = $info.$ht;
         var$5 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$6), 43), var$18), 47), var$19);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$6), 43), var$18), 47), var$19);
         $ptr = 34;
     case 34:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -200242,7 +200242,7 @@ let cssw_WndGameInProgress__init_ = ($this, $slot) => {
         var$6 = $info.$exp2;
         var$18 = cssah_Hero_maxExp($info.$level19);
         var$5 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$6), 47), var$18);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$6), 47), var$18);
         $ptr = 37;
     case 37:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -200339,7 +200339,7 @@ let cssw_WndGameInProgress__init_ = ($this, $slot) => {
         var$5 = $info.$customSeed2;
         var$16 = jl_StringBuilder__init_();
         var$6 = 95;
-        var$17 = jl_StringBuilder_append0(var$16, var$6);
+        var$17 = jl_StringBuilder_append1(var$16, var$6);
         $ptr = 46;
     case 46:
         $tmp = jl_StringBuilder_append(var$17, var$5);
@@ -200347,7 +200347,7 @@ let cssw_WndGameInProgress__init_ = ($this, $slot) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, var$6);
+        jl_StringBuilder_append1(var$5, var$6);
         $ptr = 47;
     case 47:
         $tmp = jl_StringBuilder_toString(var$16);
@@ -200376,7 +200376,7 @@ let cssw_WndGameInProgress__init_ = ($this, $slot) => {
         var$5 = $info.$customSeed2;
         var$16 = jl_StringBuilder__init_();
         var$6 = 95;
-        var$17 = jl_StringBuilder_append0(var$16, var$6);
+        var$17 = jl_StringBuilder_append1(var$16, var$6);
         $ptr = 50;
     case 50:
         $tmp = jl_StringBuilder_append(var$17, var$5);
@@ -200384,7 +200384,7 @@ let cssw_WndGameInProgress__init_ = ($this, $slot) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, var$6);
+        jl_StringBuilder_append1(var$5, var$6);
         $ptr = 51;
     case 51:
         $tmp = jl_StringBuilder_toString(var$16);
@@ -200413,7 +200413,7 @@ let cssw_WndGameInProgress__init_ = ($this, $slot) => {
         var$5 = $info.$customSeed2;
         var$16 = jl_StringBuilder__init_();
         var$6 = 95;
-        var$17 = jl_StringBuilder_append0(var$16, var$6);
+        var$17 = jl_StringBuilder_append1(var$16, var$6);
         $ptr = 54;
     case 54:
         $tmp = jl_StringBuilder_append(var$17, var$5);
@@ -200421,7 +200421,7 @@ let cssw_WndGameInProgress__init_ = ($this, $slot) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, var$6);
+        jl_StringBuilder_append1(var$5, var$6);
         $ptr = 55;
     case 55:
         $tmp = jl_StringBuilder_toString(var$16);
@@ -201407,7 +201407,7 @@ cssab_PinCushion_desc = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append0(var$8, 10);
+        var$8 = jl_StringBuilder_append1(var$8, 10);
         $ptr = 6;
     case 6:
         jl_StringBuilder_append(var$8, var$5);
@@ -203965,7 +203965,7 @@ jn_ByteBuffer_allocateDirect = $capacity => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append1(var$5, $capacity);
+        jl_StringBuilder_append0(var$5, $capacity);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -204004,7 +204004,7 @@ jn_ByteBuffer_allocate = $capacity => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, $capacity);
+        jl_StringBuilder_append0(var$6, $capacity);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -204097,7 +204097,7 @@ jn_ByteBuffer_toString = $this => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, var$4);
+        jl_StringBuilder_append0(var$6, var$4);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -204114,7 +204114,7 @@ jn_ByteBuffer_toString = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$8 = jl_StringBuilder_append1(var$7, var$1);
+        var$8 = jl_StringBuilder_append0(var$7, var$1);
         var$7 = $rt_s(1078);
         $ptr = 4;
     case 4:
@@ -204123,7 +204123,7 @@ jn_ByteBuffer_toString = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, var$2);
+        var$7 = jl_StringBuilder_append0(var$7, var$2);
         var$8 = $rt_s(1079);
         $ptr = 5;
     case 5:
@@ -204132,7 +204132,7 @@ jn_ByteBuffer_toString = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, var$3);
+        var$7 = jl_StringBuilder_append0(var$7, var$3);
         var$8 = $rt_s(1080);
         $ptr = 6;
     case 6:
@@ -204148,7 +204148,7 @@ jn_ByteBuffer_toString = $this => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, 93);
+        jl_StringBuilder_append1(var$5, 93);
         $ptr = 8;
     case 8:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -208724,7 +208724,7 @@ csss_WelcomeScene_create = $this => {
         }
         var$2 = $tmp;
         var$14 = 10;
-        jl_StringBuilder_append0(var$2, var$14);
+        jl_StringBuilder_append1(var$2, var$14);
         $ptr = 70;
     case 70:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -208749,7 +208749,7 @@ csss_WelcomeScene_create = $this => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = jl_StringBuilder_append0(var$6, var$14);
+        var$6 = jl_StringBuilder_append1(var$6, var$14);
         $ptr = 73;
     case 73:
         jl_StringBuilder_append(var$6, var$15);
@@ -208780,7 +208780,7 @@ csss_WelcomeScene_create = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, var$14);
+        var$2 = jl_StringBuilder_append1(var$2, var$14);
         $ptr = 77;
     case 77:
         jl_StringBuilder_append(var$2, var$6);
@@ -208811,7 +208811,7 @@ csss_WelcomeScene_create = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, var$14);
+        var$2 = jl_StringBuilder_append1(var$2, var$14);
         $ptr = 81;
     case 81:
         jl_StringBuilder_append(var$2, var$6);
@@ -209790,7 +209790,7 @@ cssiwm_WarHammer_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 },
 cssiwm_WarHammer_abilityInfo = $this => {
@@ -215053,7 +215053,7 @@ cssw_WndCombo__init_ = ($this, $combo) => {
         }
         var$18 = $tmp;
         var$5 = jl_StringBuilder__init_();
-        var$10 = jl_StringBuilder_append0(var$5, 95);
+        var$10 = jl_StringBuilder_append1(var$5, 95);
         $ptr = 19;
     case 19:
         $tmp = jl_StringBuilder_append(var$10, var$15);
@@ -215061,7 +215061,7 @@ cssw_WndCombo__init_ = ($this, $combo) => {
             break main;
         }
         var$10 = $tmp;
-        var$10 = jl_StringBuilder_append0(var$10, 32);
+        var$10 = jl_StringBuilder_append1(var$10, 32);
         $ptr = 20;
     case 20:
         $tmp = jl_StringBuilder_append(var$10, var$17);
@@ -220455,7 +220455,7 @@ cssu_GameLog_update = $this => {
                     break main;
                 }
                 var$13 = $tmp;
-                var$13 = jl_StringBuilder_append0(var$13, 32);
+                var$13 = jl_StringBuilder_append1(var$13, 32);
                 $ptr = 18;
             } catch ($$e) {
                 $$je = $rt_wrapException($$e);
@@ -224366,7 +224366,7 @@ let cssw_WndUpgrade__init_ = ($this, $upgrader, $toUpgrade, $force) => {
             break main;
         }
         var$16 = $tmp;
-        var$16 = jl_StringBuilder_append0(var$16, 10);
+        var$16 = jl_StringBuilder_append1(var$16, 10);
         $ptr = 11;
     case 11:
         jl_StringBuilder_append(var$16, var$5);
@@ -224566,14 +224566,14 @@ let cssw_WndUpgrade__init_ = ($this, $upgrader, $toUpgrade, $force) => {
         }
         if ($levelFrom > 0) {
             var$5 = jl_StringBuilder__init_();
-            jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, 43), $levelFrom);
+            jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, 43), $levelFrom);
             $ptr = 36;
             continue main;
         }
         $t1.$text0($rt_s(70));
         $t1.$hardlight0(4521796);
         var$5 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, 43), $levelTo);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, 43), $levelTo);
         $ptr = 45;
         continue main;
     case 32:
@@ -224722,7 +224722,7 @@ let cssw_WndUpgrade__init_ = ($this, $upgrader, $toUpgrade, $force) => {
         $t1.$text0(var$5);
         $t1.$hardlight0(4521796);
         var$5 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, 43), $levelTo);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, 43), $levelTo);
         $ptr = 45;
         continue main;
     case 37:
@@ -224748,9 +224748,9 @@ let cssw_WndUpgrade__init_ = ($this, $upgrader, $toUpgrade, $force) => {
         var$33 = $tmp;
         var$33 = cssiw_Weapon$Augment_damageFactor($aug, var$33);
         var$16 = jl_StringBuilder__init_();
-        var$38 = jl_StringBuilder_append1(var$16, var$15);
+        var$38 = jl_StringBuilder_append0(var$16, var$15);
         var$35 = 45;
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$38, var$35), var$33);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$38, var$35), var$33);
         $ptr = 40;
     case 40:
         $tmp = jl_StringBuilder_toString(var$16);
@@ -224775,7 +224775,7 @@ let cssw_WndUpgrade__init_ = ($this, $upgrader, $toUpgrade, $force) => {
         var$33 = $tmp;
         var$33 = cssiw_Weapon$Augment_damageFactor($aug, var$33);
         var$5 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$15), var$35), var$33);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$15), var$35), var$33);
         $ptr = 43;
     case 43:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -224915,9 +224915,9 @@ let cssw_WndUpgrade__init_ = ($this, $upgrader, $toUpgrade, $force) => {
         var$15 = var$6.$dartMin0($levelFrom);
         var$33 = var$6.$dartMax0($levelFrom);
         var$16 = jl_StringBuilder__init_();
-        var$38 = jl_StringBuilder_append1(var$16, var$15);
+        var$38 = jl_StringBuilder_append0(var$16, var$15);
         var$35 = 45;
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$38, var$35), var$33);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$38, var$35), var$33);
         $ptr = 47;
     case 47:
         $tmp = jl_StringBuilder_toString(var$16);
@@ -224928,7 +224928,7 @@ let cssw_WndUpgrade__init_ = ($this, $upgrader, $toUpgrade, $force) => {
         var$15 = var$6.$dartMin0($levelTo);
         var$33 = var$6.$dartMax0($levelTo);
         var$6 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$6, var$15), var$35), var$33);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$6, var$15), var$35), var$33);
         $ptr = 48;
     case 48:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -225048,9 +225048,9 @@ let cssw_WndUpgrade__init_ = ($this, $upgrader, $toUpgrade, $force) => {
         var$15 = jl_Math_round(var$6.$minBleed($levelFrom));
         var$33 = jl_Math_round(var$6.$maxBleed($levelFrom));
         var$16 = jl_StringBuilder__init_();
-        var$38 = jl_StringBuilder_append1(var$16, var$15);
+        var$38 = jl_StringBuilder_append0(var$16, var$15);
         var$35 = 45;
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$38, var$35), var$33);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$38, var$35), var$33);
         $ptr = 51;
     case 51:
         $tmp = jl_StringBuilder_toString(var$16);
@@ -225061,7 +225061,7 @@ let cssw_WndUpgrade__init_ = ($this, $upgrader, $toUpgrade, $force) => {
         var$15 = jl_Math_round(var$6.$minBleed($levelTo));
         var$33 = jl_Math_round(var$6.$maxBleed($levelTo));
         var$6 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$6, var$15), var$35), var$33);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$6, var$15), var$35), var$33);
         $ptr = 52;
     case 52:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -225174,9 +225174,9 @@ let cssw_WndUpgrade__init_ = ($this, $upgrader, $toUpgrade, $force) => {
         var$15 = var$16.$DRMin($levelFrom);
         var$33 = var$16.$DRMax($levelFrom);
         var$5 = jl_StringBuilder__init_();
-        var$6 = jl_StringBuilder_append1(var$5, var$15);
+        var$6 = jl_StringBuilder_append0(var$5, var$15);
         var$15 = 45;
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$6, var$15), var$33);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$6, var$15), var$33);
         $ptr = 55;
     case 55:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -225187,7 +225187,7 @@ let cssw_WndUpgrade__init_ = ($this, $upgrader, $toUpgrade, $force) => {
         var$33 = var$16.$DRMin($levelTo);
         var$35 = var$16.$DRMax($levelTo);
         var$6 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$6, var$33), var$15), var$35);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$6, var$33), var$15), var$35);
         $ptr = 56;
     case 56:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -225275,7 +225275,7 @@ let cssw_WndUpgrade__init_ = ($this, $upgrader, $toUpgrade, $force) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, var$15);
+        jl_StringBuilder_append0(var$6, var$15);
         $ptr = 60;
     case 60:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -225293,7 +225293,7 @@ let cssw_WndUpgrade__init_ = ($this, $upgrader, $toUpgrade, $force) => {
             break main;
         }
         var$16 = $tmp;
-        jl_StringBuilder_append1(var$16, var$15);
+        jl_StringBuilder_append0(var$16, var$15);
         $ptr = 62;
     case 62:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -225472,7 +225472,7 @@ let cssw_WndUpgrade__init_ = ($this, $upgrader, $toUpgrade, $force) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, var$15);
+        jl_StringBuilder_append0(var$6, var$15);
         $ptr = 68;
     case 68:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -225490,7 +225490,7 @@ let cssw_WndUpgrade__init_ = ($this, $upgrader, $toUpgrade, $force) => {
             break main;
         }
         var$16 = $tmp;
-        jl_StringBuilder_append1(var$16, var$15);
+        jl_StringBuilder_append0(var$16, var$15);
         $ptr = 70;
     case 70:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -239102,7 +239102,7 @@ cgxgtbwa_AssetLoadImpl$6_onSuccess = ($this, $url, $result) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append1(var$5, var$6);
+        jl_StringBuilder_append0(var$5, var$6);
         $ptr = 8;
     case 8:
         $tmp = jl_StringBuilder_toString(var$7);
@@ -239236,7 +239236,7 @@ cgxgtbwa_AssetLoadImpl$6_onSuccess = ($this, $url, $result) => {
                 break main;
             }
             var$5 = $tmp;
-            jl_StringBuilder_append1(var$5, var$6);
+            jl_StringBuilder_append0(var$5, var$6);
             $ptr = 16;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -239526,7 +239526,7 @@ cgxgtbwa_AssetLoadImpl$6_onSuccess = ($this, $url, $result) => {
                 break main;
             }
             var$4 = $tmp;
-            jl_StringBuilder_append0(var$4, 41);
+            jl_StringBuilder_append1(var$4, 41);
             $ptr = 34;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -240164,7 +240164,7 @@ cgxgtbwa_AssetLoadImpl$3_handleEvent = ($this, $event) => {
             break main;
         }
         var$8 = $tmp;
-        jl_StringBuilder_append1(var$8, var$6);
+        jl_StringBuilder_append0(var$8, var$6);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$7);
@@ -243121,7 +243121,7 @@ jur_CIBackReferenceSet_getName = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -243330,7 +243330,7 @@ jur_BackReferenceSet_getName = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -249948,7 +249948,7 @@ jur_CICharSet_getName = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(var$3, var$1);
+        jl_StringBuilder_append1(var$3, var$1);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -250172,7 +250172,7 @@ jur_SupplCharSet_getName = $this => {
     var$1 = $this.$high0;
     var$2 = $this.$low0;
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append0(jl_StringBuilder_append0(var$3, var$1), var$2);
+    jl_StringBuilder_append1(jl_StringBuilder_append1(var$3, var$1), var$2);
     return jl_StringBuilder_toString(var$3);
 },
 jur_SupplCharSet_getCodePoint = $this => {
@@ -257772,7 +257772,7 @@ jur_UCICharSet_getName = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(var$3, var$1);
+        jl_StringBuilder_append1(var$3, var$1);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -258115,7 +258115,7 @@ let ju_FormatFlagsConversionMismatchException__init_ = ($this, $flags, $conversi
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append0(var$4, $conversion);
+        jl_StringBuilder_append1(var$4, $conversion);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -266045,7 +266045,7 @@ cgxgtbwf_MemoryFileStorage_list = ($this, $file, $equals) => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, $i);
+        var$7 = jl_StringBuilder_append0(var$7, $i);
         var$13 = $rt_s(1838);
         $ptr = 35;
     case 35:
@@ -266124,7 +266124,7 @@ cgxgtbwf_MemoryFileStorage_getInternal = ($this, $path) => {
             return $fileData;
         var$2 = jl_StringBuilder__init_();
         var$4 = 34;
-        var$5 = jl_StringBuilder_append0(var$2, var$4);
+        var$5 = jl_StringBuilder_append1(var$2, var$4);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_append(var$5, $path);
@@ -266132,7 +266132,7 @@ cgxgtbwf_MemoryFileStorage_getInternal = ($this, $path) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, var$4);
+        jl_StringBuilder_append1(var$5, var$4);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -266176,7 +266176,7 @@ cgxgtbwf_MemoryFileStorage_getInternal = ($this, $path) => {
             break main;
         }
         var$5 = $tmp;
-        var$10 = jl_StringBuilder_append1(var$5, var$8);
+        var$10 = jl_StringBuilder_append0(var$5, var$8);
         var$5 = $rt_s(1842);
         $ptr = 8;
     case 8:
@@ -266243,7 +266243,7 @@ cgxgtbwf_MemoryFileStorage_putFileInternal = ($this, $path, $bytes, $callMethod)
             var$4 = $bytes.data;
             var$5 = jl_StringBuilder__init_();
             var$6 = 34;
-            var$7 = jl_StringBuilder_append0(var$5, var$6);
+            var$7 = jl_StringBuilder_append1(var$5, var$6);
             $ptr = 1;
             continue main;
         }
@@ -266258,7 +266258,7 @@ cgxgtbwf_MemoryFileStorage_putFileInternal = ($this, $path, $bytes, $callMethod)
             break main;
         }
         var$7 = $tmp;
-        jl_StringBuilder_append0(var$7, var$6);
+        jl_StringBuilder_append1(var$7, var$6);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -266307,7 +266307,7 @@ cgxgtbwf_MemoryFileStorage_putFileInternal = ($this, $path, $bytes, $callMethod)
             break main;
         }
         var$7 = $tmp;
-        jl_StringBuilder_append1(var$7, var$6);
+        jl_StringBuilder_append0(var$7, var$6);
         $ptr = 8;
     case 8:
         $tmp = jl_StringBuilder_toString(var$9);
@@ -266407,7 +266407,7 @@ cgxgtbwf_MemoryFileStorage_putFolderInternal0 = ($this, $path, $callMethod) => {
         if ($this.$debug3) {
             var$3 = jl_StringBuilder__init_();
             var$4 = 34;
-            var$5 = jl_StringBuilder_append0(var$3, var$4);
+            var$5 = jl_StringBuilder_append1(var$3, var$4);
             $ptr = 1;
             continue main;
         }
@@ -266422,7 +266422,7 @@ cgxgtbwf_MemoryFileStorage_putFolderInternal0 = ($this, $path, $callMethod) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, var$4);
+        jl_StringBuilder_append1(var$5, var$4);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -266577,7 +266577,7 @@ cgxgtbwf_MemoryFileStorage_removeInternal0 = ($this, $path, $callMethod) => {
         }
         var$3 = jl_StringBuilder__init_();
         var$5 = 34;
-        var$6 = jl_StringBuilder_append0(var$3, var$5);
+        var$6 = jl_StringBuilder_append1(var$3, var$5);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_append(var$6, $path);
@@ -266585,7 +266585,7 @@ cgxgtbwf_MemoryFileStorage_removeInternal0 = ($this, $path, $callMethod) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append0(var$6, var$5);
+        jl_StringBuilder_append1(var$6, var$5);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -266766,7 +266766,7 @@ cgxgtbwf_MemoryFileStorage_fixPath = ($this, $path) => {
         }
         if (!jl_String_startsWith(var$2, $rt_s(1337))) {
             var$3 = jl_StringBuilder__init_();
-            var$4 = jl_StringBuilder_append0(var$3, 47);
+            var$4 = jl_StringBuilder_append1(var$3, 47);
             $ptr = 3;
             continue main;
         }
@@ -266789,7 +266789,7 @@ cgxgtbwf_MemoryFileStorage_fixPath = ($this, $path) => {
         }
         if (!jl_String_startsWith(var$2, $rt_s(1337))) {
             var$3 = jl_StringBuilder__init_();
-            var$4 = jl_StringBuilder_append0(var$3, 47);
+            var$4 = jl_StringBuilder_append1(var$3, 47);
             $ptr = 3;
             continue main;
         }
@@ -266806,7 +266806,7 @@ cgxgtbwf_MemoryFileStorage_fixPath = ($this, $path) => {
         var$2 = $tmp;
         if (!jl_String_startsWith(var$2, $rt_s(1337))) {
             var$3 = jl_StringBuilder__init_();
-            var$4 = jl_StringBuilder_append0(var$3, 47);
+            var$4 = jl_StringBuilder_append1(var$3, 47);
             $ptr = 3;
             continue main;
         }
@@ -266837,7 +266837,7 @@ cgxgtbwf_MemoryFileStorage_fixPath = ($this, $path) => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 47);
+        jl_StringBuilder_append1(var$2, 47);
         $ptr = 6;
     case 6:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -272739,7 +272739,7 @@ jt_ParsePosition_toString = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append1(var$1, var$2);
+        var$1 = jl_StringBuilder_append0(var$1, var$2);
         var$5 = $rt_s(1868);
         $ptr = 4;
     case 4:
@@ -272748,7 +272748,7 @@ jt_ParsePosition_toString = $this => {
             break main;
         }
         var$1 = $tmp;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$1, var$3), 93);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$1, var$3), 93);
         $ptr = 5;
     case 5:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -274989,7 +274989,7 @@ cssab_AscensionChallenge_desc = $this => {
         }
         var$4 = $tmp;
         var$5 = 10;
-        jl_StringBuilder_append0(var$4, var$5);
+        jl_StringBuilder_append1(var$4, var$5);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -275041,7 +275041,7 @@ cssab_AscensionChallenge_desc = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append0(var$1, var$5);
+        var$1 = jl_StringBuilder_append1(var$1, var$5);
         $ptr = 6;
     case 6:
         jl_StringBuilder_append(var$1, var$4);
@@ -275070,7 +275070,7 @@ cssab_AscensionChallenge_desc = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append0(var$1, var$5);
+        var$1 = jl_StringBuilder_append1(var$1, var$5);
         $ptr = 10;
     case 10:
         jl_StringBuilder_append(var$1, var$4);
@@ -275116,7 +275116,7 @@ cssab_AscensionChallenge_desc = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append0(var$1, var$5);
+        var$1 = jl_StringBuilder_append1(var$1, var$5);
         $ptr = 14;
     case 14:
         jl_StringBuilder_append(var$1, var$4);
@@ -275156,7 +275156,7 @@ cssab_AscensionChallenge_desc = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append0(var$1, var$5);
+        var$1 = jl_StringBuilder_append1(var$1, var$5);
         $ptr = 18;
     case 18:
         jl_StringBuilder_append(var$1, var$4);
@@ -275189,7 +275189,7 @@ cssab_AscensionChallenge_desc = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append0(var$1, var$5);
+        var$1 = jl_StringBuilder_append1(var$1, var$5);
         $ptr = 22;
     case 22:
         jl_StringBuilder_append(var$1, var$6);
@@ -278957,7 +278957,7 @@ jnc_UnmappableCharacterException_getMessage = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -280123,7 +280123,7 @@ jn_FloatBuffer_toString = $this => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, var$4);
+        jl_StringBuilder_append0(var$6, var$4);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -280140,7 +280140,7 @@ jn_FloatBuffer_toString = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$8 = jl_StringBuilder_append1(var$7, var$1);
+        var$8 = jl_StringBuilder_append0(var$7, var$1);
         var$7 = $rt_s(1078);
         $ptr = 4;
     case 4:
@@ -280149,7 +280149,7 @@ jn_FloatBuffer_toString = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, var$2);
+        var$7 = jl_StringBuilder_append0(var$7, var$2);
         var$8 = $rt_s(1079);
         $ptr = 5;
     case 5:
@@ -280158,7 +280158,7 @@ jn_FloatBuffer_toString = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, var$3);
+        var$7 = jl_StringBuilder_append0(var$7, var$3);
         var$8 = $rt_s(1080);
         $ptr = 6;
     case 6:
@@ -280174,7 +280174,7 @@ jn_FloatBuffer_toString = $this => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, 93);
+        jl_StringBuilder_append1(var$5, 93);
         $ptr = 8;
     case 8:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -280340,7 +280340,7 @@ jn_FloatBufferImpl_get = ($this, $index) => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append1(var$5, $index);
+        var$5 = jl_StringBuilder_append0(var$5, $index);
         var$6 = $rt_s(1074);
         $ptr = 2;
     case 2:
@@ -280349,7 +280349,7 @@ jn_FloatBufferImpl_get = ($this, $index) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 41);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 41);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -280389,7 +280389,7 @@ jn_FloatBufferImpl_put = ($this, $index, $b) => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = jl_StringBuilder_append1(var$6, $index);
+        var$6 = jl_StringBuilder_append0(var$6, $index);
         var$7 = $rt_s(1074);
         $ptr = 2;
     case 2:
@@ -280398,7 +280398,7 @@ jn_FloatBufferImpl_put = ($this, $index, $b) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$6, var$4), 41);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$6, var$4), 41);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -280823,7 +280823,7 @@ cssw_WndAndroidLocalBackupRestore$3$1_buttonPressed = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append0(var$7, 32);
+        var$7 = jl_StringBuilder_append1(var$7, 32);
         $ptr = 5;
     case 5:
         jl_StringBuilder_append(var$7, var$3);
@@ -281200,7 +281200,7 @@ cssw_WndAndroidLocalBackupRestore$3$1_buttonPressed = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append0(var$7, 32);
+        var$7 = jl_StringBuilder_append1(var$7, 32);
         $ptr = 20;
     case 20:
         jl_StringBuilder_append(var$7, var$3);
@@ -282469,7 +282469,7 @@ cssiwc_Explosive_desc = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append0(var$5, 32);
+        var$5 = jl_StringBuilder_append1(var$5, 32);
         $ptr = 4;
     case 4:
         jl_StringBuilder_append(var$5, var$2);
@@ -282513,7 +282513,7 @@ cssiwc_Explosive_desc = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 95);
+        jl_StringBuilder_append1(var$2, 95);
         $ptr = 10;
     case 10:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -282536,7 +282536,7 @@ cssiwc_Explosive_desc = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append0(var$5, 32);
+        var$5 = jl_StringBuilder_append1(var$5, 32);
         $ptr = 13;
     case 13:
         jl_StringBuilder_append(var$5, var$2);
@@ -283225,7 +283225,7 @@ jt_AttributedCharacterIterator$Attribute_toString = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append0(var$1, 40);
+        var$1 = jl_StringBuilder_append1(var$1, 40);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_append(var$1, var$2);
@@ -283233,7 +283233,7 @@ jt_AttributedCharacterIterator$Attribute_toString = $this => {
             break main;
         }
         var$1 = $tmp;
-        jl_StringBuilder_append0(var$1, 41);
+        jl_StringBuilder_append1(var$1, 41);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -289860,7 +289860,7 @@ jl_StringBuilder_append6 = ($this, $string) => {
     jl_AbstractStringBuilder_append0($this, $string);
     return $this;
 },
-jl_StringBuilder_append1 = ($this, $value) => {
+jl_StringBuilder_append0 = ($this, $value) => {
     jl_AbstractStringBuilder_append3($this, $value);
     return $this;
 },
@@ -289876,7 +289876,7 @@ jl_StringBuilder_append5 = ($this, $value) => {
     jl_AbstractStringBuilder_append7($this, $value);
     return $this;
 },
-jl_StringBuilder_append0 = ($this, $c) => {
+jl_StringBuilder_append1 = ($this, $c) => {
     jl_AbstractStringBuilder_append4($this, $c);
     return $this;
 },
@@ -293173,7 +293173,7 @@ cssiwm_Gauntlet_upgradeAbilityStat = ($this, $level) => {
     let var$2, var$3;
     var$2 = cssiw_Weapon$Augment_damageFactor($this.$augment, 5 + $level | 0);
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, 43), var$2);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, 43), var$2);
     return jl_StringBuilder_toString(var$3);
 };
 function cbgssu_TextField$Undo() {
@@ -293713,7 +293713,7 @@ cssiwm_Katana_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 };
 function cgxgtbwu_Timer$1() {
@@ -294301,7 +294301,7 @@ cssiwc_Annoying_proc = ($this, $weapon, $attacker, $defender, $damage) => {
             break main;
         }
         var$8 = $tmp;
-        jl_StringBuilder_append1(var$8, var$10);
+        jl_StringBuilder_append0(var$8, var$10);
         $ptr = 8;
     case 8:
         $tmp = jl_StringBuilder_toString(var$14);
@@ -294331,7 +294331,7 @@ cssiwc_Annoying_proc = ($this, $weapon, $attacker, $defender, $damage) => {
             break main;
         }
         var$14 = $tmp;
-        jl_StringBuilder_append1(var$14, var$10);
+        jl_StringBuilder_append0(var$14, var$10);
         $ptr = 12;
     case 12:
         $tmp = jl_StringBuilder_toString(var$8);
@@ -300597,7 +300597,7 @@ csss_AlchemyScene_create = $this => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$4, 32), var$10);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$4, 32), var$10);
         $ptr = 61;
     case 61:
         $tmp = jl_StringBuilder_toString(var$7);
@@ -300639,7 +300639,7 @@ csss_AlchemyScene_create = $this => {
             break main;
         }
         var$7 = $tmp;
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$7, 43), var$10);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$7, 43), var$10);
         $ptr = 65;
     case 65:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -301397,7 +301397,7 @@ csss_AlchemyScene_combine = ($this, $slot) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$6, 32), var$14);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$6, 32), var$14);
         $ptr = 14;
     case 14:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -301436,7 +301436,7 @@ csss_AlchemyScene_combine = ($this, $slot) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$6, 43), var$4);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$6, 43), var$4);
         $ptr = 17;
     case 17:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -302454,7 +302454,7 @@ csss_AlchemyScene_createEnergy = $this => {
             break main;
         }
         var$1 = $tmp;
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$1, 32), var$4);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$1, 32), var$4);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -302477,7 +302477,7 @@ csss_AlchemyScene_createEnergy = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$2, 43), var$4);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$2, 43), var$4);
         $ptr = 5;
     case 5:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -303209,7 +303209,7 @@ let ju_IllegalFormatConversionException__init_ = ($this, $conversion, $argumentC
             break main;
         }
         var$3 = $tmp;
-        var$3 = jl_StringBuilder_append0(var$3, $conversion);
+        var$3 = jl_StringBuilder_append1(var$3, $conversion);
         var$5 = $rt_s(2127);
         $ptr = 5;
     case 5:
@@ -319665,7 +319665,7 @@ cssj_Document_pageTitle = ($this, $page) => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, 46);
+        var$2 = jl_StringBuilder_append1(var$2, 46);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_append(var$2, $page);
@@ -319749,7 +319749,7 @@ cssj_Document_pageBody = ($this, $page) => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, 46);
+        var$2 = jl_StringBuilder_append1(var$2, 46);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_append(var$2, $page);
@@ -329179,7 +329179,7 @@ let cssw_WndRanking$StatsTab__init_ = ($this, var$1) => {
         var$3 = $tmp;
         var$5 = css_Dungeon_hero.$STR0;
         var$6 = jl_StringBuilder__init_();
-        var$22 = jl_StringBuilder_append1(var$6, var$5);
+        var$22 = jl_StringBuilder_append0(var$6, var$5);
         var$23 = $rt_s(54);
         $ptr = 42;
     case 42:
@@ -329188,7 +329188,7 @@ let cssw_WndRanking$StatsTab__init_ = ($this, var$1) => {
             break main;
         }
         var$22 = $tmp;
-        jl_StringBuilder_append1(var$22, $strBonus);
+        jl_StringBuilder_append0(var$22, $strBonus);
         $ptr = 43;
     case 43:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -329234,7 +329234,7 @@ let cssw_WndRanking$StatsTab__init_ = ($this, var$1) => {
         var$5 = css_Dungeon_hero.$STR0;
         var$24 =  -$strBonus | 0;
         var$6 = jl_StringBuilder__init_();
-        var$22 = jl_StringBuilder_append1(var$6, var$5);
+        var$22 = jl_StringBuilder_append0(var$6, var$5);
         var$23 = $rt_s(1399);
         $ptr = 48;
     case 48:
@@ -329243,7 +329243,7 @@ let cssw_WndRanking$StatsTab__init_ = ($this, var$1) => {
             break main;
         }
         var$22 = $tmp;
-        jl_StringBuilder_append1(var$22, var$24);
+        jl_StringBuilder_append0(var$22, var$24);
         $ptr = 49;
     case 49:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -329609,7 +329609,7 @@ let cssw_WndRanking$StatsTab__init_ = ($this, var$1) => {
         var$6 = css_Dungeon_customSeedText;
         var$22 = jl_StringBuilder__init_();
         var$5 = 95;
-        var$23 = jl_StringBuilder_append0(var$22, var$5);
+        var$23 = jl_StringBuilder_append1(var$22, var$5);
         $ptr = 85;
     case 85:
         $tmp = jl_StringBuilder_append(var$23, var$6);
@@ -329617,7 +329617,7 @@ let cssw_WndRanking$StatsTab__init_ = ($this, var$1) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append0(var$6, var$5);
+        jl_StringBuilder_append1(var$6, var$5);
         $ptr = 86;
     case 86:
         $tmp = jl_StringBuilder_toString(var$22);
@@ -329646,7 +329646,7 @@ let cssw_WndRanking$StatsTab__init_ = ($this, var$1) => {
         var$6 = css_Dungeon_customSeedText;
         var$22 = jl_StringBuilder__init_();
         var$5 = 95;
-        var$23 = jl_StringBuilder_append0(var$22, var$5);
+        var$23 = jl_StringBuilder_append1(var$22, var$5);
         $ptr = 89;
     case 89:
         $tmp = jl_StringBuilder_append(var$23, var$6);
@@ -329654,7 +329654,7 @@ let cssw_WndRanking$StatsTab__init_ = ($this, var$1) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append0(var$6, var$5);
+        jl_StringBuilder_append1(var$6, var$5);
         $ptr = 90;
     case 90:
         $tmp = jl_StringBuilder_toString(var$22);
@@ -329683,7 +329683,7 @@ let cssw_WndRanking$StatsTab__init_ = ($this, var$1) => {
         var$6 = css_Dungeon_customSeedText;
         var$22 = jl_StringBuilder__init_();
         var$5 = 95;
-        var$23 = jl_StringBuilder_append0(var$22, var$5);
+        var$23 = jl_StringBuilder_append1(var$22, var$5);
         $ptr = 93;
     case 93:
         $tmp = jl_StringBuilder_append(var$23, var$6);
@@ -329691,7 +329691,7 @@ let cssw_WndRanking$StatsTab__init_ = ($this, var$1) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append0(var$6, var$5);
+        jl_StringBuilder_append1(var$6, var$5);
         $ptr = 94;
     case 94:
         $tmp = jl_StringBuilder_toString(var$22);
@@ -330018,7 +330018,7 @@ let cgxgtbw_WebPreferences__init_ = ($this, $storage, $prefix, $shouldEncode) =>
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, 58);
+        jl_StringBuilder_append1(var$5, 58);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -330461,7 +330461,7 @@ cgxgtbw_WebPreferences_toStorageKey = ($this, $key, $value) => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(var$3, 98);
+        jl_StringBuilder_append1(var$3, 98);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -330483,7 +330483,7 @@ cgxgtbw_WebPreferences_toStorageKey = ($this, $key, $value) => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(var$3, 105);
+        jl_StringBuilder_append1(var$3, 105);
         $ptr = 6;
     case 6:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -330505,7 +330505,7 @@ cgxgtbw_WebPreferences_toStorageKey = ($this, $key, $value) => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(var$3, 108);
+        jl_StringBuilder_append1(var$3, 108);
         $ptr = 9;
     case 9:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -330527,7 +330527,7 @@ cgxgtbw_WebPreferences_toStorageKey = ($this, $key, $value) => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(var$3, 115);
+        jl_StringBuilder_append1(var$3, 115);
         $ptr = 12;
     case 12:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -330549,7 +330549,7 @@ cgxgtbw_WebPreferences_toStorageKey = ($this, $key, $value) => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(var$3, 102);
+        jl_StringBuilder_append1(var$3, 102);
         $ptr = 15;
     case 15:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -331545,7 +331545,7 @@ cssiw_WandOfPrismaticLight_upgradeStat2 = ($this, $level) => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 37);
+        jl_StringBuilder_append1(var$2, 37);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -333961,7 +333961,7 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
         var$8 = $tmp;
         var$13 = jl_StringBuilder__init_();
         var$7 = 95;
-        var$14 = jl_StringBuilder_append0(var$13, var$7);
+        var$14 = jl_StringBuilder_append1(var$13, var$7);
         $ptr = 10;
     case 10:
         $tmp = jl_StringBuilder_append(var$14, var$8);
@@ -333977,9 +333977,9 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append1(var$8, $totalSeen);
+        var$8 = jl_StringBuilder_append0(var$8, $totalSeen);
         var$10 = 47;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$8, var$10), $totalItems), 41);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$8, var$10), $totalItems), 41);
         $ptr = 12;
     case 12:
         $tmp = jl_StringBuilder_toString(var$13);
@@ -334031,7 +334031,7 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
         var$8 = $tmp;
         var$13 = jl_StringBuilder__init_();
         var$7 = 95;
-        var$14 = jl_StringBuilder_append0(var$13, var$7);
+        var$14 = jl_StringBuilder_append1(var$13, var$7);
         $ptr = 18;
     case 18:
         $tmp = jl_StringBuilder_append(var$14, var$8);
@@ -334047,9 +334047,9 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append1(var$8, $totalSeen);
+        var$8 = jl_StringBuilder_append0(var$8, $totalSeen);
         var$10 = 47;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$8, var$10), $totalItems), 41);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$8, var$10), $totalItems), 41);
         $ptr = 20;
     case 20:
         $tmp = jl_StringBuilder_toString(var$13);
@@ -334120,7 +334120,7 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
         var$8 = $tmp;
         var$13 = jl_StringBuilder__init_();
         var$16 = 95;
-        var$14 = jl_StringBuilder_append0(var$13, var$16);
+        var$14 = jl_StringBuilder_append1(var$13, var$16);
         $ptr = 27;
     case 27:
         $tmp = jl_StringBuilder_append(var$14, var$8);
@@ -334136,9 +334136,9 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append1(var$8, $totalSeen);
+        var$8 = jl_StringBuilder_append0(var$8, $totalSeen);
         var$20 = 47;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$8, var$20), $totalItems), 41);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$8, var$20), $totalItems), 41);
         $ptr = 29;
     case 29:
         $tmp = jl_StringBuilder_toString(var$13);
@@ -334199,7 +334199,7 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
         var$8 = $tmp;
         var$13 = jl_StringBuilder__init_();
         var$7 = 95;
-        var$14 = jl_StringBuilder_append0(var$13, var$7);
+        var$14 = jl_StringBuilder_append1(var$13, var$7);
         $ptr = 34;
     case 34:
         $tmp = jl_StringBuilder_append(var$14, var$8);
@@ -334215,9 +334215,9 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append1(var$8, $totalSeen);
+        var$8 = jl_StringBuilder_append0(var$8, $totalSeen);
         var$10 = 47;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$8, var$10), $totalItems), 41);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$8, var$10), $totalItems), 41);
         $ptr = 36;
     case 36:
         $tmp = jl_StringBuilder_toString(var$13);
@@ -334340,7 +334340,7 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
         }
         var$16 = $tmp;
         var$14 = jl_StringBuilder__init_();
-        var$21 = jl_StringBuilder_append0(var$14, var$7);
+        var$21 = jl_StringBuilder_append1(var$14, var$7);
         $ptr = 47;
     case 47:
         $tmp = jl_StringBuilder_append(var$21, var$13);
@@ -334356,7 +334356,7 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
             break main;
         }
         var$13 = $tmp;
-        var$13 = jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$13, var$15), var$10), var$16);
+        var$13 = jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$13, var$15), var$10), var$16);
         var$21 = $rt_s(2352);
         $ptr = 49;
     case 49:
@@ -334439,7 +334439,7 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
         }
         var$16 = $tmp;
         var$14 = jl_StringBuilder__init_();
-        var$21 = jl_StringBuilder_append0(var$14, var$7);
+        var$21 = jl_StringBuilder_append1(var$14, var$7);
         $ptr = 60;
     case 60:
         $tmp = jl_StringBuilder_append(var$21, var$13);
@@ -334455,7 +334455,7 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
             break main;
         }
         var$13 = $tmp;
-        var$13 = jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$13, var$15), var$10), var$16);
+        var$13 = jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$13, var$15), var$10), var$16);
         var$21 = $rt_s(2352);
         $ptr = 62;
     case 62:
@@ -334596,7 +334596,7 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
         }
         var$22 = $tmp;
         var$13 = jl_StringBuilder__init_();
-        var$14 = jl_StringBuilder_append0(var$13, var$7);
+        var$14 = jl_StringBuilder_append1(var$13, var$7);
         $ptr = 76;
     case 76:
         $tmp = jl_StringBuilder_append(var$14, var$8);
@@ -334612,7 +334612,7 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$8, var$20), var$10), var$22);
+        var$8 = jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$8, var$20), var$10), var$22);
         var$14 = $rt_s(2352);
         $ptr = 78;
     case 78:
@@ -334821,7 +334821,7 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
         }
         var$1 = $tmp;
         var$14 = jl_StringBuilder__init_();
-        var$8 = jl_StringBuilder_append0(var$14, var$16);
+        var$8 = jl_StringBuilder_append1(var$14, var$16);
         $ptr = 97;
     case 97:
         $tmp = jl_StringBuilder_append(var$8, var$1);
@@ -334837,7 +334837,7 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$1, var$22), var$20), var$15);
+        var$1 = jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$1, var$22), var$20), var$15);
         var$8 = $rt_s(2352);
         $ptr = 99;
     case 99:
@@ -334867,7 +334867,7 @@ cssw_WndJournal$CatalogTab_updateList = $this => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$8, var$22), var$20), var$15);
+        var$8 = jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$8, var$22), var$20), var$15);
         var$13 = $rt_s(2352);
         $ptr = 103;
     case 103:
@@ -335308,7 +335308,7 @@ cssab_Preparation_desc = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append0(var$1, 32);
+        var$1 = jl_StringBuilder_append1(var$1, 32);
         $ptr = 12;
     case 12:
         jl_StringBuilder_append(var$1, var$9);
@@ -335445,7 +335445,7 @@ cssab_Preparation_desc = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append0(var$1, 10);
+        var$1 = jl_StringBuilder_append1(var$1, 10);
         $ptr = 28;
     case 28:
         jl_StringBuilder_append(var$1, var$9);
@@ -335847,7 +335847,7 @@ cssiwm_Sword_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 },
 cssiwm_Sword_cleaveAbility = ($hero, $target, $dmgMulti, $dmgBoost, $wep) => {
@@ -345124,7 +345124,7 @@ ju_Calendar_toString = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append1(var$2, var$6);
+        var$2 = jl_StringBuilder_append0(var$2, var$6);
         var$3 = $rt_s(2393);
         $ptr = 8;
     case 8:
@@ -345133,7 +345133,7 @@ ju_Calendar_toString = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append1(var$2, var$7);
+        jl_StringBuilder_append0(var$2, var$7);
         $ptr = 9;
     case 9:
         $tmp = jl_StringBuilder_toString(var$8);
@@ -347367,7 +347367,7 @@ jn_CharBuffer_allocate = $capacity => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append1(var$5, $capacity);
+        jl_StringBuilder_append0(var$5, $capacity);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -347722,7 +347722,7 @@ jn_CharBufferImpl_get0 = ($this, $index) => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append1(var$5, $index);
+        var$5 = jl_StringBuilder_append0(var$5, $index);
         var$6 = $rt_s(1074);
         $ptr = 2;
     case 2:
@@ -347731,7 +347731,7 @@ jn_CharBufferImpl_get0 = ($this, $index) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 41);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 41);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -364223,7 +364223,7 @@ cssiwm_Longsword_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 };
 function cssiwmd_Dart$2$1() {
@@ -365754,7 +365754,7 @@ jur_CharSet_getName = $this => {
     let var$1, var$2;
     var$1 = $this.$ch0;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append0(var$2, var$1);
+    jl_StringBuilder_append1(var$2, var$1);
     return jl_StringBuilder_toString(var$2);
 },
 jur_CharSet_getChar = $this => {
@@ -367717,7 +367717,7 @@ let cssir_RingOfEvasion_upgradeStat1 = ($this, $level) => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 37);
+        jl_StringBuilder_append1(var$2, 37);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -368558,7 +368558,7 @@ cgxgtbw_WebGL20Debug_checkError = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append1(var$5, var$1);
+        var$5 = jl_StringBuilder_append0(var$5, var$1);
         var$6 = $rt_s(69);
         $ptr = 2;
     case 2:
@@ -374418,7 +374418,7 @@ cssu_QuickSlotButton$1_hoverText = $this => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append1(var$4, var$2);
+        jl_StringBuilder_append0(var$4, var$2);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -376827,7 +376827,7 @@ cssiwm_HandAxe_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 },
 cssahs_DivineSense$DivineSenseTracker = $rt_classWithoutFields(cssab_FlavourBuff),
@@ -380594,7 +380594,7 @@ let otcit_DateTimeZoneBuilder$OfYear__init_ = ($this, $mode, $monthOfYear, $dayO
             break main;
         }
         var$9 = $tmp;
-        jl_StringBuilder_append0(var$9, $mode);
+        jl_StringBuilder_append1(var$9, $mode);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$8);
@@ -386359,7 +386359,7 @@ cssah_Talent_storeTalentsInBundle = ($bundle, $hero) => {
             break main;
         }
         var$10 = $tmp;
-        jl_StringBuilder_append1(var$10, $i);
+        jl_StringBuilder_append0(var$10, $i);
         $ptr = 9;
     case 9:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -386652,7 +386652,7 @@ cssah_Talent_restoreTalentsFromBundle = ($bundle, $hero) => {
             break main;
         }
         var$7 = $tmp;
-        jl_StringBuilder_append1(var$7, $i);
+        jl_StringBuilder_append0(var$7, $i);
         $ptr = 15;
     case 15:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -386699,7 +386699,7 @@ cssah_Talent_restoreTalentsFromBundle = ($bundle, $hero) => {
             break main;
         }
         var$7 = $tmp;
-        jl_StringBuilder_append1(var$7, $i);
+        jl_StringBuilder_append0(var$7, $i);
         $ptr = 19;
     case 19:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -392659,7 +392659,7 @@ cssir_RingOfWealth_upgradeStat1 = ($this, $level) => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 37);
+        jl_StringBuilder_append1(var$2, 37);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -401392,7 +401392,7 @@ jnc_MalformedInputException_getMessage = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -416498,7 +416498,7 @@ cssw_WndSettings$LangsTab_createChildren = $this => {
         }
         var$9 = $tmp;
         var$1 = jl_StringBuilder__init_();
-        var$10 = jl_StringBuilder_append0(var$1, 95);
+        var$10 = jl_StringBuilder_append1(var$1, 95);
         $ptr = 13;
     case 13:
         $tmp = jl_StringBuilder_append(var$10, var$9);
@@ -425635,7 +425635,7 @@ cssir_RingOfAccuracy_upgradeStat1 = ($this, $level) => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 37);
+        jl_StringBuilder_append1(var$2, 37);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -430121,7 +430121,7 @@ ju_AbstractMap$SimpleImmutableEntry_toString = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append0(var$1, 61);
+        var$1 = jl_StringBuilder_append1(var$1, 61);
         $ptr = 4;
     case 4:
         jl_StringBuilder_append(var$1, var$2);
@@ -432637,7 +432637,7 @@ let cbggg_Gdx2DPixmap_toGlFormat = $format => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append1(var$4, $format);
+        jl_StringBuilder_append0(var$4, $format);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -432684,7 +432684,7 @@ cbggg_Gdx2DPixmap_toGlType = $format => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append1(var$4, $format);
+        jl_StringBuilder_append0(var$4, $format);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -443258,7 +443258,7 @@ ji_File_fixSlashes = $origPath => {
             break main;
         }
         var$11 = $tmp;
-        jl_StringBuilder_append0(var$11, 92);
+        jl_StringBuilder_append1(var$11, 92);
         $ptr = 5;
     case 5:
         $tmp = jl_StringBuilder_toString(var$12);
@@ -443377,7 +443377,7 @@ ji_File_calculatePath = ($dirPath, $name) => {
             break main;
         }
         var$3 = $tmp;
-        var$3 = jl_StringBuilder_append0(var$3, var$6);
+        var$3 = jl_StringBuilder_append1(var$3, var$6);
         $ptr = 5;
     case 5:
         jl_StringBuilder_append(var$3, var$4);
@@ -445664,7 +445664,7 @@ cssia_UnstableSpellbook_desc = $this => {
         }
         var$2 = $tmp;
         var$8 = 95;
-        jl_StringBuilder_append0(var$2, var$8);
+        jl_StringBuilder_append1(var$2, var$8);
         $ptr = 22;
     case 22:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -445723,7 +445723,7 @@ cssia_UnstableSpellbook_desc = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, var$8);
+        jl_StringBuilder_append1(var$2, var$8);
         $ptr = 28;
     case 28:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -471851,7 +471851,7 @@ csss_TitleScene_create = $this => {
         cwn_Game_$callClinit();
         var$25 = cwn_Game_version;
         var$11 = jl_StringBuilder__init_();
-        var$1 = jl_StringBuilder_append0(var$11, 118);
+        var$1 = jl_StringBuilder_append1(var$11, 118);
         $ptr = 85;
         continue main;
     case 71:
@@ -471980,7 +471980,7 @@ csss_TitleScene_create = $this => {
         cwn_Game_$callClinit();
         var$25 = cwn_Game_version;
         var$11 = jl_StringBuilder__init_();
-        var$1 = jl_StringBuilder_append0(var$11, 118);
+        var$1 = jl_StringBuilder_append1(var$11, 118);
         $ptr = 85;
     case 85:
         jl_StringBuilder_append(var$1, var$25);
@@ -474362,7 +474362,7 @@ otciu_CLDRHelper_getCode = ($language, $country) => {
             break main;
         }
         var$4 = $tmp;
-        var$4 = jl_StringBuilder_append0(var$4, 45);
+        var$4 = jl_StringBuilder_append1(var$4, 45);
         $ptr = 2;
     case 2:
         jl_StringBuilder_append(var$4, $country);
@@ -479409,7 +479409,7 @@ jur_UCIBackReferenceSet_getName = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -480822,7 +480822,7 @@ cssiwm_MagesStaff_info = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append0(var$7, 32);
+        var$7 = jl_StringBuilder_append1(var$7, 32);
         $ptr = 10;
     case 10:
         jl_StringBuilder_append(var$7, var$2);
@@ -480860,7 +480860,7 @@ cssiwm_MagesStaff_info = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append0(var$7, 32);
+        var$7 = jl_StringBuilder_append1(var$7, 32);
         $ptr = 14;
     case 14:
         jl_StringBuilder_append(var$7, var$2);
@@ -481561,7 +481561,7 @@ cssir_RingOfElements_upgradeStat1 = ($this, $level) => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 37);
+        jl_StringBuilder_append1(var$2, 37);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$8);
@@ -483698,7 +483698,7 @@ cssiwm_WornShortsword_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 };
 function cssahac_Trinity$WndItemtypeSelect$1() {
@@ -487085,7 +487085,7 @@ cssiwm_Greataxe_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 },
 cbg_InputProcessor = $rt_classWithoutFields(0);
@@ -512761,12 +512761,12 @@ cssiw_WandOfLivingEarth_upgradeStat3 = ($this, $level) => {
     if (css_Dungeon_isChallenged(2)) {
         var$2 = 2 + $level | 0;
         var$3 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, $level), 45), var$2);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, $level), 45), var$2);
         return jl_StringBuilder_toString(var$3);
     }
     var$2 = 3 + (3 * $level | 0) | 0;
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, $level), 45), var$2);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, $level), 45), var$2);
     return jl_StringBuilder_toString(var$3);
 },
 cssiw_WandOfLivingEarth_fx = ($this, $bolt, $callback) => {
@@ -517810,7 +517810,7 @@ cssir_RingOfTenacity_upgradeStat1 = ($this, $level) => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 37);
+        jl_StringBuilder_append1(var$2, 37);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -518519,7 +518519,7 @@ let ju_IllegalFormatPrecisionException__init_ = ($this, $precision) => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, $precision);
+        jl_StringBuilder_append0(var$3, $precision);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -518986,7 +518986,7 @@ jt_DateFormat_getDateFormatString = ($style, $locale) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, $style);
+        jl_StringBuilder_append0(var$6, $style);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -519126,7 +519126,7 @@ jt_DateFormat_getDateTimeFormatString = ($style, $locale) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, $style);
+        jl_StringBuilder_append0(var$6, $style);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -519236,7 +519236,7 @@ jt_DateFormat_getTimeFormatString = ($style, $locale) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, $style);
+        jl_StringBuilder_append0(var$6, $style);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -552478,7 +552478,7 @@ cssiw_WandOfRegrowth_statsDesc = $this => {
             break main;
         }
         var$9 = $tmp;
-        var$9 = jl_StringBuilder_append0(var$9, 32);
+        var$9 = jl_StringBuilder_append1(var$9, 32);
         $ptr = 6;
     case 6:
         jl_StringBuilder_append(var$9, var$1);
@@ -561541,7 +561541,7 @@ jur_Matcher_toString = $this => {
             break main;
         }
         var$3 = $tmp;
-        var$3 = jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, var$4), 44), var$5);
+        var$3 = jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, var$4), 44), var$5);
         var$7 = $rt_s(5163);
         $ptr = 5;
     case 5:
@@ -561557,7 +561557,7 @@ jur_Matcher_toString = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 93);
+        jl_StringBuilder_append1(var$2, 93);
         $ptr = 7;
     case 7:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -561764,7 +561764,7 @@ jt_FieldPosition_toString = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$2 = jl_StringBuilder_append1(var$1, var$3);
+        var$2 = jl_StringBuilder_append0(var$1, var$3);
         var$1 = $rt_s(5166);
         $ptr = 7;
     case 7:
@@ -561773,7 +561773,7 @@ jt_FieldPosition_toString = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$1 = jl_StringBuilder_append1(var$1, var$4);
+        var$1 = jl_StringBuilder_append0(var$1, var$4);
         var$2 = $rt_s(5167);
         $ptr = 8;
     case 8:
@@ -561782,7 +561782,7 @@ jt_FieldPosition_toString = $this => {
             break main;
         }
         var$1 = $tmp;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$1, var$5), 93);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$1, var$5), 93);
         $ptr = 9;
     case 9:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -562141,7 +562141,7 @@ cwu_PlatformSupport_readExternalDataFile = ($this, $folderName, $fileName) => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append0(var$5, 47);
+        var$5 = jl_StringBuilder_append1(var$5, 47);
         $ptr = 2;
     case 2:
         jl_StringBuilder_append(var$5, $fileName);
@@ -562186,7 +562186,7 @@ cwu_PlatformSupport_writeExternalDataFile = ($this, $folderName, $fileName) => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append0(var$5, 47);
+        var$5 = jl_StringBuilder_append1(var$5, 47);
         $ptr = 2;
     case 2:
         jl_StringBuilder_append(var$5, $fileName);
@@ -569882,7 +569882,7 @@ let cgxgtbw_WebCursor__init_ = ($this, $pixmap, $xHotspot, $yHotspot) => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, var$6);
+        var$7 = jl_StringBuilder_append0(var$7, var$6);
         var$18 = $rt_s(5209);
         $ptr = 3;
     case 3:
@@ -569905,7 +569905,7 @@ let cgxgtbw_WebCursor__init_ = ($this, $pixmap, $xHotspot, $yHotspot) => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, var$6);
+        var$7 = jl_StringBuilder_append0(var$7, var$6);
         var$18 = $rt_s(5209);
         $ptr = 6;
     case 6:
@@ -569928,7 +569928,7 @@ let cgxgtbw_WebCursor__init_ = ($this, $pixmap, $xHotspot, $yHotspot) => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, $xHotspot);
+        var$7 = jl_StringBuilder_append0(var$7, $xHotspot);
         var$18 = $rt_s(5210);
         $ptr = 9;
     case 9:
@@ -569937,7 +569937,7 @@ let cgxgtbw_WebCursor__init_ = ($this, $pixmap, $xHotspot, $yHotspot) => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, var$6);
+        var$7 = jl_StringBuilder_append0(var$7, var$6);
         var$18 = $rt_s(929);
         $ptr = 10;
     case 10:
@@ -569960,7 +569960,7 @@ let cgxgtbw_WebCursor__init_ = ($this, $pixmap, $xHotspot, $yHotspot) => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, $yHotspot);
+        var$7 = jl_StringBuilder_append0(var$7, $yHotspot);
         var$18 = $rt_s(5211);
         $ptr = 13;
     case 13:
@@ -569969,7 +569969,7 @@ let cgxgtbw_WebCursor__init_ = ($this, $pixmap, $xHotspot, $yHotspot) => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, var$6);
+        var$7 = jl_StringBuilder_append0(var$7, var$6);
         var$18 = $rt_s(929);
         $ptr = 14;
     case 14:
@@ -570061,7 +570061,7 @@ let cgxgtbw_WebCursor__init_ = ($this, $pixmap, $xHotspot, $yHotspot) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, 41);
+        jl_StringBuilder_append1(var$5, 41);
         $ptr = 24;
     case 24:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -570079,7 +570079,7 @@ let cgxgtbw_WebCursor__init_ = ($this, $pixmap, $xHotspot, $yHotspot) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append1(var$5, $xHotspot);
+        jl_StringBuilder_append0(var$5, $xHotspot);
         $ptr = 26;
     case 26:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -570097,7 +570097,7 @@ let cgxgtbw_WebCursor__init_ = ($this, $pixmap, $xHotspot, $yHotspot) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, 32);
+        jl_StringBuilder_append1(var$5, 32);
         $ptr = 28;
     case 28:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -570115,7 +570115,7 @@ let cgxgtbw_WebCursor__init_ = ($this, $pixmap, $xHotspot, $yHotspot) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append1(var$5, $yHotspot);
+        jl_StringBuilder_append0(var$5, $yHotspot);
         $ptr = 30;
     case 30:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -571891,7 +571891,7 @@ cssiw_SpiritBow_info = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append0(var$7, 32);
+        var$7 = jl_StringBuilder_append1(var$7, 32);
         $ptr = 13;
     case 13:
         jl_StringBuilder_append(var$7, var$2);
@@ -571988,7 +571988,7 @@ cssiw_SpiritBow_info = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append0(var$7, 32);
+        var$7 = jl_StringBuilder_append1(var$7, 32);
         $ptr = 18;
     case 18:
         jl_StringBuilder_append(var$7, var$2);
@@ -572335,7 +572335,7 @@ cssiw_SpiritBow_info = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, 32);
+        var$2 = jl_StringBuilder_append1(var$2, 32);
         $ptr = 44;
     case 44:
         jl_StringBuilder_append(var$2, var$3);
@@ -572365,7 +572365,7 @@ cssiw_SpiritBow_info = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, 32);
+        var$2 = jl_StringBuilder_append1(var$2, 32);
         $ptr = 48;
     case 48:
         jl_StringBuilder_append(var$2, var$3);
@@ -573036,7 +573036,7 @@ cssw_WndSupportPrompt__init_ = $this => {
             break main;
         }
         var$4 = $tmp;
-        var$4 = jl_StringBuilder_append0(var$4, 10);
+        var$4 = jl_StringBuilder_append1(var$4, 10);
         $ptr = 17;
     case 17:
         jl_StringBuilder_append(var$4, var$6);
@@ -576396,7 +576396,7 @@ csss_AlchemyScene$2_onClick = $this => {
             break main;
         }
         var$9 = $tmp;
-        jl_StringBuilder_append0(var$9, 10);
+        jl_StringBuilder_append1(var$9, 10);
         $ptr = 14;
     case 14:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -576514,7 +576514,7 @@ csss_AlchemyScene$2_onClick = $this => {
             break main;
         }
         var$9 = $tmp;
-        jl_StringBuilder_append0(var$9, 10);
+        jl_StringBuilder_append1(var$9, 10);
         $ptr = 28;
     case 28:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -581921,7 +581921,7 @@ cgxgtbw_WebFileHandle_read = $this => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append0(var$4, 41);
+        jl_StringBuilder_append1(var$4, 41);
         $ptr = 8;
     case 8:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -582397,7 +582397,7 @@ cgxgtbw_WebFileHandle_write = ($this, $input, $append) => {
                 break main;
             }
             var$8 = $tmp;
-            jl_StringBuilder_append0(var$8, 41);
+            jl_StringBuilder_append1(var$8, 41);
             $ptr = 8;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -582599,7 +582599,7 @@ cgxgtbw_WebFileHandle_writeBytes = ($this, $bytes, $append) => {
                 break main;
             }
             var$6 = $tmp;
-            jl_StringBuilder_append0(var$6, 41);
+            jl_StringBuilder_append1(var$6, 41);
             $ptr = 8;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -583702,7 +583702,7 @@ cgxgtbw_WebFileHandle_copyFile = ($source, $dest) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, 41);
+        jl_StringBuilder_append1(var$5, 41);
         $ptr = 13;
     case 13:
         $tmp = jl_StringBuilder_toString(var$10);
@@ -586117,7 +586117,7 @@ jl_Integer_parseIntImpl = ($s, $beginIndex, $endIndex, $radix) => {
             break main;
         }
         var$8 = $tmp;
-        jl_StringBuilder_append1(var$8, $radix);
+        jl_StringBuilder_append0(var$8, $radix);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$7);
@@ -586240,7 +586240,7 @@ jl_Integer_parseIntImpl = ($s, $beginIndex, $endIndex, $radix) => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = jl_StringBuilder_append1(var$6, $radix);
+        var$6 = jl_StringBuilder_append0(var$6, $radix);
         var$15 = $rt_s(697);
         $ptr = 11;
     case 11:
@@ -589140,7 +589140,7 @@ cssab_GravityChaosTracker_desc = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append0(var$5, 32);
+        var$5 = jl_StringBuilder_append1(var$5, 32);
         $ptr = 4;
     case 4:
         jl_StringBuilder_append(var$5, var$1);
@@ -591264,7 +591264,7 @@ let cgxgtbwa_AssetLoadImpl__init_ = ($this, $newBaseURL, $teaApplication, $asset
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append1(var$5, var$6);
+        jl_StringBuilder_append0(var$5, var$6);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$7);
@@ -591387,7 +591387,7 @@ cgxgtbwa_AssetLoadImpl_downloadDroppedFile = ($this, $config, $files) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, var$4);
+        jl_StringBuilder_append0(var$6, var$4);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -591813,7 +591813,7 @@ cgxgtbwa_AssetLoadImpl_preloadManifest = ($this, $name, $lines, $preloadListener
             break main;
         }
         var$10 = $tmp;
-        var$10 = jl_StringBuilder_append0(jl_StringBuilder_append1(var$10, var$13), 32);
+        var$10 = jl_StringBuilder_append1(jl_StringBuilder_append0(var$10, var$13), 32);
         $ptr = 9;
     case 9:
         jl_StringBuilder_append(var$10, $line);
@@ -592102,7 +592102,7 @@ cgxgtbwa_AssetLoadImpl_getQueue = $this => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append1(var$4, $size);
+        jl_StringBuilder_append0(var$4, $size);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -592136,7 +592136,7 @@ cgxgtbwa_AssetLoadImpl_getDownloadingCount = $this => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append1(var$4, $size);
+        jl_StringBuilder_append0(var$4, $size);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -592698,7 +592698,7 @@ cgxgtbwa_AssetLoadImpl_downloadMultiAssets = $this => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append1(var$4, var$2);
+        jl_StringBuilder_append0(var$4, var$2);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -592722,7 +592722,7 @@ cgxgtbwa_AssetLoadImpl_downloadMultiAssets = $this => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append1(var$4, $i);
+        jl_StringBuilder_append0(var$4, $i);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -593366,7 +593366,7 @@ cgxgtbwa_AssetLoadImpl_assetInQueue = ($this, $path) => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append1(var$5, var$3);
+        jl_StringBuilder_append0(var$5, var$3);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -593453,7 +593453,7 @@ cgxgtbwa_AssetLoadImpl_assetInQueue = ($this, $path) => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append1(var$4, $i);
+        jl_StringBuilder_append0(var$4, $i);
         $ptr = 12;
     case 12:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -593607,7 +593607,7 @@ cgxgtbwa_AssetLoadImpl_lambda$downloadDroppedFile$1 = ($this, $config, $array) =
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, var$4);
+        jl_StringBuilder_append0(var$6, var$4);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -597774,7 +597774,7 @@ cssiwm_Gloves_upgradeAbilityStat = ($this, $level) => {
     let var$2, var$3;
     var$2 = cssiw_Weapon$Augment_damageFactor($this.$augment, 3 + $level | 0);
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, 43), var$2);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, 43), var$2);
     return jl_StringBuilder_toString(var$3);
 };
 function cssahs_HolyLance$2() {
@@ -605981,7 +605981,7 @@ cgxgtbw_WebGL30Debug_checkError = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append1(var$5, var$1);
+        var$5 = jl_StringBuilder_append0(var$5, var$1);
         var$6 = $rt_s(69);
         $ptr = 2;
     case 2:
@@ -615541,7 +615541,7 @@ jur_LowSurrogateCharSet_getName = $this => {
     let var$1, var$2;
     var$1 = $this.$low;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append0(var$2, var$1);
+    jl_StringBuilder_append1(var$2, var$1);
     return jl_StringBuilder_toString(var$2);
 },
 jur_LowSurrogateCharSet_first = ($this, $set) => {
@@ -622661,7 +622661,7 @@ cssw_WebBenchLauncher$1_render = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -624024,7 +624024,7 @@ cgxgtbwa_AssetDownloadImpl_loadBinary = ($this, $async, $url, $listener, $count)
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, $count);
+        var$7 = jl_StringBuilder_append0(var$7, $count);
         var$8 = $rt_s(1700);
         $ptr = 3;
     case 3:
@@ -624111,7 +624111,7 @@ cgxgtbwa_AssetDownloadImpl_loadBinary = ($this, $async, $url, $listener, $count)
             break main;
         }
         var$8 = $tmp;
-        jl_StringBuilder_append1(var$8, $count);
+        jl_StringBuilder_append0(var$8, $count);
         $ptr = 12;
     case 12:
         $tmp = jl_StringBuilder_toString(var$7);
@@ -624149,7 +624149,7 @@ cgxgtbwa_AssetDownloadImpl_loadBinary = ($this, $async, $url, $listener, $count)
             break main;
         }
         var$8 = $tmp;
-        jl_StringBuilder_append1(var$8, $count);
+        jl_StringBuilder_append0(var$8, $count);
         $ptr = 17;
     case 17:
         $tmp = jl_StringBuilder_toString(var$7);
@@ -624199,7 +624199,7 @@ cgxgtbwa_AssetDownloadImpl_loadBinaryInternally = ($this, $async, $url, $listene
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, $count);
+        var$7 = jl_StringBuilder_append0(var$7, $count);
         var$8 = $rt_s(1700);
         $ptr = 3;
     case 3:
@@ -624286,7 +624286,7 @@ cgxgtbwa_AssetDownloadImpl_loadBinaryInternally = ($this, $async, $url, $listene
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append1(var$5, $count);
+        var$5 = jl_StringBuilder_append0(var$5, $count);
         var$12 = $rt_s(1707);
         $ptr = 11;
     case 11:
@@ -624366,7 +624366,7 @@ cgxgtbwa_AssetDownloadImpl_loadBinaryInternally = ($this, $async, $url, $listene
                 break main;
             }
             var$8 = $tmp;
-            jl_StringBuilder_append1(var$8, $count);
+            jl_StringBuilder_append0(var$8, $count);
             $ptr = 18;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -624434,7 +624434,7 @@ cgxgtbwa_AssetDownloadImpl_handleTerminalStatus = ($this, $async, $url, $listene
             break main;
         }
         var$10 = $tmp;
-        var$11 = jl_StringBuilder_append1(var$10, $status);
+        var$11 = jl_StringBuilder_append0(var$10, $status);
         var$10 = $rt_s(1700);
         $ptr = 2;
     case 2:
@@ -624458,7 +624458,7 @@ cgxgtbwa_AssetDownloadImpl_handleTerminalStatus = ($this, $async, $url, $listene
             break main;
         }
         var$10 = $tmp;
-        var$10 = jl_StringBuilder_append1(var$10, $count);
+        var$10 = jl_StringBuilder_append0(var$10, $count);
         var$11 = $rt_s(5456);
         $ptr = 5;
     case 5:
@@ -624467,7 +624467,7 @@ cgxgtbwa_AssetDownloadImpl_handleTerminalStatus = ($this, $async, $url, $listene
             break main;
         }
         var$10 = $tmp;
-        jl_StringBuilder_append1(var$10, var$8);
+        jl_StringBuilder_append0(var$10, var$8);
         $ptr = 6;
     case 6:
         $tmp = jl_StringBuilder_toString(var$9);
@@ -624508,7 +624508,7 @@ cgxgtbwa_AssetDownloadImpl_handleTerminalStatus = ($this, $async, $url, $listene
             break main;
         }
         var$10 = $tmp;
-        var$10 = jl_StringBuilder_append1(var$10, $status);
+        var$10 = jl_StringBuilder_append0(var$10, $status);
         var$11 = $rt_s(1700);
         $ptr = 8;
     case 8:
@@ -624532,7 +624532,7 @@ cgxgtbwa_AssetDownloadImpl_handleTerminalStatus = ($this, $async, $url, $listene
             break main;
         }
         var$10 = $tmp;
-        jl_StringBuilder_append1(var$10, $count);
+        jl_StringBuilder_append0(var$10, $count);
         $ptr = 11;
     case 11:
         $tmp = jl_StringBuilder_toString(var$7);
@@ -624566,7 +624566,7 @@ cgxgtbwa_AssetDownloadImpl_handleTerminalStatus = ($this, $async, $url, $listene
             break main;
         }
         var$11 = $tmp;
-        jl_StringBuilder_append1(var$11, $count);
+        jl_StringBuilder_append0(var$11, $count);
         $ptr = 15;
     case 15:
         $tmp = jl_StringBuilder_toString(var$10);
@@ -624605,7 +624605,7 @@ cgxgtbwa_AssetDownloadImpl_handleTerminalStatus = ($this, $async, $url, $listene
             break main;
         }
         var$11 = $tmp;
-        jl_StringBuilder_append1(var$11, $count);
+        jl_StringBuilder_append0(var$11, $count);
         $ptr = 19;
     case 19:
         $tmp = jl_StringBuilder_toString(var$10);
@@ -624644,7 +624644,7 @@ cgxgtbwa_AssetDownloadImpl_handleTerminalStatus = ($this, $async, $url, $listene
             break main;
         }
         var$11 = $tmp;
-        var$11 = jl_StringBuilder_append1(var$11, $status);
+        var$11 = jl_StringBuilder_append0(var$11, $status);
         var$7 = $rt_s(1700);
         $ptr = 23;
     case 23:
@@ -624668,7 +624668,7 @@ cgxgtbwa_AssetDownloadImpl_handleTerminalStatus = ($this, $async, $url, $listene
             break main;
         }
         var$11 = $tmp;
-        jl_StringBuilder_append1(var$11, $count);
+        jl_StringBuilder_append0(var$11, $count);
         $ptr = 26;
     case 26:
         $tmp = jl_StringBuilder_toString(var$10);
@@ -624705,7 +624705,7 @@ cgxgtbwa_AssetDownloadImpl_handleTerminalStatus = ($this, $async, $url, $listene
             break main;
         }
         var$11 = $tmp;
-        var$11 = jl_StringBuilder_append1(var$11, var$8);
+        var$11 = jl_StringBuilder_append0(var$11, var$8);
         var$7 = $rt_s(5446);
         $ptr = 31;
     case 31:
@@ -624714,7 +624714,7 @@ cgxgtbwa_AssetDownloadImpl_handleTerminalStatus = ($this, $async, $url, $listene
             break main;
         }
         var$11 = $tmp;
-        jl_StringBuilder_append1(var$11, $count);
+        jl_StringBuilder_append0(var$11, $count);
         $ptr = 32;
     case 32:
         $tmp = jl_StringBuilder_toString(var$10);
@@ -624770,7 +624770,7 @@ cgxgtbwa_AssetDownloadImpl_retryOrFail = ($this, $async, $url, $listener, $count
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append1(var$8, $count);
+        var$8 = jl_StringBuilder_append0(var$8, $count);
         var$9 = $rt_s(5465);
         $ptr = 4;
     case 4:
@@ -624779,7 +624779,7 @@ cgxgtbwa_AssetDownloadImpl_retryOrFail = ($this, $async, $url, $listener, $count
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append1(var$8, $newCount);
+        var$8 = jl_StringBuilder_append0(var$8, $newCount);
         var$9 = $rt_s(5466);
         $ptr = 5;
     case 5:
@@ -624830,7 +624830,7 @@ cgxgtbwa_AssetDownloadImpl_retryOrFail = ($this, $async, $url, $listener, $count
             break main;
         }
         var$9 = $tmp;
-        jl_StringBuilder_append1(var$9, $count);
+        jl_StringBuilder_append0(var$9, $count);
         $ptr = 10;
     case 10:
         $tmp = jl_StringBuilder_toString(var$8);
@@ -624864,7 +624864,7 @@ cgxgtbwa_AssetDownloadImpl_retryOrFail = ($this, $async, $url, $listener, $count
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, $newCount);
+        jl_StringBuilder_append0(var$6, $newCount);
         $ptr = 14;
     case 14:
         $tmp = jl_StringBuilder_toString(var$7);
@@ -625017,7 +625017,7 @@ cgxgtbwa_AssetDownloadImpl_lambda$setOnProgress$8 = ($this, $url, $listener, $ev
             break main;
         }
         var$9 = $tmp;
-        var$9 = jl_StringBuilder_append1(var$9, $loaded);
+        var$9 = jl_StringBuilder_append0(var$9, $loaded);
         var$10 = $rt_s(5477);
         $ptr = 4;
     case 4:
@@ -625026,7 +625026,7 @@ cgxgtbwa_AssetDownloadImpl_lambda$setOnProgress$8 = ($this, $url, $listener, $ev
             break main;
         }
         var$9 = $tmp;
-        var$10 = jl_StringBuilder_append1(var$9, $total);
+        var$10 = jl_StringBuilder_append0(var$9, $total);
         var$9 = $rt_s(5478);
         $ptr = 5;
     case 5:
@@ -625112,7 +625112,7 @@ cgxgtbwa_AssetDownloadImpl_lambda$loadBinaryInternally$6 = ($this, $url, $reques
             break main;
         }
         var$11 = $tmp;
-        var$11 = jl_StringBuilder_append1(var$11, var$9);
+        var$11 = jl_StringBuilder_append0(var$11, var$9);
         var$12 = $rt_s(5446);
         $ptr = 4;
     case 4:
@@ -625121,7 +625121,7 @@ cgxgtbwa_AssetDownloadImpl_lambda$loadBinaryInternally$6 = ($this, $url, $reques
             break main;
         }
         var$11 = $tmp;
-        jl_StringBuilder_append1(var$11, $count);
+        jl_StringBuilder_append0(var$11, $count);
         $ptr = 5;
     case 5:
         $tmp = jl_StringBuilder_toString(var$10);
@@ -625178,7 +625178,7 @@ cgxgtbwa_AssetDownloadImpl_lambda$loadBinaryInternally$6 = ($this, $url, $reques
             break main;
         }
         var$12 = $tmp;
-        jl_StringBuilder_append1(var$12, $count);
+        jl_StringBuilder_append0(var$12, $count);
         $ptr = 10;
     case 10:
         $tmp = jl_StringBuilder_toString(var$11);
@@ -625234,7 +625234,7 @@ cgxgtbwa_AssetDownloadImpl_lambda$loadBinaryInternally$5 = ($this, $url, $reques
             break main;
         }
         var$11 = $tmp;
-        var$11 = jl_StringBuilder_append1(var$11, var$8);
+        var$11 = jl_StringBuilder_append0(var$11, var$8);
         var$12 = $rt_s(5482);
         $ptr = 4;
     case 4:
@@ -625243,7 +625243,7 @@ cgxgtbwa_AssetDownloadImpl_lambda$loadBinaryInternally$5 = ($this, $url, $reques
             break main;
         }
         var$11 = $tmp;
-        var$11 = jl_StringBuilder_append1(var$11, var$9);
+        var$11 = jl_StringBuilder_append0(var$11, var$9);
         var$12 = $rt_s(5446);
         $ptr = 5;
     case 5:
@@ -625252,7 +625252,7 @@ cgxgtbwa_AssetDownloadImpl_lambda$loadBinaryInternally$5 = ($this, $url, $reques
             break main;
         }
         var$11 = $tmp;
-        jl_StringBuilder_append1(var$11, $count);
+        jl_StringBuilder_append0(var$11, $count);
         $ptr = 6;
     case 6:
         $tmp = jl_StringBuilder_toString(var$10);
@@ -625315,7 +625315,7 @@ cgxgtbwa_AssetDownloadImpl_lambda$loadBinaryInternally$4 = ($this, $url, $count,
             break main;
         }
         var$9 = $tmp;
-        jl_StringBuilder_append1(var$9, $count);
+        jl_StringBuilder_append0(var$9, $count);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$8);
@@ -625378,7 +625378,7 @@ cgxgtbwa_AssetDownloadImpl_lambda$loadBinaryInternally$3 = ($this, $url, $count,
             break main;
         }
         var$9 = $tmp;
-        jl_StringBuilder_append1(var$9, $count);
+        jl_StringBuilder_append0(var$9, $count);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$8);
@@ -625441,7 +625441,7 @@ cgxgtbwa_AssetDownloadImpl_lambda$loadBinaryInternally$2 = ($this, $url, $count,
             break main;
         }
         var$9 = $tmp;
-        jl_StringBuilder_append1(var$9, $count);
+        jl_StringBuilder_append0(var$9, $count);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$8);
@@ -629135,7 +629135,7 @@ jn_ShortBuffer_toString = $this => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, var$4);
+        jl_StringBuilder_append0(var$6, var$4);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -629152,7 +629152,7 @@ jn_ShortBuffer_toString = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$8 = jl_StringBuilder_append1(var$7, var$1);
+        var$8 = jl_StringBuilder_append0(var$7, var$1);
         var$7 = $rt_s(1078);
         $ptr = 4;
     case 4:
@@ -629161,7 +629161,7 @@ jn_ShortBuffer_toString = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, var$2);
+        var$7 = jl_StringBuilder_append0(var$7, var$2);
         var$8 = $rt_s(1079);
         $ptr = 5;
     case 5:
@@ -629170,7 +629170,7 @@ jn_ShortBuffer_toString = $this => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, var$3);
+        var$7 = jl_StringBuilder_append0(var$7, var$3);
         var$8 = $rt_s(1080);
         $ptr = 6;
     case 6:
@@ -629186,7 +629186,7 @@ jn_ShortBuffer_toString = $this => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, 93);
+        jl_StringBuilder_append1(var$5, 93);
         $ptr = 8;
     case 8:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -630914,7 +630914,7 @@ cssiwm_Spear_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 },
 cssiwm_Spear_spikeAbility = ($hero, $target, $dmgMulti, $dmgBoost, $wep) => {
@@ -631169,7 +631169,7 @@ csss_TitleScene$NewsButton_update = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, 40), var$1), 41);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, 40), var$1), 41);
         $ptr = 10;
     case 10:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -635453,7 +635453,7 @@ csst_DungeonLevel3DRenderer_billboardModel = ($this, $tex, $frame, $wTiles, $hTi
         var$12 = $frame.$right7;
         var$13 = $frame.$bottom7;
         var$14 = jl_StringBuilder__init_();
-        jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append1(var$14,
+        jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append0(var$14,
         var$9), 58), var$10), 44), var$11), 44), var$12), 44), var$13), 58), $wTiles), 120), $hTiles), 58), $tr), 44), $tg), 44), $tb), 44), $ta);
         $ptr = 1;
     case 1:
@@ -639669,7 +639669,7 @@ cssam_YogFist$RottingFist_damage = ($this, $dmg, $src) => {
             break main;
         }
         var$8 = $tmp;
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$8, 32), var$9);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$8, 32), var$9);
         $ptr = 10;
     case 10:
         $tmp = jl_StringBuilder_toString(var$10);
@@ -650924,7 +650924,7 @@ csss_InterlevelScene_update = $this => {
             break main;
         }
         var$14 = $tmp;
-        jl_StringBuilder_append0(var$14, 46);
+        jl_StringBuilder_append1(var$14, 46);
         $ptr = 16;
     case 16:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -651313,7 +651313,7 @@ csss_InterlevelScene_update = $this => {
             break main;
         }
         var$14 = $tmp;
-        jl_StringBuilder_append1(var$14, var$18);
+        jl_StringBuilder_append0(var$14, var$18);
         $ptr = 32;
     case 32:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -651380,7 +651380,7 @@ csss_InterlevelScene_update = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(var$3, 10);
+        jl_StringBuilder_append1(var$3, 10);
         $ptr = 37;
     case 37:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -651450,7 +651450,7 @@ csss_InterlevelScene_update = $this => {
             break main;
         }
         var$3 = $tmp;
-        var$3 = jl_StringBuilder_append1(var$3, var$18);
+        var$3 = jl_StringBuilder_append0(var$3, var$18);
         var$14 = $rt_s(5867);
         $ptr = 45;
     case 45:
@@ -655053,7 +655053,7 @@ cssiwm_Greatsword_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 },
 cssep_BloodParticle$2 = $rt_classWithoutFields(cwnp_Emitter$Factory),
@@ -655428,7 +655428,7 @@ cssir_RingOfFuror_upgradeStat1 = ($this, $level) => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 37);
+        jl_StringBuilder_append1(var$2, 37);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -673451,7 +673451,7 @@ cssiwm_Cudgel_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 },
 cssam_FungalSentry = $rt_classWithoutFields(cssam_Mob),
@@ -675519,7 +675519,7 @@ let cssahac_Trinity$WndUseTrinity__init_ = ($this, $this$0, $armor) => {
             break main;
         }
         var$4 = $tmp;
-        var$4 = jl_StringBuilder_append0(var$4, 32);
+        var$4 = jl_StringBuilder_append1(var$4, 32);
         $ptr = 11;
     case 11:
         jl_StringBuilder_append(var$4, var$3);
@@ -675589,7 +675589,7 @@ let cssahac_Trinity$WndUseTrinity__init_ = ($this, $this$0, $armor) => {
             break main;
         }
         var$4 = $tmp;
-        var$4 = jl_StringBuilder_append0(var$4, 32);
+        var$4 = jl_StringBuilder_append1(var$4, 32);
         $ptr = 19;
     case 19:
         jl_StringBuilder_append(var$4, var$3);
@@ -675706,7 +675706,7 @@ let cssahac_Trinity$WndUseTrinity__init_ = ($this, $this$0, $armor) => {
             break main;
         }
         var$3 = $tmp;
-        var$3 = jl_StringBuilder_append0(var$3, 32);
+        var$3 = jl_StringBuilder_append1(var$3, 32);
         $ptr = 34;
     case 34:
         jl_StringBuilder_append(var$3, var$5);
@@ -675916,7 +675916,7 @@ let cssahac_Trinity$WndUseTrinity__init_ = ($this, $this$0, $armor) => {
             break main;
         }
         var$4 = $tmp;
-        var$4 = jl_StringBuilder_append0(var$4, 32);
+        var$4 = jl_StringBuilder_append1(var$4, 32);
         $ptr = 59;
     case 59:
         jl_StringBuilder_append(var$4, var$3);
@@ -677296,7 +677296,7 @@ cssw_WndInfoTalent__init_ = ($this, $talent, $points, $buttonCallback) => {
             break main;
         }
         var$9 = $tmp;
-        jl_StringBuilder_append1(var$9, $points);
+        jl_StringBuilder_append0(var$9, $points);
         $ptr = 9;
     case 9:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -685116,7 +685116,7 @@ cssir_RingOfArcana_upgradeStat1 = ($this, $level) => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 37);
+        jl_StringBuilder_append1(var$2, 37);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -690553,7 +690553,7 @@ cssiw_WandOfWarding_upgradeStat1 = ($this, $level) => {
     var$2 = 2 + $level | 0;
     var$3 = 8 + (4 * $level | 0) | 0;
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$4, var$2), 45), var$3);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$4, var$2), 45), var$3);
     return jl_StringBuilder_toString(var$4);
 },
 cssiw_WandOfWarding_upgradeStat2 = ($this, $level) => {
@@ -694898,7 +694898,7 @@ cgxgtbw_WebGraphics_setCanvasSize = ($this, $width, $height, $usePhysicalPixels)
         $style = $this.$canvas0.style;
         var$8 = $rt_s(599);
         var$9 = jl_StringBuilder__init_();
-        var$10 = jl_StringBuilder_append1(var$9, $width);
+        var$10 = jl_StringBuilder_append0(var$9, $width);
         var$11 = $rt_s(6003);
         $ptr = 1;
     case 1:
@@ -694916,7 +694916,7 @@ cgxgtbw_WebGraphics_setCanvasSize = ($this, $width, $height, $usePhysicalPixels)
         $style.setProperty($rt_ustr(var$8), $rt_ustr(var$9));
         var$8 = $rt_s(600);
         var$9 = jl_StringBuilder__init_();
-        var$10 = jl_StringBuilder_append1(var$9, $height);
+        var$10 = jl_StringBuilder_append0(var$9, $height);
         var$11 = $rt_s(6003);
         $ptr = 3;
     case 3:
@@ -695978,7 +695978,7 @@ jt_SimpleDatePatternParser_parsePattern = ($this, $pattern) => {
             break main;
         }
         var$7 = $tmp;
-        jl_StringBuilder_append1(var$7, var$3);
+        jl_StringBuilder_append0(var$7, var$3);
         $ptr = 25;
     case 25:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -703606,7 +703606,7 @@ csss_AlchemyScene$CombineButton_enable = ($this, $enabled, $cost) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(jl_StringBuilder_append0(var$6, 32), $cost);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(var$6, 32), $cost);
         $ptr = 8;
     case 8:
         $tmp = jl_StringBuilder_toString(var$7);
@@ -704242,7 +704242,7 @@ cssir_RingOfEnergy_upgradeStat1 = ($this, $level) => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 37);
+        jl_StringBuilder_append1(var$2, 37);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -706597,7 +706597,7 @@ cssab_Berserk_secondaryVisual = $this => {
         cwn_BitmapText__init_($txt, csss_PixelScene_pixelFont);
         var$2 = $this.$power * 100.0 | 0;
         var$3 = jl_StringBuilder__init_();
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, var$2), 37);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, var$2), 37);
         $ptr = 1;
     case 1:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -706815,7 +706815,7 @@ cssab_Berserk_iconTextDisplay = $this => {
         }
         var$3 = $this.$power * 100.0 | 0;
         var$1 = jl_StringBuilder__init_();
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$1, var$3), 37);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$1, var$3), 37);
         $ptr = 1;
     case 1:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -741067,18 +741067,24 @@ css_Dungeon_init = () => {
     main: while (true) { switch ($ptr) {
     case 0:
         css_Dungeon_$callClinit();
+        if (cwu_DeviceCompat_isDesktop()) {
+            var$1 = jl_System_err();
+            var$2 = $rt_s(6203);
+            $ptr = 8;
+            continue main;
+        }
         cwn_Game_$callClinit();
-        var$1 = cwn_Game_versionCode;
-        css_Dungeon_version = var$1;
-        css_Dungeon_initialVersion = var$1;
+        var$3 = cwn_Game_versionCode;
+        css_Dungeon_version = var$3;
+        css_Dungeon_initialVersion = var$3;
         $ptr = 1;
     case 1:
         $tmp = css_SPDSettings_challenges();
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $tmp;
-        css_Dungeon_challenges = var$1;
+        var$3 = $tmp;
+        css_Dungeon_challenges = var$3;
         css_Dungeon_mobsToChampion = 1.0;
         cssa_Actor_clear();
         cssa_Actor_resetNextID();
@@ -741119,6 +741125,12 @@ css_Dungeon_init = () => {
         if ($rt_suspending()) {
             break main;
         }
+        if (cwu_DeviceCompat_isDesktop()) {
+            var$1 = jl_System_err();
+            var$2 = $rt_s(6204);
+            $ptr = 13;
+            continue main;
+        }
         cwu_Random_resetGenerators();
         css_Statistics_reset();
         cssj_Notes_reset();
@@ -741128,10 +741140,22 @@ css_Dungeon_init = () => {
         cssu_Toolbar_swappedQuickslots = 0;
         css_Dungeon_depth = 1;
         css_Dungeon_branch = 0;
-        var$2 = css_Dungeon_generatedLevels;
-        $ptr = 8;
+        var$1 = css_Dungeon_generatedLevels;
+        $ptr = 9;
+        continue main;
     case 8:
-        var$2.$clear();
+        var$1.$println1(var$2);
+        if ($rt_suspending()) {
+            break main;
+        }
+        cwn_Game_$callClinit();
+        var$3 = cwn_Game_versionCode;
+        css_Dungeon_version = var$3;
+        css_Dungeon_initialVersion = var$3;
+        $ptr = 1;
+        continue main;
+    case 9:
+        var$1.$clear();
         if ($rt_suspending()) {
             break main;
         }
@@ -741142,40 +741166,82 @@ css_Dungeon_init = () => {
         css_Dungeon_chapters = ju_HashSet__init_();
         cssamn_Ghost$Quest_reset();
         cssamn_Wandmaker$Quest_reset();
-        $ptr = 9;
-    case 9:
+        $ptr = 10;
+    case 10:
         cssamn_Blacksmith$Quest_reset();
         if ($rt_suspending()) {
             break main;
         }
         cssamn_Imp$Quest_reset();
-        var$2 = new cssah_Hero;
-        $ptr = 10;
-    case 10:
-        cssah_Hero__init_(var$2);
-        if ($rt_suspending()) {
-            break main;
-        }
-        css_Dungeon_hero = var$2;
-        var$2 = css_Dungeon_hero;
+        var$1 = new cssah_Hero;
         $ptr = 11;
     case 11:
-        var$2.$live();
+        cssah_Hero__init_(var$1);
         if ($rt_suspending()) {
             break main;
         }
+        css_Dungeon_hero = var$1;
+        var$1 = css_Dungeon_hero;
         $ptr = 12;
     case 12:
+        var$1.$live();
+        if ($rt_suspending()) {
+            break main;
+        }
+        if (!cwu_DeviceCompat_isDesktop()) {
+            $ptr = 14;
+            continue main;
+        }
+        var$1 = jl_System_err();
+        var$2 = $rt_s(6205);
+        $ptr = 16;
+        continue main;
+    case 13:
+        var$1.$println1(var$2);
+        if ($rt_suspending()) {
+            break main;
+        }
+        cwu_Random_resetGenerators();
+        css_Statistics_reset();
+        cssj_Notes_reset();
+        css_Dungeon_quickslot.$reset();
+        cssu_QuickSlotButton_reset();
+        cssu_Toolbar_$callClinit();
+        cssu_Toolbar_swappedQuickslots = 0;
+        css_Dungeon_depth = 1;
+        css_Dungeon_branch = 0;
+        var$1 = css_Dungeon_generatedLevels;
+        $ptr = 9;
+        continue main;
+    case 14:
         css_Badges_reset();
         if ($rt_suspending()) {
             break main;
         }
         css_GamesInProgress_$callClinit();
-        var$2 = css_GamesInProgress_selectedClass;
-        var$3 = css_Dungeon_hero;
-        $ptr = 13;
-    case 13:
-        cssah_HeroClass_initHero(var$2, var$3);
+        var$1 = css_GamesInProgress_selectedClass;
+        var$2 = css_Dungeon_hero;
+        $ptr = 15;
+    case 15:
+        cssah_HeroClass_initHero(var$1, var$2);
+        if ($rt_suspending()) {
+            break main;
+        }
+        if (!cwu_DeviceCompat_isDesktop())
+            return;
+        var$1 = jl_System_err();
+        var$2 = $rt_s(6206);
+        $ptr = 17;
+        continue main;
+    case 16:
+        var$1.$println1(var$2);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $ptr = 14;
+        continue main;
+    case 17:
+        var$1.$println1(var$2);
         if ($rt_suspending()) {
             break main;
         }
@@ -741213,15 +741279,23 @@ css_Dungeon_levelHasBeenGenerated = ($depth, $branch) => {
     $rt_nativeThread().push($depth, $branch, var$3, var$4, var$5, $ptr);
 },
 css_Dungeon_newLevel = () => {
-    let $level, var$2, var$3, var$4, $ptr, $tmp;
+    let var$1, var$2, var$3, var$4, $level, $ptr, $tmp;
     $ptr = 0;
     if ($rt_resuming()) {
         let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();$level = $thread.pop();
+        $ptr = $thread.pop();$level = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();
     }
     main: while (true) { switch ($ptr) {
     case 0:
         css_Dungeon_$callClinit();
+        if (cwu_DeviceCompat_isDesktop()) {
+            var$1 = jl_System_err();
+            var$2 = css_Dungeon_depth;
+            var$3 = jl_StringBuilder__init_();
+            var$4 = $rt_s(6207);
+            $ptr = 1;
+            continue main;
+        }
         a: {
             css_Dungeon_level = null;
             cssa_Actor_clear();
@@ -741235,7 +741309,7 @@ css_Dungeon_newLevel = () => {
                         case 13:
                         case 14:
                             $level = new cssl_MiningLevel;
-                            $ptr = 7;
+                            $ptr = 10;
                             continue main;
                         case 15:
                             break;
@@ -741244,7 +741318,7 @@ css_Dungeon_newLevel = () => {
                         case 18:
                         case 19:
                             $level = new cssl_VaultLevel;
-                            $ptr = 8;
+                            $ptr = 11;
                             continue main;
                         default:
                     }
@@ -741257,18 +741331,18 @@ css_Dungeon_newLevel = () => {
                     case 3:
                     case 4:
                         $level = new cssl_SewerLevel;
-                        $ptr = 1;
+                        $ptr = 4;
                         continue main;
                     case 5:
                         $level = new cssl_SewerBossLevel;
-                        $ptr = 2;
+                        $ptr = 5;
                         continue main;
                     case 6:
                     case 7:
                     case 8:
                     case 9:
                         $level = new cssl_PrisonLevel;
-                        $ptr = 3;
+                        $ptr = 6;
                         continue main;
                     case 10:
                         break;
@@ -741277,7 +741351,7 @@ css_Dungeon_newLevel = () => {
                     case 13:
                     case 14:
                         $level = new cssl_CavesLevel;
-                        $ptr = 4;
+                        $ptr = 7;
                         continue main;
                     case 15:
                         $level = cssl_CavesBossLevel__init_0();
@@ -741287,7 +741361,7 @@ css_Dungeon_newLevel = () => {
                     case 18:
                     case 19:
                         $level = new cssl_CityLevel;
-                        $ptr = 5;
+                        $ptr = 8;
                         continue main;
                     case 20:
                         $level = cssl_CityBossLevel__init_0();
@@ -741297,7 +741371,7 @@ css_Dungeon_newLevel = () => {
                     case 23:
                     case 24:
                         $level = new cssl_HallsLevel;
-                        $ptr = 6;
+                        $ptr = 9;
                         continue main;
                     case 25:
                         $level = cssl_HallsBossLevel__init_0();
@@ -741315,14 +741389,134 @@ css_Dungeon_newLevel = () => {
         if ($level instanceof cssl_DeadEndLevel) {
             css_Statistics_$callClinit();
             css_Statistics_qualifiedForBossRemainsBadge = 0;
-            $ptr = 9;
+            $ptr = 12;
             continue main;
         }
-        var$2 = css_Dungeon_generatedLevels;
+        var$1 = css_Dungeon_generatedLevels;
         var$3 = jl_Integer_valueOf(css_Dungeon_depth + (1000 * css_Dungeon_branch | 0) | 0);
-        $ptr = 10;
+        $ptr = 13;
         continue main;
     case 1:
+        $tmp = jl_StringBuilder_append(var$3, var$4);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$4 = $tmp;
+        jl_StringBuilder_append0(var$4, var$2);
+        $ptr = 2;
+    case 2:
+        $tmp = jl_StringBuilder_toString(var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$3 = $tmp;
+        $ptr = 3;
+    case 3:
+        var$1.$println1(var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        b: {
+            css_Dungeon_level = null;
+            cssa_Actor_clear();
+            if (css_Dungeon_branch) {
+                if (css_Dungeon_branch != 1)
+                    $level = cssl_DeadEndLevel__init_();
+                else {
+                    switch (css_Dungeon_depth) {
+                        case 11:
+                        case 12:
+                        case 13:
+                        case 14:
+                            $level = new cssl_MiningLevel;
+                            $ptr = 10;
+                            continue main;
+                        case 15:
+                            break;
+                        case 16:
+                        case 17:
+                        case 18:
+                        case 19:
+                            $level = new cssl_VaultLevel;
+                            $ptr = 11;
+                            continue main;
+                        default:
+                    }
+                    $level = cssl_DeadEndLevel__init_();
+                }
+            } else {
+                switch (css_Dungeon_depth) {
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                        $level = new cssl_SewerLevel;
+                        $ptr = 4;
+                        continue main;
+                    case 5:
+                        $level = new cssl_SewerBossLevel;
+                        $ptr = 5;
+                        continue main;
+                    case 6:
+                    case 7:
+                    case 8:
+                    case 9:
+                        $level = new cssl_PrisonLevel;
+                        $ptr = 6;
+                        continue main;
+                    case 10:
+                        break;
+                    case 11:
+                    case 12:
+                    case 13:
+                    case 14:
+                        $level = new cssl_CavesLevel;
+                        $ptr = 7;
+                        continue main;
+                    case 15:
+                        $level = cssl_CavesBossLevel__init_0();
+                        break b;
+                    case 16:
+                    case 17:
+                    case 18:
+                    case 19:
+                        $level = new cssl_CityLevel;
+                        $ptr = 8;
+                        continue main;
+                    case 20:
+                        $level = cssl_CityBossLevel__init_0();
+                        break b;
+                    case 21:
+                    case 22:
+                    case 23:
+                    case 24:
+                        $level = new cssl_HallsLevel;
+                        $ptr = 9;
+                        continue main;
+                    case 25:
+                        $level = cssl_HallsBossLevel__init_0();
+                        break b;
+                    case 26:
+                        $level = cssl_LastLevel__init_0();
+                        break b;
+                    default:
+                        $level = cssl_DeadEndLevel__init_();
+                        break b;
+                }
+                $level = cssl_PrisonBossLevel__init_0();
+            }
+        }
+        if ($level instanceof cssl_DeadEndLevel) {
+            css_Statistics_$callClinit();
+            css_Statistics_qualifiedForBossRemainsBadge = 0;
+            $ptr = 12;
+            continue main;
+        }
+        var$1 = css_Dungeon_generatedLevels;
+        var$3 = jl_Integer_valueOf(css_Dungeon_depth + (1000 * css_Dungeon_branch | 0) | 0);
+        $ptr = 13;
+        continue main;
+    case 4:
         cssl_SewerLevel__init_($level);
         if ($rt_suspending()) {
             break main;
@@ -741330,14 +741524,14 @@ css_Dungeon_newLevel = () => {
         if ($level instanceof cssl_DeadEndLevel) {
             css_Statistics_$callClinit();
             css_Statistics_qualifiedForBossRemainsBadge = 0;
-            $ptr = 9;
+            $ptr = 12;
             continue main;
         }
-        var$2 = css_Dungeon_generatedLevels;
+        var$1 = css_Dungeon_generatedLevels;
         var$3 = jl_Integer_valueOf(css_Dungeon_depth + (1000 * css_Dungeon_branch | 0) | 0);
-        $ptr = 10;
+        $ptr = 13;
         continue main;
-    case 2:
+    case 5:
         cssl_SewerBossLevel__init_($level);
         if ($rt_suspending()) {
             break main;
@@ -741345,14 +741539,14 @@ css_Dungeon_newLevel = () => {
         if ($level instanceof cssl_DeadEndLevel) {
             css_Statistics_$callClinit();
             css_Statistics_qualifiedForBossRemainsBadge = 0;
-            $ptr = 9;
+            $ptr = 12;
             continue main;
         }
-        var$2 = css_Dungeon_generatedLevels;
+        var$1 = css_Dungeon_generatedLevels;
         var$3 = jl_Integer_valueOf(css_Dungeon_depth + (1000 * css_Dungeon_branch | 0) | 0);
-        $ptr = 10;
+        $ptr = 13;
         continue main;
-    case 3:
+    case 6:
         cssl_PrisonLevel__init_($level);
         if ($rt_suspending()) {
             break main;
@@ -741360,14 +741554,14 @@ css_Dungeon_newLevel = () => {
         if ($level instanceof cssl_DeadEndLevel) {
             css_Statistics_$callClinit();
             css_Statistics_qualifiedForBossRemainsBadge = 0;
-            $ptr = 9;
+            $ptr = 12;
             continue main;
         }
-        var$2 = css_Dungeon_generatedLevels;
+        var$1 = css_Dungeon_generatedLevels;
         var$3 = jl_Integer_valueOf(css_Dungeon_depth + (1000 * css_Dungeon_branch | 0) | 0);
-        $ptr = 10;
+        $ptr = 13;
         continue main;
-    case 4:
+    case 7:
         cssl_CavesLevel__init_($level);
         if ($rt_suspending()) {
             break main;
@@ -741375,14 +741569,14 @@ css_Dungeon_newLevel = () => {
         if ($level instanceof cssl_DeadEndLevel) {
             css_Statistics_$callClinit();
             css_Statistics_qualifiedForBossRemainsBadge = 0;
-            $ptr = 9;
+            $ptr = 12;
             continue main;
         }
-        var$2 = css_Dungeon_generatedLevels;
+        var$1 = css_Dungeon_generatedLevels;
         var$3 = jl_Integer_valueOf(css_Dungeon_depth + (1000 * css_Dungeon_branch | 0) | 0);
-        $ptr = 10;
+        $ptr = 13;
         continue main;
-    case 5:
+    case 8:
         cssl_CityLevel__init_($level);
         if ($rt_suspending()) {
             break main;
@@ -741390,14 +741584,14 @@ css_Dungeon_newLevel = () => {
         if ($level instanceof cssl_DeadEndLevel) {
             css_Statistics_$callClinit();
             css_Statistics_qualifiedForBossRemainsBadge = 0;
-            $ptr = 9;
+            $ptr = 12;
             continue main;
         }
-        var$2 = css_Dungeon_generatedLevels;
+        var$1 = css_Dungeon_generatedLevels;
         var$3 = jl_Integer_valueOf(css_Dungeon_depth + (1000 * css_Dungeon_branch | 0) | 0);
-        $ptr = 10;
+        $ptr = 13;
         continue main;
-    case 6:
+    case 9:
         cssl_HallsLevel__init_($level);
         if ($rt_suspending()) {
             break main;
@@ -741405,14 +741599,14 @@ css_Dungeon_newLevel = () => {
         if ($level instanceof cssl_DeadEndLevel) {
             css_Statistics_$callClinit();
             css_Statistics_qualifiedForBossRemainsBadge = 0;
-            $ptr = 9;
+            $ptr = 12;
             continue main;
         }
-        var$2 = css_Dungeon_generatedLevels;
+        var$1 = css_Dungeon_generatedLevels;
         var$3 = jl_Integer_valueOf(css_Dungeon_depth + (1000 * css_Dungeon_branch | 0) | 0);
-        $ptr = 10;
+        $ptr = 13;
         continue main;
-    case 7:
+    case 10:
         cssl_MiningLevel__init_($level);
         if ($rt_suspending()) {
             break main;
@@ -741420,14 +741614,14 @@ css_Dungeon_newLevel = () => {
         if ($level instanceof cssl_DeadEndLevel) {
             css_Statistics_$callClinit();
             css_Statistics_qualifiedForBossRemainsBadge = 0;
-            $ptr = 9;
+            $ptr = 12;
             continue main;
         }
-        var$2 = css_Dungeon_generatedLevels;
+        var$1 = css_Dungeon_generatedLevels;
         var$3 = jl_Integer_valueOf(css_Dungeon_depth + (1000 * css_Dungeon_branch | 0) | 0);
-        $ptr = 10;
+        $ptr = 13;
         continue main;
-    case 8:
+    case 11:
         cssl_VaultLevel__init_($level);
         if ($rt_suspending()) {
             break main;
@@ -741435,15 +741629,55 @@ css_Dungeon_newLevel = () => {
         if ($level instanceof cssl_DeadEndLevel) {
             css_Statistics_$callClinit();
             css_Statistics_qualifiedForBossRemainsBadge = 0;
-            $ptr = 9;
+            $ptr = 12;
             continue main;
         }
-        var$2 = css_Dungeon_generatedLevels;
+        var$1 = css_Dungeon_generatedLevels;
         var$3 = jl_Integer_valueOf(css_Dungeon_depth + (1000 * css_Dungeon_branch | 0) | 0);
-        $ptr = 10;
+        $ptr = 13;
         continue main;
-    case 9:
+    case 12:
         $level.$create2();
+        if ($rt_suspending()) {
+            break main;
+        }
+        if (!cwu_DeviceCompat_isDesktop()) {
+            if (!css_Dungeon_branch)
+                css_Statistics_qualifiedForNoKilling = css_Dungeon_bossLevel() ? 0 : 1;
+            css_Statistics_qualifiedForBossChallengeBadge = 0;
+            return $level;
+        }
+        var$1 = jl_System_err();
+        var$3 = $rt_s(6208);
+        $ptr = 14;
+        continue main;
+    case 13:
+        $tmp = var$1.$contains(var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$2 = $tmp;
+        if (!var$2) {
+            var$1 = css_Dungeon_generatedLevels;
+            var$3 = jl_Integer_valueOf(css_Dungeon_depth + (1000 * css_Dungeon_branch | 0) | 0);
+            $ptr = 15;
+            continue main;
+        }
+        var$2 = css_Dungeon_depth;
+        css_Statistics_$callClinit();
+        if (var$2 > css_Statistics_deepestFloor && !css_Dungeon_branch) {
+            css_Statistics_deepestFloor = css_Dungeon_depth;
+            if (!css_Statistics_qualifiedForNoKilling)
+                css_Statistics_completedWithNoKilling = 0;
+            else
+                css_Statistics_completedWithNoKilling = 1;
+        }
+        css_Statistics_$callClinit();
+        css_Statistics_qualifiedForBossRemainsBadge = 0;
+        $ptr = 12;
+        continue main;
+    case 14:
+        var$1.$println1(var$3);
         if ($rt_suspending()) {
             break main;
         }
@@ -741451,21 +741685,14 @@ css_Dungeon_newLevel = () => {
             css_Statistics_qualifiedForNoKilling = css_Dungeon_bossLevel() ? 0 : 1;
         css_Statistics_qualifiedForBossChallengeBadge = 0;
         return $level;
-    case 10:
-        $tmp = var$2.$contains(var$3);
+    case 15:
+        var$1.$add(var$3);
         if ($rt_suspending()) {
             break main;
         }
-        var$4 = $tmp;
-        if (!var$4) {
-            var$2 = css_Dungeon_generatedLevels;
-            var$3 = jl_Integer_valueOf(css_Dungeon_depth + (1000 * css_Dungeon_branch | 0) | 0);
-            $ptr = 11;
-            continue main;
-        }
-        var$4 = css_Dungeon_depth;
+        var$2 = css_Dungeon_depth;
         css_Statistics_$callClinit();
-        if (var$4 > css_Statistics_deepestFloor && !css_Dungeon_branch) {
+        if (var$2 > css_Statistics_deepestFloor && !css_Dungeon_branch) {
             css_Statistics_deepestFloor = css_Dungeon_depth;
             if (!css_Statistics_qualifiedForNoKilling)
                 css_Statistics_completedWithNoKilling = 0;
@@ -741474,29 +741701,11 @@ css_Dungeon_newLevel = () => {
         }
         css_Statistics_$callClinit();
         css_Statistics_qualifiedForBossRemainsBadge = 0;
-        $ptr = 9;
-        continue main;
-    case 11:
-        var$2.$add(var$3);
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$4 = css_Dungeon_depth;
-        css_Statistics_$callClinit();
-        if (var$4 > css_Statistics_deepestFloor && !css_Dungeon_branch) {
-            css_Statistics_deepestFloor = css_Dungeon_depth;
-            if (!css_Statistics_qualifiedForNoKilling)
-                css_Statistics_completedWithNoKilling = 0;
-            else
-                css_Statistics_completedWithNoKilling = 1;
-        }
-        css_Statistics_$callClinit();
-        css_Statistics_qualifiedForBossRemainsBadge = 0;
-        $ptr = 9;
+        $ptr = 12;
         continue main;
     default: $rt_invalidPointer();
     }}
-    $rt_nativeThread().push($level, var$2, var$3, var$4, $ptr);
+    $rt_nativeThread().push(var$1, var$2, var$3, var$4, $level, $ptr);
 },
 css_Dungeon_seedCurDepth = () => {
     let var$1, var$2, var$3, $ptr, $tmp;
@@ -741624,34 +741833,91 @@ css_Dungeon_interfloorTeleportAllowed = () => {
     $rt_nativeThread().push(var$1, var$2, $ptr);
 },
 css_Dungeon_switchLevel = ($level, $pos) => {
-    let var$3, var$4, $t, var$6, $light, var$8, $m, var$10, var$11, $i, var$13, $e, $$je, $ptr, $tmp;
+    let var$3, var$4, var$5, $t, var$7, $light, $m, var$10, var$11, $i, var$13, $e, $$je, $ptr, $tmp;
     $ptr = 0;
     if ($rt_resuming()) {
         let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();$e = $thread.pop();var$13 = $thread.pop();$i = $thread.pop();var$11 = $thread.pop();var$10 = $thread.pop();$m = $thread.pop();var$8 = $thread.pop();$light = $thread.pop();var$6 = $thread.pop();$t = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();$pos = $thread.pop();$level = $thread.pop();
+        $ptr = $thread.pop();$e = $thread.pop();var$13 = $thread.pop();$i = $thread.pop();var$11 = $thread.pop();var$10 = $thread.pop();$m = $thread.pop();$light = $thread.pop();var$7 = $thread.pop();$t = $thread.pop();var$5 = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();$pos = $thread.pop();$level = $thread.pop();
     }
     main: while (true) { switch ($ptr) {
     case 0:
         css_Dungeon_$callClinit();
+        if (cwu_DeviceCompat_isDesktop()) {
+            var$3 = jl_System_err();
+            var$4 = jl_StringBuilder__init_();
+            var$5 = $rt_s(6209);
+            $ptr = 1;
+            continue main;
+        }
         if ($pos == (-2)) {
             csslf_LevelTransition$Type_$callClinit();
             var$3 = csslf_LevelTransition$Type_REGULAR_EXIT;
-            $ptr = 1;
+            $ptr = 4;
             continue main;
         }
         if ($pos >= 0 && $pos < $level.$length() && !$level.$invalidHeroPos($pos)) {
             cwu_PathFinder_setMapSize($level.$width(), $level.$height());
+            if (cwu_DeviceCompat_isDesktop()) {
+                var$3 = jl_System_err();
+                var$4 = $rt_s(6210);
+                $ptr = 7;
+                continue main;
+            }
             css_Dungeon_level = $level;
             css_Dungeon_hero.$pos6 = $pos;
             var$3 = css_Dungeon_hero;
             var$4 = $rt_cls(cssab_AscensionChallenge);
-            $ptr = 3;
+            $ptr = 6;
             continue main;
         }
         var$3 = null;
-        $ptr = 2;
+        $ptr = 5;
         continue main;
     case 1:
+        $tmp = jl_StringBuilder_append(var$4, var$5);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$5 = $tmp;
+        jl_StringBuilder_append0(var$5, $pos);
+        $ptr = 2;
+    case 2:
+        $tmp = jl_StringBuilder_toString(var$4);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$4 = $tmp;
+        $ptr = 3;
+    case 3:
+        var$3.$println1(var$4);
+        if ($rt_suspending()) {
+            break main;
+        }
+        if ($pos == (-2)) {
+            csslf_LevelTransition$Type_$callClinit();
+            var$3 = csslf_LevelTransition$Type_REGULAR_EXIT;
+            $ptr = 4;
+            continue main;
+        }
+        if ($pos >= 0 && $pos < $level.$length() && !$level.$invalidHeroPos($pos)) {
+            cwu_PathFinder_setMapSize($level.$width(), $level.$height());
+            if (cwu_DeviceCompat_isDesktop()) {
+                var$3 = jl_System_err();
+                var$4 = $rt_s(6210);
+                $ptr = 7;
+                continue main;
+            }
+            css_Dungeon_level = $level;
+            css_Dungeon_hero.$pos6 = $pos;
+            var$3 = css_Dungeon_hero;
+            var$4 = $rt_cls(cssab_AscensionChallenge);
+            $ptr = 6;
+            continue main;
+        }
+        var$3 = null;
+        $ptr = 5;
+        continue main;
+    case 4:
         $tmp = $level.$getTransition(var$3);
         if ($rt_suspending()) {
             break main;
@@ -741661,16 +741927,22 @@ css_Dungeon_switchLevel = ($level, $pos) => {
             $pos = $t.$cell();
         if ($pos >= 0 && $pos < $level.$length() && !$level.$invalidHeroPos($pos)) {
             cwu_PathFinder_setMapSize($level.$width(), $level.$height());
+            if (cwu_DeviceCompat_isDesktop()) {
+                var$3 = jl_System_err();
+                var$4 = $rt_s(6210);
+                $ptr = 7;
+                continue main;
+            }
             css_Dungeon_level = $level;
             css_Dungeon_hero.$pos6 = $pos;
             var$3 = css_Dungeon_hero;
             var$4 = $rt_cls(cssab_AscensionChallenge);
-            $ptr = 3;
+            $ptr = 6;
             continue main;
         }
         var$3 = null;
-        $ptr = 2;
-    case 2:
+        $ptr = 5;
+    case 5:
         $tmp = $level.$getTransition(var$3);
         if ($rt_suspending()) {
             break main;
@@ -741678,74 +741950,104 @@ css_Dungeon_switchLevel = ($level, $pos) => {
         var$3 = $tmp;
         $pos = var$3.$cell();
         cwu_PathFinder_setMapSize($level.$width(), $level.$height());
+        if (cwu_DeviceCompat_isDesktop()) {
+            var$3 = jl_System_err();
+            var$4 = $rt_s(6210);
+            $ptr = 7;
+            continue main;
+        }
         css_Dungeon_level = $level;
         css_Dungeon_hero.$pos6 = $pos;
         var$3 = css_Dungeon_hero;
         var$4 = $rt_cls(cssab_AscensionChallenge);
-        $ptr = 3;
-    case 3:
+        $ptr = 6;
+    case 6:
         $tmp = var$3.$buff(var$4);
         if ($rt_suspending()) {
             break main;
         }
         var$3 = $tmp;
         if (var$3 === null) {
-            $ptr = 4;
+            $ptr = 8;
             continue main;
         }
         var$3 = css_Dungeon_hero;
         var$4 = $rt_cls(cssab_AscensionChallenge);
-        $ptr = 7;
+        $ptr = 11;
         continue main;
-    case 4:
+    case 7:
+        var$3.$println1(var$4);
+        if ($rt_suspending()) {
+            break main;
+        }
+        css_Dungeon_level = $level;
+        css_Dungeon_hero.$pos6 = $pos;
+        var$3 = css_Dungeon_hero;
+        var$4 = $rt_cls(cssab_AscensionChallenge);
+        $ptr = 6;
+        continue main;
+    case 8:
         cssam_Mob_restoreAllies0($level, $pos);
         if ($rt_suspending()) {
             break main;
         }
-        $ptr = 5;
-    case 5:
+        $ptr = 9;
+    case 9:
         cssa_Actor_init();
         if ($rt_suspending()) {
             break main;
         }
-        $ptr = 6;
-    case 6:
+        $ptr = 10;
+    case 10:
         $level.$addRespawner();
         if ($rt_suspending()) {
             break main;
         }
+        if (cwu_DeviceCompat_isDesktop()) {
+            var$3 = jl_System_err();
+            var$4 = $rt_s(6211);
+            $ptr = 13;
+            continue main;
+        }
         var$3 = $level.$mobs.$iterator();
-        $ptr = 9;
+        $ptr = 14;
         continue main;
-    case 7:
+    case 11:
         $tmp = var$3.$buff(var$4);
         if ($rt_suspending()) {
             break main;
         }
         var$3 = $tmp;
         var$3 = var$3;
-        $ptr = 8;
-    case 8:
+        $ptr = 12;
+    case 12:
         var$3.$onLevelSwitch();
         if ($rt_suspending()) {
             break main;
         }
-        $ptr = 4;
+        $ptr = 8;
         continue main;
-    case 9:
+    case 13:
+        var$3.$println1(var$4);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$3 = $level.$mobs.$iterator();
+        $ptr = 14;
+    case 14:
         $tmp = var$3.$hasNext();
         if ($rt_suspending()) {
             break main;
         }
-        var$6 = $tmp;
-        if (var$6) {
-            $ptr = 11;
+        var$7 = $tmp;
+        if (var$7) {
+            $ptr = 16;
             continue main;
         }
         var$3 = css_Dungeon_hero;
         var$4 = $rt_cls(cssab_Light);
-        $ptr = 10;
-    case 10:
+        $ptr = 15;
+    case 15:
         $tmp = var$3.$buff(var$4);
         if ($rt_suspending()) {
             break main;
@@ -741755,12 +742057,12 @@ css_Dungeon_switchLevel = ($level, $pos) => {
         css_Dungeon_hero.$viewDistance = $light === null ? $level.$viewDistance0 : jl_Math_max0(6, $level.$viewDistance0);
         var$3 = css_Dungeon_hero;
         var$4 = css_Dungeon_hero;
-        var$8 = null;
-        var$4.$lastAction = var$8;
-        var$3.$curAction = var$8;
-        $ptr = 14;
+        var$5 = null;
+        var$4.$lastAction = var$5;
+        var$3.$curAction = var$5;
+        $ptr = 19;
         continue main;
-    case 11:
+    case 16:
         $tmp = var$3.$next();
         if ($rt_suspending()) {
             break main;
@@ -741768,56 +742070,62 @@ css_Dungeon_switchLevel = ($level, $pos) => {
         var$4 = $tmp;
         $m = var$4;
         if ($m.$pos6 == css_Dungeon_hero.$pos6) {
-            $ptr = 12;
+            $ptr = 17;
             continue main;
         }
-        $ptr = 9;
+        $ptr = 14;
         continue main;
-    case 12:
+    case 17:
         cssa_Char$Property_$callClinit();
         if ($rt_suspending()) {
             break main;
         }
         var$4 = cssa_Char$Property_IMMOVABLE;
-        $ptr = 13;
-    case 13:
+        $ptr = 18;
+    case 18:
         $tmp = cssa_Char_hasProp($m, var$4);
         if ($rt_suspending()) {
             break main;
         }
-        var$6 = $tmp;
-        if (!var$6) {
+        var$7 = $tmp;
+        if (!var$7) {
             var$10 = cwu_PathFinder_NEIGHBOURS8.data;
-            var$6 = var$10.length;
+            var$7 = var$10.length;
             var$11 = 0;
-            if (var$11 < var$6) {
+            if (var$11 < var$7) {
                 $i = var$10[var$11];
                 var$13 = $m.$pos6 + $i | 0;
-                $ptr = 17;
+                $ptr = 23;
                 continue main;
             }
         }
-        $ptr = 9;
+        $ptr = 14;
         continue main;
-    case 14:
+    case 19:
         css_Dungeon_observe();
         if ($rt_suspending()) {
             break main;
         }
-        try {
-            $ptr = 15;
-            continue main;
-        } catch ($$e) {
-            $$je = $rt_wrapException($$e);
-            if ($$je instanceof ji_IOException) {
-                $e = $$je;
-            } else {
-                throw $$e;
+        if (!cwu_DeviceCompat_isDesktop()) {
+            try {
+                $ptr = 20;
+                continue main;
+            } catch ($$e) {
+                $$je = $rt_wrapException($$e);
+                if ($$je instanceof ji_IOException) {
+                    $e = $$je;
+                } else {
+                    throw $$e;
+                }
             }
+            $ptr = 22;
+            continue main;
         }
-        $ptr = 16;
+        var$3 = jl_System_err();
+        var$4 = $rt_s(6212);
+        $ptr = 21;
         continue main;
-    case 15:
+    case 20:
         a: {
             try {
                 css_Dungeon_saveAll();
@@ -741835,14 +742143,32 @@ css_Dungeon_switchLevel = ($level, $pos) => {
             }
             return;
         }
-        $ptr = 16;
-    case 16:
+        $ptr = 22;
+        continue main;
+    case 21:
+        var$3.$println1(var$4);
+        if ($rt_suspending()) {
+            break main;
+        }
+        try {
+            $ptr = 20;
+            continue main;
+        } catch ($$e) {
+            $$je = $rt_wrapException($$e);
+            if ($$je instanceof ji_IOException) {
+                $e = $$je;
+            } else {
+                throw $$e;
+            }
+        }
+        $ptr = 22;
+    case 22:
         cwn_Game_reportException($e);
         if ($rt_suspending()) {
             break main;
         }
         return;
-    case 17:
+    case 23:
         $tmp = cssa_Actor_findChar(var$13);
         if ($rt_suspending()) {
             break main;
@@ -741852,17 +742178,17 @@ css_Dungeon_switchLevel = ($level, $pos) => {
             $m.$pos6 = $m.$pos6 + $i | 0;
         else {
             var$11 = var$11 + 1 | 0;
-            if (var$11 < var$6) {
+            if (var$11 < var$7) {
                 $i = var$10[var$11];
                 var$13 = $m.$pos6 + $i | 0;
                 continue main;
             }
         }
-        $ptr = 9;
+        $ptr = 14;
         continue main;
     default: $rt_invalidPointer();
     }}
-    $rt_nativeThread().push($level, $pos, var$3, var$4, $t, var$6, $light, var$8, $m, var$10, var$11, $i, var$13, $e, $ptr);
+    $rt_nativeThread().push($level, $pos, var$3, var$4, var$5, $t, var$7, $light, $m, var$10, var$11, $i, var$13, $e, $ptr);
 },
 css_Dungeon_dropToChasm = $item => {
     let $depth, $dropped, var$4;
@@ -741985,7 +742311,7 @@ css_Dungeon_saveGame = $save => {
         css_Dungeon_$callClinit();
         try {
             $bundle = cwu_Bundle__init_();
-            var$3 = $rt_s(6203);
+            var$3 = $rt_s(6213);
             var$4 = css_Dungeon_initialVersion;
             $ptr = 1;
             continue main;
@@ -742083,7 +742409,7 @@ css_Dungeon_saveGame = $save => {
             if ($rt_suspending()) {
                 break main;
             }
-            var$3 = $rt_s(6204);
+            var$3 = $rt_s(6214);
             var$4 = css_Dungeon_dailyReplay;
             $ptr = 6;
         } catch ($$e) {
@@ -742141,7 +742467,7 @@ css_Dungeon_saveGame = $save => {
             if ($rt_suspending()) {
                 break main;
             }
-            var$3 = $rt_s(6205);
+            var$3 = $rt_s(6215);
             var$8 = css_Dungeon_mobsToChampion;
             $ptr = 9;
         } catch ($$e) {
@@ -742160,7 +742486,7 @@ css_Dungeon_saveGame = $save => {
             if ($rt_suspending()) {
                 break main;
             }
-            var$3 = $rt_s(6206);
+            var$3 = $rt_s(6216);
             var$7 = css_Dungeon_hero;
             $ptr = 10;
         } catch ($$e) {
@@ -742264,7 +742590,7 @@ css_Dungeon_saveGame = $save => {
                 continue main;
             }
             $d = var$9[var$10];
-            var$3 = $rt_s(6207);
+            var$3 = $rt_s(6217);
             var$12 = $rt_createArray(jl_Object, 1);
             var$12.data[0] = jl_Integer_valueOf($d);
             $ptr = 20;
@@ -742314,7 +742640,7 @@ css_Dungeon_saveGame = $save => {
             if ($rt_suspending()) {
                 break main;
             }
-            var$3 = $rt_s(6208);
+            var$3 = $rt_s(6218);
             $ptr = 19;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -742353,8 +742679,8 @@ css_Dungeon_saveGame = $save => {
             if ($rt_suspending()) {
                 break main;
             }
-            var$7 = $tmp;
-            var$3 = css_Dungeon_droppedItems.$get0($d);
+            var$3 = $tmp;
+            var$7 = css_Dungeon_droppedItems.$get0($d);
             $ptr = 21;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -742368,7 +742694,7 @@ css_Dungeon_saveGame = $save => {
         }
     case 21:
         try {
-            $bundle.$put5(var$7, var$3);
+            $bundle.$put5(var$3, var$7);
             if ($rt_suspending()) {
                 break main;
             }
@@ -742379,7 +742705,7 @@ css_Dungeon_saveGame = $save => {
                 continue main;
             }
             $d = var$9[var$10];
-            var$3 = $rt_s(6207);
+            var$3 = $rt_s(6217);
             var$12 = $rt_createArray(jl_Object, 1);
             var$12.data[0] = jl_Integer_valueOf($d);
             $ptr = 20;
@@ -742402,7 +742728,7 @@ css_Dungeon_saveGame = $save => {
             }
             var$4 = $tmp;
             if (!var$4) {
-                var$3 = $rt_s(6209);
+                var$3 = $rt_s(6219);
                 $ptr = 23;
                 continue main;
             }
@@ -742494,7 +742820,7 @@ css_Dungeon_saveGame = $save => {
             if ($rt_suspending()) {
                 break main;
             }
-            var$3 = $rt_s(6210);
+            var$3 = $rt_s(6220);
             $ptr = 28;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -742600,7 +742926,7 @@ css_Dungeon_saveGame = $save => {
             $bundleArr = $rt_createIntArray(css_Dungeon_generatedLevels.$size());
             $i = 0;
             if ($i >= css_Dungeon_generatedLevels.$size()) {
-                var$3 = $rt_s(6211);
+                var$3 = $rt_s(6221);
                 $ptr = 35;
                 continue main;
             }
@@ -742733,7 +743059,7 @@ css_Dungeon_saveGame = $save => {
             if ($rt_suspending()) {
                 break main;
             }
-            var$3 = $rt_s(6212);
+            var$3 = $rt_s(6222);
             $ptr = 41;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -742782,11 +743108,30 @@ css_Dungeon_saveGame = $save => {
         }
     case 43:
         a: {
-            try {
-                cwu_FileUtils_bundleToFile(var$3, $bundle);
-                if ($rt_suspending()) {
-                    break main;
+            b: {
+                try {
+                    cwu_FileUtils_bundleToFile(var$3, $bundle);
+                    if ($rt_suspending()) {
+                        break main;
+                    }
+                    if (cwu_DeviceCompat_isDesktop())
+                        break b;
+                } catch ($$e) {
+                    $$je = $rt_wrapException($$e);
+                    if ($$je instanceof ji_IOException) {
+                        $e = $$je;
+                        break a;
+                    } else {
+                        throw $$e;
+                    }
                 }
+                return;
+            }
+            try {
+                var$3 = jl_System_err();
+                var$7 = $rt_s(6223);
+                $ptr = 45;
+                continue main;
             } catch ($$e) {
                 $$je = $rt_wrapException($$e);
                 if ($$je instanceof ji_IOException) {
@@ -742796,7 +743141,6 @@ css_Dungeon_saveGame = $save => {
                     throw $$e;
                 }
             }
-            return;
         }
         $ptr = 15;
         continue main;
@@ -742810,7 +743154,7 @@ css_Dungeon_saveGame = $save => {
             var$9[$i] = var$3.$intValue();
             $i = $i + 1 | 0;
             if ($i >= css_Dungeon_generatedLevels.$size()) {
-                var$3 = $rt_s(6211);
+                var$3 = $rt_s(6221);
                 $ptr = 35;
                 continue main;
             }
@@ -742827,6 +743171,26 @@ css_Dungeon_saveGame = $save => {
                 throw $$e;
             }
         }
+    case 45:
+        a: {
+            try {
+                var$3.$println1(var$7);
+                if ($rt_suspending()) {
+                    break main;
+                }
+            } catch ($$e) {
+                $$je = $rt_wrapException($$e);
+                if ($$je instanceof ji_IOException) {
+                    $e = $$je;
+                    break a;
+                } else {
+                    throw $$e;
+                }
+            }
+            return;
+        }
+        $ptr = 15;
+        continue main;
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($save, $bundle, var$3, var$4, $e, var$6, var$7, var$8, var$9, var$10, $d, var$12, $limDrops, $count, $ids, $quests, $bundleArr, $i, $id, $badges, $ptr);
@@ -742865,71 +743229,162 @@ css_Dungeon_saveLevel = $save => {
         if ($rt_suspending()) {
             break main;
         }
+        if (!cwu_DeviceCompat_isDesktop())
+            return;
+        var$4 = jl_System_err();
+        var$3 = $rt_s(6224);
+        $ptr = 4;
+    case 4:
+        var$4.$println1(var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
         return;
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($save, $bundle, var$3, var$4, var$5, var$6, $ptr);
 },
 css_Dungeon_saveAll = () => {
-    let var$1, var$2, $ptr, $tmp;
+    let var$1, var$2, var$3, var$4, $ptr, $tmp;
     $ptr = 0;
     if ($rt_resuming()) {
         let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();
+        $ptr = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();
     }
     main: while (true) { switch ($ptr) {
     case 0:
         css_Dungeon_$callClinit();
-        if (css_Dungeon_hero === null)
-            return;
-        var$1 = css_Dungeon_hero;
-        $ptr = 1;
+        if (!cwu_DeviceCompat_isDesktop()) {
+            if (css_Dungeon_hero === null)
+                return;
+            var$1 = css_Dungeon_hero;
+            $ptr = 1;
+            continue main;
+        }
+        var$1 = jl_System_err();
+        if (css_Dungeon_hero !== null) {
+            var$2 = css_Dungeon_hero;
+            $ptr = 2;
+            continue main;
+        }
+        var$3 = 0;
+        var$2 = jl_StringBuilder__init_();
+        var$4 = $rt_s(6225);
+        $ptr = 6;
+        continue main;
     case 1:
         $tmp = var$1.$isAlive();
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $tmp;
-        if (!var$2 && cssw_WndResurrect_instance === null)
+        var$3 = $tmp;
+        if (!var$3 && cssw_WndResurrect_instance === null)
             return;
-        $ptr = 2;
+        $ptr = 3;
+        continue main;
     case 2:
+        $tmp = var$2.$isAlive();
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$3 = $tmp;
+        var$3 = !var$3 ? 0 : 1;
+        var$2 = jl_StringBuilder__init_();
+        var$4 = $rt_s(6225);
+        $ptr = 6;
+        continue main;
+    case 3:
         cssa_Actor_fixTime();
         if ($rt_suspending()) {
             break main;
         }
-        $ptr = 3;
-    case 3:
+        $ptr = 4;
+    case 4:
         css_Dungeon_updateLevelExplored();
         if ($rt_suspending()) {
             break main;
         }
         css_GamesInProgress_$callClinit();
-        var$2 = css_GamesInProgress_curSlot;
-        $ptr = 4;
-    case 4:
-        css_Dungeon_saveGame(var$2);
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$2 = css_GamesInProgress_curSlot;
+        var$3 = css_GamesInProgress_curSlot;
         $ptr = 5;
     case 5:
-        css_Dungeon_saveLevel(var$2);
+        css_Dungeon_saveGame(var$3);
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = css_GamesInProgress_curSlot;
-        $ptr = 6;
+        if (!cwu_DeviceCompat_isDesktop()) {
+            var$3 = css_GamesInProgress_curSlot;
+            $ptr = 9;
+            continue main;
+        }
+        var$1 = jl_System_err();
+        var$2 = $rt_s(6226);
+        $ptr = 10;
+        continue main;
     case 6:
-        css_GamesInProgress_set(var$2);
+        $tmp = jl_StringBuilder_append(var$2, var$4);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$4 = $tmp;
+        jl_StringBuilder_append2(var$4, var$3);
+        $ptr = 7;
+    case 7:
+        $tmp = jl_StringBuilder_toString(var$2);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$2 = $tmp;
+        $ptr = 8;
+    case 8:
+        var$1.$println1(var$2);
+        if ($rt_suspending()) {
+            break main;
+        }
+        if (css_Dungeon_hero === null)
+            return;
+        var$1 = css_Dungeon_hero;
+        $ptr = 1;
+        continue main;
+    case 9:
+        css_Dungeon_saveLevel(var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        if (!cwu_DeviceCompat_isDesktop()) {
+            var$3 = css_GamesInProgress_curSlot;
+            $ptr = 11;
+            continue main;
+        }
+        var$2 = jl_System_err();
+        var$1 = $rt_s(6227);
+        $ptr = 12;
+        continue main;
+    case 10:
+        var$1.$println1(var$2);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$3 = css_GamesInProgress_curSlot;
+        $ptr = 9;
+        continue main;
+    case 11:
+        css_GamesInProgress_set(var$3);
         if ($rt_suspending()) {
             break main;
         }
         return;
+    case 12:
+        var$2.$println1(var$1);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$3 = css_GamesInProgress_curSlot;
+        $ptr = 11;
+        continue main;
     default: $rt_invalidPointer();
     }}
-    $rt_nativeThread().push(var$1, var$2, $ptr);
+    $rt_nativeThread().push(var$1, var$2, var$3, var$4, $ptr);
 },
 css_Dungeon_loadGame = $save => {
     let var$2, $ptr, $tmp;
@@ -742977,7 +743432,7 @@ css_Dungeon_loadGame0 = ($save, $fullLoad) => {
             break main;
         }
         $bundle = $tmp;
-        var$3 = $rt_s(6203);
+        var$3 = $rt_s(6213);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getInt(var$3);
@@ -743045,7 +743500,7 @@ css_Dungeon_loadGame0 = ($save, $fullLoad) => {
         }
         var$5 = $tmp;
         css_Dungeon_daily = var$5;
-        var$3 = $rt_s(6204);
+        var$3 = $rt_s(6214);
         $ptr = 10;
     case 10:
         $tmp = $bundle.$getBoolean(var$3);
@@ -743074,7 +743529,7 @@ css_Dungeon_loadGame0 = ($save, $fullLoad) => {
         }
         var$5 = $tmp;
         css_Dungeon_challenges = var$5;
-        var$3 = $rt_s(6205);
+        var$3 = $rt_s(6215);
         $ptr = 13;
     case 13:
         $tmp = $bundle.$getFloat(var$3);
@@ -743111,11 +743566,11 @@ css_Dungeon_loadGame0 = ($save, $fullLoad) => {
             break main;
         }
         if (!$fullLoad) {
-            var$3 = $rt_s(6212);
+            var$3 = $rt_s(6222);
             $ptr = 18;
             continue main;
         }
-        var$3 = $rt_s(6208);
+        var$3 = $rt_s(6218);
         $ptr = 19;
         continue main;
     case 18:
@@ -743143,7 +743598,7 @@ css_Dungeon_loadGame0 = ($save, $fullLoad) => {
             break main;
         }
         css_Dungeon_chapters = ju_HashSet__init_();
-        var$3 = $rt_s(6209);
+        var$3 = $rt_s(6219);
         $ptr = 21;
     case 21:
         $tmp = $bundle.$getIntArray(var$3);
@@ -743163,7 +743618,7 @@ css_Dungeon_loadGame0 = ($save, $fullLoad) => {
                 continue main;
             }
         }
-        var$3 = $rt_s(6210);
+        var$3 = $rt_s(6220);
         $ptr = 24;
         continue main;
     case 22:
@@ -743200,7 +743655,7 @@ css_Dungeon_loadGame0 = ($save, $fullLoad) => {
             break main;
         }
         css_Dungeon_hero = null;
-        var$3 = $rt_s(6206);
+        var$3 = $rt_s(6216);
         $ptr = 26;
     case 26:
         $tmp = $bundle.$get8(var$3);
@@ -743308,7 +743763,7 @@ css_Dungeon_loadGame0 = ($save, $fullLoad) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(6211);
+        var$3 = $rt_s(6221);
         $ptr = 41;
     case 41:
         $tmp = $bundle.$getIntArray(var$3);
@@ -743329,12 +743784,12 @@ css_Dungeon_loadGame0 = ($save, $fullLoad) => {
         css_Dungeon_droppedItems = cwu_SparseArray__init_();
         $i = 1;
         if ($i > 26) {
-            var$3 = $rt_s(6212);
+            var$3 = $rt_s(6222);
             $ptr = 18;
             continue main;
         }
         $items = ju_ArrayList__init_();
-        var$3 = $rt_s(6207);
+        var$3 = $rt_s(6217);
         var$10 = $rt_createArray(jl_Object, 1);
         var$10.data[0] = jl_Integer_valueOf($i);
         $ptr = 44;
@@ -743346,7 +743801,7 @@ css_Dungeon_loadGame0 = ($save, $fullLoad) => {
         }
         var$11 = var$11 + 1 | 0;
         if (var$11 >= var$5) {
-            var$3 = $rt_s(6210);
+            var$3 = $rt_s(6220);
             $ptr = 24;
             continue main;
         }
@@ -743369,12 +743824,12 @@ css_Dungeon_loadGame0 = ($save, $fullLoad) => {
         css_Dungeon_droppedItems = cwu_SparseArray__init_();
         $i = 1;
         if ($i > 26) {
-            var$3 = $rt_s(6212);
+            var$3 = $rt_s(6222);
             $ptr = 18;
             continue main;
         }
         $items = ju_ArrayList__init_();
-        var$3 = $rt_s(6207);
+        var$3 = $rt_s(6217);
         var$10 = $rt_createArray(jl_Object, 1);
         var$10.data[0] = jl_Integer_valueOf($i);
         $ptr = 44;
@@ -743392,7 +743847,7 @@ css_Dungeon_loadGame0 = ($save, $fullLoad) => {
         }
         var$5 = $tmp;
         if (var$5) {
-            var$3 = $rt_s(6207);
+            var$3 = $rt_s(6217);
             var$10 = $rt_createArray(jl_Object, 1);
             var$10.data[0] = jl_Integer_valueOf($i);
             $ptr = 46;
@@ -743402,12 +743857,12 @@ css_Dungeon_loadGame0 = ($save, $fullLoad) => {
             css_Dungeon_droppedItems.$put3($i, $items);
         $i = $i + 1 | 0;
         if ($i > 26) {
-            var$3 = $rt_s(6212);
+            var$3 = $rt_s(6222);
             $ptr = 18;
             continue main;
         }
         $items = ju_ArrayList__init_();
-        var$3 = $rt_s(6207);
+        var$3 = $rt_s(6217);
         var$10 = $rt_createArray(jl_Object, 1);
         var$10.data[0] = jl_Integer_valueOf($i);
         $ptr = 44;
@@ -743441,12 +743896,12 @@ css_Dungeon_loadGame0 = ($save, $fullLoad) => {
             css_Dungeon_droppedItems.$put3($i, $items);
         $i = $i + 1 | 0;
         if ($i > 26) {
-            var$3 = $rt_s(6212);
+            var$3 = $rt_s(6222);
             $ptr = 18;
             continue main;
         }
         $items = ju_ArrayList__init_();
-        var$3 = $rt_s(6207);
+        var$3 = $rt_s(6217);
         var$10 = $rt_createArray(jl_Object, 1);
         var$10.data[0] = jl_Integer_valueOf($i);
         $ptr = 44;
@@ -743604,7 +744059,7 @@ css_Dungeon_deleteGame = ($save, $deleteLevels) => {
             break main;
         }
         var$8 = $tmp;
-        var$8 = jl_StringBuilder_append0(var$8, 47);
+        var$8 = jl_StringBuilder_append1(var$8, 47);
         $ptr = 10;
     case 10:
         jl_StringBuilder_append(var$8, $file);
@@ -743694,7 +744149,7 @@ css_Dungeon_preview = ($info, $bundle) => {
         }
         var$4 = $tmp;
         $info.$daily0 = var$4;
-        var$3 = $rt_s(6204);
+        var$3 = $rt_s(6214);
         $ptr = 7;
     case 7:
         $tmp = $bundle.$getBoolean(var$3);
@@ -743712,7 +744167,7 @@ css_Dungeon_preview = ($info, $bundle) => {
         }
         var$5 = $tmp;
         $info.$lastPlayed1 = var$5;
-        var$3 = $rt_s(6206);
+        var$3 = $rt_s(6216);
         $ptr = 9;
     case 9:
         $tmp = $bundle.$getBundle(var$3);
@@ -744829,7 +745284,7 @@ cbgssa_RemoveAction_reset = $this => {
 },
 jnci_Iso8859Charset = $rt_classWithoutFields(jnc_Charset),
 jnci_Iso8859Charset__init_ = $this => {
-    jnc_Charset__init_($this, $rt_s(6213), $rt_createArray(jl_String, 0));
+    jnc_Charset__init_($this, $rt_s(6228), $rt_createArray(jl_String, 0));
 },
 jnci_Iso8859Charset__init_0 = () => {
     let var_0 = new jnci_Iso8859Charset();
@@ -745283,7 +745738,7 @@ cbgssu_Slider_snap = ($this, $value) => {
 },
 cbgssu_Slider_setSnapToValues = ($this, $threshold, $values) => {
     if ($values !== null && !$values.data.length)
-        $rt_throw(jl_IllegalArgumentException__init_($rt_s(6214)));
+        $rt_throw(jl_IllegalArgumentException__init_($rt_s(6229)));
     $this.$snapValues = $values;
     $this.$threshold8 = $threshold;
 },
@@ -745430,7 +745885,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6215);
+        var$2 = $rt_s(6230);
         var$3 = css_Statistics_deepestFloor;
         $ptr = 2;
     case 2:
@@ -745438,7 +745893,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6216);
+        var$2 = $rt_s(6231);
         var$3 = css_Statistics_highestAscent;
         $ptr = 3;
     case 3:
@@ -745446,7 +745901,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6217);
+        var$2 = $rt_s(6232);
         var$3 = css_Statistics_enemiesSlain;
         $ptr = 4;
     case 4:
@@ -745454,7 +745909,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6218);
+        var$2 = $rt_s(6233);
         var$3 = css_Statistics_foodEaten;
         $ptr = 5;
     case 5:
@@ -745462,7 +745917,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6219);
+        var$2 = $rt_s(6234);
         var$3 = css_Statistics_itemsCrafted;
         $ptr = 6;
     case 6:
@@ -745470,7 +745925,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6220);
+        var$2 = $rt_s(6235);
         var$3 = css_Statistics_piranhasKilled;
         $ptr = 7;
     case 7:
@@ -745478,7 +745933,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6221);
+        var$2 = $rt_s(6236);
         var$3 = css_Statistics_hazardAssistedKills;
         $ptr = 8;
     case 8:
@@ -745486,7 +745941,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6222);
+        var$2 = $rt_s(6237);
         var$3 = css_Statistics_ankhsUsed;
         $ptr = 9;
     case 9:
@@ -745494,7 +745949,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6223);
+        var$2 = $rt_s(6238);
         var$4 = css_Statistics_itemTypesDiscovered;
         var$5 = $rt_createArray(jl_Class, 0);
         $ptr = 10;
@@ -745511,7 +745966,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6224);
+        var$2 = $rt_s(6239);
         var$3 = css_Statistics_progressScore;
         $ptr = 12;
     case 12:
@@ -745519,7 +745974,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6225);
+        var$2 = $rt_s(6240);
         var$3 = css_Statistics_heldItemValue;
         $ptr = 13;
     case 13:
@@ -745527,7 +745982,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6226);
+        var$2 = $rt_s(6241);
         var$3 = css_Statistics_treasureScore;
         $ptr = 14;
     case 14:
@@ -745539,13 +745994,13 @@ css_Statistics_storeInBundle = $bundle => {
         while ($i < 26) {
             if (css_Statistics_floorsExplored.$containsKey0($i)) {
                 var$2 = jl_StringBuilder__init_();
-                var$4 = $rt_s(6227);
+                var$4 = $rt_s(6242);
                 $ptr = 35;
                 continue main;
             }
             $i = $i + 1 | 0;
         }
-        var$2 = $rt_s(6228);
+        var$2 = $rt_s(6243);
         var$3 = css_Statistics_exploreScore;
         $ptr = 15;
     case 15:
@@ -745553,7 +746008,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6229);
+        var$2 = $rt_s(6244);
         var$5 = css_Statistics_bossScores;
         $ptr = 16;
     case 16:
@@ -745561,7 +746016,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6230);
+        var$2 = $rt_s(6245);
         var$3 = css_Statistics_totalBossScore;
         $ptr = 17;
     case 17:
@@ -745569,7 +746024,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6231);
+        var$2 = $rt_s(6246);
         var$5 = css_Statistics_questScores;
         $ptr = 18;
     case 18:
@@ -745577,7 +746032,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6232);
+        var$2 = $rt_s(6247);
         var$3 = css_Statistics_totalQuestScore;
         $ptr = 19;
     case 19:
@@ -745585,7 +746040,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6233);
+        var$2 = $rt_s(6248);
         var$7 = css_Statistics_winMultiplier;
         $ptr = 20;
     case 20:
@@ -745593,7 +746048,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6234);
+        var$2 = $rt_s(6249);
         var$7 = css_Statistics_chalMultiplier;
         $ptr = 21;
     case 21:
@@ -745601,7 +746056,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6235);
+        var$2 = $rt_s(6250);
         var$3 = css_Statistics_totalScore;
         $ptr = 22;
     case 22:
@@ -745609,7 +746064,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6236);
+        var$2 = $rt_s(6251);
         var$3 = css_Statistics_upgradesUsed;
         $ptr = 23;
     case 23:
@@ -745617,7 +746072,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6237);
+        var$2 = $rt_s(6252);
         var$3 = css_Statistics_sneakAttacks;
         $ptr = 24;
     case 24:
@@ -745625,7 +746080,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6238);
+        var$2 = $rt_s(6253);
         var$3 = css_Statistics_thrownAttacks;
         $ptr = 25;
     case 25:
@@ -745633,7 +746088,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6239);
+        var$2 = $rt_s(6254);
         var$3 = css_Statistics_spawnersAlive;
         $ptr = 26;
     case 26:
@@ -745649,7 +746104,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6240);
+        var$2 = $rt_s(6255);
         var$3 = css_Statistics_qualifiedForNoKilling;
         $ptr = 28;
     case 28:
@@ -745657,7 +746112,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6241);
+        var$2 = $rt_s(6256);
         var$3 = css_Statistics_qualifiedForBossRemainsBadge;
         $ptr = 29;
     case 29:
@@ -745665,7 +746120,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6242);
+        var$2 = $rt_s(6257);
         var$3 = css_Statistics_qualifiedForBossChallengeBadge;
         $ptr = 30;
     case 30:
@@ -745673,7 +746128,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6243);
+        var$2 = $rt_s(6258);
         var$3 = css_Statistics_qualifiedForRandomVictoryBadge;
         $ptr = 31;
     case 31:
@@ -745681,7 +746136,7 @@ css_Statistics_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6244);
+        var$2 = $rt_s(6259);
         var$3 = css_Statistics_amuletObtained;
         $ptr = 32;
     case 32:
@@ -745712,7 +746167,7 @@ css_Statistics_storeInBundle = $bundle => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append1(var$4, $i);
+        jl_StringBuilder_append0(var$4, $i);
         $ptr = 36;
     case 36:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -745735,12 +746190,12 @@ css_Statistics_storeInBundle = $bundle => {
                 continue;
             else {
                 var$2 = jl_StringBuilder__init_();
-                var$4 = $rt_s(6227);
+                var$4 = $rt_s(6242);
                 $ptr = 35;
                 continue main;
             }
         }
-        var$2 = $rt_s(6228);
+        var$2 = $rt_s(6243);
         var$3 = css_Statistics_exploreScore;
         $ptr = 15;
         continue main;
@@ -745767,7 +746222,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_goldCollected = var$3;
-        var$2 = $rt_s(6215);
+        var$2 = $rt_s(6230);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getInt(var$2);
@@ -745776,7 +746231,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_deepestFloor = var$3;
-        var$2 = $rt_s(6216);
+        var$2 = $rt_s(6231);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getInt(var$2);
@@ -745785,7 +746240,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_highestAscent = var$3;
-        var$2 = $rt_s(6217);
+        var$2 = $rt_s(6232);
         $ptr = 4;
     case 4:
         $tmp = $bundle.$getInt(var$2);
@@ -745794,7 +746249,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_enemiesSlain = var$3;
-        var$2 = $rt_s(6218);
+        var$2 = $rt_s(6233);
         $ptr = 5;
     case 5:
         $tmp = $bundle.$getInt(var$2);
@@ -745803,7 +746258,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_foodEaten = var$3;
-        var$2 = $rt_s(6219);
+        var$2 = $rt_s(6234);
         $ptr = 6;
     case 6:
         $tmp = $bundle.$getInt(var$2);
@@ -745812,7 +746267,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_itemsCrafted = var$3;
-        var$2 = $rt_s(6220);
+        var$2 = $rt_s(6235);
         $ptr = 7;
     case 7:
         $tmp = $bundle.$getInt(var$2);
@@ -745821,7 +746276,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_piranhasKilled = var$3;
-        var$2 = $rt_s(6221);
+        var$2 = $rt_s(6236);
         $ptr = 8;
     case 8:
         $tmp = $bundle.$getInt(var$2);
@@ -745830,7 +746285,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_hazardAssistedKills = var$3;
-        var$2 = $rt_s(6222);
+        var$2 = $rt_s(6237);
         $ptr = 9;
     case 9:
         $tmp = $bundle.$getInt(var$2);
@@ -745839,7 +746294,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_ankhsUsed = var$3;
-        var$2 = $rt_s(6223);
+        var$2 = $rt_s(6238);
         $ptr = 10;
     case 10:
         $tmp = $bundle.$contains1(var$2);
@@ -745853,7 +746308,7 @@ css_Statistics_restoreFromBundle = $bundle => {
             continue main;
         }
         var$4 = new ju_HashSet;
-        var$2 = $rt_s(6223);
+        var$2 = $rt_s(6238);
         $ptr = 12;
         continue main;
     case 11:
@@ -745861,7 +746316,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6224);
+        var$2 = $rt_s(6239);
         $ptr = 14;
         continue main;
     case 12:
@@ -745878,7 +746333,7 @@ css_Statistics_restoreFromBundle = $bundle => {
             break main;
         }
         css_Statistics_itemTypesDiscovered = var$4;
-        var$2 = $rt_s(6224);
+        var$2 = $rt_s(6239);
         $ptr = 14;
     case 14:
         $tmp = $bundle.$getInt(var$2);
@@ -745887,7 +746342,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_progressScore = var$3;
-        var$2 = $rt_s(6225);
+        var$2 = $rt_s(6240);
         $ptr = 15;
     case 15:
         $tmp = $bundle.$getInt(var$2);
@@ -745896,7 +746351,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_heldItemValue = var$3;
-        var$2 = $rt_s(6226);
+        var$2 = $rt_s(6241);
         $ptr = 16;
     case 16:
         $tmp = $bundle.$getInt(var$2);
@@ -745908,12 +746363,12 @@ css_Statistics_restoreFromBundle = $bundle => {
         css_Statistics_floorsExplored.$clear();
         $i = 1;
         if ($i >= 26) {
-            var$2 = $rt_s(6228);
+            var$2 = $rt_s(6243);
             $ptr = 17;
             continue main;
         }
         var$2 = jl_StringBuilder__init_();
-        var$4 = $rt_s(6227);
+        var$4 = $rt_s(6242);
         $ptr = 19;
         continue main;
     case 17:
@@ -745923,7 +746378,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_exploreScore = var$3;
-        var$2 = $rt_s(6229);
+        var$2 = $rt_s(6244);
         $ptr = 18;
     case 18:
         $tmp = $bundle.$contains1(var$2);
@@ -745932,12 +746387,12 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         if (var$3) {
-            var$2 = $rt_s(6229);
+            var$2 = $rt_s(6244);
             $ptr = 22;
             continue main;
         }
         css_Statistics_bossScores = $rt_createIntArray(5);
-        var$2 = $rt_s(6230);
+        var$2 = $rt_s(6245);
         $ptr = 26;
         continue main;
     case 19:
@@ -745946,7 +746401,7 @@ css_Statistics_restoreFromBundle = $bundle => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append1(var$4, $i);
+        jl_StringBuilder_append0(var$4, $i);
         $ptr = 20;
     case 20:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -745964,18 +746419,18 @@ css_Statistics_restoreFromBundle = $bundle => {
         if (var$3) {
             var$2 = css_Statistics_floorsExplored;
             var$4 = jl_StringBuilder__init_();
-            var$7 = $rt_s(6227);
+            var$7 = $rt_s(6242);
             $ptr = 23;
             continue main;
         }
         $i = $i + 1 | 0;
         if ($i >= 26) {
-            var$2 = $rt_s(6228);
+            var$2 = $rt_s(6243);
             $ptr = 17;
             continue main;
         }
         var$2 = jl_StringBuilder__init_();
-        var$4 = $rt_s(6227);
+        var$4 = $rt_s(6242);
         $ptr = 19;
         continue main;
     case 22:
@@ -745985,7 +746440,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$5 = $tmp;
         css_Statistics_bossScores = var$5;
-        var$2 = $rt_s(6230);
+        var$2 = $rt_s(6245);
         $ptr = 26;
         continue main;
     case 23:
@@ -745994,7 +746449,7 @@ css_Statistics_restoreFromBundle = $bundle => {
             break main;
         }
         var$7 = $tmp;
-        jl_StringBuilder_append1(var$7, $i);
+        jl_StringBuilder_append0(var$7, $i);
         $ptr = 24;
     case 24:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -746012,12 +746467,12 @@ css_Statistics_restoreFromBundle = $bundle => {
         var$2.$put3($i, jl_Float_valueOf(var$8));
         $i = $i + 1 | 0;
         if ($i >= 26) {
-            var$2 = $rt_s(6228);
+            var$2 = $rt_s(6243);
             $ptr = 17;
             continue main;
         }
         var$2 = jl_StringBuilder__init_();
-        var$4 = $rt_s(6227);
+        var$4 = $rt_s(6242);
         $ptr = 19;
         continue main;
     case 26:
@@ -746027,7 +746482,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_totalBossScore = var$3;
-        var$2 = $rt_s(6231);
+        var$2 = $rt_s(6246);
         $ptr = 27;
     case 27:
         $tmp = $bundle.$contains1(var$2);
@@ -746036,12 +746491,12 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         if (var$3) {
-            var$2 = $rt_s(6231);
+            var$2 = $rt_s(6246);
             $ptr = 28;
             continue main;
         }
         css_Statistics_questScores = $rt_createIntArray(5);
-        var$2 = $rt_s(6232);
+        var$2 = $rt_s(6247);
         $ptr = 29;
         continue main;
     case 28:
@@ -746051,7 +746506,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$5 = $tmp;
         css_Statistics_questScores = var$5;
-        var$2 = $rt_s(6232);
+        var$2 = $rt_s(6247);
         $ptr = 29;
     case 29:
         $tmp = $bundle.$getInt(var$2);
@@ -746060,7 +746515,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_totalQuestScore = var$3;
-        var$2 = $rt_s(6233);
+        var$2 = $rt_s(6248);
         $ptr = 30;
     case 30:
         $tmp = $bundle.$getFloat(var$2);
@@ -746069,7 +746524,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$8 = $tmp;
         css_Statistics_winMultiplier = var$8;
-        var$2 = $rt_s(6234);
+        var$2 = $rt_s(6249);
         $ptr = 31;
     case 31:
         $tmp = $bundle.$getFloat(var$2);
@@ -746078,7 +746533,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$8 = $tmp;
         css_Statistics_chalMultiplier = var$8;
-        var$2 = $rt_s(6235);
+        var$2 = $rt_s(6250);
         $ptr = 32;
     case 32:
         $tmp = $bundle.$getInt(var$2);
@@ -746087,7 +746542,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_totalScore = var$3;
-        var$2 = $rt_s(6236);
+        var$2 = $rt_s(6251);
         $ptr = 33;
     case 33:
         $tmp = $bundle.$getInt(var$2);
@@ -746096,7 +746551,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_upgradesUsed = var$3;
-        var$2 = $rt_s(6237);
+        var$2 = $rt_s(6252);
         $ptr = 34;
     case 34:
         $tmp = $bundle.$getInt(var$2);
@@ -746105,7 +746560,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_sneakAttacks = var$3;
-        var$2 = $rt_s(6238);
+        var$2 = $rt_s(6253);
         $ptr = 35;
     case 35:
         $tmp = $bundle.$getInt(var$2);
@@ -746114,7 +746569,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_thrownAttacks = var$3;
-        var$2 = $rt_s(6239);
+        var$2 = $rt_s(6254);
         $ptr = 36;
     case 36:
         $tmp = $bundle.$getInt(var$2);
@@ -746132,7 +746587,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$8 = $tmp;
         css_Statistics_duration = var$8;
-        var$2 = $rt_s(6240);
+        var$2 = $rt_s(6255);
         $ptr = 38;
     case 38:
         $tmp = $bundle.$getBoolean(var$2);
@@ -746141,7 +746596,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_qualifiedForNoKilling = var$3;
-        var$2 = $rt_s(6241);
+        var$2 = $rt_s(6256);
         $ptr = 39;
     case 39:
         $tmp = $bundle.$getBoolean(var$2);
@@ -746150,7 +746605,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_qualifiedForBossRemainsBadge = var$3;
-        var$2 = $rt_s(6242);
+        var$2 = $rt_s(6257);
         $ptr = 40;
     case 40:
         $tmp = $bundle.$getBoolean(var$2);
@@ -746159,7 +746614,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_qualifiedForBossChallengeBadge = var$3;
-        var$2 = $rt_s(6243);
+        var$2 = $rt_s(6258);
         $ptr = 41;
     case 41:
         $tmp = $bundle.$getBoolean(var$2);
@@ -746168,7 +746623,7 @@ css_Statistics_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         css_Statistics_qualifiedForRandomVictoryBadge = var$3;
-        var$2 = $rt_s(6244);
+        var$2 = $rt_s(6259);
         $ptr = 42;
     case 42:
         $tmp = $bundle.$getBoolean(var$2);
@@ -746219,7 +746674,7 @@ css_Statistics_preview = ($info, $bundle) => {
         }
         var$4 = $tmp;
         $info.$goldCollected = var$4;
-        var$3 = $rt_s(6215);
+        var$3 = $rt_s(6230);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getInt(var$3);
@@ -746767,7 +747222,7 @@ cssam_CrystalMimic$Fleeing_escaped = $this => {
         css_Dungeon_$callClinit();
         if (!css_Dungeon_level.$heroFOV.data[$this.$this$093.$pos6] && css_Dungeon_level.$distance(css_Dungeon_hero.$pos6, $this.$this$093.$pos6) >= 6) {
             var$1 = $rt_cls(cssam_CrystalMimic);
-            var$2 = $rt_s(6245);
+            var$2 = $rt_s(6260);
             var$3 = $rt_createArray(jl_Object, 0);
             $ptr = 1;
             continue main;
@@ -748816,7 +749271,7 @@ cssiwm_Rapier_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 },
 cssiwm_Rapier_lungeAbility = ($hero, $target, $dmgMulti, $dmgBoost, $wep) => {
@@ -749554,7 +750009,7 @@ cssi_BrokenSeal__init_ = $this => {
         $this.$cursedKnown = 1;
         $this.$unique = 1;
         $this.$bones = 0;
-        $this.$defaultAction0 = $rt_s(6246);
+        $this.$defaultAction0 = $rt_s(6261);
         return;
     default: $rt_invalidPointer();
     }}
@@ -749689,7 +750144,7 @@ cssi_BrokenSeal_glowing = $this => {
 cssi_BrokenSeal_actions = ($this, $hero) => {
     let $actions;
     $actions = cssi_Item_actions($this, $hero);
-    $actions.$add($rt_s(6247));
+    $actions.$add($rt_s(6262));
     return $actions;
 },
 cssi_BrokenSeal_execute = ($this, $hero, $action) => {
@@ -749707,7 +750162,7 @@ cssi_BrokenSeal_execute = ($this, $hero, $action) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(6247);
+        var$3 = $rt_s(6262);
         $ptr = 2;
     case 2:
         $tmp = jl_String_equals($action, var$3);
@@ -749716,7 +750171,7 @@ cssi_BrokenSeal_execute = ($this, $hero, $action) => {
         }
         var$4 = $tmp;
         if (!var$4) {
-            var$3 = $rt_s(6246);
+            var$3 = $rt_s(6261);
             $ptr = 3;
             continue main;
         }
@@ -749772,7 +750227,7 @@ cssi_BrokenSeal_affixToArmor = ($this, $armor, $outgoing) => {
             return;
         if (!$armor.$cursedKnown) {
             var$3 = $rt_cls(cssi_BrokenSeal);
-            var$4 = $rt_s(6248);
+            var$4 = $rt_s(6263);
             var$5 = $rt_createArray(jl_Object, 0);
             $ptr = 1;
             continue main;
@@ -749806,7 +750261,7 @@ cssi_BrokenSeal_affixToArmor = ($this, $armor, $outgoing) => {
             continue main;
         }
         var$3 = $rt_cls(cssi_BrokenSeal);
-        var$4 = $rt_s(6249);
+        var$4 = $rt_s(6264);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
         continue main;
@@ -749946,7 +750401,7 @@ cssi_BrokenSeal_affixToArmor = ($this, $armor, $outgoing) => {
             break main;
         }
         var$3 = $rt_cls(cssi_BrokenSeal);
-        var$8 = $rt_s(6250);
+        var$8 = $rt_s(6265);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 16;
     case 16:
@@ -750149,7 +750604,7 @@ cssi_BrokenSeal_info = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, 32);
+        var$2 = jl_StringBuilder_append1(var$2, 32);
         $ptr = 10;
     case 10:
         jl_StringBuilder_append(var$2, var$6);
@@ -751019,7 +751474,7 @@ let cssia_DriedRose__init_ = $this => {
         $this.$levelCap = 10;
         $this.$charge5 = 100;
         $this.$chargeCap0 = 100;
-        $this.$defaultAction0 = $rt_s(6251);
+        $this.$defaultAction0 = $rt_s(6266);
         $this.$talkedTo = 0;
         $this.$firstSummon0 = 0;
         $this.$ghost = null;
@@ -751065,7 +751520,7 @@ cssia_DriedRose_actions = ($this, $hero) => {
             $ptr = 2;
             continue main;
         }
-        var$3 = $rt_s(6252);
+        var$3 = $rt_s(6267);
         $ptr = 3;
         continue main;
     case 2:
@@ -751077,7 +751532,7 @@ cssia_DriedRose_actions = ($this, $hero) => {
         if (var$4 && !$this.$cursed) {
             css_Dungeon_$callClinit();
             if (!(css_Dungeon_level instanceof cssl_VaultLevel)) {
-                var$3 = $rt_s(6253);
+                var$3 = $rt_s(6268);
                 $ptr = 5;
                 continue main;
             }
@@ -751097,7 +751552,7 @@ cssia_DriedRose_actions = ($this, $hero) => {
         }
         var$3 = $tmp;
         if (var$3 === null && !$this.$ghostID) {
-            var$3 = $rt_s(6251);
+            var$3 = $rt_s(6266);
             $ptr = 6;
             continue main;
         }
@@ -751105,7 +751560,7 @@ cssia_DriedRose_actions = ($this, $hero) => {
             $ptr = 2;
             continue main;
         }
-        var$3 = $rt_s(6252);
+        var$3 = $rt_s(6267);
         $ptr = 3;
         continue main;
     case 5:
@@ -751123,7 +751578,7 @@ cssia_DriedRose_actions = ($this, $hero) => {
             $ptr = 2;
             continue main;
         }
-        var$3 = $rt_s(6252);
+        var$3 = $rt_s(6267);
         $ptr = 3;
         continue main;
     default: $rt_invalidPointer();
@@ -751132,8 +751587,8 @@ cssia_DriedRose_actions = ($this, $hero) => {
 },
 cssia_DriedRose_defaultAction = $this => {
     if ($this.$ghost === null)
-        return $rt_s(6251);
-    return $rt_s(6252);
+        return $rt_s(6266);
+    return $rt_s(6267);
 },
 cssia_DriedRose_execute = ($this, $hero, $action) => {
     let var$3, var$4, var$5, var$6, $spawnPoints, $i, $p, var$10, var$11, var$12, var$13, $ptr, $tmp;
@@ -751150,7 +751605,7 @@ cssia_DriedRose_execute = ($this, $hero, $action) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(6251);
+        var$3 = $rt_s(6266);
         $ptr = 2;
     case 2:
         $tmp = jl_String_equals($action, var$3);
@@ -751159,7 +751614,7 @@ cssia_DriedRose_execute = ($this, $hero, $action) => {
         }
         var$4 = $tmp;
         if (!var$4) {
-            var$3 = $rt_s(6252);
+            var$3 = $rt_s(6267);
             $ptr = 3;
             continue main;
         }
@@ -751173,7 +751628,7 @@ cssia_DriedRose_execute = ($this, $hero, $action) => {
         }
         var$4 = $tmp;
         if (!var$4) {
-            var$3 = $rt_s(6253);
+            var$3 = $rt_s(6268);
             $ptr = 5;
             continue main;
         }
@@ -751480,7 +751935,7 @@ cssia_DriedRose_execute = ($this, $hero, $action) => {
         }
         var$5 = $this.$ghost;
         var$11 = $rt_cls(cssia_DriedRose$GhostHero);
-        var$12 = $rt_s(6254);
+        var$12 = $rt_s(6269);
         var$6 = $rt_createArray(jl_Object, 1);
         var$13 = var$6.data;
         var$4 = 0;
@@ -751654,7 +752109,7 @@ cssia_DriedRose_desc = $this => {
             $ptr = 1;
             continue main;
         }
-        var$1 = $rt_s(6255);
+        var$1 = $rt_s(6270);
         var$2 = $rt_createArray(jl_Object, 0);
         $ptr = 2;
         continue main;
@@ -751737,7 +752192,7 @@ cssia_DriedRose_desc = $this => {
         }
         var$4 = $tmp;
         var$7 = 10;
-        jl_StringBuilder_append0(var$4, var$7);
+        jl_StringBuilder_append1(var$4, var$7);
         $ptr = 9;
     case 9:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -751755,7 +752210,7 @@ cssia_DriedRose_desc = $this => {
             continue main;
         }
         if ($this.$armor1 !== null) {
-            var$1 = $rt_s(6256);
+            var$1 = $rt_s(6271);
             var$2 = $rt_createArray(jl_Object, 1);
             var$8 = var$2.data;
             var$9 = 0;
@@ -751763,7 +752218,7 @@ cssia_DriedRose_desc = $this => {
             $ptr = 21;
             continue main;
         }
-        var$1 = $rt_s(6257);
+        var$1 = $rt_s(6272);
         var$2 = $rt_createArray(jl_Object, 1);
         var$2.data[0] = jl_Integer_valueOf($this.$ghostStrength());
         $ptr = 27;
@@ -751837,7 +752292,7 @@ cssia_DriedRose_desc = $this => {
             break main;
         }
         var$4 = $tmp;
-        var$4 = jl_StringBuilder_append0(var$4, var$7);
+        var$4 = jl_StringBuilder_append1(var$4, var$7);
         $ptr = 19;
     case 19:
         jl_StringBuilder_append(var$4, var$1);
@@ -751852,7 +752307,7 @@ cssia_DriedRose_desc = $this => {
         }
         var$4 = $tmp;
         if ($this.$armor1 !== null) {
-            var$1 = $rt_s(6256);
+            var$1 = $rt_s(6271);
             var$2 = $rt_createArray(jl_Object, 1);
             var$8 = var$2.data;
             var$9 = 0;
@@ -751860,7 +752315,7 @@ cssia_DriedRose_desc = $this => {
             $ptr = 21;
             continue main;
         }
-        var$1 = $rt_s(6257);
+        var$1 = $rt_s(6272);
         var$2 = $rt_createArray(jl_Object, 1);
         var$2.data[0] = jl_Integer_valueOf($this.$ghostStrength());
         $ptr = 27;
@@ -751894,7 +752349,7 @@ cssia_DriedRose_desc = $this => {
             break main;
         }
         var$4 = $tmp;
-        var$4 = jl_StringBuilder_append0(var$4, var$7);
+        var$4 = jl_StringBuilder_append1(var$4, var$7);
         $ptr = 25;
     case 25:
         jl_StringBuilder_append(var$4, var$1);
@@ -751908,7 +752363,7 @@ cssia_DriedRose_desc = $this => {
             break main;
         }
         var$4 = $tmp;
-        var$1 = $rt_s(6257);
+        var$1 = $rt_s(6272);
         var$2 = $rt_createArray(jl_Object, 1);
         var$2.data[0] = jl_Integer_valueOf($this.$ghostStrength());
         $ptr = 27;
@@ -751926,7 +752381,7 @@ cssia_DriedRose_desc = $this => {
             break main;
         }
         var$4 = $tmp;
-        var$4 = jl_StringBuilder_append0(var$4, var$7);
+        var$4 = jl_StringBuilder_append1(var$4, var$7);
         $ptr = 29;
     case 29:
         jl_StringBuilder_append(var$4, var$1);
@@ -751982,7 +752437,7 @@ cssia_DriedRose_status = $this => {
         }
         var$2 = ($this.$ghost.$HP * 100 | 0) / $this.$ghost.$HT | 0;
         var$3 = jl_StringBuilder__init_();
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, var$2), 37);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, var$2), 37);
         $ptr = 1;
     case 1:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -752023,7 +752478,7 @@ cssia_DriedRose_status = $this => {
         }
         var$2 = ($this.$ghost.$HP * 100 | 0) / $this.$ghost.$HT | 0;
         var$3 = jl_StringBuilder__init_();
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, var$2), 37);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, var$2), 37);
         $ptr = 1;
         continue main;
     case 4:
@@ -752038,7 +752493,7 @@ cssia_DriedRose_status = $this => {
         }
         var$2 = ($this.$ghost.$HP * 100 | 0) / $this.$ghost.$HT | 0;
         var$3 = jl_StringBuilder__init_();
-        jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, var$2), 37);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, var$2), 37);
         $ptr = 1;
         continue main;
     default: $rt_invalidPointer();
@@ -752231,7 +752686,7 @@ cssia_DriedRose_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6258);
+        var$2 = $rt_s(6273);
         var$3 = $this.$talkedTo;
         $ptr = 2;
     case 2:
@@ -752239,7 +752694,7 @@ cssia_DriedRose_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6259);
+        var$2 = $rt_s(6274);
         var$3 = $this.$firstSummon0;
         $ptr = 3;
     case 3:
@@ -752247,7 +752702,7 @@ cssia_DriedRose_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6260);
+        var$2 = $rt_s(6275);
         var$3 = $this.$ghostID;
         $ptr = 4;
     case 4:
@@ -752255,7 +752710,7 @@ cssia_DriedRose_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6261);
+        var$2 = $rt_s(6276);
         var$3 = $this.$droppedPetals;
         $ptr = 5;
     case 5:
@@ -752310,7 +752765,7 @@ cssia_DriedRose_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6258);
+        var$2 = $rt_s(6273);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getBoolean(var$2);
@@ -752319,7 +752774,7 @@ cssia_DriedRose_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$talkedTo = var$3;
-        var$2 = $rt_s(6259);
+        var$2 = $rt_s(6274);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getBoolean(var$2);
@@ -752328,7 +752783,7 @@ cssia_DriedRose_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$firstSummon0 = var$3;
-        var$2 = $rt_s(6260);
+        var$2 = $rt_s(6275);
         $ptr = 4;
     case 4:
         $tmp = $bundle.$getInt(var$2);
@@ -752337,7 +752792,7 @@ cssia_DriedRose_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$ghostID = var$3;
-        var$2 = $rt_s(6261);
+        var$2 = $rt_s(6276);
         $ptr = 5;
     case 5:
         $tmp = $bundle.$getInt(var$2);
@@ -752703,7 +753158,7 @@ cssw_WndJournal$GuideTab_updateList = $this => {
             $ptr = 12;
             continue main;
         }
-        var$2 = $rt_s(6262);
+        var$2 = $rt_s(6277);
         var$13 = $rt_createArray(jl_Object, 0);
         $ptr = 10;
     case 10:
@@ -753698,7 +754153,7 @@ cssahac_AscendedForm$AscendBuff_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6263);
+        var$2 = $rt_s(6278);
         var$3 = $this.$spellCasts;
         $ptr = 3;
     case 3:
@@ -753706,7 +754161,7 @@ cssahac_AscendedForm$AscendBuff_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6264);
+        var$2 = $rt_s(6279);
         var$3 = $this.$flashCasts;
         $ptr = 4;
     case 4:
@@ -753714,7 +754169,7 @@ cssahac_AscendedForm$AscendBuff_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6265);
+        var$2 = $rt_s(6280);
         var$3 = $this.$divineInverventionCast;
         $ptr = 5;
     case 5:
@@ -753751,7 +754206,7 @@ cssahac_AscendedForm$AscendBuff_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$left19 = var$3;
-        var$2 = $rt_s(6263);
+        var$2 = $rt_s(6278);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getInt(var$2);
@@ -753760,7 +754215,7 @@ cssahac_AscendedForm$AscendBuff_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$spellCasts = var$3;
-        var$2 = $rt_s(6264);
+        var$2 = $rt_s(6279);
         $ptr = 4;
     case 4:
         $tmp = $bundle.$getInt(var$2);
@@ -753769,7 +754224,7 @@ cssahac_AscendedForm$AscendBuff_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$flashCasts = var$3;
-        var$2 = $rt_s(6265);
+        var$2 = $rt_s(6280);
         $ptr = 5;
     case 5:
         $tmp = $bundle.$getBoolean(var$2);
@@ -753877,8 +754332,8 @@ cwna_Music_play = ($this, $assetName, $looping) => {
                 break main;
             }
             if ($assetName !== null && cwu_DeviceCompat_isiOS()) {
-                var$3 = $rt_s(6266);
-                var$4 = $rt_s(6267);
+                var$3 = $rt_s(6281);
+                var$4 = $rt_s(6282);
                 $ptr = 1;
                 continue main;
             }
@@ -753969,8 +754424,8 @@ cwna_Music_playTracks = ($this, $tracks, $chances, $shuffle) => {
                             $i = 0;
                             if ($i < var$5) {
                                 var$8 = var$4[$i];
-                                var$9 = $rt_s(6266);
-                                var$10 = $rt_s(6267);
+                                var$9 = $rt_s(6281);
+                                var$10 = $rt_s(6282);
                                 $ptr = 6;
                                 continue main;
                             }
@@ -754091,8 +754546,8 @@ cwna_Music_playTracks = ($this, $tracks, $chances, $shuffle) => {
             $i = $i + 1 | 0;
             if ($i < var$5) {
                 var$8 = var$4[$i];
-                var$9 = $rt_s(6266);
-                var$10 = $rt_s(6267);
+                var$9 = $rt_s(6281);
+                var$10 = $rt_s(6282);
                 continue main;
             }
             if ($this.$player !== null && $this.$trackList !== null && var$5 == $this.$trackList.data.length) {
@@ -754748,7 +755203,7 @@ cwna_Music_$values = () => {
     return var$1;
 },
 cwna_Music__clinit_ = () => {
-    cwna_Music_INSTANCE = cwna_Music__init_($rt_s(6268), 0);
+    cwna_Music_INSTANCE = cwna_Music__init_($rt_s(6283), 0);
     cwna_Music_$VALUES = cwna_Music_$values();
 };
 function jt_DecimalFormatParser() {
@@ -754810,7 +755265,7 @@ jt_DecimalFormatParser_parse = ($this, $string) => {
         }
         var$5 = new jl_IllegalArgumentException;
         var$6 = jl_StringBuilder__init_();
-        var$7 = $rt_s(6269);
+        var$7 = $rt_s(6284);
         $ptr = 3;
         continue main;
     case 2:
@@ -754884,7 +755339,7 @@ jt_DecimalFormatParser_parse = ($this, $string) => {
         var$5 = new jl_IllegalArgumentException;
         var$2 = $this.$index4;
         var$6 = jl_StringBuilder__init_();
-        var$7 = $rt_s(6270);
+        var$7 = $rt_s(6285);
         $ptr = 12;
         continue main;
     case 8:
@@ -754931,8 +755386,8 @@ jt_DecimalFormatParser_parse = ($this, $string) => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, var$2);
-        var$8 = $rt_s(6271);
+        var$7 = jl_StringBuilder_append0(var$7, var$2);
+        var$8 = $rt_s(6286);
         $ptr = 13;
     case 13:
         $tmp = jl_StringBuilder_append(var$7, var$8);
@@ -755024,7 +755479,7 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
                                 var$6 = $this.$index4;
                                 var$9 = $this.$string0;
                                 var$10 = jl_StringBuilder__init_();
-                                var$11 = $rt_s(6272);
+                                var$11 = $rt_s(6287);
                                 $ptr = 9;
                                 continue main;
                             case 37:
@@ -755053,7 +755508,7 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
                                 var$6 = $this.$index4;
                                 var$9 = $this.$string0;
                                 var$10 = jl_StringBuilder__init_();
-                                var$11 = $rt_s(6272);
+                                var$11 = $rt_s(6287);
                                 $ptr = 5;
                                 continue main;
                             case 59:
@@ -755088,7 +755543,7 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
                     var$6 = $this.$index4;
                     var$9 = $this.$string0;
                     var$10 = jl_StringBuilder__init_();
-                    var$11 = $rt_s(6272);
+                    var$11 = $rt_s(6287);
                     $ptr = 23;
                     continue main;
                 }
@@ -755099,7 +755554,7 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
                     var$6 = $this.$index4;
                     var$9 = $this.$string0;
                     var$10 = jl_StringBuilder__init_();
-                    var$11 = $rt_s(6273);
+                    var$11 = $rt_s(6288);
                     $ptr = 16;
                     continue main;
                 }
@@ -755151,8 +755606,8 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
             break main;
         }
         var$11 = $tmp;
-        var$11 = jl_StringBuilder_append1(var$11, var$6);
-        var$13 = $rt_s(6271);
+        var$11 = jl_StringBuilder_append0(var$11, var$6);
+        var$13 = $rt_s(6286);
         $ptr = 6;
     case 6:
         $tmp = jl_StringBuilder_append(var$11, var$13);
@@ -755181,8 +755636,8 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
             break main;
         }
         var$11 = $tmp;
-        var$11 = jl_StringBuilder_append1(var$11, var$6);
-        var$13 = $rt_s(6271);
+        var$11 = jl_StringBuilder_append0(var$11, var$6);
+        var$13 = $rt_s(6286);
         $ptr = 10;
     case 10:
         $tmp = jl_StringBuilder_append(var$11, var$13);
@@ -755249,8 +755704,8 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
             break main;
         }
         var$11 = $tmp;
-        var$11 = jl_StringBuilder_append1(var$11, var$6);
-        var$13 = $rt_s(6274);
+        var$11 = jl_StringBuilder_append0(var$11, var$6);
+        var$13 = $rt_s(6289);
         $ptr = 17;
     case 17:
         $tmp = jl_StringBuilder_append(var$11, var$13);
@@ -755316,8 +755771,8 @@ jt_DecimalFormatParser_parseText = ($this, $suffix, $end) => {
             break main;
         }
         var$11 = $tmp;
-        var$11 = jl_StringBuilder_append1(var$11, var$6);
-        var$13 = $rt_s(6271);
+        var$11 = jl_StringBuilder_append0(var$11, var$6);
+        var$13 = $rt_s(6286);
         $ptr = 24;
     case 24:
         $tmp = jl_StringBuilder_append(var$11, var$13);
@@ -755519,7 +755974,7 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
             var$8 = $this.$index4;
             var$9 = $this.$string0;
             var$10 = jl_StringBuilder__init_();
-            var$11 = $rt_s(6275);
+            var$11 = $rt_s(6290);
             $ptr = 2;
             continue main;
         }
@@ -755536,7 +755991,7 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
         var$8 = $this.$index4;
         var$9 = $this.$string0;
         var$10 = jl_StringBuilder__init_();
-        var$11 = $rt_s(6276);
+        var$11 = $rt_s(6291);
         $ptr = 6;
         continue main;
     case 1:
@@ -755557,7 +756012,7 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
                         var$8 = $this.$index4;
                         var$9 = $this.$string0;
                         var$10 = jl_StringBuilder__init_();
-                        var$11 = $rt_s(6277);
+                        var$11 = $rt_s(6292);
                         $ptr = 10;
                         continue main;
                     case 44:
@@ -755566,7 +756021,7 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
                             var$8 = $this.$index4;
                             var$9 = $this.$string0;
                             var$10 = jl_StringBuilder__init_();
-                            var$11 = $rt_s(6278);
+                            var$11 = $rt_s(6293);
                             $ptr = 14;
                             continue main;
                         }
@@ -755595,7 +756050,7 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
             var$8 = $this.$index4;
             var$9 = $this.$string0;
             var$10 = jl_StringBuilder__init_();
-            var$11 = $rt_s(6275);
+            var$11 = $rt_s(6290);
             $ptr = 2;
             continue main;
         }
@@ -755612,7 +756067,7 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
         var$8 = $this.$index4;
         var$9 = $this.$string0;
         var$10 = jl_StringBuilder__init_();
-        var$11 = $rt_s(6276);
+        var$11 = $rt_s(6291);
         $ptr = 6;
         continue main;
     case 2:
@@ -755621,8 +756076,8 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
             break main;
         }
         var$11 = $tmp;
-        var$11 = jl_StringBuilder_append1(var$11, var$8);
-        var$12 = $rt_s(6271);
+        var$11 = jl_StringBuilder_append0(var$11, var$8);
+        var$12 = $rt_s(6286);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_append(var$11, var$12);
@@ -755651,8 +756106,8 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
             break main;
         }
         var$11 = $tmp;
-        var$11 = jl_StringBuilder_append1(var$11, var$8);
-        var$12 = $rt_s(6271);
+        var$11 = jl_StringBuilder_append0(var$11, var$8);
+        var$12 = $rt_s(6286);
         $ptr = 7;
     case 7:
         $tmp = jl_StringBuilder_append(var$11, var$12);
@@ -755681,8 +756136,8 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
             break main;
         }
         var$11 = $tmp;
-        var$11 = jl_StringBuilder_append1(var$11, var$8);
-        var$12 = $rt_s(6271);
+        var$11 = jl_StringBuilder_append0(var$11, var$8);
+        var$12 = $rt_s(6286);
         $ptr = 11;
     case 11:
         $tmp = jl_StringBuilder_append(var$11, var$12);
@@ -755711,8 +756166,8 @@ jt_DecimalFormatParser_parseIntegerPart = ($this, $apply) => {
             break main;
         }
         var$11 = $tmp;
-        var$11 = jl_StringBuilder_append1(var$11, var$8);
-        var$12 = $rt_s(6271);
+        var$11 = jl_StringBuilder_append0(var$11, var$8);
+        var$12 = $rt_s(6286);
         $ptr = 15;
     case 15:
         $tmp = jl_StringBuilder_append(var$11, var$12);
@@ -755780,7 +756235,7 @@ jt_DecimalFormatParser_parseFractionalPart = ($this, $apply) => {
                         var$6 = $this.$index4;
                         var$7 = $this.$string0;
                         var$8 = jl_StringBuilder__init_();
-                        var$9 = $rt_s(6279);
+                        var$9 = $rt_s(6294);
                         $ptr = 2;
                         continue main;
                     case 46:
@@ -755788,7 +756243,7 @@ jt_DecimalFormatParser_parseFractionalPart = ($this, $apply) => {
                         var$6 = $this.$index4;
                         var$7 = $this.$string0;
                         var$8 = jl_StringBuilder__init_();
-                        var$9 = $rt_s(6280);
+                        var$9 = $rt_s(6295);
                         $ptr = 6;
                         continue main;
                     case 48:
@@ -755797,7 +756252,7 @@ jt_DecimalFormatParser_parseFractionalPart = ($this, $apply) => {
                             var$6 = $this.$index4;
                             var$7 = $this.$string0;
                             var$8 = jl_StringBuilder__init_();
-                            var$9 = $rt_s(6281);
+                            var$9 = $rt_s(6296);
                             $ptr = 10;
                             continue main;
                         }
@@ -755827,8 +756282,8 @@ jt_DecimalFormatParser_parseFractionalPart = ($this, $apply) => {
             break main;
         }
         var$9 = $tmp;
-        var$9 = jl_StringBuilder_append1(var$9, var$6);
-        var$10 = $rt_s(6271);
+        var$9 = jl_StringBuilder_append0(var$9, var$6);
+        var$10 = $rt_s(6286);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_append(var$9, var$10);
@@ -755857,8 +756312,8 @@ jt_DecimalFormatParser_parseFractionalPart = ($this, $apply) => {
             break main;
         }
         var$9 = $tmp;
-        var$9 = jl_StringBuilder_append1(var$9, var$6);
-        var$10 = $rt_s(6271);
+        var$9 = jl_StringBuilder_append0(var$9, var$6);
+        var$10 = $rt_s(6286);
         $ptr = 7;
     case 7:
         $tmp = jl_StringBuilder_append(var$9, var$10);
@@ -755887,8 +756342,8 @@ jt_DecimalFormatParser_parseFractionalPart = ($this, $apply) => {
             break main;
         }
         var$9 = $tmp;
-        var$9 = jl_StringBuilder_append1(var$9, var$6);
-        var$10 = $rt_s(6271);
+        var$9 = jl_StringBuilder_append0(var$9, var$6);
+        var$10 = $rt_s(6286);
         $ptr = 11;
     case 11:
         $tmp = jl_StringBuilder_append(var$9, var$10);
@@ -755940,7 +756395,7 @@ jt_DecimalFormatParser_parseExponent = ($this, $apply) => {
         var$4 = $this.$index4;
         var$5 = $this.$string0;
         var$6 = jl_StringBuilder__init_();
-        var$7 = $rt_s(6282);
+        var$7 = $rt_s(6297);
         $ptr = 2;
         continue main;
     case 1:
@@ -755959,7 +756414,7 @@ jt_DecimalFormatParser_parseExponent = ($this, $apply) => {
                     var$4 = $this.$index4;
                     var$5 = $this.$string0;
                     var$6 = jl_StringBuilder__init_();
-                    var$7 = $rt_s(6283);
+                    var$7 = $rt_s(6298);
                     $ptr = 6;
                     continue main;
                 case 48:
@@ -755982,7 +756437,7 @@ jt_DecimalFormatParser_parseExponent = ($this, $apply) => {
         var$4 = $this.$index4;
         var$5 = $this.$string0;
         var$6 = jl_StringBuilder__init_();
-        var$7 = $rt_s(6282);
+        var$7 = $rt_s(6297);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_append(var$6, var$7);
@@ -755990,8 +756445,8 @@ jt_DecimalFormatParser_parseExponent = ($this, $apply) => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, var$4);
-        var$8 = $rt_s(6271);
+        var$7 = jl_StringBuilder_append0(var$7, var$4);
+        var$8 = $rt_s(6286);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_append(var$7, var$8);
@@ -756020,8 +756475,8 @@ jt_DecimalFormatParser_parseExponent = ($this, $apply) => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, var$4);
-        var$8 = $rt_s(6271);
+        var$7 = jl_StringBuilder_append0(var$7, var$4);
+        var$8 = $rt_s(6286);
         $ptr = 7;
     case 7:
         $tmp = jl_StringBuilder_append(var$7, var$8);
@@ -756383,7 +756838,7 @@ cssise_ScrollOfPsionicBlast_doRead = $this => {
             break main;
         }
         var$1 = $rt_cls(cssis_ScrollOfRetribution);
-        var$2 = $rt_s(6284);
+        var$2 = $rt_s(6299);
         var$3 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
     case 3:
@@ -757494,7 +757949,7 @@ cssj_Bestiary_store = $bundle => {
         $i = 0;
         var$5 = $storeCls.data;
         if ($i >= var$5.length) {
-            var$13 = $rt_s(6285);
+            var$13 = $rt_s(6300);
             $ptr = 5;
             continue main;
         }
@@ -757532,7 +757987,7 @@ cssj_Bestiary_store = $bundle => {
         $i = 0;
         var$5 = $storeCls.data;
         if ($i >= var$5.length) {
-            var$13 = $rt_s(6285);
+            var$13 = $rt_s(6300);
             $ptr = 5;
             continue main;
         }
@@ -757545,14 +758000,14 @@ cssj_Bestiary_store = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$13 = $rt_s(6286);
+        var$13 = $rt_s(6301);
         $ptr = 6;
     case 6:
         $bundle.$put11(var$13, $storeSeen);
         if ($rt_suspending()) {
             break main;
         }
-        var$13 = $rt_s(6287);
+        var$13 = $rt_s(6302);
         $ptr = 7;
     case 7:
         $bundle.$put4(var$13, $storeEncounters);
@@ -757586,7 +758041,7 @@ cssj_Bestiary_store = $bundle => {
         $i = $i + 1 | 0;
         var$5 = $storeCls.data;
         if ($i >= var$5.length) {
-            var$13 = $rt_s(6285);
+            var$13 = $rt_s(6300);
             $ptr = 5;
             continue main;
         }
@@ -757684,7 +758139,7 @@ cssj_Bestiary_restore = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6285);
+        var$2 = $rt_s(6300);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$contains1(var$2);
@@ -757694,7 +758149,7 @@ cssj_Bestiary_restore = $bundle => {
         var$3 = $tmp;
         if (!var$3)
             return;
-        var$2 = $rt_s(6286);
+        var$2 = $rt_s(6301);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$contains1(var$2);
@@ -757704,7 +758159,7 @@ cssj_Bestiary_restore = $bundle => {
         var$3 = $tmp;
         if (!var$3)
             return;
-        var$2 = $rt_s(6287);
+        var$2 = $rt_s(6302);
         $ptr = 4;
     case 4:
         $tmp = $bundle.$contains1(var$2);
@@ -757714,7 +758169,7 @@ cssj_Bestiary_restore = $bundle => {
         var$3 = $tmp;
         if (!var$3)
             return;
-        var$2 = $rt_s(6285);
+        var$2 = $rt_s(6300);
         $ptr = 5;
     case 5:
         $tmp = $bundle.$getClassArray(var$2);
@@ -757722,7 +758177,7 @@ cssj_Bestiary_restore = $bundle => {
             break main;
         }
         $classes = $tmp;
-        var$2 = $rt_s(6286);
+        var$2 = $rt_s(6301);
         $ptr = 6;
     case 6:
         $tmp = $bundle.$getBooleanArray(var$2);
@@ -757730,7 +758185,7 @@ cssj_Bestiary_restore = $bundle => {
             break main;
         }
         $seen = $tmp;
-        var$2 = $rt_s(6287);
+        var$2 = $rt_s(6302);
         $ptr = 7;
     case 7:
         $tmp = $bundle.$getIntArray(var$2);
@@ -757940,7 +758395,7 @@ cssj_Bestiary__clinit_ = () => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$1 = new cssj_Bestiary;
-        var$2 = $rt_s(6288);
+        var$2 = $rt_s(6303);
         var$3 = 0;
         $ptr = 1;
     case 1:
@@ -757950,7 +758405,7 @@ cssj_Bestiary__clinit_ = () => {
         }
         cssj_Bestiary_REGIONAL = var$1;
         var$1 = new cssj_Bestiary;
-        var$2 = $rt_s(6289);
+        var$2 = $rt_s(6304);
         var$3 = 1;
         $ptr = 2;
     case 2:
@@ -757960,7 +758415,7 @@ cssj_Bestiary__clinit_ = () => {
         }
         cssj_Bestiary_BOSSES = var$1;
         var$1 = new cssj_Bestiary;
-        var$2 = $rt_s(6290);
+        var$2 = $rt_s(6305);
         var$3 = 2;
         $ptr = 3;
     case 3:
@@ -757970,7 +758425,7 @@ cssj_Bestiary__clinit_ = () => {
         }
         cssj_Bestiary_UNIVERSAL = var$1;
         var$1 = new cssj_Bestiary;
-        var$2 = $rt_s(6291);
+        var$2 = $rt_s(6306);
         var$3 = 3;
         $ptr = 4;
     case 4:
@@ -757980,7 +758435,7 @@ cssj_Bestiary__clinit_ = () => {
         }
         cssj_Bestiary_RARE = var$1;
         var$1 = new cssj_Bestiary;
-        var$2 = $rt_s(6292);
+        var$2 = $rt_s(6307);
         var$3 = 4;
         $ptr = 5;
     case 5:
@@ -758000,7 +758455,7 @@ cssj_Bestiary__clinit_ = () => {
         }
         cssj_Bestiary_NEUTRAL = var$1;
         var$1 = new cssj_Bestiary;
-        var$2 = $rt_s(6293);
+        var$2 = $rt_s(6308);
         var$3 = 6;
         $ptr = 7;
     case 7:
@@ -758010,7 +758465,7 @@ cssj_Bestiary__clinit_ = () => {
         }
         cssj_Bestiary_ALLY = var$1;
         var$1 = new cssj_Bestiary;
-        var$2 = $rt_s(6294);
+        var$2 = $rt_s(6309);
         var$3 = 7;
         $ptr = 8;
     case 8:
@@ -759067,7 +759522,7 @@ cssahs_WallOfLight_onCast = ($this, $tome, $hero) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$4 = $rt_s(6295);
+        var$4 = $rt_s(6310);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 6;
     case 6:
@@ -759916,7 +760371,7 @@ cssise_ScrollOfMetamorphosis$WndMetamorphReplace_setup = ($this, $replacing, $ti
         }
         var$10 = $title.$bottom() + 2.0;
         var$5 = $rt_cls(cssise_ScrollOfMetamorphosis);
-        var$11 = $rt_s(6296);
+        var$11 = $rt_s(6311);
         var$12 = $rt_createArray(jl_Object, 0);
         $ptr = 5;
     case 5:
@@ -760274,7 +760729,7 @@ cssah_Belongings_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6297);
+        var$2 = $rt_s(6312);
         var$3 = $this.$secondWep0;
         $ptr = 7;
     case 7:
@@ -760404,7 +760859,7 @@ cssah_Belongings_restoreFromBundle = ($this, $bundle) => {
         var$2 = $tmp;
         $this.$ring0 = var$2;
         if ($this.$ring() === null) {
-            var$2 = $rt_s(6297);
+            var$2 = $rt_s(6312);
             $ptr = 11;
             continue main;
         }
@@ -760440,7 +760895,7 @@ cssah_Belongings_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6297);
+        var$2 = $rt_s(6312);
         $ptr = 11;
         continue main;
     case 13:
@@ -761101,7 +761556,7 @@ cssah_Belongings_observe = $this => {
             continue main;
         }
         var$1 = $rt_cls(cssit_ShardOfOblivion);
-        var$3 = $rt_s(6298);
+        var$3 = $rt_s(6313);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 17;
         continue main;
@@ -761990,14 +762445,14 @@ jla_ElementType_$values = () => {
     return var$1;
 },
 jla_ElementType__clinit_ = () => {
-    jla_ElementType_ANNOTATION_TYPE = jla_ElementType__init_($rt_s(6299), 0);
-    jla_ElementType_CONSTRUCTOR = jla_ElementType__init_($rt_s(6300), 1);
-    jla_ElementType_FIELD = jla_ElementType__init_($rt_s(6301), 2);
-    jla_ElementType_LOCAL_VARIABLE = jla_ElementType__init_($rt_s(6302), 3);
-    jla_ElementType_METHOD = jla_ElementType__init_($rt_s(6303), 4);
-    jla_ElementType_PACKAGE = jla_ElementType__init_($rt_s(6304), 5);
-    jla_ElementType_PARAMETER = jla_ElementType__init_($rt_s(6305), 6);
-    jla_ElementType_TYPE = jla_ElementType__init_($rt_s(6306), 7);
+    jla_ElementType_ANNOTATION_TYPE = jla_ElementType__init_($rt_s(6314), 0);
+    jla_ElementType_CONSTRUCTOR = jla_ElementType__init_($rt_s(6315), 1);
+    jla_ElementType_FIELD = jla_ElementType__init_($rt_s(6316), 2);
+    jla_ElementType_LOCAL_VARIABLE = jla_ElementType__init_($rt_s(6317), 3);
+    jla_ElementType_METHOD = jla_ElementType__init_($rt_s(6318), 4);
+    jla_ElementType_PACKAGE = jla_ElementType__init_($rt_s(6319), 5);
+    jla_ElementType_PARAMETER = jla_ElementType__init_($rt_s(6320), 6);
+    jla_ElementType_TYPE = jla_ElementType__init_($rt_s(6321), 7);
     jla_ElementType_$VALUES = jla_ElementType_$values();
 },
 cssiwmd_IncendiaryDart = $rt_classWithoutFields(cssiwmd_TippedDart),
@@ -763014,7 +763469,7 @@ cwn_RenderedText_measure = $this => {
             }
             var$3 = $tmp;
             if (var$3)
-                $rt_throw(jl_RuntimeException__init_1($rt_s(6307)));
+                $rt_throw(jl_RuntimeException__init_1($rt_s(6322)));
             if ($this.$text8 === null) {
                 $this.$text8 = $rt_s(70);
                 $this.$height8 = 0.0;
@@ -763206,7 +763661,7 @@ cwn_RenderedText_measure = $this => {
             }
             var$1 = $tmp;
             var$13 = jl_StringBuilder__init_();
-            var$14 = $rt_s(6308);
+            var$14 = $rt_s(6323);
             $ptr = 12;
         case 12:
             $tmp = jl_StringBuilder_append(var$13, var$14);
@@ -763221,7 +763676,7 @@ cwn_RenderedText_measure = $this => {
                 break main;
             }
             var$1 = $tmp;
-            var$14 = $rt_s(6309);
+            var$14 = $rt_s(6324);
             $ptr = 14;
         case 14:
             $tmp = jl_StringBuilder_append(var$1, var$14);
@@ -763229,8 +763684,8 @@ cwn_RenderedText_measure = $this => {
                 break main;
             }
             var$1 = $tmp;
-            var$1 = jl_StringBuilder_append0(var$1, $c);
-            var$14 = $rt_s(6310);
+            var$1 = jl_StringBuilder_append1(var$1, $c);
+            var$14 = $rt_s(6325);
             $ptr = 15;
         case 15:
             $tmp = jl_StringBuilder_append(var$1, var$14);
@@ -763976,7 +764431,7 @@ cssamn_VaultLaser_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6311);
+        var$2 = $rt_s(6326);
         var$3 = $this.$laserDirs;
         $ptr = 2;
     case 2:
@@ -763984,7 +764439,7 @@ cssamn_VaultLaser_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6312);
+        var$2 = $rt_s(6327);
         var$4 = $this.$laserDirIdx;
         $ptr = 3;
     case 3:
@@ -763992,7 +764447,7 @@ cssamn_VaultLaser_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6313);
+        var$2 = $rt_s(6328);
         var$4 = $this.$afterShotCooldown;
         $ptr = 4;
     case 4:
@@ -764000,7 +764455,7 @@ cssamn_VaultLaser_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6314);
+        var$2 = $rt_s(6329);
         var$4 = $this.$curCooldown;
         $ptr = 5;
     case 5:
@@ -764008,7 +764463,7 @@ cssamn_VaultLaser_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6315);
+        var$2 = $rt_s(6330);
         var$4 = $this.$shotsAfterCooldown;
         $ptr = 6;
     case 6:
@@ -764016,7 +764471,7 @@ cssamn_VaultLaser_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6316);
+        var$2 = $rt_s(6331);
         var$4 = $this.$shotsFired;
         $ptr = 7;
     case 7:
@@ -764052,7 +764507,7 @@ cssamn_VaultLaser_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6311);
+        var$2 = $rt_s(6326);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getIntArray(var$2);
@@ -764061,7 +764516,7 @@ cssamn_VaultLaser_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$laserDirs = var$3;
-        var$2 = $rt_s(6312);
+        var$2 = $rt_s(6327);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getInt(var$2);
@@ -764070,7 +764525,7 @@ cssamn_VaultLaser_restoreFromBundle = ($this, $bundle) => {
         }
         var$4 = $tmp;
         $this.$laserDirIdx = var$4;
-        var$2 = $rt_s(6313);
+        var$2 = $rt_s(6328);
         $ptr = 4;
     case 4:
         $tmp = $bundle.$contains1(var$2);
@@ -764083,7 +764538,7 @@ cssamn_VaultLaser_restoreFromBundle = ($this, $bundle) => {
             $this.$curCooldown = cwu_Random_IntRange(1, $this.$afterShotCooldown);
             return;
         }
-        var$2 = $rt_s(6313);
+        var$2 = $rt_s(6328);
         $ptr = 5;
     case 5:
         $tmp = $bundle.$getInt(var$2);
@@ -764092,7 +764547,7 @@ cssamn_VaultLaser_restoreFromBundle = ($this, $bundle) => {
         }
         var$4 = $tmp;
         $this.$afterShotCooldown = var$4;
-        var$2 = $rt_s(6314);
+        var$2 = $rt_s(6329);
         $ptr = 6;
     case 6:
         $tmp = $bundle.$getInt(var$2);
@@ -764101,7 +764556,7 @@ cssamn_VaultLaser_restoreFromBundle = ($this, $bundle) => {
         }
         var$4 = $tmp;
         $this.$curCooldown = var$4;
-        var$2 = $rt_s(6315);
+        var$2 = $rt_s(6330);
         $ptr = 7;
     case 7:
         $tmp = $bundle.$getInt(var$2);
@@ -764110,7 +764565,7 @@ cssamn_VaultLaser_restoreFromBundle = ($this, $bundle) => {
         }
         var$4 = $tmp;
         $this.$shotsAfterCooldown = var$4;
-        var$2 = $rt_s(6316);
+        var$2 = $rt_s(6331);
         $ptr = 8;
     case 8:
         $tmp = $bundle.$getInt(var$2);
@@ -764334,29 +764789,29 @@ cssj_Notes$Landmark_$values = () => {
     return var$1;
 },
 cssj_Notes$Landmark__clinit_ = () => {
-    cssj_Notes$Landmark_CHASM_FLOOR = cssj_Notes$Landmark__init_($rt_s(6317), 0);
-    cssj_Notes$Landmark_WATER_FLOOR = cssj_Notes$Landmark__init_($rt_s(6318), 1);
-    cssj_Notes$Landmark_GRASS_FLOOR = cssj_Notes$Landmark__init_($rt_s(6319), 2);
-    cssj_Notes$Landmark_DARK_FLOOR = cssj_Notes$Landmark__init_($rt_s(6320), 3);
-    cssj_Notes$Landmark_LARGE_FLOOR = cssj_Notes$Landmark__init_($rt_s(6321), 4);
-    cssj_Notes$Landmark_TRAPS_FLOOR = cssj_Notes$Landmark__init_($rt_s(6322), 5);
-    cssj_Notes$Landmark_SECRETS_FLOOR = cssj_Notes$Landmark__init_($rt_s(6323), 6);
-    cssj_Notes$Landmark_SHOP = cssj_Notes$Landmark__init_($rt_s(6324), 7);
-    cssj_Notes$Landmark_ALCHEMY = cssj_Notes$Landmark__init_($rt_s(6325), 8);
-    cssj_Notes$Landmark_GARDEN = cssj_Notes$Landmark__init_($rt_s(6326), 9);
-    cssj_Notes$Landmark_DISTANT_WELL = cssj_Notes$Landmark__init_($rt_s(6327), 10);
-    cssj_Notes$Landmark_WELL_OF_HEALTH = cssj_Notes$Landmark__init_($rt_s(6328), 11);
-    cssj_Notes$Landmark_WELL_OF_AWARENESS = cssj_Notes$Landmark__init_($rt_s(6329), 12);
-    cssj_Notes$Landmark_SACRIFICIAL_FIRE = cssj_Notes$Landmark__init_($rt_s(6330), 13);
-    cssj_Notes$Landmark_STATUE = cssj_Notes$Landmark__init_($rt_s(6331), 14);
-    cssj_Notes$Landmark_LOST_PACK = cssj_Notes$Landmark__init_($rt_s(6332), 15);
-    cssj_Notes$Landmark_BEACON_LOCATION = cssj_Notes$Landmark__init_($rt_s(6333), 16);
-    cssj_Notes$Landmark_GHOST = cssj_Notes$Landmark__init_($rt_s(6334), 17);
-    cssj_Notes$Landmark_RAT_KING = cssj_Notes$Landmark__init_($rt_s(6335), 18);
-    cssj_Notes$Landmark_WANDMAKER = cssj_Notes$Landmark__init_($rt_s(6336), 19);
-    cssj_Notes$Landmark_TROLL = cssj_Notes$Landmark__init_($rt_s(6337), 20);
-    cssj_Notes$Landmark_IMP = cssj_Notes$Landmark__init_($rt_s(6338), 21);
-    cssj_Notes$Landmark_DEMON_SPAWNER = cssj_Notes$Landmark__init_($rt_s(6339), 22);
+    cssj_Notes$Landmark_CHASM_FLOOR = cssj_Notes$Landmark__init_($rt_s(6332), 0);
+    cssj_Notes$Landmark_WATER_FLOOR = cssj_Notes$Landmark__init_($rt_s(6333), 1);
+    cssj_Notes$Landmark_GRASS_FLOOR = cssj_Notes$Landmark__init_($rt_s(6334), 2);
+    cssj_Notes$Landmark_DARK_FLOOR = cssj_Notes$Landmark__init_($rt_s(6335), 3);
+    cssj_Notes$Landmark_LARGE_FLOOR = cssj_Notes$Landmark__init_($rt_s(6336), 4);
+    cssj_Notes$Landmark_TRAPS_FLOOR = cssj_Notes$Landmark__init_($rt_s(6337), 5);
+    cssj_Notes$Landmark_SECRETS_FLOOR = cssj_Notes$Landmark__init_($rt_s(6338), 6);
+    cssj_Notes$Landmark_SHOP = cssj_Notes$Landmark__init_($rt_s(6339), 7);
+    cssj_Notes$Landmark_ALCHEMY = cssj_Notes$Landmark__init_($rt_s(6340), 8);
+    cssj_Notes$Landmark_GARDEN = cssj_Notes$Landmark__init_($rt_s(6341), 9);
+    cssj_Notes$Landmark_DISTANT_WELL = cssj_Notes$Landmark__init_($rt_s(6342), 10);
+    cssj_Notes$Landmark_WELL_OF_HEALTH = cssj_Notes$Landmark__init_($rt_s(6343), 11);
+    cssj_Notes$Landmark_WELL_OF_AWARENESS = cssj_Notes$Landmark__init_($rt_s(6344), 12);
+    cssj_Notes$Landmark_SACRIFICIAL_FIRE = cssj_Notes$Landmark__init_($rt_s(6345), 13);
+    cssj_Notes$Landmark_STATUE = cssj_Notes$Landmark__init_($rt_s(6346), 14);
+    cssj_Notes$Landmark_LOST_PACK = cssj_Notes$Landmark__init_($rt_s(6347), 15);
+    cssj_Notes$Landmark_BEACON_LOCATION = cssj_Notes$Landmark__init_($rt_s(6348), 16);
+    cssj_Notes$Landmark_GHOST = cssj_Notes$Landmark__init_($rt_s(6349), 17);
+    cssj_Notes$Landmark_RAT_KING = cssj_Notes$Landmark__init_($rt_s(6350), 18);
+    cssj_Notes$Landmark_WANDMAKER = cssj_Notes$Landmark__init_($rt_s(6351), 19);
+    cssj_Notes$Landmark_TROLL = cssj_Notes$Landmark__init_($rt_s(6352), 20);
+    cssj_Notes$Landmark_IMP = cssj_Notes$Landmark__init_($rt_s(6353), 21);
+    cssj_Notes$Landmark_DEMON_SPAWNER = cssj_Notes$Landmark__init_($rt_s(6354), 22);
     cssj_Notes$Landmark_$VALUES = cssj_Notes$Landmark_$values();
 };
 function csss_StartScene$SaveSlotButton() {
@@ -764672,7 +765127,7 @@ csss_StartScene$SaveSlotButton_set = ($this, $slot) => {
         if (Long_lt($diff, Long_fromInt(60000))) {
             var$3 = $this.$lastPlayed;
             var$4 = $rt_cls(csss_StartScene);
-            var$5 = $rt_s(6340);
+            var$5 = $rt_s(6355);
             var$6 = $rt_createArray(jl_Object, 0);
             $ptr = 29;
             continue main;
@@ -764680,7 +765135,7 @@ csss_StartScene$SaveSlotButton_set = ($this, $slot) => {
         if (Long_lt($diff, Long_fromInt(7200000))) {
             var$3 = $this.$lastPlayed;
             var$4 = $rt_cls(csss_StartScene);
-            var$5 = $rt_s(6341);
+            var$5 = $rt_s(6356);
             var$6 = $rt_createArray(jl_Object, 1);
             var$6.data[0] = jl_Long_valueOf(Long_div($diff, Long_fromInt(60000)));
             $ptr = 33;
@@ -764689,7 +765144,7 @@ csss_StartScene$SaveSlotButton_set = ($this, $slot) => {
         if (Long_lt($diff, Long_fromInt(172800000))) {
             var$3 = $this.$lastPlayed;
             var$4 = $rt_cls(csss_StartScene);
-            var$5 = $rt_s(6342);
+            var$5 = $rt_s(6357);
             var$6 = $rt_createArray(jl_Object, 1);
             var$6.data[0] = jl_Long_valueOf(Long_div($diff, Long_fromInt(3600000)));
             $ptr = 39;
@@ -764698,7 +765153,7 @@ csss_StartScene$SaveSlotButton_set = ($this, $slot) => {
         if (Long_ge($diff, Long_create(889032704, 1))) {
             var$3 = $this.$lastPlayed;
             var$4 = $rt_cls(csss_StartScene);
-            var$5 = $rt_s(6343);
+            var$5 = $rt_s(6358);
             var$6 = $rt_createArray(jl_Object, 1);
             var$6.data[0] = jl_Long_valueOf(Long_div($diff, Long_create(2592000000, 0)));
             $ptr = 41;
@@ -764706,7 +765161,7 @@ csss_StartScene$SaveSlotButton_set = ($this, $slot) => {
         }
         var$3 = $this.$lastPlayed;
         var$4 = $rt_cls(csss_StartScene);
-        var$5 = $rt_s(6344);
+        var$5 = $rt_s(6359);
         var$6 = $rt_createArray(jl_Object, 1);
         var$6.data[0] = jl_Long_valueOf(Long_div($diff, Long_fromInt(86400000)));
         $ptr = 43;
@@ -764801,7 +765256,7 @@ csss_StartScene$SaveSlotButton_set = ($this, $slot) => {
         if (Long_lt($diff, Long_fromInt(60000))) {
             var$3 = $this.$lastPlayed;
             var$4 = $rt_cls(csss_StartScene);
-            var$5 = $rt_s(6340);
+            var$5 = $rt_s(6355);
             var$6 = $rt_createArray(jl_Object, 0);
             $ptr = 29;
             continue main;
@@ -764809,7 +765264,7 @@ csss_StartScene$SaveSlotButton_set = ($this, $slot) => {
         if (Long_lt($diff, Long_fromInt(7200000))) {
             var$3 = $this.$lastPlayed;
             var$4 = $rt_cls(csss_StartScene);
-            var$5 = $rt_s(6341);
+            var$5 = $rt_s(6356);
             var$6 = $rt_createArray(jl_Object, 1);
             var$6.data[0] = jl_Long_valueOf(Long_div($diff, Long_fromInt(60000)));
             $ptr = 33;
@@ -764818,7 +765273,7 @@ csss_StartScene$SaveSlotButton_set = ($this, $slot) => {
         if (Long_lt($diff, Long_fromInt(172800000))) {
             var$3 = $this.$lastPlayed;
             var$4 = $rt_cls(csss_StartScene);
-            var$5 = $rt_s(6342);
+            var$5 = $rt_s(6357);
             var$6 = $rt_createArray(jl_Object, 1);
             var$6.data[0] = jl_Long_valueOf(Long_div($diff, Long_fromInt(3600000)));
             $ptr = 39;
@@ -764827,7 +765282,7 @@ csss_StartScene$SaveSlotButton_set = ($this, $slot) => {
         if (Long_ge($diff, Long_create(889032704, 1))) {
             var$3 = $this.$lastPlayed;
             var$4 = $rt_cls(csss_StartScene);
-            var$5 = $rt_s(6343);
+            var$5 = $rt_s(6358);
             var$6 = $rt_createArray(jl_Object, 1);
             var$6.data[0] = jl_Long_valueOf(Long_div($diff, Long_create(2592000000, 0)));
             $ptr = 41;
@@ -764835,7 +765290,7 @@ csss_StartScene$SaveSlotButton_set = ($this, $slot) => {
         }
         var$3 = $this.$lastPlayed;
         var$4 = $rt_cls(csss_StartScene);
-        var$5 = $rt_s(6344);
+        var$5 = $rt_s(6359);
         var$6 = $rt_createArray(jl_Object, 1);
         var$6.data[0] = jl_Long_valueOf(Long_div($diff, Long_fromInt(86400000)));
         $ptr = 43;
@@ -765246,7 +765701,7 @@ cssw_WndRanking$StatsTab$2_onClick = $this => {
         }
         var$4 = $tmp;
         var$5 = $this.$this$145;
-        var$7 = $rt_s(6345);
+        var$7 = $rt_s(6360);
         var$6 = $rt_createArray(jl_Object, 0);
         $ptr = 4;
     case 4:
@@ -765259,7 +765714,7 @@ cssw_WndRanking$StatsTab$2_onClick = $this => {
         var$6 = var$9.data;
         var$10 = 0;
         var$7 = $this.$this$145;
-        var$5 = $rt_s(6346);
+        var$5 = $rt_s(6361);
         var$11 = $rt_createArray(jl_Object, 0);
         $ptr = 5;
     case 5:
@@ -765271,7 +765726,7 @@ cssw_WndRanking$StatsTab$2_onClick = $this => {
         var$6[var$10] = var$5;
         var$10 = 1;
         var$5 = $this.$this$145;
-        var$7 = $rt_s(6347);
+        var$7 = $rt_s(6362);
         var$11 = $rt_createArray(jl_Object, 0);
         $ptr = 6;
     case 6:
@@ -765395,7 +765850,7 @@ cbgg_Pixmap$Blending_$values = () => {
 },
 cbgg_Pixmap$Blending__clinit_ = () => {
     cbgg_Pixmap$Blending_None = cbgg_Pixmap$Blending__init_($rt_s(4162), 0);
-    cbgg_Pixmap$Blending_SourceOver = cbgg_Pixmap$Blending__init_($rt_s(6348), 1);
+    cbgg_Pixmap$Blending_SourceOver = cbgg_Pixmap$Blending__init_($rt_s(6363), 1);
     cbgg_Pixmap$Blending_$VALUES = cbgg_Pixmap$Blending_$values();
 };
 function cssuc_ChangeButton() {
@@ -765988,7 +766443,7 @@ cssis_ScrollOfRetribution_doRead = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(6284);
+        var$1 = $rt_s(6299);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
     case 3:
@@ -766271,7 +766726,7 @@ jl_Long_parseLongImpl = ($s, $beginIndex, $endIndex, $radix) => {
             break main;
         }
         var$8 = $tmp;
-        jl_StringBuilder_append1(var$8, $radix);
+        jl_StringBuilder_append0(var$8, $radix);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$7);
@@ -766332,7 +766787,7 @@ jl_Long_parseLongImpl = ($s, $beginIndex, $endIndex, $radix) => {
             continue main;
         }
         if (Long_gt($value, $maxValue))
-            $rt_throw(jl_NumberFormatException__init_1($rt_s(6349)));
+            $rt_throw(jl_NumberFormatException__init_1($rt_s(6364)));
         $value = Long_add(Long_mul(var$11, $value), Long_fromInt($digit));
         if (Long_ge($value, Long_ZERO)) {
             var$9 = var$13;
@@ -766395,7 +766850,7 @@ jl_Long_parseLongImpl = ($s, $beginIndex, $endIndex, $radix) => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = jl_StringBuilder_append1(var$6, $radix);
+        var$6 = jl_StringBuilder_append0(var$6, $radix);
         var$16 = $rt_s(697);
         $ptr = 11;
     case 11:
@@ -766426,7 +766881,7 @@ jl_Long_parseLongImpl = ($s, $beginIndex, $endIndex, $radix) => {
         }
         var$6 = $tmp;
         var$7 = jl_StringBuilder__init_();
-        var$15 = $rt_s(6350);
+        var$15 = $rt_s(6365);
         $ptr = 15;
     case 15:
         $tmp = jl_StringBuilder_append(var$7, var$15);
@@ -766754,7 +767209,7 @@ cssu_DungeonSeed_convertFromCode = $code => {
             $ptr = 1;
             continue main;
         }
-        var$3 = $rt_s(6351);
+        var$3 = $rt_s(6366);
         var$4 = $rt_s(70);
         $ptr = 2;
         continue main;
@@ -766769,7 +767224,7 @@ cssu_DungeonSeed_convertFromCode = $code => {
             $ptr = 3;
             continue main;
         }
-        var$3 = $rt_s(6351);
+        var$3 = $rt_s(6366);
         var$4 = $rt_s(70);
         $ptr = 2;
     case 2:
@@ -766779,7 +767234,7 @@ cssu_DungeonSeed_convertFromCode = $code => {
         }
         var$4 = $tmp;
         if (jl_String_length(var$4) != 9)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(6352)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(6367)));
         $result = Long_ZERO;
         $i = 8;
         if ($i < 0)
@@ -766796,7 +767251,7 @@ cssu_DungeonSeed_convertFromCode = $code => {
             ju_Locale_$callClinit();
             $code = jl_String_toUpperCase($code, ju_Locale_ROOT);
         }
-        var$3 = $rt_s(6351);
+        var$3 = $rt_s(6366);
         var$4 = $rt_s(70);
         $ptr = 2;
         continue main;
@@ -766813,7 +767268,7 @@ cssu_DungeonSeed_convertFromCode = $code => {
                 return $result;
             continue main;
         }
-        $rt_throw(jl_IllegalArgumentException__init_($rt_s(6352)));
+        $rt_throw(jl_IllegalArgumentException__init_($rt_s(6367)));
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($code, var$2, var$3, var$4, $result, $i, $c, $ptr);
@@ -766839,7 +767294,7 @@ cssu_DungeonSeed_convertToCode = $seed => {
         $result.$insert17(7, 45);
         return $result.$toString();
     }
-    $rt_throw(jl_IllegalArgumentException__init_($rt_s(6353)));
+    $rt_throw(jl_IllegalArgumentException__init_($rt_s(6368)));
 },
 cssu_DungeonSeed_convertFromText = $inputText => {
     let var$2, var$3, $total, var$5, var$6, var$7, $c, var$9, $$je, $ptr, $tmp;
@@ -766864,7 +767319,7 @@ cssu_DungeonSeed_convertFromText = $inputText => {
             }
         }
         try {
-            var$2 = $rt_s(6354);
+            var$2 = $rt_s(6369);
             var$3 = $rt_s(70);
             $ptr = 2;
             continue main;
@@ -766907,7 +767362,7 @@ cssu_DungeonSeed_convertFromText = $inputText => {
             return var$9;
         }
         try {
-            var$2 = $rt_s(6354);
+            var$2 = $rt_s(6369);
             var$3 = $rt_s(70);
             $ptr = 2;
             continue main;
@@ -767695,7 +768150,7 @@ cbgg_Pixmap$Format_toGdx2DPixmapFormat = $format => {
         }
         var$3 = $tmp;
         var$4 = jl_StringBuilder__init_();
-        var$5 = $rt_s(6355);
+        var$5 = $rt_s(6370);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_append(var$4, var$5);
@@ -767746,7 +768201,7 @@ cbgg_Pixmap$Format_fromGdx2DPixmapFormat = $format => {
             return cbgg_Pixmap$Format_RGBA8888;
         var$2 = new cbgu_GdxRuntimeException;
         var$3 = jl_StringBuilder__init_();
-        var$4 = $rt_s(6356);
+        var$4 = $rt_s(6371);
         $ptr = 1;
     case 1:
         $tmp = jl_StringBuilder_append(var$3, var$4);
@@ -767754,7 +768209,7 @@ cbgg_Pixmap$Format_fromGdx2DPixmapFormat = $format => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append1(var$4, $format);
+        jl_StringBuilder_append0(var$4, $format);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -767784,12 +768239,12 @@ cbgg_Pixmap$Format_$values = () => {
 },
 cbgg_Pixmap$Format__clinit_ = () => {
     cbgg_Pixmap$Format_Alpha = cbgg_Pixmap$Format__init_($rt_s(229), 0);
-    cbgg_Pixmap$Format_Intensity = cbgg_Pixmap$Format__init_($rt_s(6357), 1);
-    cbgg_Pixmap$Format_LuminanceAlpha = cbgg_Pixmap$Format__init_($rt_s(6358), 2);
-    cbgg_Pixmap$Format_RGB565 = cbgg_Pixmap$Format__init_($rt_s(6359), 3);
-    cbgg_Pixmap$Format_RGBA4444 = cbgg_Pixmap$Format__init_($rt_s(6360), 4);
-    cbgg_Pixmap$Format_RGB888 = cbgg_Pixmap$Format__init_($rt_s(6361), 5);
-    cbgg_Pixmap$Format_RGBA8888 = cbgg_Pixmap$Format__init_($rt_s(6362), 6);
+    cbgg_Pixmap$Format_Intensity = cbgg_Pixmap$Format__init_($rt_s(6372), 1);
+    cbgg_Pixmap$Format_LuminanceAlpha = cbgg_Pixmap$Format__init_($rt_s(6373), 2);
+    cbgg_Pixmap$Format_RGB565 = cbgg_Pixmap$Format__init_($rt_s(6374), 3);
+    cbgg_Pixmap$Format_RGBA4444 = cbgg_Pixmap$Format__init_($rt_s(6375), 4);
+    cbgg_Pixmap$Format_RGB888 = cbgg_Pixmap$Format__init_($rt_s(6376), 5);
+    cbgg_Pixmap$Format_RGBA8888 = cbgg_Pixmap$Format__init_($rt_s(6377), 6);
     cbgg_Pixmap$Format_$VALUES = cbgg_Pixmap$Format_$values();
 },
 csse_Beam$LightRay = $rt_classWithoutFields(csse_Beam),
@@ -768197,7 +768652,7 @@ let cssw_WndMonkAbilities__init_ = ($this, $energyBuff) => {
             break main;
         }
         var$5 = $tmp;
-        var$15 = $rt_s(6363);
+        var$15 = $rt_s(6378);
         var$6 = $rt_createArray(jl_Object, 1);
         var$6.data[0] = jl_Integer_valueOf($abil.$energyCost());
         $ptr = 14;
@@ -768215,7 +768670,7 @@ let cssw_WndMonkAbilities__init_ = ($this, $energyBuff) => {
         }
         var$16 = $tmp;
         var$17 = jl_StringBuilder__init_();
-        var$18 = jl_StringBuilder_append0(var$17, 95);
+        var$18 = jl_StringBuilder_append1(var$17, 95);
         $ptr = 16;
     case 16:
         $tmp = jl_StringBuilder_append(var$18, var$5);
@@ -768223,7 +768678,7 @@ let cssw_WndMonkAbilities__init_ = ($this, $energyBuff) => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append0(var$5, 32);
+        var$5 = jl_StringBuilder_append1(var$5, 32);
         $ptr = 17;
     case 17:
         $tmp = jl_StringBuilder_append(var$5, var$15);
@@ -768797,7 +769252,7 @@ cssu_QuickSlotButton_hoverText = $this => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append1(var$4, var$2);
+        jl_StringBuilder_append0(var$4, var$2);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -769731,7 +770186,7 @@ cssia_DriedRose$GhostHero_defendPos = ($this, $cell) => {
     case 0:
         var$2 = cwu_Random_IntRange(1, 5);
         var$3 = jl_StringBuilder__init_();
-        var$4 = $rt_s(6364);
+        var$4 = $rt_s(6379);
         $ptr = 1;
     case 1:
         $tmp = jl_StringBuilder_append(var$3, var$4);
@@ -769739,7 +770194,7 @@ cssia_DriedRose$GhostHero_defendPos = ($this, $cell) => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append1(var$4, var$2);
+        jl_StringBuilder_append0(var$4, var$2);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -769783,7 +770238,7 @@ cssia_DriedRose$GhostHero_followHero = $this => {
     case 0:
         var$1 = cwu_Random_IntRange(1, 5);
         var$2 = jl_StringBuilder__init_();
-        var$3 = $rt_s(6365);
+        var$3 = $rt_s(6380);
         $ptr = 1;
     case 1:
         $tmp = jl_StringBuilder_append(var$2, var$3);
@@ -769791,7 +770246,7 @@ cssia_DriedRose$GhostHero_followHero = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -769835,7 +770290,7 @@ cssia_DriedRose$GhostHero_targetChar = ($this, $ch) => {
     case 0:
         var$2 = cwu_Random_IntRange(1, 5);
         var$3 = jl_StringBuilder__init_();
-        var$4 = $rt_s(6366);
+        var$4 = $rt_s(6381);
         $ptr = 1;
     case 1:
         $tmp = jl_StringBuilder_append(var$3, var$4);
@@ -769843,7 +770298,7 @@ cssia_DriedRose$GhostHero_targetChar = ($this, $ch) => {
             break main;
         }
         var$4 = $tmp;
-        jl_StringBuilder_append1(var$4, var$2);
+        jl_StringBuilder_append0(var$4, var$2);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -770560,7 +771015,7 @@ cssia_DriedRose$GhostHero_sayAppeared = $this => {
         if (var$1 !== null) {
             var$3 = cwu_Random_IntRange(1, 6);
             var$1 = jl_StringBuilder__init_();
-            var$2 = $rt_s(6367);
+            var$2 = $rt_s(6382);
             $ptr = 2;
             continue main;
         }
@@ -770572,17 +771027,17 @@ cssia_DriedRose$GhostHero_sayAppeared = $this => {
                     break;
                 case 1:
                     var$1 = jl_StringBuilder__init_();
-                    var$2 = $rt_s(6368);
+                    var$2 = $rt_s(6383);
                     $ptr = 11;
                     continue main;
                 case 2:
                     var$1 = jl_StringBuilder__init_();
-                    var$2 = $rt_s(6369);
+                    var$2 = $rt_s(6384);
                     $ptr = 15;
                     continue main;
                 case 3:
                     var$1 = jl_StringBuilder__init_();
-                    var$2 = $rt_s(6370);
+                    var$2 = $rt_s(6385);
                     $ptr = 19;
                     continue main;
                 case 4:
@@ -770591,12 +771046,12 @@ cssia_DriedRose$GhostHero_sayAppeared = $this => {
                     break a;
             }
             var$1 = jl_StringBuilder__init_();
-            var$2 = $rt_s(6371);
+            var$2 = $rt_s(6386);
             $ptr = 7;
             continue main;
         }
         var$1 = jl_StringBuilder__init_();
-        var$2 = $rt_s(6372);
+        var$2 = $rt_s(6387);
         $ptr = 23;
         continue main;
     case 2:
@@ -770605,7 +771060,7 @@ cssia_DriedRose$GhostHero_sayAppeared = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append1(var$2, var$3);
+        jl_StringBuilder_append0(var$2, var$3);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -770645,7 +771100,7 @@ cssia_DriedRose$GhostHero_sayAppeared = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append1(var$2, $variant);
+        jl_StringBuilder_append0(var$2, $variant);
         $ptr = 8;
     case 8:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -770680,7 +771135,7 @@ cssia_DriedRose$GhostHero_sayAppeared = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append1(var$2, $variant);
+        jl_StringBuilder_append0(var$2, $variant);
         $ptr = 12;
     case 12:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -770715,7 +771170,7 @@ cssia_DriedRose$GhostHero_sayAppeared = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append1(var$2, $variant);
+        jl_StringBuilder_append0(var$2, $variant);
         $ptr = 16;
     case 16:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -770750,7 +771205,7 @@ cssia_DriedRose$GhostHero_sayAppeared = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append1(var$2, $variant);
+        jl_StringBuilder_append0(var$2, $variant);
         $ptr = 20;
     case 20:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -770785,7 +771240,7 @@ cssia_DriedRose$GhostHero_sayAppeared = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append1(var$2, $variant);
+        jl_StringBuilder_append0(var$2, $variant);
         $ptr = 24;
     case 24:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -770835,19 +771290,19 @@ cssia_DriedRose$GhostHero_sayBoss = $this => {
                 case 1:
                     var$1 = cwu_Random_IntRange(1, 3);
                     var$2 = jl_StringBuilder__init_();
-                    var$3 = $rt_s(6373);
+                    var$3 = $rt_s(6388);
                     $ptr = 5;
                     continue main;
                 case 2:
                     var$1 = cwu_Random_IntRange(1, 3);
                     var$2 = jl_StringBuilder__init_();
-                    var$3 = $rt_s(6374);
+                    var$3 = $rt_s(6389);
                     $ptr = 9;
                     continue main;
                 case 3:
                     var$1 = cwu_Random_IntRange(1, 3);
                     var$2 = jl_StringBuilder__init_();
-                    var$3 = $rt_s(6375);
+                    var$3 = $rt_s(6390);
                     $ptr = 13;
                     continue main;
                 case 4:
@@ -770857,13 +771312,13 @@ cssia_DriedRose$GhostHero_sayBoss = $this => {
             }
             var$1 = cwu_Random_IntRange(1, 3);
             var$2 = jl_StringBuilder__init_();
-            var$3 = $rt_s(6376);
+            var$3 = $rt_s(6391);
             $ptr = 1;
             continue main;
         }
         var$1 = cwu_Random_IntRange(1, 3);
         var$2 = jl_StringBuilder__init_();
-        var$3 = $rt_s(6377);
+        var$3 = $rt_s(6392);
         $ptr = 17;
         continue main;
     case 1:
@@ -770872,7 +771327,7 @@ cssia_DriedRose$GhostHero_sayBoss = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -770905,7 +771360,7 @@ cssia_DriedRose$GhostHero_sayBoss = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 6;
     case 6:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -770938,7 +771393,7 @@ cssia_DriedRose$GhostHero_sayBoss = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 10;
     case 10:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -770971,7 +771426,7 @@ cssia_DriedRose$GhostHero_sayBoss = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 14;
     case 14:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -771004,7 +771459,7 @@ cssia_DriedRose$GhostHero_sayBoss = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 18;
     case 18:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -771059,13 +771514,13 @@ cssia_DriedRose$GhostHero_sayDefeated = $this => {
         if (!var$1) {
             var$1 = cwu_Random_IntRange(1, 3);
             var$2 = jl_StringBuilder__init_();
-            var$3 = $rt_s(6378);
+            var$3 = $rt_s(6393);
             $ptr = 2;
             continue main;
         }
         var$1 = cwu_Random_IntRange(1, 3);
         var$2 = jl_StringBuilder__init_();
-        var$3 = $rt_s(6379);
+        var$3 = $rt_s(6394);
         $ptr = 6;
         continue main;
     case 2:
@@ -771074,7 +771529,7 @@ cssia_DriedRose$GhostHero_sayDefeated = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -771107,7 +771562,7 @@ cssia_DriedRose$GhostHero_sayDefeated = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 7;
     case 7:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -771154,7 +771609,7 @@ cssia_DriedRose$GhostHero_sayHeroKilled = $this => {
     case 0:
         var$1 = cwu_Random_IntRange(1, 3);
         var$2 = jl_StringBuilder__init_();
-        var$3 = $rt_s(6380);
+        var$3 = $rt_s(6395);
         $ptr = 1;
     case 1:
         $tmp = jl_StringBuilder_append(var$2, var$3);
@@ -771162,7 +771617,7 @@ cssia_DriedRose$GhostHero_sayHeroKilled = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -771215,7 +771670,7 @@ cssia_DriedRose$GhostHero_sayAnhk = $this => {
     case 0:
         var$1 = cwu_Random_IntRange(1, 3);
         var$2 = jl_StringBuilder__init_();
-        var$3 = $rt_s(6381);
+        var$3 = $rt_s(6396);
         $ptr = 1;
     case 1:
         $tmp = jl_StringBuilder_append(var$2, var$3);
@@ -771223,7 +771678,7 @@ cssia_DriedRose$GhostHero_sayAnhk = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -771581,7 +772036,7 @@ cssab_CorrosiveGas_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6382);
+        var$2 = $rt_s(6397);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getInt(var$2);
@@ -771619,7 +772074,7 @@ cssab_CorrosiveGas_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6382);
+        var$2 = $rt_s(6397);
         var$3 = $this.$strength;
         $ptr = 2;
     case 2:
@@ -771928,7 +772383,7 @@ cssw_WndHero$StatsTab_initialize = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append0(var$5, 10);
+        var$5 = jl_StringBuilder_append1(var$5, 10);
         $ptr = 14;
     case 14:
         jl_StringBuilder_append(var$5, var$1);
@@ -772071,7 +772526,7 @@ cssw_WndHero$StatsTab_initialize = $this => {
         var$1 = $tmp;
         var$2 = $hero.$STR0;
         var$5 = jl_StringBuilder__init_();
-        var$9 = jl_StringBuilder_append1(var$5, var$2);
+        var$9 = jl_StringBuilder_append0(var$5, var$2);
         var$16 = $rt_s(54);
         $ptr = 30;
     case 30:
@@ -772080,7 +772535,7 @@ cssw_WndHero$StatsTab_initialize = $this => {
             break main;
         }
         var$9 = $tmp;
-        jl_StringBuilder_append1(var$9, $strBonus);
+        jl_StringBuilder_append0(var$9, $strBonus);
         $ptr = 31;
     case 31:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -772126,7 +772581,7 @@ cssw_WndHero$StatsTab_initialize = $this => {
         var$2 = $hero.$STR0;
         var$17 =  -$strBonus | 0;
         var$5 = jl_StringBuilder__init_();
-        var$9 = jl_StringBuilder_append1(var$5, var$2);
+        var$9 = jl_StringBuilder_append0(var$5, var$2);
         var$16 = $rt_s(1399);
         $ptr = 37;
     case 37:
@@ -772135,7 +772590,7 @@ cssw_WndHero$StatsTab_initialize = $this => {
             break main;
         }
         var$9 = $tmp;
-        jl_StringBuilder_append1(var$9, var$17);
+        jl_StringBuilder_append0(var$9, var$17);
         $ptr = 38;
     case 38:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -772175,7 +772630,7 @@ cssw_WndHero$StatsTab_initialize = $this => {
         var$2 = $hero.$HP;
         var$17 = $hero.$HT;
         var$5 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$2), 47), var$17);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$2), 47), var$17);
         $ptr = 42;
     case 42:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -772209,7 +772664,7 @@ cssw_WndHero$StatsTab_initialize = $this => {
         var$17 = $tmp;
         var$18 = $hero.$HT;
         var$5 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$2), 43), var$17), 47), var$18);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$2), 43), var$17), 47), var$18);
         $ptr = 46;
     case 46:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -772235,7 +772690,7 @@ cssw_WndHero$StatsTab_initialize = $this => {
         var$2 = $hero.$exp0;
         var$17 = $hero.$maxExp0();
         var$5 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$2), 47), var$17);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$2), 47), var$17);
         $ptr = 49;
     case 49:
         $tmp = jl_StringBuilder_toString(var$5);
@@ -772329,7 +772784,7 @@ cssw_WndHero$StatsTab_initialize = $this => {
         var$5 = css_Dungeon_customSeedText;
         var$9 = jl_StringBuilder__init_();
         var$2 = 95;
-        var$16 = jl_StringBuilder_append0(var$9, var$2);
+        var$16 = jl_StringBuilder_append1(var$9, var$2);
         $ptr = 58;
     case 58:
         $tmp = jl_StringBuilder_append(var$16, var$5);
@@ -772337,7 +772792,7 @@ cssw_WndHero$StatsTab_initialize = $this => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, var$2);
+        jl_StringBuilder_append1(var$5, var$2);
         $ptr = 59;
     case 59:
         $tmp = jl_StringBuilder_toString(var$9);
@@ -772362,7 +772817,7 @@ cssw_WndHero$StatsTab_initialize = $this => {
         var$5 = css_Dungeon_customSeedText;
         var$9 = jl_StringBuilder__init_();
         var$2 = 95;
-        var$16 = jl_StringBuilder_append0(var$9, var$2);
+        var$16 = jl_StringBuilder_append1(var$9, var$2);
         $ptr = 62;
     case 62:
         $tmp = jl_StringBuilder_append(var$16, var$5);
@@ -772370,7 +772825,7 @@ cssw_WndHero$StatsTab_initialize = $this => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, var$2);
+        jl_StringBuilder_append1(var$5, var$2);
         $ptr = 63;
     case 63:
         $tmp = jl_StringBuilder_toString(var$9);
@@ -772395,7 +772850,7 @@ cssw_WndHero$StatsTab_initialize = $this => {
         var$5 = css_Dungeon_customSeedText;
         var$9 = jl_StringBuilder__init_();
         var$2 = 95;
-        var$16 = jl_StringBuilder_append0(var$9, var$2);
+        var$16 = jl_StringBuilder_append1(var$9, var$2);
         $ptr = 66;
     case 66:
         $tmp = jl_StringBuilder_append(var$16, var$5);
@@ -772403,7 +772858,7 @@ cssw_WndHero$StatsTab_initialize = $this => {
             break main;
         }
         var$5 = $tmp;
-        jl_StringBuilder_append0(var$5, var$2);
+        jl_StringBuilder_append1(var$5, var$2);
         $ptr = 67;
     case 67:
         $tmp = jl_StringBuilder_toString(var$9);
@@ -775748,7 +776203,7 @@ cssir_RingOfHaste_upgradeStat1 = ($this, $level) => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 37);
+        jl_StringBuilder_append1(var$2, 37);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -776132,14 +776587,14 @@ csssn_News_parseArticleIcon = $article => {
     case 0:
         csssn_News_$callClinit();
         try {
-            if (jl_String_startsWith($article.$icon11, $rt_s(6383))) {
+            if (jl_String_startsWith($article.$icon11, $rt_s(6398))) {
                 var$2 = $article.$icon11;
-                var$3 = $rt_s(6383);
+                var$3 = $rt_s(6398);
                 var$4 = $rt_s(70);
                 $ptr = 1;
                 continue main;
             }
-            if (!jl_String_startsWith($article.$icon11, $rt_s(6384))) {
+            if (!jl_String_startsWith($article.$icon11, $rt_s(6399))) {
                 var$2 = $article.$icon11;
                 var$3 = $rt_s(69);
                 $ptr = 6;
@@ -776147,7 +776602,7 @@ csssn_News_parseArticleIcon = $article => {
             }
             var$2 = new csss_ItemSprite;
             var$3 = $article.$icon11;
-            var$4 = $rt_s(6384);
+            var$4 = $rt_s(6399);
             var$5 = $rt_s(70);
             $ptr = 12;
             continue main;
@@ -776520,7 +776975,7 @@ csssn_News_parseArticleDate = $article => {
             break main;
         }
         var$5 = $tmp;
-        var$3 = $rt_s(6385);
+        var$3 = $rt_s(6400);
         var$6 = $rt_createArray(jl_Object, 1);
         var$7 = var$6.data;
         var$4 = 0;
@@ -776540,7 +776995,7 @@ csssn_News_parseArticleDate = $article => {
             break main;
         }
         var$3 = $tmp;
-        var$9 = $rt_s(6385);
+        var$9 = $rt_s(6400);
         var$6 = $rt_createArray(jl_Object, 1);
         var$7 = var$6.data;
         var$8 = 0;
@@ -776561,9 +777016,9 @@ csssn_News_parseArticleDate = $article => {
         }
         var$9 = $tmp;
         var$10 = jl_StringBuilder__init_();
-        var$11 = jl_StringBuilder_append1(var$10, var$5);
+        var$11 = jl_StringBuilder_append0(var$10, var$5);
         var$4 = 45;
-        var$11 = jl_StringBuilder_append0(var$11, var$4);
+        var$11 = jl_StringBuilder_append1(var$11, var$4);
         $ptr = 8;
     case 8:
         $tmp = jl_StringBuilder_append(var$11, var$3);
@@ -776571,7 +777026,7 @@ csssn_News_parseArticleDate = $article => {
             break main;
         }
         var$3 = $tmp;
-        var$3 = jl_StringBuilder_append0(var$3, var$4);
+        var$3 = jl_StringBuilder_append1(var$3, var$4);
         $ptr = 9;
     case 9:
         jl_StringBuilder_append(var$3, var$9);
@@ -777582,7 +778037,7 @@ jur_Quantifier_toString = $this => {
         var$1 = $this.$min9;
         var$2 = $this.$max8 == 2147483647 ? $rt_s(70) : jl_Integer_toString($this.$max8);
         var$3 = jl_StringBuilder__init_();
-        var$4 = jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, 123), var$1), 44);
+        var$4 = jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, 123), var$1), 44);
         $ptr = 1;
     case 1:
         $tmp = jl_StringBuilder_append(var$4, var$2);
@@ -777590,7 +778045,7 @@ jur_Quantifier_toString = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 125);
+        jl_StringBuilder_append1(var$2, 125);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -778736,7 +779191,7 @@ csss_BatSprite__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(6386);
+        var$1 = $rt_s(6401);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -779292,9 +779747,9 @@ let csst_WallBlockingTilemap__init_ = $this => {
     }
     main: while (true) { switch ($ptr) {
     case 0:
-        var$1 = $rt_s(6387);
+        var$1 = $rt_s(6402);
         var$2 = new cwn_TextureFilm;
-        var$3 = $rt_s(6387);
+        var$3 = $rt_s(6402);
         var$4 = 16;
         var$5 = 16;
         $ptr = 1;
@@ -781944,7 +782399,7 @@ function csstc_Carpet() {
 }
 let csstc_Carpet__init_0 = $this => {
     csst_CustomTilemap__init_($this);
-    $this.$texture1 = $rt_s(6388);
+    $this.$texture1 = $rt_s(6403);
     $this.$tileOverrides = cwu_SparseArray__init_();
 },
 csstc_Carpet__init_ = () => {
@@ -782098,14 +782553,14 @@ csstc_Carpet_storeInBundle = ($this, $bundle) => {
             $values.data[$i] = ($this.$tileOverrides.$get0(var$3[$i])).$intValue();
             $i = $i + 1 | 0;
         }
-        var$7 = $rt_s(6389);
+        var$7 = $rt_s(6404);
         $ptr = 2;
     case 2:
         $bundle.$put4(var$7, $keys);
         if ($rt_suspending()) {
             break main;
         }
-        var$7 = $rt_s(6390);
+        var$7 = $rt_s(6405);
         $ptr = 3;
     case 3:
         $bundle.$put4(var$7, $values);
@@ -782133,7 +782588,7 @@ csstc_Carpet_restoreFromBundle = ($this, $bundle) => {
             break main;
         }
         $this.$tileOverrides.$clear();
-        var$2 = $rt_s(6389);
+        var$2 = $rt_s(6404);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getIntArray(var$2);
@@ -782141,7 +782596,7 @@ csstc_Carpet_restoreFromBundle = ($this, $bundle) => {
             break main;
         }
         $keys = $tmp;
-        var$2 = $rt_s(6390);
+        var$2 = $rt_s(6405);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getIntArray(var$2);
@@ -782375,7 +782830,7 @@ cssiwm_Sai_upgradeAbilityStat = ($this, $level) => {
     let var$2, var$3;
     var$2 = cssiw_Weapon$Augment_damageFactor($this.$augment, 4 + $level | 0);
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, 43), var$2);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, 43), var$2);
     return jl_StringBuilder_toString(var$3);
 },
 cssiwm_Sai_comboStrikeAbility = ($hero, $target, $multiPerHit, $boostPerHit, $wep) => {
@@ -783438,7 +783893,7 @@ cssam_Tengu$BombAbility_act = $this => {
             var$3 = $p.$x1;
             var$4 = $p.$y1;
             var$1 = $this.$bombPos;
-            var$5 = $rt_s(6391);
+            var$5 = $rt_s(6406);
             var$6 = 16746496;
             $ptr = 2;
             continue main;
@@ -783447,7 +783902,7 @@ cssam_Tengu$BombAbility_act = $this => {
             var$3 = $p.$x1;
             var$4 = $p.$y1;
             var$1 = $this.$bombPos;
-            var$5 = $rt_s(6392);
+            var$5 = $rt_s(6407);
             var$6 = 16746496;
             $ptr = 3;
             continue main;
@@ -783456,7 +783911,7 @@ cssam_Tengu$BombAbility_act = $this => {
             var$3 = $p.$x1;
             var$4 = $p.$y1;
             var$6 = $this.$bombPos;
-            var$5 = $rt_s(6393);
+            var$5 = $rt_s(6408);
             var$1 = 16746496;
             $ptr = 5;
             continue main;
@@ -783496,7 +783951,7 @@ cssam_Tengu$BombAbility_act = $this => {
             var$3 = $p.$x1;
             var$4 = $p.$y1;
             var$1 = $this.$bombPos;
-            var$5 = $rt_s(6391);
+            var$5 = $rt_s(6406);
             var$6 = 16746496;
             $ptr = 2;
             continue main;
@@ -783505,7 +783960,7 @@ cssam_Tengu$BombAbility_act = $this => {
             var$3 = $p.$x1;
             var$4 = $p.$y1;
             var$1 = $this.$bombPos;
-            var$5 = $rt_s(6392);
+            var$5 = $rt_s(6407);
             var$6 = 16746496;
             $ptr = 3;
             continue main;
@@ -783514,7 +783969,7 @@ cssam_Tengu$BombAbility_act = $this => {
             var$3 = $p.$x1;
             var$4 = $p.$y1;
             var$6 = $this.$bombPos;
-            var$5 = $rt_s(6393);
+            var$5 = $rt_s(6408);
             var$1 = 16746496;
             $ptr = 5;
             continue main;
@@ -783924,7 +784379,7 @@ cssam_Tengu$BombAbility_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6394);
+        var$2 = $rt_s(6409);
         var$3 = $this.$bombPos;
         $ptr = 2;
     case 2:
@@ -783960,7 +784415,7 @@ cssam_Tengu$BombAbility_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6394);
+        var$2 = $rt_s(6409);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getInt(var$2);
@@ -784737,7 +785192,7 @@ cbggg_ParticleEmitter$GradientColorValue_load = ($this, $reader) => {
         }
         if (!$this.$active1)
             return;
-        var$2 = $rt_s(6395);
+        var$2 = $rt_s(6410);
         $ptr = 2;
     case 2:
         $tmp = cbggg_ParticleEmitter_readInt($reader, var$2);
@@ -784753,7 +785208,7 @@ cbggg_ParticleEmitter$GradientColorValue_load = ($this, $reader) => {
             continue main;
         }
         var$5 = $this.$colors0.data;
-        var$2 = ((jl_StringBuilder__init_()).$append1($rt_s(6396))).$append2($i);
+        var$2 = ((jl_StringBuilder__init_()).$append1($rt_s(6411))).$append2($i);
         $ptr = 4;
         continue main;
     case 3:
@@ -784791,7 +785246,7 @@ cbggg_ParticleEmitter$GradientColorValue_load = ($this, $reader) => {
             continue main;
         }
         var$5 = $this.$colors0.data;
-        var$2 = ((jl_StringBuilder__init_()).$append1($rt_s(6396))).$append2($i);
+        var$2 = ((jl_StringBuilder__init_()).$append1($rt_s(6411))).$append2($i);
         $ptr = 4;
         continue main;
     case 6:
@@ -785108,24 +785563,24 @@ cwi_ControllerHandler_customButtonName = $keyCode => {
         cwi_ControllerHandler$ControllerType_$callClinit();
         if (var$2 === cwi_ControllerHandler$ControllerType_PLAYSTATION) {
             if ($keyCode == 96)
-                return $rt_s(6397);
+                return $rt_s(6412);
             if ($keyCode == 97)
-                return $rt_s(6398);
+                return $rt_s(6413);
             if ($keyCode == 99)
-                return $rt_s(6399);
+                return $rt_s(6414);
             if ($keyCode != 100)
                 break a;
-            return $rt_s(6400);
+            return $rt_s(6415);
         }
         if (cwi_ControllerHandler_lastUsedType === cwi_ControllerHandler$ControllerType_XBOX) {
             if ($keyCode == 102)
-                return $rt_s(6401);
+                return $rt_s(6416);
             if ($keyCode == 104)
-                return $rt_s(6402);
+                return $rt_s(6417);
             if ($keyCode == 103)
-                return $rt_s(6403);
+                return $rt_s(6418);
             if ($keyCode == 105)
-                return $rt_s(6404);
+                return $rt_s(6419);
         }
     }
     if ($keyCode == (19 + cwi_ControllerHandler_DPAD_KEY_OFFSET | 0))
@@ -785507,7 +785962,7 @@ cbgggu_ModelBuilder_node0 = $this => {
     let $node;
     $node = cbgggm_Node__init_0();
     $this.$node($node);
-    $node.$id2 = (((jl_StringBuilder__init_()).$append1($rt_s(6405))).$append2($this.$model.$nodes0.$size10)).$toString();
+    $node.$id2 = (((jl_StringBuilder__init_()).$append1($rt_s(6420))).$append2($this.$model.$nodes0.$size10)).$toString();
     return $node;
 },
 cbgggu_ModelBuilder_part0 = ($this, $meshpart, $material) => {
@@ -786056,7 +786511,7 @@ cssu_Icons_get = $type => {
     case 0:
         cssu_Icons_$callClinit();
         $icon = new cwn_Image;
-        var$3 = $rt_s(6406);
+        var$3 = $rt_s(6421);
         $ptr = 1;
     case 1:
         a: {
@@ -786845,99 +787300,99 @@ cssu_Icons_$values = () => {
     return var$1;
 },
 cssu_Icons__clinit_ = () => {
-    cssu_Icons_ENTER = cssu_Icons__init_($rt_s(6407), 0);
+    cssu_Icons_ENTER = cssu_Icons__init_($rt_s(6422), 0);
     cssu_Icons_GOLD = cssu_Icons__init_($rt_s(4682), 1);
-    cssu_Icons_RANKINGS = cssu_Icons__init_($rt_s(6408), 2);
-    cssu_Icons_BADGES = cssu_Icons__init_($rt_s(6409), 3);
-    cssu_Icons_NEWS = cssu_Icons__init_($rt_s(6410), 4);
-    cssu_Icons_CHANGES = cssu_Icons__init_($rt_s(6411), 5);
-    cssu_Icons_PREFS = cssu_Icons__init_($rt_s(6412), 6);
-    cssu_Icons_SHPX = cssu_Icons__init_($rt_s(6413), 7);
-    cssu_Icons_JOURNAL = cssu_Icons__init_($rt_s(6414), 8);
-    cssu_Icons_EXIT = cssu_Icons__init_($rt_s(6415), 9);
-    cssu_Icons_DISPLAY = cssu_Icons__init_($rt_s(6416), 10);
-    cssu_Icons_DISPLAY_LAND = cssu_Icons__init_($rt_s(6417), 11);
-    cssu_Icons_DISPLAY_PORT = cssu_Icons__init_($rt_s(6418), 12);
-    cssu_Icons_DATA = cssu_Icons__init_($rt_s(6419), 13);
-    cssu_Icons_AUDIO = cssu_Icons__init_($rt_s(6420), 14);
-    cssu_Icons_LANGS = cssu_Icons__init_($rt_s(6421), 15);
+    cssu_Icons_RANKINGS = cssu_Icons__init_($rt_s(6423), 2);
+    cssu_Icons_BADGES = cssu_Icons__init_($rt_s(6424), 3);
+    cssu_Icons_NEWS = cssu_Icons__init_($rt_s(6425), 4);
+    cssu_Icons_CHANGES = cssu_Icons__init_($rt_s(6426), 5);
+    cssu_Icons_PREFS = cssu_Icons__init_($rt_s(6427), 6);
+    cssu_Icons_SHPX = cssu_Icons__init_($rt_s(6428), 7);
+    cssu_Icons_JOURNAL = cssu_Icons__init_($rt_s(6429), 8);
+    cssu_Icons_EXIT = cssu_Icons__init_($rt_s(6430), 9);
+    cssu_Icons_DISPLAY = cssu_Icons__init_($rt_s(6431), 10);
+    cssu_Icons_DISPLAY_LAND = cssu_Icons__init_($rt_s(6432), 11);
+    cssu_Icons_DISPLAY_PORT = cssu_Icons__init_($rt_s(6433), 12);
+    cssu_Icons_DATA = cssu_Icons__init_($rt_s(6434), 13);
+    cssu_Icons_AUDIO = cssu_Icons__init_($rt_s(6435), 14);
+    cssu_Icons_LANGS = cssu_Icons__init_($rt_s(6436), 15);
     cssu_Icons_CONTROLLER = cssu_Icons__init_($rt_s(5971), 16);
-    cssu_Icons_KEYBOARD = cssu_Icons__init_($rt_s(6422), 17);
-    cssu_Icons_STATS = cssu_Icons__init_($rt_s(6423), 18);
-    cssu_Icons_CHALLENGE_GREY = cssu_Icons__init_($rt_s(6424), 19);
-    cssu_Icons_SCROLL_GREY = cssu_Icons__init_($rt_s(6425), 20);
+    cssu_Icons_KEYBOARD = cssu_Icons__init_($rt_s(6437), 17);
+    cssu_Icons_STATS = cssu_Icons__init_($rt_s(6438), 18);
+    cssu_Icons_CHALLENGE_GREY = cssu_Icons__init_($rt_s(6439), 19);
+    cssu_Icons_SCROLL_GREY = cssu_Icons__init_($rt_s(6440), 20);
     cssu_Icons_SEED = cssu_Icons__init_($rt_s(4679), 21);
-    cssu_Icons_LEFTARROW = cssu_Icons__init_($rt_s(6426), 22);
-    cssu_Icons_RIGHTARROW = cssu_Icons__init_($rt_s(6427), 23);
-    cssu_Icons_CALENDAR = cssu_Icons__init_($rt_s(6428), 24);
-    cssu_Icons_CHEVRON = cssu_Icons__init_($rt_s(6429), 25);
-    cssu_Icons_SHUFFLE = cssu_Icons__init_($rt_s(6430), 26);
-    cssu_Icons_TARGET = cssu_Icons__init_($rt_s(6431), 27);
-    cssu_Icons_INFO = cssu_Icons__init_($rt_s(6432), 28);
-    cssu_Icons_WARNING = cssu_Icons__init_($rt_s(6433), 29);
-    cssu_Icons_UNCHECKED = cssu_Icons__init_($rt_s(6434), 30);
-    cssu_Icons_CHECKED = cssu_Icons__init_($rt_s(6435), 31);
-    cssu_Icons_CLOSE = cssu_Icons__init_($rt_s(6436), 32);
-    cssu_Icons_PLUS = cssu_Icons__init_($rt_s(6437), 33);
-    cssu_Icons_REPEAT = cssu_Icons__init_($rt_s(6438), 34);
-    cssu_Icons_ARROW = cssu_Icons__init_($rt_s(6439), 35);
-    cssu_Icons_CHALLENGE_COLOR = cssu_Icons__init_($rt_s(6440), 36);
-    cssu_Icons_SCROLL_COLOR = cssu_Icons__init_($rt_s(6441), 37);
-    cssu_Icons_COPY = cssu_Icons__init_($rt_s(6442), 38);
-    cssu_Icons_PASTE = cssu_Icons__init_($rt_s(6443), 39);
-    cssu_Icons_BACKPACK_LRG = cssu_Icons__init_($rt_s(6444), 40);
-    cssu_Icons_TALENT = cssu_Icons__init_($rt_s(6445), 41);
-    cssu_Icons_MAGNIFY = cssu_Icons__init_($rt_s(6446), 42);
-    cssu_Icons_SNAKE = cssu_Icons__init_($rt_s(6447), 43);
-    cssu_Icons_BUFFS = cssu_Icons__init_($rt_s(6448), 44);
-    cssu_Icons_CATALOG = cssu_Icons__init_($rt_s(6449), 45);
-    cssu_Icons_ALCHEMY = cssu_Icons__init_($rt_s(6325), 46);
+    cssu_Icons_LEFTARROW = cssu_Icons__init_($rt_s(6441), 22);
+    cssu_Icons_RIGHTARROW = cssu_Icons__init_($rt_s(6442), 23);
+    cssu_Icons_CALENDAR = cssu_Icons__init_($rt_s(6443), 24);
+    cssu_Icons_CHEVRON = cssu_Icons__init_($rt_s(6444), 25);
+    cssu_Icons_SHUFFLE = cssu_Icons__init_($rt_s(6445), 26);
+    cssu_Icons_TARGET = cssu_Icons__init_($rt_s(6446), 27);
+    cssu_Icons_INFO = cssu_Icons__init_($rt_s(6447), 28);
+    cssu_Icons_WARNING = cssu_Icons__init_($rt_s(6448), 29);
+    cssu_Icons_UNCHECKED = cssu_Icons__init_($rt_s(6449), 30);
+    cssu_Icons_CHECKED = cssu_Icons__init_($rt_s(6450), 31);
+    cssu_Icons_CLOSE = cssu_Icons__init_($rt_s(6451), 32);
+    cssu_Icons_PLUS = cssu_Icons__init_($rt_s(6452), 33);
+    cssu_Icons_REPEAT = cssu_Icons__init_($rt_s(6453), 34);
+    cssu_Icons_ARROW = cssu_Icons__init_($rt_s(6454), 35);
+    cssu_Icons_CHALLENGE_COLOR = cssu_Icons__init_($rt_s(6455), 36);
+    cssu_Icons_SCROLL_COLOR = cssu_Icons__init_($rt_s(6456), 37);
+    cssu_Icons_COPY = cssu_Icons__init_($rt_s(6457), 38);
+    cssu_Icons_PASTE = cssu_Icons__init_($rt_s(6458), 39);
+    cssu_Icons_BACKPACK_LRG = cssu_Icons__init_($rt_s(6459), 40);
+    cssu_Icons_TALENT = cssu_Icons__init_($rt_s(6460), 41);
+    cssu_Icons_MAGNIFY = cssu_Icons__init_($rt_s(6461), 42);
+    cssu_Icons_SNAKE = cssu_Icons__init_($rt_s(6462), 43);
+    cssu_Icons_BUFFS = cssu_Icons__init_($rt_s(6463), 44);
+    cssu_Icons_CATALOG = cssu_Icons__init_($rt_s(6464), 45);
+    cssu_Icons_ALCHEMY = cssu_Icons__init_($rt_s(6340), 46);
     cssu_Icons_GRASS = cssu_Icons__init_($rt_s(1664), 47);
-    cssu_Icons_STAIRS = cssu_Icons__init_($rt_s(6450), 48);
-    cssu_Icons_STAIRS_CHASM = cssu_Icons__init_($rt_s(6451), 49);
-    cssu_Icons_STAIRS_WATER = cssu_Icons__init_($rt_s(6452), 50);
-    cssu_Icons_STAIRS_GRASS = cssu_Icons__init_($rt_s(6453), 51);
-    cssu_Icons_STAIRS_DARK = cssu_Icons__init_($rt_s(6454), 52);
-    cssu_Icons_STAIRS_LARGE = cssu_Icons__init_($rt_s(6455), 53);
-    cssu_Icons_STAIRS_TRAPS = cssu_Icons__init_($rt_s(6456), 54);
-    cssu_Icons_STAIRS_SECRETS = cssu_Icons__init_($rt_s(6457), 55);
-    cssu_Icons_WELL_HEALTH = cssu_Icons__init_($rt_s(6458), 56);
-    cssu_Icons_WELL_AWARENESS = cssu_Icons__init_($rt_s(6459), 57);
-    cssu_Icons_SACRIFICE_ALTAR = cssu_Icons__init_($rt_s(6460), 58);
-    cssu_Icons_DISTANT_WELL = cssu_Icons__init_($rt_s(6327), 59);
-    cssu_Icons_SKULL = cssu_Icons__init_($rt_s(6461), 60);
-    cssu_Icons_BUSY = cssu_Icons__init_($rt_s(6462), 61);
-    cssu_Icons_COMPASS = cssu_Icons__init_($rt_s(6463), 62);
-    cssu_Icons_SLEEP = cssu_Icons__init_($rt_s(6464), 63);
-    cssu_Icons_ALERT = cssu_Icons__init_($rt_s(6465), 64);
-    cssu_Icons_LOST = cssu_Icons__init_($rt_s(6466), 65);
-    cssu_Icons_INVESTIGATE = cssu_Icons__init_($rt_s(6467), 66);
+    cssu_Icons_STAIRS = cssu_Icons__init_($rt_s(6465), 48);
+    cssu_Icons_STAIRS_CHASM = cssu_Icons__init_($rt_s(6466), 49);
+    cssu_Icons_STAIRS_WATER = cssu_Icons__init_($rt_s(6467), 50);
+    cssu_Icons_STAIRS_GRASS = cssu_Icons__init_($rt_s(6468), 51);
+    cssu_Icons_STAIRS_DARK = cssu_Icons__init_($rt_s(6469), 52);
+    cssu_Icons_STAIRS_LARGE = cssu_Icons__init_($rt_s(6470), 53);
+    cssu_Icons_STAIRS_TRAPS = cssu_Icons__init_($rt_s(6471), 54);
+    cssu_Icons_STAIRS_SECRETS = cssu_Icons__init_($rt_s(6472), 55);
+    cssu_Icons_WELL_HEALTH = cssu_Icons__init_($rt_s(6473), 56);
+    cssu_Icons_WELL_AWARENESS = cssu_Icons__init_($rt_s(6474), 57);
+    cssu_Icons_SACRIFICE_ALTAR = cssu_Icons__init_($rt_s(6475), 58);
+    cssu_Icons_DISTANT_WELL = cssu_Icons__init_($rt_s(6342), 59);
+    cssu_Icons_SKULL = cssu_Icons__init_($rt_s(6476), 60);
+    cssu_Icons_BUSY = cssu_Icons__init_($rt_s(6477), 61);
+    cssu_Icons_COMPASS = cssu_Icons__init_($rt_s(6478), 62);
+    cssu_Icons_SLEEP = cssu_Icons__init_($rt_s(6479), 63);
+    cssu_Icons_ALERT = cssu_Icons__init_($rt_s(6480), 64);
+    cssu_Icons_LOST = cssu_Icons__init_($rt_s(6481), 65);
+    cssu_Icons_INVESTIGATE = cssu_Icons__init_($rt_s(6482), 66);
     cssu_Icons_DEPTH = cssu_Icons__init_($rt_s(4862), 67);
-    cssu_Icons_DEPTH_CHASM = cssu_Icons__init_($rt_s(6468), 68);
-    cssu_Icons_DEPTH_WATER = cssu_Icons__init_($rt_s(6469), 69);
-    cssu_Icons_DEPTH_GRASS = cssu_Icons__init_($rt_s(6470), 70);
-    cssu_Icons_DEPTH_DARK = cssu_Icons__init_($rt_s(6471), 71);
-    cssu_Icons_DEPTH_LARGE = cssu_Icons__init_($rt_s(6472), 72);
-    cssu_Icons_DEPTH_TRAPS = cssu_Icons__init_($rt_s(6473), 73);
-    cssu_Icons_DEPTH_SECRETS = cssu_Icons__init_($rt_s(6474), 74);
-    cssu_Icons_CHAL_COUNT = cssu_Icons__init_($rt_s(6475), 75);
-    cssu_Icons_COIN_SML = cssu_Icons__init_($rt_s(6476), 76);
-    cssu_Icons_ENERGY_SML = cssu_Icons__init_($rt_s(6477), 77);
-    cssu_Icons_BACKPACK = cssu_Icons__init_($rt_s(6478), 78);
-    cssu_Icons_SEED_POUCH = cssu_Icons__init_($rt_s(6479), 79);
+    cssu_Icons_DEPTH_CHASM = cssu_Icons__init_($rt_s(6483), 68);
+    cssu_Icons_DEPTH_WATER = cssu_Icons__init_($rt_s(6484), 69);
+    cssu_Icons_DEPTH_GRASS = cssu_Icons__init_($rt_s(6485), 70);
+    cssu_Icons_DEPTH_DARK = cssu_Icons__init_($rt_s(6486), 71);
+    cssu_Icons_DEPTH_LARGE = cssu_Icons__init_($rt_s(6487), 72);
+    cssu_Icons_DEPTH_TRAPS = cssu_Icons__init_($rt_s(6488), 73);
+    cssu_Icons_DEPTH_SECRETS = cssu_Icons__init_($rt_s(6489), 74);
+    cssu_Icons_CHAL_COUNT = cssu_Icons__init_($rt_s(6490), 75);
+    cssu_Icons_COIN_SML = cssu_Icons__init_($rt_s(6491), 76);
+    cssu_Icons_ENERGY_SML = cssu_Icons__init_($rt_s(6492), 77);
+    cssu_Icons_BACKPACK = cssu_Icons__init_($rt_s(6493), 78);
+    cssu_Icons_SEED_POUCH = cssu_Icons__init_($rt_s(6494), 79);
     cssu_Icons_SCROLL_HOLDER = cssu_Icons__init_($rt_s(1690), 80);
-    cssu_Icons_WAND_HOLSTER = cssu_Icons__init_($rt_s(6480), 81);
+    cssu_Icons_WAND_HOLSTER = cssu_Icons__init_($rt_s(6495), 81);
     cssu_Icons_POTION_BANDOLIER = cssu_Icons__init_($rt_s(1691), 82);
-    cssu_Icons_LIBGDX = cssu_Icons__init_($rt_s(6481), 83);
-    cssu_Icons_ALEKS = cssu_Icons__init_($rt_s(6482), 84);
-    cssu_Icons_WATA = cssu_Icons__init_($rt_s(6483), 85);
-    cssu_Icons_PUMPKINVOLT = cssu_Icons__init_($rt_s(6484), 86);
-    cssu_Icons_CELESTI = cssu_Icons__init_($rt_s(6485), 87);
-    cssu_Icons_LUMINE = cssu_Icons__init_($rt_s(6486), 88);
-    cssu_Icons_CUBE_CODE = cssu_Icons__init_($rt_s(6487), 89);
-    cssu_Icons_PURIGRO = cssu_Icons__init_($rt_s(6488), 90);
-    cssu_Icons_ARCNOR = cssu_Icons__init_($rt_s(6489), 91);
-    cssu_Icons_ALASTAIR = cssu_Icons__init_($rt_s(6490), 92);
+    cssu_Icons_LIBGDX = cssu_Icons__init_($rt_s(6496), 83);
+    cssu_Icons_ALEKS = cssu_Icons__init_($rt_s(6497), 84);
+    cssu_Icons_WATA = cssu_Icons__init_($rt_s(6498), 85);
+    cssu_Icons_PUMPKINVOLT = cssu_Icons__init_($rt_s(6499), 86);
+    cssu_Icons_CELESTI = cssu_Icons__init_($rt_s(6500), 87);
+    cssu_Icons_LUMINE = cssu_Icons__init_($rt_s(6501), 88);
+    cssu_Icons_CUBE_CODE = cssu_Icons__init_($rt_s(6502), 89);
+    cssu_Icons_PURIGRO = cssu_Icons__init_($rt_s(6503), 90);
+    cssu_Icons_ARCNOR = cssu_Icons__init_($rt_s(6504), 91);
+    cssu_Icons_ALASTAIR = cssu_Icons__init_($rt_s(6505), 92);
     cssu_Icons_$VALUES = cssu_Icons_$values();
 };
 function cssab_Combo$ParryTracker() {
@@ -787030,7 +787485,7 @@ let csss_DM300Sprite__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(6491);
+        var$1 = $rt_s(6506);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -787603,7 +788058,7 @@ csslrqv_VaultFinalRoom$1_call = $this => {
         }
         var$9 = $tmp;
         var$11 = $rt_cls(csslrqv_VaultFinalRoom);
-        var$12 = $rt_s(6492);
+        var$12 = $rt_s(6507);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 6;
     case 6:
@@ -787648,7 +788103,7 @@ csslrqv_VaultFinalRoom$1_call = $this => {
         }
         var$8 = $tmp;
         var$11 = $rt_cls(csslrqv_VaultFinalRoom);
-        var$12 = $rt_s(6493);
+        var$12 = $rt_s(6508);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 12;
     case 12:
@@ -788057,7 +788512,7 @@ cssu_Toolbar$7$1_onSelect = ($this, $idx, $alt) => {
         if (!$items.$size()) {
             var$3 = new cssw_WndMessage;
             var$8 = $rt_cls(cssu_Toolbar);
-            var$9 = $rt_s(6494);
+            var$9 = $rt_s(6509);
             var$10 = $rt_createArray(jl_Object, 0);
             $ptr = 7;
             continue main;
@@ -788211,7 +788666,7 @@ cssu_Toolbar$7$1_onSelect = ($this, $idx, $alt) => {
         }
         var$3 = $tmp;
         var$8 = $rt_cls(cssu_Toolbar);
-        var$9 = $rt_s(6495);
+        var$9 = $rt_s(6510);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 18;
     case 18:
@@ -788251,7 +788706,7 @@ cssu_Toolbar$7$1_onSelect = ($this, $idx, $alt) => {
         }
         var$3 = $tmp;
         var$18 = 10;
-        jl_StringBuilder_append0(var$3, var$18);
+        jl_StringBuilder_append1(var$3, var$18);
         $ptr = 23;
     case 23:
         $tmp = jl_StringBuilder_toString(var$9);
@@ -788270,7 +788725,7 @@ cssu_Toolbar$7$1_onSelect = ($this, $idx, $alt) => {
         }
         var$3 = $tmp;
         var$8 = $rt_cls(cssu_Toolbar);
-        var$9 = $rt_s(6496);
+        var$9 = $rt_s(6511);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 25;
     case 25:
@@ -788309,7 +788764,7 @@ cssu_Toolbar$7$1_onSelect = ($this, $idx, $alt) => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(var$3, var$18);
+        jl_StringBuilder_append1(var$3, var$18);
         $ptr = 30;
     case 30:
         $tmp = jl_StringBuilder_toString(var$9);
@@ -788328,7 +788783,7 @@ cssu_Toolbar$7$1_onSelect = ($this, $idx, $alt) => {
         var$6 = $tmp;
         var$3 = cwi_KeyBindings_getKeyName(var$6);
         var$8 = $rt_cls(cssu_Toolbar);
-        var$9 = $rt_s(6497);
+        var$9 = $rt_s(6512);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 32;
     case 32:
@@ -788376,7 +788831,7 @@ cssu_Toolbar$7$1_onSelect = ($this, $idx, $alt) => {
         var$9 = cwn_Game_scene();
         var$17 = new cssu_Toolbar$7$1$1;
         var$19 = $rt_cls(cssu_Toolbar);
-        var$3 = $rt_s(6498);
+        var$3 = $rt_s(6513);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 59;
         continue main;
@@ -788388,7 +788843,7 @@ cssu_Toolbar$7$1_onSelect = ($this, $idx, $alt) => {
         var$6 = $tmp;
         var$3 = cwi_KeyBindings_getKeyName(var$6);
         var$8 = $rt_cls(cssu_Toolbar);
-        var$9 = $rt_s(6495);
+        var$9 = $rt_s(6510);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 39;
     case 39:
@@ -788428,7 +788883,7 @@ cssu_Toolbar$7$1_onSelect = ($this, $idx, $alt) => {
         }
         var$3 = $tmp;
         var$6 = 10;
-        jl_StringBuilder_append0(var$3, var$6);
+        jl_StringBuilder_append1(var$3, var$6);
         $ptr = 44;
     case 44:
         $tmp = jl_StringBuilder_toString(var$9);
@@ -788447,7 +788902,7 @@ cssu_Toolbar$7$1_onSelect = ($this, $idx, $alt) => {
         var$18 = $tmp;
         var$8 = cwi_KeyBindings_getKeyName(var$18);
         var$3 = $rt_cls(cssu_Toolbar);
-        var$9 = $rt_s(6496);
+        var$9 = $rt_s(6511);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 46;
     case 46:
@@ -788486,7 +788941,7 @@ cssu_Toolbar$7$1_onSelect = ($this, $idx, $alt) => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(var$3, var$6);
+        jl_StringBuilder_append1(var$3, var$6);
         $ptr = 51;
     case 51:
         $tmp = jl_StringBuilder_toString(var$17);
@@ -788505,7 +788960,7 @@ cssu_Toolbar$7$1_onSelect = ($this, $idx, $alt) => {
         var$6 = $tmp;
         var$9 = cwi_KeyBindings_getKeyName(var$6);
         var$8 = $rt_cls(cssu_Toolbar);
-        var$17 = $rt_s(6497);
+        var$17 = $rt_s(6512);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 53;
     case 53:
@@ -788553,7 +789008,7 @@ cssu_Toolbar$7$1_onSelect = ($this, $idx, $alt) => {
         var$9 = cwn_Game_scene();
         var$17 = new cssu_Toolbar$7$1$1;
         var$19 = $rt_cls(cssu_Toolbar);
-        var$3 = $rt_s(6498);
+        var$3 = $rt_s(6513);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 59;
     case 59:
@@ -788598,7 +789053,7 @@ let csss_ShopkeeperSprite__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(6499);
+        var$1 = $rt_s(6514);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -788740,7 +789195,7 @@ cssl_PrisonBossLevel$ExitVisual_$callClinit = () => {
 cssl_PrisonBossLevel$ExitVisual__init_ = $this => {
     cssl_PrisonBossLevel$ExitVisual_$callClinit();
     csst_CustomTilemap__init_($this);
-    $this.$texture1 = $rt_s(6500);
+    $this.$texture1 = $rt_s(6515);
     $this.$tileW = 14;
     $this.$tileH = 11;
     $this.$TEX_WIDTH0 = 256;
@@ -789549,7 +790004,7 @@ csss_SpinnerSprite__init_ = $this => {
             break main;
         }
         $this.$perspectiveRaise = 0.0;
-        var$1 = $rt_s(6501);
+        var$1 = $rt_s(6516);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -789832,7 +790287,7 @@ csss_SwarmSprite__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(6502);
+        var$1 = $rt_s(6517);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -790055,7 +790510,7 @@ let csss_GhoulSprite__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(6503);
+        var$1 = $rt_s(6518);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -791259,7 +791714,7 @@ jm_Multiplication_powerOf10 = $exp => {
         return (jm_Multiplication_bigFivePows.data[1].$pow0($intExp)).$shiftLeft0($intExp);
     $byteArraySize = Long_add(Long_fromInt(1), Long_fromNumber(Long_toNumber($exp) / 2.4082399653118496));
     if (Long_gt($byteArraySize, Long_fromInt(1000000)))
-        $rt_throw(jl_ArithmeticException__init_($rt_s(6504)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(6519)));
     if (Long_le($exp, Long_fromInt(2147483647)))
         return (jm_Multiplication_bigFivePows.data[1].$pow0($intExp)).$shiftLeft0($intExp);
     $powerOfFive = jm_Multiplication_bigFivePows.data[1].$pow0(2147483647);
@@ -791374,7 +791829,7 @@ cssia_TalismanOfForesight$CharAwareness_restoreFromBundle = ($this, $bundle) => 
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6505);
+        var$2 = $rt_s(6520);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getInt(var$2);
@@ -791403,7 +791858,7 @@ cssia_TalismanOfForesight$CharAwareness_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6505);
+        var$2 = $rt_s(6520);
         var$3 = $this.$charID;
         $ptr = 2;
     case 2:
@@ -791792,7 +792247,7 @@ cbggga_SpotLightsAttribute_compareTo0 = ($this, var$1) => {
     return $this.$compareTo7(var$1);
 },
 cbggga_SpotLightsAttribute__clinit_ = () => {
-    cbggga_SpotLightsAttribute_Type = cbggg_Attribute_register($rt_s(6506));
+    cbggga_SpotLightsAttribute_Type = cbggg_Attribute_register($rt_s(6521));
 },
 cssik_GoldenKey = $rt_classWithoutFields(cssik_Key),
 cssik_GoldenKey__init_0 = $this => {
@@ -792787,7 +793242,7 @@ cbgu_BufferUtils_asFloatBuffer = $data => {
         $buffer = $data;
     if ($buffer !== null)
         return $buffer;
-    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(6507)));
+    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(6522)));
 },
 cbgu_BufferUtils_newFloatBuffer = $numFloats => {
     let var$2, $buffer, $ptr, $tmp;
@@ -792910,7 +793365,7 @@ cbgu_BufferUtils_disposeUnsafeByteBuffer = $buffer => {
         }
         var$4 = $tmp;
         if (!var$4)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(6508)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(6523)));
         cbgu_BufferUtils_allocatedUnsafe = cbgu_BufferUtils_allocatedUnsafe - $size | 0;
         cbgu_BufferUtils_freeMemory($buffer);
         return;
@@ -793412,7 +793867,7 @@ cssaha_Ratmogrify$TransmogRat_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6509);
+        var$2 = $rt_s(6524);
         var$3 = $this.$original;
         $ptr = 2;
     case 2:
@@ -793420,7 +793875,7 @@ cssaha_Ratmogrify$TransmogRat_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6510);
+        var$2 = $rt_s(6525);
         var$4 = $this.$allied;
         $ptr = 3;
     case 3:
@@ -793448,7 +793903,7 @@ cssaha_Ratmogrify$TransmogRat_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6509);
+        var$2 = $rt_s(6524);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$get8(var$2);
@@ -793459,7 +793914,7 @@ cssaha_Ratmogrify$TransmogRat_restoreFromBundle = ($this, $bundle) => {
         $this.$original = var$2;
         $this.$defenseSkill0 = $this.$original.$defenseSkill0;
         $this.$EXP = $this.$original.$EXP;
-        var$2 = $rt_s(6510);
+        var$2 = $rt_s(6525);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getBoolean(var$2);
@@ -793972,7 +794427,7 @@ let cbgssu_Cell_maxHeight = ($this, $maxHeight) => {
 },
 cbgssu_Cell_space2 = ($this, $space) => {
     if ($space === null)
-        $rt_throw(jl_IllegalArgumentException__init_($rt_s(6511)));
+        $rt_throw(jl_IllegalArgumentException__init_($rt_s(6526)));
     $this.$spaceTop1 = $space;
     $this.$spaceLeft1 = $space;
     $this.$spaceBottom1 = $space;
@@ -793999,76 +794454,76 @@ cbgssu_Cell_spaceTop = ($this, $spaceTop) => {
         $this.$spaceTop1 = $spaceTop;
         return $this;
     }
-    $rt_throw(jl_IllegalArgumentException__init_($rt_s(6512)));
+    $rt_throw(jl_IllegalArgumentException__init_($rt_s(6527)));
 },
 cbgssu_Cell_spaceLeft = ($this, $spaceLeft) => {
     if ($spaceLeft !== null) {
         $this.$spaceLeft1 = $spaceLeft;
         return $this;
     }
-    $rt_throw(jl_IllegalArgumentException__init_($rt_s(6513)));
+    $rt_throw(jl_IllegalArgumentException__init_($rt_s(6528)));
 },
 cbgssu_Cell_spaceBottom0 = ($this, $spaceBottom) => {
     if ($spaceBottom !== null) {
         $this.$spaceBottom1 = $spaceBottom;
         return $this;
     }
-    $rt_throw(jl_IllegalArgumentException__init_($rt_s(6514)));
+    $rt_throw(jl_IllegalArgumentException__init_($rt_s(6529)));
 },
 cbgssu_Cell_spaceRight = ($this, $spaceRight) => {
     if ($spaceRight !== null) {
         $this.$spaceRight1 = $spaceRight;
         return $this;
     }
-    $rt_throw(jl_IllegalArgumentException__init_($rt_s(6515)));
+    $rt_throw(jl_IllegalArgumentException__init_($rt_s(6530)));
 },
 cbgssu_Cell_space1 = ($this, $space) => {
     if (!($space < 0.0)) {
         $this.$space0(cbgssu_Value$Fixed_valueOf($space));
         return $this;
     }
-    $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6516))).$append14($space)).$toString()));
+    $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6531))).$append14($space)).$toString()));
 },
 cbgssu_Cell_space = ($this, $top, $left, $bottom, $right) => {
     if ($top < 0.0)
-        $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6517))).$append14($top)).$toString()));
+        $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6532))).$append14($top)).$toString()));
     if ($left < 0.0)
-        $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6518))).$append14($left)).$toString()));
+        $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6533))).$append14($left)).$toString()));
     if ($bottom < 0.0)
-        $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6519))).$append14($bottom)).$toString()));
+        $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6534))).$append14($bottom)).$toString()));
     if (!($right < 0.0)) {
         $this.$space1(cbgssu_Value$Fixed_valueOf($top), cbgssu_Value$Fixed_valueOf($left), cbgssu_Value$Fixed_valueOf($bottom), cbgssu_Value$Fixed_valueOf($right));
         return $this;
     }
-    $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6520))).$append14($right)).$toString()));
+    $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6535))).$append14($right)).$toString()));
 },
 cbgssu_Cell_spaceTop0 = ($this, $spaceTop) => {
     if (!($spaceTop < 0.0)) {
         $this.$spaceTop1 = cbgssu_Value$Fixed_valueOf($spaceTop);
         return $this;
     }
-    $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6521))).$append14($spaceTop)).$toString()));
+    $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6536))).$append14($spaceTop)).$toString()));
 },
 cbgssu_Cell_spaceLeft0 = ($this, $spaceLeft) => {
     if (!($spaceLeft < 0.0)) {
         $this.$spaceLeft1 = cbgssu_Value$Fixed_valueOf($spaceLeft);
         return $this;
     }
-    $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6522))).$append14($spaceLeft)).$toString()));
+    $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6537))).$append14($spaceLeft)).$toString()));
 },
 cbgssu_Cell_spaceBottom = ($this, $spaceBottom) => {
     if (!($spaceBottom < 0.0)) {
         $this.$spaceBottom1 = cbgssu_Value$Fixed_valueOf($spaceBottom);
         return $this;
     }
-    $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6523))).$append14($spaceBottom)).$toString()));
+    $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6538))).$append14($spaceBottom)).$toString()));
 },
 cbgssu_Cell_spaceRight0 = ($this, $spaceRight) => {
     if (!($spaceRight < 0.0)) {
         $this.$spaceRight1 = cbgssu_Value$Fixed_valueOf($spaceRight);
         return $this;
     }
-    $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6524))).$append14($spaceRight)).$toString()));
+    $rt_throw(jl_IllegalArgumentException__init_((((jl_StringBuilder__init_()).$append1($rt_s(6539))).$append14($spaceRight)).$toString()));
 },
 cbgssu_Cell_pad = ($this, $pad) => {
     if ($pad === null)
@@ -795078,7 +795533,7 @@ cssipe_PotionOfDivineInspiration$DivineInspirationTracker_storeInBundle = ($this
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6525);
+        var$2 = $rt_s(6540);
         var$3 = $this.$boostedTiers;
         $ptr = 2;
     case 2:
@@ -795106,7 +795561,7 @@ cssipe_PotionOfDivineInspiration$DivineInspirationTracker_restoreFromBundle = ($
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6525);
+        var$2 = $rt_s(6540);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getBooleanArray(var$2);
@@ -795716,7 +796171,7 @@ cssise_ScrollOfChallenge$ChallengeArena_storeInBundle = ($this, $bundle) => {
         $i = 0;
         var$4 = $values.data;
         if ($i >= var$4.length) {
-            var$5 = $rt_s(6526);
+            var$5 = $rt_s(6541);
             $ptr = 2;
             continue main;
         }
@@ -795747,7 +796202,7 @@ cssise_ScrollOfChallenge$ChallengeArena_storeInBundle = ($this, $bundle) => {
         $i = $i + 1 | 0;
         var$4 = $values.data;
         if ($i >= var$4.length) {
-            var$5 = $rt_s(6526);
+            var$5 = $rt_s(6541);
             $ptr = 2;
             continue main;
         }
@@ -795772,7 +796227,7 @@ cssise_ScrollOfChallenge$ChallengeArena_restoreFromBundle = ($this, $bundle) => 
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6526);
+        var$2 = $rt_s(6541);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getIntArray(var$2);
@@ -797688,7 +798143,7 @@ csss_AboutScene_create = $this => {
         $shpx = new csss_AboutScene$CreditsBlock;
         var$1 = 1;
         var$14 = 3390259;
-        var$15 = $rt_s(6527);
+        var$15 = $rt_s(6542);
         cssu_Icons_$callClinit();
         var$8 = cssu_Icons_SHPX;
         $ptr = 12;
@@ -797698,9 +798153,9 @@ csss_AboutScene_create = $this => {
             break main;
         }
         var$16 = $tmp;
-        var$8 = $rt_s(6528);
-        var$17 = $rt_s(6529);
-        var$18 = $rt_s(6530);
+        var$8 = $rt_s(6543);
+        var$17 = $rt_s(6544);
+        var$18 = $rt_s(6545);
         $ptr = 13;
     case 13:
         csss_AboutScene$CreditsBlock__init_($shpx, var$1, var$14, var$15, var$16, var$8, var$17, var$18);
@@ -797749,7 +798204,7 @@ csss_AboutScene_create = $this => {
         $aleks = new csss_AboutScene$CreditsBlock;
         var$1 = 0;
         var$14 = 3390259;
-        var$8 = $rt_s(6531);
+        var$8 = $rt_s(6546);
         var$17 = cssu_Icons_ALEKS;
         $ptr = 18;
     case 18:
@@ -797758,9 +798213,9 @@ csss_AboutScene_create = $this => {
             break main;
         }
         var$17 = $tmp;
-        var$18 = $rt_s(6532);
-        var$15 = $rt_s(6533);
-        var$16 = $rt_s(6534);
+        var$18 = $rt_s(6547);
+        var$15 = $rt_s(6548);
+        var$16 = $rt_s(6549);
         $ptr = 19;
     case 19:
         csss_AboutScene$CreditsBlock__init_($aleks, var$1, var$14, var$8, var$17, var$18, var$15, var$16);
@@ -797812,7 +798267,7 @@ csss_AboutScene_create = $this => {
         $lumine = new csss_AboutScene$CreditsBlock;
         var$1 = 0;
         var$14 = 3390259;
-        var$8 = $rt_s(6535);
+        var$8 = $rt_s(6550);
         var$17 = cssu_Icons_LUMINE;
         $ptr = 25;
     case 25:
@@ -797821,9 +798276,9 @@ csss_AboutScene_create = $this => {
             break main;
         }
         var$17 = $tmp;
-        var$18 = $rt_s(6536);
-        var$15 = $rt_s(6537);
-        var$16 = $rt_s(6538);
+        var$18 = $rt_s(6551);
+        var$15 = $rt_s(6552);
+        var$16 = $rt_s(6553);
         $ptr = 26;
     case 26:
         csss_AboutScene$CreditsBlock__init_($lumine, var$1, var$14, var$8, var$17, var$18, var$15, var$16);
@@ -797848,7 +798303,7 @@ csss_AboutScene_create = $this => {
         $pumpkin = new csss_AboutScene$CreditsBlock;
         var$1 = 0;
         var$14 = 3390259;
-        var$8 = $rt_s(6539);
+        var$8 = $rt_s(6554);
         var$17 = cssu_Icons_PUMPKINVOLT;
         $ptr = 29;
     case 29:
@@ -797857,7 +798312,7 @@ csss_AboutScene_create = $this => {
             break main;
         }
         var$17 = $tmp;
-        var$18 = $rt_s(6540);
+        var$18 = $rt_s(6555);
         var$15 = null;
         var$16 = null;
         $ptr = 30;
@@ -797891,7 +798346,7 @@ csss_AboutScene_create = $this => {
         $celesti = new csss_AboutScene$CreditsBlock;
         var$1 = 0;
         var$14 = 3390259;
-        var$8 = $rt_s(6541);
+        var$8 = $rt_s(6556);
         var$17 = cssu_Icons_CELESTI;
         $ptr = 34;
     case 34:
@@ -797900,9 +798355,9 @@ csss_AboutScene_create = $this => {
             break main;
         }
         var$17 = $tmp;
-        var$18 = $rt_s(6542);
-        var$15 = $rt_s(6543);
-        var$16 = $rt_s(6544);
+        var$18 = $rt_s(6557);
+        var$15 = $rt_s(6558);
+        var$16 = $rt_s(6559);
         $ptr = 35;
     case 35:
         csss_AboutScene$CreditsBlock__init_($celesti, var$1, var$14, var$8, var$17, var$18, var$15, var$16);
@@ -797927,7 +798382,7 @@ csss_AboutScene_create = $this => {
         $alastair = new csss_AboutScene$CreditsBlock;
         var$1 = 0;
         var$14 = 3390259;
-        var$8 = $rt_s(6545);
+        var$8 = $rt_s(6560);
         var$17 = cssu_Icons_ALASTAIR;
         $ptr = 38;
     case 38:
@@ -797936,7 +798391,7 @@ csss_AboutScene_create = $this => {
             break main;
         }
         var$17 = $tmp;
-        var$18 = $rt_s(6546);
+        var$18 = $rt_s(6561);
         var$15 = null;
         var$16 = null;
         $ptr = 39;
@@ -797979,9 +798434,9 @@ csss_AboutScene_create = $this => {
             break main;
         }
         var$17 = $tmp;
-        var$18 = $rt_s(6547);
-        var$15 = $rt_s(6548);
-        var$16 = $rt_s(6549);
+        var$18 = $rt_s(6562);
+        var$15 = $rt_s(6563);
+        var$16 = $rt_s(6564);
         $ptr = 44;
     case 44:
         csss_AboutScene$CreditsBlock__init_($wata, var$1, var$14, var$8, var$17, var$18, var$15, var$16);
@@ -798035,7 +798490,7 @@ csss_AboutScene_create = $this => {
         $cube = new csss_AboutScene$CreditsBlock;
         var$1 = 0;
         var$14 = 5614335;
-        var$8 = $rt_s(6550);
+        var$8 = $rt_s(6565);
         var$17 = cssu_Icons_CUBE_CODE;
         $ptr = 50;
     case 50:
@@ -798044,7 +798499,7 @@ csss_AboutScene_create = $this => {
             break main;
         }
         var$17 = $tmp;
-        var$18 = $rt_s(6551);
+        var$18 = $rt_s(6566);
         var$15 = null;
         var$16 = null;
         $ptr = 51;
@@ -798107,9 +798562,9 @@ csss_AboutScene_create = $this => {
             break main;
         }
         var$17 = $tmp;
-        var$18 = $rt_s(6552);
-        var$15 = $rt_s(6553);
-        var$16 = $rt_s(6554);
+        var$18 = $rt_s(6567);
+        var$15 = $rt_s(6568);
+        var$16 = $rt_s(6569);
         $ptr = 58;
     case 58:
         csss_AboutScene$CreditsBlock__init_($gdx, var$1, var$14, var$8, var$17, var$18, var$15, var$16);
@@ -798163,7 +798618,7 @@ csss_AboutScene_create = $this => {
         $arcnor = new csss_AboutScene$CreditsBlock;
         var$1 = 0;
         var$14 = 14961980;
-        var$8 = $rt_s(6555);
+        var$8 = $rt_s(6570);
         var$17 = cssu_Icons_ARCNOR;
         $ptr = 64;
     case 64:
@@ -798172,9 +798627,9 @@ csss_AboutScene_create = $this => {
             break main;
         }
         var$17 = $tmp;
-        var$18 = $rt_s(6556);
-        var$15 = $rt_s(6557);
-        var$16 = $rt_s(6558);
+        var$18 = $rt_s(6571);
+        var$15 = $rt_s(6572);
+        var$16 = $rt_s(6573);
         $ptr = 65;
     case 65:
         csss_AboutScene$CreditsBlock__init_($arcnor, var$1, var$14, var$8, var$17, var$18, var$15, var$16);
@@ -798226,7 +798681,7 @@ csss_AboutScene_create = $this => {
         $purigro = new csss_AboutScene$CreditsBlock;
         var$1 = 0;
         var$14 = 14961980;
-        var$8 = $rt_s(6559);
+        var$8 = $rt_s(6574);
         var$17 = cssu_Icons_PURIGRO;
         $ptr = 71;
     case 71:
@@ -798235,9 +798690,9 @@ csss_AboutScene_create = $this => {
             break main;
         }
         var$17 = $tmp;
-        var$18 = $rt_s(6560);
-        var$15 = $rt_s(6561);
-        var$16 = $rt_s(6562);
+        var$18 = $rt_s(6575);
+        var$15 = $rt_s(6576);
+        var$16 = $rt_s(6577);
         $ptr = 72;
     case 72:
         csss_AboutScene$CreditsBlock__init_($purigro, var$1, var$14, var$8, var$17, var$18, var$15, var$16);
@@ -798264,9 +798719,9 @@ csss_AboutScene_create = $this => {
         var$14 = 16777028;
         var$8 = null;
         var$17 = null;
-        var$18 = $rt_s(6563);
-        var$15 = $rt_s(6564);
-        var$16 = $rt_s(6565);
+        var$18 = $rt_s(6578);
+        var$15 = $rt_s(6579);
+        var$16 = $rt_s(6580);
         $ptr = 75;
     case 75:
         csss_AboutScene$CreditsBlock__init_($transifex, var$1, var$14, var$8, var$17, var$18, var$15, var$16);
@@ -798307,9 +798762,9 @@ csss_AboutScene_create = $this => {
         var$14 = 16777028;
         var$18 = null;
         var$15 = null;
-        var$16 = $rt_s(6566);
-        var$8 = $rt_s(6567);
-        var$17 = $rt_s(6568);
+        var$16 = $rt_s(6581);
+        var$8 = $rt_s(6582);
+        var$17 = $rt_s(6583);
         $ptr = 80;
     case 80:
         csss_AboutScene$CreditsBlock__init_($freesound, var$1, var$14, var$18, var$15, var$16, var$8, var$17);
@@ -798469,7 +798924,7 @@ cssab_Hunger_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6569);
+        var$2 = $rt_s(6584);
         var$3 = $this.$partialDamage;
         $ptr = 3;
     case 3:
@@ -798506,7 +798961,7 @@ cssab_Hunger_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$level5 = var$3;
-        var$2 = $rt_s(6569);
+        var$2 = $rt_s(6584);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getFloat(var$2);
@@ -798647,13 +799102,13 @@ cssab_Hunger_act = $this => {
         var$1 = $hungerDelay / var$1;
         $newLevel = $this.$level5 + 1.0 / var$1;
         if ($newLevel >= 450.0) {
-            var$2 = $rt_s(6570);
+            var$2 = $rt_s(6585);
             var$8 = $rt_createArray(jl_Object, 0);
             $ptr = 10;
             continue main;
         }
         if ($newLevel >= 300.0 && $this.$level5 < 300.0) {
-            var$2 = $rt_s(6571);
+            var$2 = $rt_s(6586);
             var$8 = $rt_createArray(jl_Object, 0);
             $ptr = 14;
             continue main;
@@ -798817,13 +799272,13 @@ cssab_Hunger_affectHunger = ($this, $energy, $overrideLimits) => {
             }
         }
         if ($oldLevel < 300.0 && $this.$level5 >= 300.0) {
-            var$3 = $rt_s(6571);
+            var$3 = $rt_s(6586);
             var$8 = $rt_createArray(jl_Object, 0);
             $ptr = 4;
             continue main;
         }
         if ($oldLevel < 450.0 && $this.$level5 >= 450.0) {
-            var$3 = $rt_s(6570);
+            var$3 = $rt_s(6585);
             var$8 = $rt_createArray(jl_Object, 0);
             $ptr = 6;
             continue main;
@@ -798858,13 +799313,13 @@ cssab_Hunger_affectHunger = ($this, $energy, $overrideLimits) => {
             }
         }
         if ($oldLevel < 300.0 && $this.$level5 >= 300.0) {
-            var$3 = $rt_s(6571);
+            var$3 = $rt_s(6586);
             var$8 = $rt_createArray(jl_Object, 0);
             $ptr = 4;
             continue main;
         }
         if ($oldLevel < 450.0 && $this.$level5 >= 450.0) {
-            var$3 = $rt_s(6570);
+            var$3 = $rt_s(6585);
             var$8 = $rt_createArray(jl_Object, 0);
             $ptr = 6;
             continue main;
@@ -798888,13 +799343,13 @@ cssab_Hunger_affectHunger = ($this, $energy, $overrideLimits) => {
         }
         $this.$partialDamage = $this.$partialDamage - ($this.$partialDamage | 0);
         if ($oldLevel < 300.0 && $this.$level5 >= 300.0) {
-            var$3 = $rt_s(6571);
+            var$3 = $rt_s(6586);
             var$8 = $rt_createArray(jl_Object, 0);
             $ptr = 4;
             continue main;
         }
         if ($oldLevel < 450.0 && $this.$level5 >= 450.0) {
-            var$3 = $rt_s(6570);
+            var$3 = $rt_s(6585);
             var$8 = $rt_createArray(jl_Object, 0);
             $ptr = 6;
             continue main;
@@ -798966,12 +799421,12 @@ cssab_Hunger_name = $this => {
     main: while (true) { switch ($ptr) {
     case 0:
         if (!($this.$level5 < 450.0)) {
-            var$1 = $rt_s(6572);
+            var$1 = $rt_s(6587);
             var$2 = $rt_createArray(jl_Object, 0);
             $ptr = 1;
             continue main;
         }
-        var$1 = $rt_s(6573);
+        var$1 = $rt_s(6588);
         var$2 = $rt_createArray(jl_Object, 0);
         $ptr = 2;
         continue main;
@@ -799003,12 +799458,12 @@ cssab_Hunger_desc = $this => {
     main: while (true) { switch ($ptr) {
     case 0:
         if (!($this.$level5 < 450.0)) {
-            var$1 = $rt_s(6574);
+            var$1 = $rt_s(6589);
             var$2 = $rt_createArray(jl_Object, 0);
             $ptr = 1;
             continue main;
         }
-        var$1 = $rt_s(6575);
+        var$1 = $rt_s(6590);
         var$2 = $rt_createArray(jl_Object, 0);
         $ptr = 2;
         continue main;
@@ -800345,7 +800800,7 @@ csss_NewsScene$1__init_0 = (var_0, var_1, var_2) => {
 csss_NewsScene$1_onClick = $this => {
     cssu_Button_onClick($this);
     cwn_Game_$callClinit();
-    cwn_Game_platform.$openURI($rt_s(6530));
+    cwn_Game_platform.$openURI($rt_s(6545));
 },
 cssiac_AntiEntropy = $rt_classWithoutFields(cssia_Armor$Glyph),
 cssiac_AntiEntropy_BLACK = null,
@@ -801589,7 +802044,7 @@ cwna_Sample_$values = () => {
     return var$1;
 },
 cwna_Sample__clinit_ = () => {
-    cwna_Sample_INSTANCE = cwna_Sample__init_($rt_s(6268), 0);
+    cwna_Sample_INSTANCE = cwna_Sample__init_($rt_s(6283), 0);
     cwna_Sample_$VALUES = cwna_Sample_$values();
     cwna_Sample_loadingQueue = ju_LinkedList__init_();
     cwna_Sample_delayedSFX = ju_HashSet__init_();
@@ -801617,7 +802072,7 @@ cbgssa_LayoutAction_setTarget = ($this, $actor) => {
     case 0:
         if ($actor !== null && !$rt_isInstance($actor, cbgssu_Layout)) {
             var$2 = new cbgu_GdxRuntimeException;
-            var$3 = (jl_StringBuilder__init_()).$append1($rt_s(6576));
+            var$3 = (jl_StringBuilder__init_()).$append1($rt_s(6591));
             $ptr = 2;
             continue main;
         }
@@ -802153,7 +802608,7 @@ cssp_Fadeleaf_activate = ($this, $ch) => {
 function cssam_Guard() {
     let a = this; cssam_Mob.call(a);
     a.$chainsUsed = 0;
-    a.$CHAINSUSED = $rt_s(6577);
+    a.$CHAINSUSED = $rt_s(6592);
 }
 let cssam_Guard__init_ = $this => {
     let var$1, var$2, $ptr, $tmp;
@@ -802200,7 +802655,7 @@ let cssam_Guard__init_ = $this => {
             break main;
         }
         $this.$HUNTING = cssam_Guard$Hunting__init_($this);
-        $this.$CHAINSUSED = $rt_s(6577);
+        $this.$CHAINSUSED = $rt_s(6592);
         return;
     default: $rt_invalidPointer();
     }}
@@ -802309,7 +802764,7 @@ cssam_Guard_chain = ($this, $target) => {
             $ptr = 17;
             continue main;
         }
-        var$2 = $rt_s(6578);
+        var$2 = $rt_s(6593);
         var$7 = $rt_createArray(jl_Object, 0);
         $ptr = 10;
         continue main;
@@ -802350,7 +802805,7 @@ cssam_Guard_chain = ($this, $target) => {
             $ptr = 17;
             continue main;
         }
-        var$2 = $rt_s(6578);
+        var$2 = $rt_s(6593);
         var$7 = $rt_createArray(jl_Object, 0);
         $ptr = 10;
     case 10:
@@ -802421,7 +802876,7 @@ cssam_Guard_chain = ($this, $target) => {
             $ptr = 17;
             continue main;
         }
-        var$2 = $rt_s(6578);
+        var$2 = $rt_s(6593);
         var$7 = $rt_createArray(jl_Object, 0);
         $ptr = 10;
         continue main;
@@ -802582,7 +803037,7 @@ cssam_Guard_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6577);
+        var$2 = $rt_s(6592);
         var$3 = $this.$chainsUsed;
         $ptr = 2;
     case 2:
@@ -802610,7 +803065,7 @@ cssam_Guard_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6577);
+        var$2 = $rt_s(6592);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getBoolean(var$2);
@@ -802688,7 +803143,7 @@ cbgssu_ButtonGroup_add0 = ($this, $button) => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($button === null)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(6579)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(6594)));
         $button.$buttonGroup = null;
         $shouldCheck = !$button.$isChecked() && $this.$buttons0.$size10 >= $this.$minCheckCount ? 0 : 1;
         var$3 = 0;
@@ -802721,7 +803176,7 @@ cbgssu_ButtonGroup_add = ($this, $buttons) => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($buttons === null)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(6580)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(6595)));
         var$2 = $buttons.data;
         $i = 0;
         $n = var$2.length;
@@ -802753,7 +803208,7 @@ cbgssu_ButtonGroup_remove0 = ($this, $button) => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($button === null)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(6579)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(6594)));
         $button.$buttonGroup = null;
         var$2 = $this.$buttons0;
         var$3 = 1;
@@ -802786,7 +803241,7 @@ cbgssu_ButtonGroup_remove = ($this, $buttons) => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($buttons === null)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(6580)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(6595)));
         var$2 = $buttons.data;
         $i = 0;
         $n = var$2.length;
@@ -802822,7 +803277,7 @@ cbgssu_ButtonGroup_setChecked = ($this, $text) => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($text === null)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(6581)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(6596)));
         $i = 0;
         $n = $this.$buttons0.$size10;
         while ($i < $n) {
@@ -803448,13 +803903,13 @@ cbggga_TextureAttribute_compareTo0 = ($this, var$1) => {
     return $this.$compareTo7(var$1);
 },
 cbggga_TextureAttribute__clinit_ = () => {
-    cbggga_TextureAttribute_Diffuse = cbggg_Attribute_register($rt_s(6582));
-    cbggga_TextureAttribute_Specular = cbggg_Attribute_register($rt_s(6583));
-    cbggga_TextureAttribute_Bump = cbggg_Attribute_register($rt_s(6584));
-    cbggga_TextureAttribute_Normal = cbggg_Attribute_register($rt_s(6585));
-    cbggga_TextureAttribute_Ambient = cbggg_Attribute_register($rt_s(6586));
-    cbggga_TextureAttribute_Emissive = cbggg_Attribute_register($rt_s(6587));
-    cbggga_TextureAttribute_Reflection = cbggg_Attribute_register($rt_s(6588));
+    cbggga_TextureAttribute_Diffuse = cbggg_Attribute_register($rt_s(6597));
+    cbggga_TextureAttribute_Specular = cbggg_Attribute_register($rt_s(6598));
+    cbggga_TextureAttribute_Bump = cbggg_Attribute_register($rt_s(6599));
+    cbggga_TextureAttribute_Normal = cbggg_Attribute_register($rt_s(6600));
+    cbggga_TextureAttribute_Ambient = cbggg_Attribute_register($rt_s(6601));
+    cbggga_TextureAttribute_Emissive = cbggg_Attribute_register($rt_s(6602));
+    cbggga_TextureAttribute_Reflection = cbggg_Attribute_register($rt_s(6603));
     cbggga_TextureAttribute_Mask = Long_or(Long_or(Long_or(Long_or(Long_or(Long_or(cbggga_TextureAttribute_Diffuse, cbggga_TextureAttribute_Specular), cbggga_TextureAttribute_Bump), cbggga_TextureAttribute_Normal), cbggga_TextureAttribute_Ambient), cbggga_TextureAttribute_Emissive), cbggga_TextureAttribute_Reflection);
 },
 otjf_JSSupplier = $rt_classWithoutFields(0);
@@ -803535,10 +803990,10 @@ cbggg_ParticleEmitter$SpawnShape_$values = () => {
     return var$1;
 },
 cbggg_ParticleEmitter$SpawnShape__clinit_ = () => {
-    cbggg_ParticleEmitter$SpawnShape_point = cbggg_ParticleEmitter$SpawnShape__init_($rt_s(6589), 0);
-    cbggg_ParticleEmitter$SpawnShape_line = cbggg_ParticleEmitter$SpawnShape__init_($rt_s(6590), 1);
-    cbggg_ParticleEmitter$SpawnShape_square = cbggg_ParticleEmitter$SpawnShape__init_($rt_s(6591), 2);
-    cbggg_ParticleEmitter$SpawnShape_ellipse = cbggg_ParticleEmitter$SpawnShape__init_($rt_s(6592), 3);
+    cbggg_ParticleEmitter$SpawnShape_point = cbggg_ParticleEmitter$SpawnShape__init_($rt_s(6604), 0);
+    cbggg_ParticleEmitter$SpawnShape_line = cbggg_ParticleEmitter$SpawnShape__init_($rt_s(6605), 1);
+    cbggg_ParticleEmitter$SpawnShape_square = cbggg_ParticleEmitter$SpawnShape__init_($rt_s(6606), 2);
+    cbggg_ParticleEmitter$SpawnShape_ellipse = cbggg_ParticleEmitter$SpawnShape__init_($rt_s(6607), 3);
     cbggg_ParticleEmitter$SpawnShape_$VALUES = cbggg_ParticleEmitter$SpawnShape_$values();
 };
 function cgxgtbwa_AssetLoadImpl$downloadDroppedFile$lambda$_3_0() {
@@ -803703,7 +804158,7 @@ cssab_Combo$2_onSelect = ($this, $cell) => {
             }
         }
         var$6 = $rt_cls(cssab_Combo);
-        var$5 = $rt_s(6593);
+        var$5 = $rt_s(6608);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 2;
     case 2:
@@ -803732,7 +804187,7 @@ cssab_Combo$2_onSelect = ($this, $cell) => {
             continue main;
         }
         var$6 = $rt_cls(cssab_Combo);
-        var$5 = $rt_s(6593);
+        var$5 = $rt_s(6608);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 2;
         continue main;
@@ -803768,7 +804223,7 @@ cssab_Combo$2_onSelect = ($this, $cell) => {
         var$2 = $tmp;
         if (var$2 < 3) {
             var$5 = $rt_cls(cssab_Combo);
-            var$6 = $rt_s(6593);
+            var$6 = $rt_s(6608);
             var$4 = $rt_createArray(jl_Object, 0);
             $ptr = 8;
             continue main;
@@ -803804,7 +804259,7 @@ cssab_Combo$2_onSelect = ($this, $cell) => {
         var$5 = $tmp;
         if (var$2 > (var$7 + (var$5.$count2 / 3 | 0) | 0)) {
             var$5 = $rt_cls(cssab_Combo);
-            var$6 = $rt_s(6593);
+            var$6 = $rt_s(6608);
             var$4 = $rt_createArray(jl_Object, 0);
             $ptr = 8;
             continue main;
@@ -803821,7 +804276,7 @@ cssab_Combo$2_onSelect = ($this, $cell) => {
         }
         if ($c.$collisionPos.$intValue() != $enemy.$pos6) {
             var$5 = $rt_cls(cssab_Combo);
-            var$6 = $rt_s(6593);
+            var$6 = $rt_s(6608);
             var$4 = $rt_createArray(jl_Object, 0);
             $ptr = 12;
             continue main;
@@ -803872,7 +804327,7 @@ cssab_Combo$2_onSelect = ($this, $cell) => {
             continue main;
         }
         var$5 = $rt_cls(cssab_Combo);
-        var$6 = $rt_s(6593);
+        var$6 = $rt_s(6608);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 19;
         continue main;
@@ -803888,7 +804343,7 @@ cssab_Combo$2_onSelect = ($this, $cell) => {
             break main;
         }
         var$5 = $rt_cls(cssab_Combo);
-        var$6 = $rt_s(6593);
+        var$6 = $rt_s(6608);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 17;
     case 17:
@@ -803967,7 +804422,7 @@ let csss_RotHeartSprite__init_ = $this => {
             break main;
         }
         $this.$perspectiveRaise = 0.20000000298023224;
-        var$1 = $rt_s(6594);
+        var$1 = $rt_s(6609);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -804442,7 +804897,7 @@ let cssia_MasterThievesArmband__init_ = $this => {
         $this.$charge5 = 0;
         $this.$partialCharge = 0.0;
         $this.$chargeCap0 = 5 + ($this.$level() / 2 | 0) | 0;
-        $this.$defaultAction0 = $rt_s(6595);
+        $this.$defaultAction0 = $rt_s(6610);
         $this.$targeter2 = cssia_MasterThievesArmband$1__init_0($this);
         return;
     default: $rt_invalidPointer();
@@ -804483,7 +804938,7 @@ cssia_MasterThievesArmband_actions = ($this, $hero) => {
         }
         var$3 = $tmp;
         if (var$3 === null && !$this.$cursed) {
-            var$3 = $rt_s(6595);
+            var$3 = $rt_s(6610);
             $ptr = 3;
             continue main;
         }
@@ -804523,7 +804978,7 @@ cssia_MasterThievesArmband_execute = ($this, $hero, $action) => {
         var$3 = $tmp;
         if (var$3 !== null)
             return;
-        var$3 = $rt_s(6595);
+        var$3 = $rt_s(6610);
         $ptr = 3;
     case 3:
         $tmp = jl_String_equals($action, var$3);
@@ -804893,7 +805348,7 @@ let ju_IllegalFormatFlagsException__init_ = ($this, $flags) => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$2 = jl_StringBuilder__init_();
-        var$3 = $rt_s(6596);
+        var$3 = $rt_s(6611);
         $ptr = 1;
     case 1:
         $tmp = jl_StringBuilder_append(var$2, var$3);
@@ -805274,7 +805729,7 @@ cssit_ShardOfOblivion_statsDesc = $this => {
 cssit_ShardOfOblivion_actions = ($this, $hero) => {
     let $actions;
     $actions = cssi_Item_actions($this, $hero);
-    $actions.$add($rt_s(6597));
+    $actions.$add($rt_s(6612));
     return $actions;
 },
 cssit_ShardOfOblivion_execute = ($this, $hero, $action) => {
@@ -805286,7 +805741,7 @@ cssit_ShardOfOblivion_execute = ($this, $hero, $action) => {
     }
     main: while (true) { switch ($ptr) {
     case 0:
-        var$3 = $rt_s(6597);
+        var$3 = $rt_s(6612);
         $ptr = 1;
     case 1:
         $tmp = jl_String_equals($action, var$3);
@@ -805685,7 +806140,7 @@ cssamn_Imp$2$1_hide = $this => {
         cssamn_Imp$Quest_completed = 0;
         var$1 = $this.$this$175.$this$0191;
         var$2 = $this.$this$175.$this$0191;
-        var$3 = $rt_s(6598);
+        var$3 = $rt_s(6613);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 2;
     case 2:
@@ -806221,7 +806676,7 @@ let ji_BufferedInputStream__init_ = ($this, $in, $size) => {
         }
         var$3 = new jl_IllegalArgumentException;
         var$4 = jl_StringBuilder__init_();
-        var$5 = $rt_s(6599);
+        var$5 = $rt_s(6614);
         $ptr = 1;
     case 1:
         $tmp = jl_StringBuilder_append(var$4, var$5);
@@ -806229,8 +806684,8 @@ let ji_BufferedInputStream__init_ = ($this, $in, $size) => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append1(var$5, $size);
-        var$6 = $rt_s(6600);
+        var$5 = jl_StringBuilder_append0(var$5, $size);
+        var$6 = $rt_s(6615);
         $ptr = 2;
     case 2:
         jl_StringBuilder_append(var$5, var$6);
@@ -806516,7 +806971,7 @@ ji_BufferedInputStream_reset = $this => {
             $this.$pos11 = $this.$markpos;
             return;
         }
-        $rt_throw(ji_IOException__init_1($rt_s(6601)));
+        $rt_throw(ji_IOException__init_1($rt_s(6616)));
     } finally {
         jl_Object_monitorExitSync($this);
     }
@@ -807061,7 +807516,7 @@ cssiwmd_Dart$2_onSelect = ($this, $item) => {
             var$6 = $options.data;
             var$7 = 0;
             var$8 = $rt_cls(cssiwmd_Dart);
-            var$9 = $rt_s(6602);
+            var$9 = $rt_s(6617);
             var$10 = $rt_createArray(jl_Object, 0);
             $ptr = 1;
             continue main;
@@ -807072,7 +807527,7 @@ cssiwmd_Dart$2_onSelect = ($this, $item) => {
             var$6 = $options.data;
             var$7 = 0;
             var$8 = $rt_cls(cssiwmd_Dart);
-            var$9 = $rt_s(6603);
+            var$9 = $rt_s(6618);
             var$10 = $rt_createArray(jl_Object, 0);
             $ptr = 6;
             continue main;
@@ -807081,7 +807536,7 @@ cssiwmd_Dart$2_onSelect = ($this, $item) => {
         var$11 = $options.data;
         var$12 = 0;
         var$8 = $rt_cls(cssiwmd_Dart);
-        var$9 = $rt_s(6604);
+        var$9 = $rt_s(6619);
         var$10 = $rt_createArray(jl_Object, 2);
         var$6 = var$10.data;
         var$6[0] = jl_Integer_valueOf($maxToTip);
@@ -807097,7 +807552,7 @@ cssiwmd_Dart$2_onSelect = ($this, $item) => {
         var$6[var$7] = var$8;
         var$7 = 1;
         var$8 = $rt_cls(cssiwmd_Dart);
-        var$9 = $rt_s(6605);
+        var$9 = $rt_s(6620);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 2;
     case 2:
@@ -807120,7 +807575,7 @@ cssiwmd_Dart$2_onSelect = ($this, $item) => {
         var$11[var$12] = var$8;
         var$7 = 1;
         var$8 = $rt_cls(cssiwmd_Dart);
-        var$9 = $rt_s(6603);
+        var$9 = $rt_s(6618);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 4;
     case 4:
@@ -807132,7 +807587,7 @@ cssiwmd_Dart$2_onSelect = ($this, $item) => {
         var$11[var$7] = var$8;
         var$12 = 2;
         var$8 = $rt_cls(cssiwmd_Dart);
-        var$9 = $rt_s(6605);
+        var$9 = $rt_s(6620);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 5;
     case 5:
@@ -807155,7 +807610,7 @@ cssiwmd_Dart$2_onSelect = ($this, $item) => {
         var$6[var$7] = var$8;
         var$7 = 1;
         var$8 = $rt_cls(cssiwmd_Dart);
-        var$9 = $rt_s(6605);
+        var$9 = $rt_s(6620);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 7;
     case 7:
@@ -807197,7 +807652,7 @@ cssiwmd_Dart$2_onSelect = ($this, $item) => {
         }
         var$14 = $tmp;
         var$15 = $rt_cls(cssiwmd_Dart);
-        var$16 = $rt_s(6606);
+        var$16 = $rt_s(6621);
         var$10 = $rt_createArray(jl_Object, 1);
         var$6 = var$10.data;
         var$7 = 0;
@@ -807623,7 +808078,7 @@ jur_CISequenceSet_getName = $this => {
     case 0:
         var$1 = $this.$string4;
         var$2 = jl_StringBuilder__init_();
-        var$3 = $rt_s(6607);
+        var$3 = $rt_s(6622);
         $ptr = 1;
     case 1:
         $tmp = jl_StringBuilder_append(var$2, var$3);
@@ -807708,9 +808163,9 @@ cssa_Char$Alignment_$values = () => {
     return var$1;
 },
 cssa_Char$Alignment__clinit_ = () => {
-    cssa_Char$Alignment_ENEMY = cssa_Char$Alignment__init_($rt_s(6608), 0);
+    cssa_Char$Alignment_ENEMY = cssa_Char$Alignment__init_($rt_s(6623), 0);
     cssa_Char$Alignment_NEUTRAL = cssa_Char$Alignment__init_($rt_s(4070), 1);
-    cssa_Char$Alignment_ALLY = cssa_Char$Alignment__init_($rt_s(6293), 2);
+    cssa_Char$Alignment_ALLY = cssa_Char$Alignment__init_($rt_s(6308), 2);
     cssa_Char$Alignment_$VALUES = cssa_Char$Alignment_$values();
 },
 cssep_BloodParticle = $rt_classWithoutFields(cwnp_PixelParticle$Shrinking),
@@ -807879,7 +808334,7 @@ cssia_LloydsBeacon$1$1_call = $this => {
         var$8 = $tmp;
         if (var$8) {
             var$1 = $rt_cls(cssia_LloydsBeacon);
-            var$4 = $rt_s(6609);
+            var$4 = $rt_s(6624);
             var$7 = $rt_createArray(jl_Object, 0);
             $ptr = 8;
             continue main;
@@ -807969,8 +808424,8 @@ jl_String$_clinit_$lambda$_118_0_compare = (var$0, var$1, var$2) => {
 function css_QuickSlot() {
     let a = this; jl_Object.call(a);
     a.$slots1 = null;
-    a.$PLACEHOLDERS = $rt_s(6610);
-    a.$PLACEMENTS = $rt_s(6611);
+    a.$PLACEHOLDERS = $rt_s(6625);
+    a.$PLACEMENTS = $rt_s(6626);
 }
 let css_QuickSlot_SIZE = 0,
 css_QuickSlot_$callClinit = () => {
@@ -807981,8 +808436,8 @@ css_QuickSlot__init_ = $this => {
     css_QuickSlot_$callClinit();
     jl_Object__init_($this);
     $this.$slots1 = $rt_createArray(cssi_Item, css_QuickSlot_SIZE);
-    $this.$PLACEHOLDERS = $rt_s(6610);
-    $this.$PLACEMENTS = $rt_s(6611);
+    $this.$PLACEHOLDERS = $rt_s(6625);
+    $this.$PLACEMENTS = $rt_s(6626);
 },
 css_QuickSlot__init_0 = () => {
     let var_0 = new css_QuickSlot();
@@ -808185,14 +808640,14 @@ css_QuickSlot_storePlaceholders = ($this, $bundle) => {
             }
             $i = $i + 1 | 0;
         }
-        var$6 = $rt_s(6610);
+        var$6 = $rt_s(6625);
         $ptr = 1;
     case 1:
         $bundle.$put5(var$6, $placeholders);
         if ($rt_suspending()) {
             break main;
         }
-        var$6 = $rt_s(6611);
+        var$6 = $rt_s(6626);
         $ptr = 2;
     case 2:
         $bundle.$put11(var$6, $placements);
@@ -808218,7 +808673,7 @@ css_QuickSlot_storePlaceholders = ($this, $bundle) => {
                 continue main;
             }
         }
-        var$6 = $rt_s(6610);
+        var$6 = $rt_s(6625);
         $ptr = 1;
         continue main;
     default: $rt_invalidPointer();
@@ -808234,7 +808689,7 @@ css_QuickSlot_restorePlaceholders = ($this, $bundle) => {
     }
     main: while (true) { switch ($ptr) {
     case 0:
-        var$2 = $rt_s(6610);
+        var$2 = $rt_s(6625);
         $ptr = 1;
     case 1:
         $tmp = $bundle.$getCollection(var$2);
@@ -808242,7 +808697,7 @@ css_QuickSlot_restorePlaceholders = ($this, $bundle) => {
             break main;
         }
         $placeholders = $tmp;
-        var$2 = $rt_s(6611);
+        var$2 = $rt_s(6626);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getBooleanArray(var$2);
@@ -808675,7 +809130,7 @@ csslt_DisarmingTrap_activate = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6612);
+        var$2 = $rt_s(6627);
         var$12 = $rt_createArray(jl_Object, 0);
         $ptr = 16;
     case 16:
@@ -809246,7 +809701,7 @@ cssu_RenderedTextBlock_build = $this => {
             }
             var$7 = $tmp;
             if (!var$7) {
-                var$6 = $rt_s(6613);
+                var$6 = $rt_s(6628);
                 $ptr = 4;
                 continue main;
             }
@@ -811445,7 +811900,7 @@ jur_AheadFSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
     return $stringIndex;
 },
 jur_AheadFSet_getName = $this => {
-    return $rt_s(6614);
+    return $rt_s(6629);
 },
 cbggg_GlyphLayout$_clinit_$lambda$_20_0 = $rt_classWithoutFields(),
 cbggg_GlyphLayout$_clinit_$lambda$_20_0__init_ = var$0 => {
@@ -811835,7 +812290,7 @@ cssam_Necromancer_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6615);
+        var$2 = $rt_s(6630);
         var$3 = $this.$summoning;
         $ptr = 2;
     case 2:
@@ -811843,7 +812298,7 @@ cssam_Necromancer_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6616);
+        var$2 = $rt_s(6631);
         var$3 = $this.$firstSummon;
         $ptr = 3;
     case 3:
@@ -811852,20 +812307,20 @@ cssam_Necromancer_storeInBundle = ($this, $bundle) => {
             break main;
         }
         if ($this.$summoning) {
-            var$2 = $rt_s(6617);
+            var$2 = $rt_s(6632);
             var$3 = $this.$summoningPos;
             $ptr = 4;
             continue main;
         }
         if ($this.$mySkeleton !== null) {
-            var$2 = $rt_s(6618);
+            var$2 = $rt_s(6633);
             var$3 = $this.$mySkeleton.$id();
             $ptr = 5;
             continue main;
         }
         if ($this.$storedSkeletonID == (-1))
             return;
-        var$2 = $rt_s(6618);
+        var$2 = $rt_s(6633);
         var$3 = $this.$storedSkeletonID;
         $ptr = 6;
         continue main;
@@ -811875,14 +812330,14 @@ cssam_Necromancer_storeInBundle = ($this, $bundle) => {
             break main;
         }
         if ($this.$mySkeleton !== null) {
-            var$2 = $rt_s(6618);
+            var$2 = $rt_s(6633);
             var$3 = $this.$mySkeleton.$id();
             $ptr = 5;
             continue main;
         }
         if ($this.$storedSkeletonID == (-1))
             return;
-        var$2 = $rt_s(6618);
+        var$2 = $rt_s(6633);
         var$3 = $this.$storedSkeletonID;
         $ptr = 6;
         continue main;
@@ -811917,7 +812372,7 @@ cssam_Necromancer_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6615);
+        var$2 = $rt_s(6630);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getBoolean(var$2);
@@ -811926,7 +812381,7 @@ cssam_Necromancer_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$summoning = var$3;
-        var$2 = $rt_s(6616);
+        var$2 = $rt_s(6631);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$contains1(var$2);
@@ -811935,16 +812390,16 @@ cssam_Necromancer_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         if (var$3) {
-            var$2 = $rt_s(6616);
+            var$2 = $rt_s(6631);
             $ptr = 4;
             continue main;
         }
         if (!$this.$summoning) {
-            var$2 = $rt_s(6618);
+            var$2 = $rt_s(6633);
             $ptr = 5;
             continue main;
         }
-        var$2 = $rt_s(6617);
+        var$2 = $rt_s(6632);
         $ptr = 6;
         continue main;
     case 4:
@@ -811955,11 +812410,11 @@ cssam_Necromancer_restoreFromBundle = ($this, $bundle) => {
         var$3 = $tmp;
         $this.$firstSummon = var$3;
         if (!$this.$summoning) {
-            var$2 = $rt_s(6618);
+            var$2 = $rt_s(6633);
             $ptr = 5;
             continue main;
         }
-        var$2 = $rt_s(6617);
+        var$2 = $rt_s(6632);
         $ptr = 6;
         continue main;
     case 5:
@@ -811970,7 +812425,7 @@ cssam_Necromancer_restoreFromBundle = ($this, $bundle) => {
         var$3 = $tmp;
         if (!var$3)
             return;
-        var$2 = $rt_s(6618);
+        var$2 = $rt_s(6633);
         $ptr = 7;
         continue main;
     case 6:
@@ -811980,7 +812435,7 @@ cssam_Necromancer_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$summoningPos = var$3;
-        var$2 = $rt_s(6618);
+        var$2 = $rt_s(6633);
         $ptr = 5;
         continue main;
     case 7:
@@ -812875,7 +813330,7 @@ cssamn_Shopkeeper$3_call = $this => {
         var$4[$i] = var$8;
         var$2 = 2;
         var$8 = $this.$this$065;
-        var$7 = $rt_s(6619);
+        var$7 = $rt_s(6634);
         var$9 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
     case 3:
@@ -812952,7 +813407,7 @@ cssamn_Shopkeeper$3_call = $this => {
         var$7 = $tmp;
         $item = var$7;
         var$12 = $rt_cls(cssi_Heap);
-        var$7 = $rt_s(6620);
+        var$7 = $rt_s(6635);
         var$9 = $rt_createArray(jl_Object, 2);
         var$14 = var$9.data;
         var$10 = 0;
@@ -813046,7 +813501,7 @@ cwg_TextureCache_createSolid = $color => {
             }
             cwg_TextureCache_$callClinit();
             var$2 = jl_StringBuilder__init_();
-            var$3 = $rt_s(6621);
+            var$3 = $rt_s(6636);
             $ptr = 1;
         case 1:
             $tmp = jl_StringBuilder_append(var$2, var$3);
@@ -813054,7 +813509,7 @@ cwg_TextureCache_createSolid = $color => {
                 break main;
             }
             var$3 = $tmp;
-            jl_StringBuilder_append1(var$3, $color);
+            jl_StringBuilder_append0(var$3, $color);
             $ptr = 2;
         case 2:
             $tmp = jl_StringBuilder_toString(var$2);
@@ -814319,7 +814774,7 @@ cssiwm_BattleAxe_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 };
 function cssu_Toolbar$1$1() {
@@ -814895,9 +815350,9 @@ cssahaw_Endure$EndureTracker_restoreFromBundle = ($this, $bundle) => {
     $rt_nativeThread().push($this, $bundle, var$2, var$3, $ptr);
 },
 cssahaw_Endure$EndureTracker__clinit_ = () => {
-    cssahaw_Endure$EndureTracker_ENDURING = $rt_s(6622);
-    cssahaw_Endure$EndureTracker_DAMAGE_BONUS = $rt_s(6623);
-    cssahaw_Endure$EndureTracker_HITS_LEFT = $rt_s(6624);
+    cssahaw_Endure$EndureTracker_ENDURING = $rt_s(6637);
+    cssahaw_Endure$EndureTracker_DAMAGE_BONUS = $rt_s(6638);
+    cssahaw_Endure$EndureTracker_HITS_LEFT = $rt_s(6639);
 },
 cssipb_AquaBrew$Recipe = $rt_classWithoutFields(cssi_Recipe$SimpleRecipe),
 cssipb_AquaBrew$Recipe__init_ = $this => {
@@ -815164,7 +815619,7 @@ csse_Transmuting$Phase_$values = () => {
 },
 csse_Transmuting$Phase__clinit_ = () => {
     csse_Transmuting$Phase_FADE_IN = csse_Transmuting$Phase__init_($rt_s(1070), 0);
-    csse_Transmuting$Phase_TRANSMUTING = csse_Transmuting$Phase__init_($rt_s(6625), 1);
+    csse_Transmuting$Phase_TRANSMUTING = csse_Transmuting$Phase__init_($rt_s(6640), 1);
     csse_Transmuting$Phase_FADE_OUT = csse_Transmuting$Phase__init_($rt_s(1072), 2);
     csse_Transmuting$Phase_$VALUES = csse_Transmuting$Phase_$values();
 };
@@ -815439,18 +815894,18 @@ cssab_Momentum_name = $this => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($this.$freerunTurns > 0) {
-            var$1 = $rt_s(6626);
+            var$1 = $rt_s(6641);
             var$2 = $rt_createArray(jl_Object, 0);
             $ptr = 1;
             continue main;
         }
         if ($this.$freerunCooldown <= 0) {
-            var$1 = $rt_s(6627);
+            var$1 = $rt_s(6642);
             var$2 = $rt_createArray(jl_Object, 0);
             $ptr = 2;
             continue main;
         }
-        var$1 = $rt_s(6628);
+        var$1 = $rt_s(6643);
         var$2 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
         continue main;
@@ -815489,20 +815944,20 @@ cssab_Momentum_desc = $this => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($this.$freerunTurns > 0) {
-            var$1 = $rt_s(6629);
+            var$1 = $rt_s(6644);
             var$2 = $rt_createArray(jl_Object, 1);
             var$2.data[0] = jl_Integer_valueOf($this.$freerunTurns);
             $ptr = 1;
             continue main;
         }
         if ($this.$freerunCooldown <= 0) {
-            var$1 = $rt_s(6630);
+            var$1 = $rt_s(6645);
             var$2 = $rt_createArray(jl_Object, 1);
             var$2.data[0] = jl_Integer_valueOf($this.$momentumStacks);
             $ptr = 2;
             continue main;
         }
-        var$1 = $rt_s(6631);
+        var$1 = $rt_s(6646);
         var$2 = $rt_createArray(jl_Object, 1);
         var$2.data[0] = jl_Integer_valueOf($this.$freerunCooldown);
         $ptr = 3;
@@ -815547,7 +816002,7 @@ cssab_Momentum_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6632);
+        var$2 = $rt_s(6647);
         var$3 = $this.$momentumStacks;
         $ptr = 2;
     case 2:
@@ -815555,7 +816010,7 @@ cssab_Momentum_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6633);
+        var$2 = $rt_s(6648);
         var$3 = $this.$freerunTurns;
         $ptr = 3;
     case 3:
@@ -815563,7 +816018,7 @@ cssab_Momentum_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6634);
+        var$2 = $rt_s(6649);
         var$3 = $this.$freerunCooldown;
         $ptr = 4;
     case 4:
@@ -815591,7 +816046,7 @@ cssab_Momentum_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6632);
+        var$2 = $rt_s(6647);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getInt(var$2);
@@ -815600,7 +816055,7 @@ cssab_Momentum_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$momentumStacks = var$3;
-        var$2 = $rt_s(6633);
+        var$2 = $rt_s(6648);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getInt(var$2);
@@ -815609,7 +816064,7 @@ cssab_Momentum_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$freerunTurns = var$3;
-        var$2 = $rt_s(6634);
+        var$2 = $rt_s(6649);
         $ptr = 4;
     case 4:
         $tmp = $bundle.$getInt(var$2);
@@ -816700,7 +817155,7 @@ cssi_Dewdrop_consumeDew = ($quantity, $hero, $force) => {
                 if ($force)
                     break a;
                 var$7 = $rt_cls(cssi_Dewdrop);
-                var$10 = $rt_s(6635);
+                var$10 = $rt_s(6650);
                 var$11 = $rt_createArray(jl_Object, 0);
                 $ptr = 11;
                 continue main;
@@ -816751,7 +817206,7 @@ cssi_Dewdrop_consumeDew = ($quantity, $hero, $force) => {
                 if ($force)
                     break b;
                 var$7 = $rt_cls(cssi_Dewdrop);
-                var$10 = $rt_s(6635);
+                var$10 = $rt_s(6650);
                 var$11 = $rt_createArray(jl_Object, 0);
                 $ptr = 11;
                 continue main;
@@ -816811,7 +817266,7 @@ cssi_Dewdrop_consumeDew = ($quantity, $hero, $force) => {
                 if ($force)
                     break c;
                 var$7 = $rt_cls(cssi_Dewdrop);
-                var$10 = $rt_s(6635);
+                var$10 = $rt_s(6650);
                 var$11 = $rt_createArray(jl_Object, 0);
                 $ptr = 11;
                 continue main;
@@ -817729,7 +818184,7 @@ cssiw_WandOfWarding$Ward$1_call = $this => {
         }
         var$3 = $tmp;
         var$4 = $this.$this$0136;
-        var$2 = $rt_s(6636);
+        var$2 = $rt_s(6651);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 2;
     case 2:
@@ -817739,7 +818194,7 @@ cssiw_WandOfWarding$Ward$1_call = $this => {
         }
         var$2 = $tmp;
         var$4 = $this.$this$0136;
-        var$6 = $rt_s(6637);
+        var$6 = $rt_s(6652);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
     case 3:
@@ -817752,7 +818207,7 @@ cssiw_WandOfWarding$Ward$1_call = $this => {
         var$5 = var$7.data;
         var$8 = 0;
         var$9 = $this.$this$0136;
-        var$4 = $rt_s(6638);
+        var$4 = $rt_s(6653);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 4;
     case 4:
@@ -817764,7 +818219,7 @@ cssiw_WandOfWarding$Ward$1_call = $this => {
         var$5[var$8] = var$4;
         var$8 = 1;
         var$4 = $this.$this$0136;
-        var$9 = $rt_s(6639);
+        var$9 = $rt_s(6654);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 5;
     case 5:
@@ -817826,10 +818281,10 @@ cssamqv_VaultBossElemental$ElementalForm_$values = () => {
     return var$1;
 },
 cssamqv_VaultBossElemental$ElementalForm__clinit_ = () => {
-    cssamqv_VaultBossElemental$ElementalForm_FIRE = cssamqv_VaultBossElemental$ElementalForm__init_($rt_s(6640), 0);
-    cssamqv_VaultBossElemental$ElementalForm_FROST = cssamqv_VaultBossElemental$ElementalForm__init_($rt_s(6641), 1);
-    cssamqv_VaultBossElemental$ElementalForm_SHOCK = cssamqv_VaultBossElemental$ElementalForm__init_($rt_s(6642), 2);
-    cssamqv_VaultBossElemental$ElementalForm_UNSTABLE = cssamqv_VaultBossElemental$ElementalForm__init_($rt_s(6643), 3);
+    cssamqv_VaultBossElemental$ElementalForm_FIRE = cssamqv_VaultBossElemental$ElementalForm__init_($rt_s(6655), 0);
+    cssamqv_VaultBossElemental$ElementalForm_FROST = cssamqv_VaultBossElemental$ElementalForm__init_($rt_s(6656), 1);
+    cssamqv_VaultBossElemental$ElementalForm_SHOCK = cssamqv_VaultBossElemental$ElementalForm__init_($rt_s(6657), 2);
+    cssamqv_VaultBossElemental$ElementalForm_UNSTABLE = cssamqv_VaultBossElemental$ElementalForm__init_($rt_s(6658), 3);
     cssamqv_VaultBossElemental$ElementalForm_$VALUES = cssamqv_VaultBossElemental$ElementalForm_$values();
 },
 cbgu_GdxRuntimeException = $rt_classWithoutFields(jl_RuntimeException),
@@ -818808,7 +819263,7 @@ csss_FungalSpinnerSprite__init_ = $this => {
             break main;
         }
         $this.$perspectiveRaise = 0.0;
-        var$1 = $rt_s(6644);
+        var$1 = $rt_s(6659);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -819503,7 +819958,7 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
     main: while (true) { switch ($ptr) {
     case 0:
         $changes = new cssuc_ChangeInfo;
-        var$3 = $rt_s(6645);
+        var$3 = $rt_s(6660);
         var$4 = 1;
         var$5 = $rt_s(70);
         $ptr = 1;
@@ -819562,7 +820017,7 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
         var$8 = cssuc_ChangeIcons_V074_SHPX;
         var$9 = $rt_s(480);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6646);
+        var$7.data[0] = $rt_s(6661);
         $ptr = 8;
     case 8:
         cssuc_ChangeButton__init_(var$6, var$8, var$9, var$7);
@@ -819577,9 +820032,9 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V061_PAGE;
-        var$8 = $rt_s(6647);
+        var$8 = $rt_s(6662);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6648);
+        var$7.data[0] = $rt_s(6663);
         $ptr = 10;
     case 10:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -819594,9 +820049,9 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V14_RING_TOURMALINE;
-        var$8 = $rt_s(6649);
+        var$8 = $rt_s(6664);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6650);
+        var$7.data[0] = $rt_s(6665);
         $ptr = 12;
     case 12:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -819611,9 +820066,9 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V14_SANDALS;
-        var$8 = $rt_s(6651);
+        var$8 = $rt_s(6666);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6652);
+        var$7.data[0] = $rt_s(6667);
         $ptr = 14;
     case 14:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -819628,9 +820083,9 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V035_WARRIOR_HEROARM;
-        var$8 = $rt_s(6653);
+        var$8 = $rt_s(6668);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6654);
+        var$7.data[0] = $rt_s(6669);
         $ptr = 16;
     case 16:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -819645,9 +820100,9 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V032_MASTERY;
-        var$8 = $rt_s(6655);
+        var$8 = $rt_s(6670);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6656);
+        var$7.data[0] = $rt_s(6671);
         $ptr = 18;
     case 18:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -819694,9 +820149,9 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V14_EMPOWERED_STRIKE;
-        var$8 = $rt_s(6657);
+        var$8 = $rt_s(6672);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6658);
+        var$7.data[0] = $rt_s(6673);
         $ptr = 24;
     case 24:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -819711,9 +820166,9 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V072_LONGSWORD_BLOCKING;
-        var$8 = $rt_s(6659);
+        var$8 = $rt_s(6674);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6660);
+        var$7.data[0] = $rt_s(6675);
         $ptr = 26;
     case 26:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -819728,9 +820183,9 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V12_DISPLAY_HORIZ;
-        var$8 = $rt_s(6661);
+        var$8 = $rt_s(6676);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6662);
+        var$7.data[0] = $rt_s(6677);
         $ptr = 28;
     case 28:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -819755,7 +820210,7 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
             break main;
         }
         var$8 = $tmp;
-        var$7 = $rt_wrapArray(jl_String, [$rt_s(6663), $rt_s(6664), $rt_s(6665), $rt_s(6666)]);
+        var$7 = $rt_wrapArray(jl_String, [$rt_s(6678), $rt_s(6679), $rt_s(6680), $rt_s(6681)]);
         $ptr = 31;
     case 31:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -819780,7 +820235,7 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
             break main;
         }
         var$6 = $tmp;
-        var$7 = $rt_wrapArray(jl_String, [$rt_s(6667), $rt_s(6668), $rt_s(6669), $rt_s(6670), $rt_s(6671)]);
+        var$7 = $rt_wrapArray(jl_String, [$rt_s(6682), $rt_s(6683), $rt_s(6684), $rt_s(6685), $rt_s(6686)]);
         $ptr = 34;
     case 34:
         cssuc_ChangeButton__init_(var$9, var$5, var$6, var$7);
@@ -819829,7 +820284,7 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V061_RING_AMETHYST;
         var$8 = $rt_s(4904);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6672);
+        var$7.data[0] = $rt_s(6687);
         $ptr = 40;
     case 40:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -819846,7 +820301,7 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V070_TRANSFUSION;
         var$8 = $rt_s(3307);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6673);
+        var$7.data[0] = $rt_s(6688);
         $ptr = 42;
     case 42:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -819861,9 +820316,9 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V14_TELE_GRAB;
-        var$8 = $rt_s(6674);
+        var$8 = $rt_s(6689);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6675);
+        var$7.data[0] = $rt_s(6690);
         $ptr = 44;
     case 44:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -819878,9 +820333,9 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V065_SHORTSWORD_CURSED;
-        var$8 = $rt_s(6676);
+        var$8 = $rt_s(6691);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6677);
+        var$7.data[0] = $rt_s(6692);
         $ptr = 46;
     case 46:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -819927,9 +820382,9 @@ cssuc_v1_X_Changes_add_v1_4_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V14_EXOTIC_GYFU;
-        var$8 = $rt_s(6678);
+        var$8 = $rt_s(6693);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6679);
+        var$7.data[0] = $rt_s(6694);
         $ptr = 52;
     case 52:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -819957,7 +820412,7 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
     main: while (true) { switch ($ptr) {
     case 0:
         $changes = new cssuc_ChangeInfo;
-        var$3 = $rt_s(6680);
+        var$3 = $rt_s(6695);
         var$4 = 1;
         var$5 = $rt_s(70);
         $ptr = 1;
@@ -820016,7 +820471,7 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         var$8 = cssuc_ChangeIcons_V074_SHPX;
         var$9 = $rt_s(480);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6681);
+        var$7.data[0] = $rt_s(6696);
         $ptr = 8;
     case 8:
         cssuc_ChangeButton__init_(var$6, var$8, var$9, var$7);
@@ -820031,9 +820486,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V13_SEEDED_GREEN;
-        var$8 = $rt_s(6682);
+        var$8 = $rt_s(6697);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6683);
+        var$7.data[0] = $rt_s(6698);
         $ptr = 10;
     case 10:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -820048,9 +820503,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V13_CALENDAR_BLUE;
-        var$8 = $rt_s(6684);
+        var$8 = $rt_s(6699);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6685);
+        var$7.data[0] = $rt_s(6700);
         $ptr = 12;
     case 12:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -820065,9 +820520,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V13_BADGE_SCORE;
-        var$8 = $rt_s(6686);
+        var$8 = $rt_s(6701);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6687);
+        var$7.data[0] = $rt_s(6702);
         $ptr = 14;
     case 14:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -820082,9 +820537,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V061_STAIRS;
-        var$8 = $rt_s(6688);
+        var$8 = $rt_s(6703);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6689);
+        var$7.data[0] = $rt_s(6704);
         $ptr = 16;
     case 16:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -820099,9 +820554,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V081_DISPLAY_VERT;
-        var$8 = $rt_s(6690);
+        var$8 = $rt_s(6705);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6691);
+        var$7.data[0] = $rt_s(6706);
         $ptr = 18;
     case 18:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -820116,9 +820571,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V13_BADGE_DOOMSLAYER;
-        var$8 = $rt_s(6692);
+        var$8 = $rt_s(6707);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6693);
+        var$7.data[0] = $rt_s(6708);
         $ptr = 20;
     case 20:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -820133,9 +820588,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V065_SHORTSWORD_CURSED;
-        var$8 = $rt_s(6694);
+        var$8 = $rt_s(6709);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6695);
+        var$7.data[0] = $rt_s(6710);
         $ptr = 22;
     case 22:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -820182,9 +820637,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V13_EXOTIC_ODAL;
-        var$8 = $rt_s(6696);
+        var$8 = $rt_s(6711);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6697);
+        var$7.data[0] = $rt_s(6712);
         $ptr = 28;
     case 28:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820199,9 +820654,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V13_BADGE_DUNGEONEER;
-        var$8 = $rt_s(6698);
+        var$8 = $rt_s(6713);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6699);
+        var$7.data[0] = $rt_s(6714);
         $ptr = 30;
     case 30:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820216,9 +820671,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V13_BUFF_AGGRESSION;
-        var$8 = $rt_s(6700);
+        var$8 = $rt_s(6715);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6701);
+        var$7.data[0] = $rt_s(6716);
         $ptr = 32;
     case 32:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820243,7 +820698,7 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
             break main;
         }
         var$9 = $tmp;
-        var$7 = $rt_wrapArray(jl_String, [$rt_s(6702), $rt_s(6703)]);
+        var$7 = $rt_wrapArray(jl_String, [$rt_s(6717), $rt_s(6718)]);
         $ptr = 35;
     case 35:
         cssuc_ChangeButton__init_(var$6, var$8, var$9, var$7);
@@ -820269,7 +820724,7 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$8 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6704);
+        var$7.data[0] = $rt_s(6719);
         $ptr = 38;
     case 38:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820316,9 +820771,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V093_CROWN;
-        var$8 = $rt_s(6705);
+        var$8 = $rt_s(6720);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6706);
+        var$7.data[0] = $rt_s(6721);
         $ptr = 44;
     case 44:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820333,9 +820788,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V13_WAND_PRESERVATION;
-        var$8 = $rt_s(6707);
+        var$8 = $rt_s(6722);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6708);
+        var$7.data[0] = $rt_s(6723);
         $ptr = 46;
     case 46:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820350,9 +820805,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V13_CRYSTAL_KEY;
-        var$8 = $rt_s(6709);
+        var$8 = $rt_s(6724);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6710);
+        var$7.data[0] = $rt_s(6725);
         $ptr = 48;
     case 48:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820367,9 +820822,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V13_CLEANSING_DART;
-        var$8 = $rt_s(6711);
+        var$8 = $rt_s(6726);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6712);
+        var$7.data[0] = $rt_s(6727);
         $ptr = 50;
     case 50:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820416,9 +820871,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V093_CROWN;
-        var$8 = $rt_s(6713);
+        var$8 = $rt_s(6728);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6714);
+        var$7.data[0] = $rt_s(6729);
         $ptr = 56;
     case 56:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820433,9 +820888,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V13_LEATHER_CURSED;
-        var$8 = $rt_s(6715);
+        var$8 = $rt_s(6730);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6716);
+        var$7.data[0] = $rt_s(6731);
         $ptr = 58;
     case 58:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820450,9 +820905,9 @@ cssuc_v1_X_Changes_add_v1_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V13_FIRE_ELEMENTAL;
-        var$8 = $rt_s(6717);
+        var$8 = $rt_s(6732);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6718);
+        var$7.data[0] = $rt_s(6733);
         $ptr = 60;
     case 60:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820480,7 +820935,7 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
     main: while (true) { switch ($ptr) {
     case 0:
         $changes = new cssuc_ChangeInfo;
-        var$3 = $rt_s(6719);
+        var$3 = $rt_s(6734);
         var$4 = 1;
         var$5 = $rt_s(70);
         $ptr = 1;
@@ -820539,7 +820994,7 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
         var$8 = cssuc_ChangeIcons_V074_SHPX;
         var$9 = $rt_s(480);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6720);
+        var$7.data[0] = $rt_s(6735);
         $ptr = 8;
     case 8:
         cssuc_ChangeButton__init_(var$6, var$8, var$9, var$7);
@@ -820554,9 +821009,9 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V12_DISPLAY_HORIZ;
-        var$8 = $rt_s(6721);
+        var$8 = $rt_s(6736);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6722);
+        var$7.data[0] = $rt_s(6737);
         $ptr = 10;
     case 10:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -820571,9 +821026,9 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V12_CRYSTAL_DOOR;
-        var$8 = $rt_s(6723);
+        var$8 = $rt_s(6738);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6724);
+        var$7.data[0] = $rt_s(6739);
         $ptr = 12;
     case 12:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -820588,9 +821043,9 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V070_ARMBAND;
-        var$8 = $rt_s(6725);
+        var$8 = $rt_s(6740);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6726);
+        var$7.data[0] = $rt_s(6741);
         $ptr = 14;
     case 14:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -820605,9 +821060,9 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V12_BADGE_MONHUNT;
-        var$8 = $rt_s(6692);
+        var$8 = $rt_s(6707);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6727);
+        var$7.data[0] = $rt_s(6742);
         $ptr = 16;
     case 16:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -820622,9 +821077,9 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V10_AUDIO;
-        var$8 = $rt_s(6728);
+        var$8 = $rt_s(6743);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6729);
+        var$7.data[0] = $rt_s(6744);
         $ptr = 18;
     case 18:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -820682,7 +821137,7 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
         }
         var$8 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6730);
+        var$7.data[0] = $rt_s(6745);
         $ptr = 25;
     case 25:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820707,7 +821162,7 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
             break main;
         }
         var$8 = $tmp;
-        var$7 = $rt_wrapArray(jl_String, [$rt_s(6731), $rt_s(6732), $rt_s(6733)]);
+        var$7 = $rt_wrapArray(jl_String, [$rt_s(6746), $rt_s(6747), $rt_s(6748)]);
         $ptr = 28;
     case 28:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820754,9 +821209,9 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V12_FIREBOMB;
-        var$8 = $rt_s(6734);
+        var$8 = $rt_s(6749);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6735);
+        var$7.data[0] = $rt_s(6750);
         $ptr = 34;
     case 34:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820773,7 +821228,7 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V11_ENERGY;
         var$8 = $rt_s(4274);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6736);
+        var$7.data[0] = $rt_s(6751);
         $ptr = 36;
     case 36:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820788,9 +821243,9 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V12_ROT_DART;
-        var$8 = $rt_s(6737);
+        var$8 = $rt_s(6752);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6738);
+        var$7.data[0] = $rt_s(6753);
         $ptr = 38;
     case 38:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820807,7 +821262,7 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V12_LIGHT_CLOAK;
         var$8 = $rt_s(6131);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6739);
+        var$7.data[0] = $rt_s(6754);
         $ptr = 40;
     case 40:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820856,7 +821311,7 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V072_MAGICAL_INFUSION;
         var$8 = $rt_s(4279);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6740);
+        var$7.data[0] = $rt_s(6755);
         $ptr = 46;
     case 46:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820871,9 +821326,9 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V12_DREAMFOIL;
-        var$8 = $rt_s(6741);
+        var$8 = $rt_s(6756);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6742);
+        var$7.data[0] = $rt_s(6757);
         $ptr = 48;
     case 48:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820890,7 +821345,7 @@ cssuc_v1_X_Changes_add_v1_2_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V12_SHIELD_BATTERY;
         var$8 = $rt_s(6133);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6743);
+        var$7.data[0] = $rt_s(6758);
         $ptr = 50;
     case 50:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -820918,7 +821373,7 @@ cssuc_v1_X_Changes_add_v1_1_Changes = $changeInfos => {
     main: while (true) { switch ($ptr) {
     case 0:
         $changes = new cssuc_ChangeInfo;
-        var$3 = $rt_s(6744);
+        var$3 = $rt_s(6759);
         var$4 = 1;
         var$5 = $rt_s(70);
         $ptr = 1;
@@ -820977,7 +821432,7 @@ cssuc_v1_X_Changes_add_v1_1_Changes = $changeInfos => {
         var$8 = cssuc_ChangeIcons_V074_SHPX;
         var$9 = $rt_s(480);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6745);
+        var$7.data[0] = $rt_s(6760);
         $ptr = 8;
     case 8:
         cssuc_ChangeButton__init_(var$6, var$8, var$9, var$7);
@@ -820992,9 +821447,9 @@ cssuc_v1_X_Changes_add_v1_1_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V11_ENERGY;
-        var$8 = $rt_s(6746);
+        var$8 = $rt_s(6761);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6747);
+        var$7.data[0] = $rt_s(6762);
         $ptr = 10;
     case 10:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -821009,9 +821464,9 @@ cssuc_v1_X_Changes_add_v1_1_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V11_SUMMON_ELEMENTAL;
-        var$8 = $rt_s(6748);
+        var$8 = $rt_s(6763);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6749);
+        var$7.data[0] = $rt_s(6764);
         $ptr = 12;
     case 12:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -821026,9 +821481,9 @@ cssuc_v1_X_Changes_add_v1_1_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V10_AUDIO;
-        var$8 = $rt_s(6750);
+        var$8 = $rt_s(6765);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6751);
+        var$7.data[0] = $rt_s(6766);
         $ptr = 14;
     case 14:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -821075,9 +821530,9 @@ cssuc_v1_X_Changes_add_v1_1_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V070_EXOTIC_ISAZ;
-        var$8 = $rt_s(6752);
+        var$8 = $rt_s(6767);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6753);
+        var$7.data[0] = $rt_s(6768);
         $ptr = 20;
     case 20:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821102,7 +821557,7 @@ cssuc_v1_X_Changes_add_v1_1_Changes = $changeInfos => {
             break main;
         }
         var$8 = $tmp;
-        var$7 = $rt_wrapArray(jl_String, [$rt_s(6754), $rt_s(6755)]);
+        var$7 = $rt_wrapArray(jl_String, [$rt_s(6769), $rt_s(6770)]);
         $ptr = 23;
     case 23:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821127,7 +821582,7 @@ cssuc_v1_X_Changes_add_v1_1_Changes = $changeInfos => {
             break main;
         }
         var$9 = $tmp;
-        var$7 = $rt_wrapArray(jl_String, [$rt_s(6756), $rt_s(6757), $rt_s(6758)]);
+        var$7 = $rt_wrapArray(jl_String, [$rt_s(6771), $rt_s(6772), $rt_s(6773)]);
         $ptr = 26;
     case 26:
         cssuc_ChangeButton__init_(var$6, var$8, var$9, var$7);
@@ -821174,9 +821629,9 @@ cssuc_v1_X_Changes_add_v1_1_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V070_EXOTIC_AMBER;
-        var$8 = $rt_s(6759);
+        var$8 = $rt_s(6774);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6760);
+        var$7.data[0] = $rt_s(6775);
         $ptr = 32;
     case 32:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821191,9 +821646,9 @@ cssuc_v1_X_Changes_add_v1_1_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V11_TOOLKIT;
-        var$8 = $rt_s(6761);
+        var$8 = $rt_s(6776);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6762);
+        var$7.data[0] = $rt_s(6777);
         $ptr = 34;
     case 34:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821208,9 +821663,9 @@ cssuc_v1_X_Changes_add_v1_1_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V035_WARRIOR_HEROARM;
-        var$8 = $rt_s(6653);
+        var$8 = $rt_s(6668);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6763);
+        var$7.data[0] = $rt_s(6778);
         $ptr = 36;
     case 36:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821225,9 +821680,9 @@ cssuc_v1_X_Changes_add_v1_1_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V093_CROWN;
-        var$8 = $rt_s(6764);
+        var$8 = $rt_s(6779);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6765);
+        var$7.data[0] = $rt_s(6780);
         $ptr = 38;
     case 38:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821274,9 +821729,9 @@ cssuc_v1_X_Changes_add_v1_1_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V10_STAFF;
-        var$8 = $rt_s(6766);
+        var$8 = $rt_s(6781);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6767);
+        var$7.data[0] = $rt_s(6782);
         $ptr = 44;
     case 44:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821291,9 +821746,9 @@ cssuc_v1_X_Changes_add_v1_1_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V062_ROGUE_HEROARM;
-        var$8 = $rt_s(6768);
+        var$8 = $rt_s(6783);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6769);
+        var$7.data[0] = $rt_s(6784);
         $ptr = 46;
     case 46:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821308,9 +821763,9 @@ cssuc_v1_X_Changes_add_v1_1_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V11_DOUBLE_JUMP;
-        var$8 = $rt_s(6770);
+        var$8 = $rt_s(6785);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6771);
+        var$7.data[0] = $rt_s(6786);
         $ptr = 48;
     case 48:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821338,7 +821793,7 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
     main: while (true) { switch ($ptr) {
     case 0:
         $changes = new cssuc_ChangeInfo;
-        var$3 = $rt_s(6772);
+        var$3 = $rt_s(6787);
         var$4 = 1;
         var$5 = $rt_s(70);
         $ptr = 1;
@@ -821397,7 +821852,7 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
         var$8 = cssuc_ChangeIcons_V074_SHPX;
         var$9 = $rt_s(480);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6773);
+        var$7.data[0] = $rt_s(6788);
         $ptr = 8;
     case 8:
         cssuc_ChangeButton__init_(var$6, var$8, var$9, var$7);
@@ -821412,9 +821867,9 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V081_DISPLAY_VERT;
-        var$8 = $rt_s(6774);
+        var$8 = $rt_s(6789);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6775);
+        var$7.data[0] = $rt_s(6790);
         $ptr = 10;
     case 10:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -821429,9 +821884,9 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V10_AUDIO;
-        var$8 = $rt_s(6776);
+        var$8 = $rt_s(6791);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6777);
+        var$7.data[0] = $rt_s(6792);
         $ptr = 12;
     case 12:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -821446,9 +821901,9 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V10_LIQUID_METAL;
-        var$8 = $rt_s(6778);
+        var$8 = $rt_s(6793);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6779);
+        var$7.data[0] = $rt_s(6794);
         $ptr = 14;
     case 14:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -821463,9 +821918,9 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V10_GEYSER_TRAP;
-        var$8 = $rt_s(6780);
+        var$8 = $rt_s(6795);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6781);
+        var$7.data[0] = $rt_s(6796);
         $ptr = 16;
     case 16:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -821480,9 +821935,9 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V032_MASTERY;
-        var$8 = $rt_s(6782);
+        var$8 = $rt_s(6797);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6783);
+        var$7.data[0] = $rt_s(6798);
         $ptr = 18;
     case 18:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -821497,9 +821952,9 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V10_SPECTRAL_NECRO;
-        var$8 = $rt_s(6784);
+        var$8 = $rt_s(6799);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6785);
+        var$7.data[0] = $rt_s(6800);
         $ptr = 20;
     case 20:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -821514,9 +821969,9 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V011_ANKH;
-        var$8 = $rt_s(6786);
+        var$8 = $rt_s(6801);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6787);
+        var$7.data[0] = $rt_s(6802);
         $ptr = 22;
     case 22:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -821563,9 +822018,9 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V10_FEAR_STONE;
-        var$8 = $rt_s(6788);
+        var$8 = $rt_s(6803);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6789);
+        var$7.data[0] = $rt_s(6804);
         $ptr = 28;
     case 28:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821591,7 +822046,7 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
         }
         var$8 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6790);
+        var$7.data[0] = $rt_s(6805);
         $ptr = 31;
     case 31:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821616,7 +822071,7 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
             break main;
         }
         var$8 = $tmp;
-        var$7 = $rt_wrapArray(jl_String, [$rt_s(6791), $rt_s(6792)]);
+        var$7 = $rt_wrapArray(jl_String, [$rt_s(6806), $rt_s(6807)]);
         $ptr = 34;
     case 34:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821663,9 +822118,9 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V093_CROWN;
-        var$8 = $rt_s(6793);
+        var$8 = $rt_s(6808);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6794);
+        var$7.data[0] = $rt_s(6809);
         $ptr = 40;
     case 40:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821680,9 +822135,9 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V093_CROWN;
-        var$8 = $rt_s(6795);
+        var$8 = $rt_s(6810);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6796);
+        var$7.data[0] = $rt_s(6811);
         $ptr = 42;
     case 42:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821697,9 +822152,9 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V10_WOOL_BOMB;
-        var$8 = $rt_s(6797);
+        var$8 = $rt_s(6812);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6798);
+        var$7.data[0] = $rt_s(6813);
         $ptr = 44;
     case 44:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821746,9 +822201,9 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V10_STAFF;
-        var$8 = $rt_s(6766);
+        var$8 = $rt_s(6781);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6799);
+        var$7.data[0] = $rt_s(6814);
         $ptr = 50;
     case 50:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821763,9 +822218,9 @@ cssuc_v1_X_Changes_add_v1_0_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V093_CROWN;
-        var$8 = $rt_s(6713);
+        var$8 = $rt_s(6728);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6800);
+        var$7.data[0] = $rt_s(6815);
         $ptr = 52;
     case 52:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -821858,7 +822313,7 @@ jl_Class_toString = $this => {
     }
     main: while (true) { switch ($ptr) {
     case 0:
-        var$1 = jl_Class_isInterface($this) ? $rt_s(6801) : !jl_Class_isPrimitive($this) ? $rt_s(6802) : $rt_s(70);
+        var$1 = jl_Class_isInterface($this) ? $rt_s(6816) : !jl_Class_isPrimitive($this) ? $rt_s(6817) : $rt_s(70);
         $ptr = 1;
     case 1:
         $tmp = jl_Class_getName($this);
@@ -821937,12 +822392,12 @@ jl_Class_getName = $this => {
         }
         if ($itemType[$rt_meta].itemType === null) {
             var$4 = jl_StringBuilder__init_();
-            var$6 = $rt_s(6803);
+            var$6 = $rt_s(6818);
             $ptr = 2;
             continue main;
         }
         var$4 = jl_StringBuilder__init_();
-        var$6 = jl_StringBuilder_append0(var$4, 91);
+        var$6 = jl_StringBuilder_append1(var$4, 91);
         $ptr = 5;
         continue main;
     case 2:
@@ -821958,7 +822413,7 @@ jl_Class_getName = $this => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append0(var$6, 59);
+        jl_StringBuilder_append1(var$6, 59);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -824435,7 +824890,7 @@ cbggg_NinePatch__init_ = ($this, $region, $left, $right, $top, $bottom) => {
     $this.$padTop12 = (-1.0);
     $this.$padBottom12 = (-1.0);
     if ($region === null)
-        $rt_throw(jl_IllegalArgumentException__init_($rt_s(6804)));
+        $rt_throw(jl_IllegalArgumentException__init_($rt_s(6819)));
     $sign = !$region.$isFlipY() ? 1 : (-1);
     $middleWidth = ($region.$getRegionWidth() - $left | 0) - $right | 0;
     $middleHeight = ($region.$getRegionHeight() - $top | 0) - $bottom | 0;
@@ -824640,7 +825095,7 @@ cbggg_NinePatch_add = ($this, $region, $isStretchW, $isStretchH) => {
     if ($this.$texture4 === null)
         $this.$texture4 = $region.$getTexture();
     else if ($this.$texture4 !== $region.$getTexture())
-        $rt_throw(jl_IllegalArgumentException__init_($rt_s(6805)));
+        $rt_throw(jl_IllegalArgumentException__init_($rt_s(6820)));
     $u = $region.$u;
     $v = $region.$v2;
     $u2 = $region.$u2;
@@ -825073,7 +825528,7 @@ cssab_Corruption_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6806);
+        var$2 = $rt_s(6821);
         var$3 = $this.$partialDamage0;
         $ptr = 2;
     case 2:
@@ -825101,7 +825556,7 @@ cssab_Corruption_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6806);
+        var$2 = $rt_s(6821);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getInt(var$2);
@@ -825709,7 +826164,7 @@ csss_SuccubusSprite__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(6807);
+        var$1 = $rt_s(6822);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -827336,7 +827791,7 @@ cssi_Heap_title = $this => {
                     $ptr = 8;
                     continue main;
                 }
-                var$2 = $rt_s(6620);
+                var$2 = $rt_s(6635);
                 var$3 = $rt_createArray(jl_Object, 2);
                 var$4 = var$3.data;
                 var$5 = 0;
@@ -827358,17 +827813,17 @@ cssi_Heap_title = $this => {
                 $ptr = 3;
                 continue main;
             case 5:
-                var$2 = $rt_s(6808);
+                var$2 = $rt_s(6823);
                 var$3 = $rt_createArray(jl_Object, 0);
                 $ptr = 4;
                 continue main;
             case 6:
-                var$2 = $rt_s(6809);
+                var$2 = $rt_s(6824);
                 var$3 = $rt_createArray(jl_Object, 0);
                 $ptr = 5;
                 continue main;
             case 7:
-                var$2 = $rt_s(6810);
+                var$2 = $rt_s(6825);
                 var$3 = $rt_createArray(jl_Object, 0);
                 $ptr = 6;
                 continue main;
@@ -827511,17 +827966,17 @@ cssi_Heap_info = $this => {
                 $ptr = 11;
                 continue main;
             case 5:
-                var$1 = $rt_s(6811);
+                var$1 = $rt_s(6826);
                 var$2 = $rt_createArray(jl_Object, 0);
                 $ptr = 3;
                 continue main;
             case 6:
-                var$1 = $rt_s(6812);
+                var$1 = $rt_s(6827);
                 var$2 = $rt_createArray(jl_Object, 0);
                 $ptr = 4;
                 continue main;
             case 7:
-                var$1 = $rt_s(6813);
+                var$1 = $rt_s(6828);
                 var$2 = $rt_createArray(jl_Object, 0);
                 $ptr = 5;
                 continue main;
@@ -827702,7 +828157,7 @@ cssi_Heap_restoreFromBundle = ($this, $bundle) => {
         var$7 = 0;
         while (true) {
             if (var$7 >= var$6) {
-                var$2 = $rt_s(6814);
+                var$2 = $rt_s(6829);
                 $ptr = 9;
                 continue main;
             }
@@ -827725,7 +828180,7 @@ cssi_Heap_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$haunted = var$3;
-        var$2 = $rt_s(6815);
+        var$2 = $rt_s(6830);
         $ptr = 10;
     case 10:
         $tmp = $bundle.$getBoolean(var$2);
@@ -827734,7 +828189,7 @@ cssi_Heap_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$autoExplored = var$3;
-        var$2 = $rt_s(6816);
+        var$2 = $rt_s(6831);
         $ptr = 11;
     case 11:
         $tmp = $bundle.$getBoolean(var$2);
@@ -827794,7 +828249,7 @@ cssi_Heap_restoreFromBundle = ($this, $bundle) => {
         while (true) {
             var$7 = var$7 + 1 | 0;
             if (var$7 >= var$6) {
-                var$2 = $rt_s(6814);
+                var$2 = $rt_s(6829);
                 $ptr = 9;
                 continue main;
             }
@@ -827819,7 +828274,7 @@ cssi_Heap_restoreFromBundle = ($this, $bundle) => {
         while (!($item instanceof cssij_Guidebook)) {
             var$7 = var$7 + 1 | 0;
             if (var$7 >= var$6) {
-                var$2 = $rt_s(6814);
+                var$2 = $rt_s(6829);
                 $ptr = 9;
                 continue main;
             }
@@ -827856,7 +828311,7 @@ cssi_Heap_restoreFromBundle = ($this, $bundle) => {
         while (!($item instanceof cssij_Guidebook)) {
             var$7 = var$7 + 1 | 0;
             if (var$7 >= var$6) {
-                var$2 = $rt_s(6814);
+                var$2 = $rt_s(6829);
                 $ptr = 9;
                 continue main;
             }
@@ -827879,7 +828334,7 @@ cssi_Heap_restoreFromBundle = ($this, $bundle) => {
         while (true) {
             var$7 = var$7 + 1 | 0;
             if (var$7 >= var$6) {
-                var$2 = $rt_s(6814);
+                var$2 = $rt_s(6829);
                 $ptr = 9;
                 continue main;
             }
@@ -827941,7 +828396,7 @@ cssi_Heap_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6814);
+        var$2 = $rt_s(6829);
         var$3 = $this.$haunted;
         $ptr = 5;
     case 5:
@@ -827949,7 +828404,7 @@ cssi_Heap_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6815);
+        var$2 = $rt_s(6830);
         var$3 = $this.$autoExplored;
         $ptr = 6;
     case 6:
@@ -827957,7 +828412,7 @@ cssi_Heap_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6816);
+        var$2 = $rt_s(6831);
         var$3 = $this.$hidden;
         $ptr = 7;
     case 7:
@@ -828495,7 +828950,7 @@ csss_EarthGuardianSprite__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(6817);
+        var$1 = $rt_s(6832);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -829459,7 +829914,7 @@ cssiwm_RunicBlade_upgradeAbilityStat = ($this, $level) => {
     let var$2, var$3;
     var$2 = 300 + (50 * $level | 0) | 0;
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, 43), var$2), 37);
+    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, 43), var$2), 37);
     return jl_StringBuilder_toString(var$3);
 };
 function cbgssa_MoveByAction() {
@@ -830819,7 +831274,7 @@ cssiwm_MagesStaff$1_onSelect = ($this, $item) => {
         else if (cssi_Item_trueLevel($this.$this$0107) > 0)
             $newLevel = $newLevel + 1 | 0;
         var$3 = $rt_cls(cssiwm_MagesStaff);
-        var$4 = $rt_s(6818);
+        var$4 = $rt_s(6833);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 1;
     case 1:
@@ -830837,14 +831292,14 @@ cssiwm_MagesStaff$1_onSelect = ($this, $item) => {
         var$7 = $tmp;
         if (var$7) {
             var$3 = $rt_cls(cssiwm_MagesStaff);
-            var$4 = $rt_s(6819);
+            var$4 = $rt_s(6834);
             var$5 = $rt_createArray(jl_Object, 1);
             var$5.data[0] = jl_Integer_valueOf($newLevel);
             $ptr = 8;
             continue main;
         }
         var$3 = $rt_cls(cssiwm_MagesStaff);
-        var$4 = $rt_s(6820);
+        var$4 = $rt_s(6835);
         var$5 = $rt_createArray(jl_Object, 1);
         var$5.data[0] = jl_Integer_valueOf(cssi_Item_trueLevel($this.$this$0107));
         $ptr = 3;
@@ -830898,7 +831353,7 @@ cssiwm_MagesStaff$1_onSelect = ($this, $item) => {
             continue main;
         }
         var$3 = $rt_cls(cssiwm_MagesStaff);
-        var$4 = $rt_s(6821);
+        var$4 = $rt_s(6836);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 13;
         continue main;
@@ -830952,7 +831407,7 @@ cssiwm_MagesStaff$1_onSelect = ($this, $item) => {
             continue main;
         }
         var$3 = $rt_cls(cssiwm_MagesStaff);
-        var$4 = $rt_s(6821);
+        var$4 = $rt_s(6836);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 13;
     case 13:
@@ -831014,7 +831469,7 @@ cssiwm_MagesStaff$1_onSelect = ($this, $item) => {
             continue main;
         }
         var$3 = $rt_cls(cssiwm_MagesStaff);
-        var$4 = $rt_s(6822);
+        var$4 = $rt_s(6837);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 26;
         continue main;
@@ -831123,13 +831578,13 @@ cssiwm_MagesStaff$1_onSelect = ($this, $item) => {
         var$3 = $tmp;
         if (var$3 !== null) {
             var$3 = $rt_cls(cssiwm_MagesStaff);
-            var$4 = $rt_s(6822);
+            var$4 = $rt_s(6837);
             var$5 = $rt_createArray(jl_Object, 0);
             $ptr = 26;
             continue main;
         }
         var$3 = $rt_cls(cssiwm_MagesStaff);
-        var$4 = $rt_s(6823);
+        var$4 = $rt_s(6838);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 32;
     case 32:
@@ -831220,7 +831675,7 @@ cssiwm_MagesStaff$1_applyWand = ($this, $wand) => {
             break main;
         }
         var$2 = $rt_cls(cssiwm_MagesStaff);
-        var$3 = $rt_s(6824);
+        var$3 = $rt_s(6839);
         var$4 = $rt_createArray(jl_Object, 1);
         var$5 = var$4.data;
         var$6 = 0;
@@ -831454,7 +831909,7 @@ juz_Inflater_inflate = ($this, $buf, $off, $nbytes) => {
                     default:
                         var$9 = new juz_DataFormatException;
                         var$10 = jl_StringBuilder__init_();
-                        var$11 = $rt_s(6825);
+                        var$11 = $rt_s(6840);
                         $ptr = 1;
                         continue main;
                 }
@@ -831471,7 +831926,7 @@ juz_Inflater_inflate = ($this, $buf, $off, $nbytes) => {
             break main;
         }
         var$11 = $tmp;
-        jl_StringBuilder_append1(var$11, $errCode);
+        jl_StringBuilder_append0(var$11, $errCode);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$10);
@@ -831565,7 +832020,7 @@ cssuc_v0_6_X_Changes_add_v0_6_5_Changes = $changeInfos => {
     main: while (true) { switch ($ptr) {
     case 0:
         $changes = new cssuc_ChangeInfo;
-        var$3 = $rt_s(6826);
+        var$3 = $rt_s(6841);
         var$4 = 1;
         var$5 = $rt_s(70);
         $ptr = 1;
@@ -831624,7 +832079,7 @@ cssuc_v0_6_X_Changes_add_v0_6_5_Changes = $changeInfos => {
         var$8 = cssuc_ChangeIcons_V021_SHPX;
         var$9 = $rt_s(480);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6827);
+        var$7.data[0] = $rt_s(6842);
         $ptr = 8;
     case 8:
         cssuc_ChangeButton__init_(var$6, var$8, var$9, var$7);
@@ -831641,7 +832096,7 @@ cssuc_v0_6_X_Changes_add_v0_6_5_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V022_WEIGHTSTONE;
         var$8 = $rt_s(4983);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6828);
+        var$7.data[0] = $rt_s(6843);
         $ptr = 10;
     case 10:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -831656,9 +832111,9 @@ cssuc_v0_6_X_Changes_add_v0_6_5_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V065_CLOTH_CURSED;
-        var$8 = $rt_s(6829);
+        var$8 = $rt_s(6844);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6830);
+        var$7.data[0] = $rt_s(6845);
         $ptr = 12;
     case 12:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -831673,9 +832128,9 @@ cssuc_v0_6_X_Changes_add_v0_6_5_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V065_BADGE_CHAMPION;
-        var$8 = $rt_s(6831);
+        var$8 = $rt_s(6846);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6832);
+        var$7.data[0] = $rt_s(6847);
         $ptr = 14;
     case 14:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -831690,9 +832145,9 @@ cssuc_v0_6_X_Changes_add_v0_6_5_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V035_WARRIOR_HEROARM;
-        var$8 = $rt_s(6653);
+        var$8 = $rt_s(6668);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6833);
+        var$7.data[0] = $rt_s(6848);
         $ptr = 16;
     case 16:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -831739,9 +832194,9 @@ cssuc_v0_6_X_Changes_add_v0_6_5_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V040_STYLUS;
-        var$8 = $rt_s(6834);
+        var$8 = $rt_s(6849);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6835);
+        var$7.data[0] = $rt_s(6850);
         $ptr = 22;
     case 22:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -831767,7 +832222,7 @@ cssuc_v0_6_X_Changes_add_v0_6_5_Changes = $changeInfos => {
         }
         var$9 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6836);
+        var$7.data[0] = $rt_s(6851);
         $ptr = 25;
     case 25:
         cssuc_ChangeButton__init_(var$5, var$8, var$9, var$7);
@@ -831793,7 +832248,7 @@ cssuc_v0_6_X_Changes_add_v0_6_5_Changes = $changeInfos => {
         }
         var$8 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6837);
+        var$7.data[0] = $rt_s(6852);
         $ptr = 28;
     case 28:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -831866,9 +832321,9 @@ cssuc_v0_6_X_Changes_add_v0_6_5_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V065_SWORD_LUCKY;
-        var$8 = $rt_s(6838);
+        var$8 = $rt_s(6853);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6839);
+        var$7.data[0] = $rt_s(6854);
         $ptr = 37;
     case 37:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -831883,9 +832338,9 @@ cssuc_v0_6_X_Changes_add_v0_6_5_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V063_MAGE_HEROARM;
-        var$8 = $rt_s(6840);
+        var$8 = $rt_s(6855);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6841);
+        var$7.data[0] = $rt_s(6856);
         $ptr = 39;
     case 39:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -831900,9 +832355,9 @@ cssuc_v0_6_X_Changes_add_v0_6_5_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V063_HUNTRESS_CLOTH;
-        var$8 = $rt_s(6842);
+        var$8 = $rt_s(6857);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6843);
+        var$7.data[0] = $rt_s(6858);
         $ptr = 41;
     case 41:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -831949,9 +832404,9 @@ cssuc_v0_6_X_Changes_add_v0_6_5_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V065_SHORTSWORD_CURSED;
-        var$8 = $rt_s(6844);
+        var$8 = $rt_s(6859);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6845);
+        var$7.data[0] = $rt_s(6860);
         $ptr = 47;
     case 47:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -831966,9 +832421,9 @@ cssuc_v0_6_X_Changes_add_v0_6_5_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_PD_SKELETON;
-        var$8 = $rt_s(6846);
+        var$8 = $rt_s(6861);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6847);
+        var$7.data[0] = $rt_s(6862);
         $ptr = 49;
     case 49:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -831983,9 +832438,9 @@ cssuc_v0_6_X_Changes_add_v0_6_5_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V065_ARMOR_KIT;
-        var$8 = $rt_s(6848);
+        var$8 = $rt_s(6863);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6849);
+        var$7.data[0] = $rt_s(6864);
         $ptr = 51;
     case 51:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832013,7 +832468,7 @@ cssuc_v0_6_X_Changes_add_v0_6_4_Changes = $changeInfos => {
     main: while (true) { switch ($ptr) {
     case 0:
         $changes = new cssuc_ChangeInfo;
-        var$3 = $rt_s(6850);
+        var$3 = $rt_s(6865);
         var$4 = 1;
         var$5 = $rt_s(70);
         $ptr = 1;
@@ -832072,7 +832527,7 @@ cssuc_v0_6_X_Changes_add_v0_6_4_Changes = $changeInfos => {
         var$8 = cssuc_ChangeIcons_V021_SHPX;
         var$9 = $rt_s(480);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6851);
+        var$7.data[0] = $rt_s(6866);
         $ptr = 8;
     case 8:
         cssuc_ChangeButton__init_(var$6, var$8, var$9, var$7);
@@ -832087,9 +832542,9 @@ cssuc_v0_6_X_Changes_add_v0_6_4_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V064_CHALLENGES;
-        var$8 = $rt_s(6852);
+        var$8 = $rt_s(6867);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6853);
+        var$7.data[0] = $rt_s(6868);
         $ptr = 10;
     case 10:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -832104,9 +832559,9 @@ cssuc_v0_6_X_Changes_add_v0_6_4_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V064_INFO;
-        var$8 = $rt_s(6854);
+        var$8 = $rt_s(6869);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6855);
+        var$7.data[0] = $rt_s(6870);
         $ptr = 12;
     case 12:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -832121,9 +832576,9 @@ cssuc_v0_6_X_Changes_add_v0_6_4_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V064_CROSSBOW;
-        var$8 = $rt_s(6856);
+        var$8 = $rt_s(6871);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6857);
+        var$7.data[0] = $rt_s(6872);
         $ptr = 14;
     case 14:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -832170,9 +832625,9 @@ cssuc_v0_6_X_Changes_add_v0_6_4_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V064_HOLSTER;
-        var$8 = $rt_s(6858);
+        var$8 = $rt_s(6873);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6859);
+        var$7.data[0] = $rt_s(6874);
         $ptr = 20;
     case 20:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832198,7 +832653,7 @@ cssuc_v0_6_X_Changes_add_v0_6_4_Changes = $changeInfos => {
         }
         var$8 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6860);
+        var$7.data[0] = $rt_s(6875);
         $ptr = 23;
     case 23:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832224,7 +832679,7 @@ cssuc_v0_6_X_Changes_add_v0_6_4_Changes = $changeInfos => {
         }
         var$6 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6861);
+        var$7.data[0] = $rt_s(6876);
         $ptr = 26;
     case 26:
         cssuc_ChangeButton__init_(var$5, var$9, var$6, var$7);
@@ -832297,9 +832752,9 @@ cssuc_v0_6_X_Changes_add_v0_6_4_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V023_HOURGLASS;
-        var$8 = $rt_s(6862);
+        var$8 = $rt_s(6877);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6863);
+        var$7.data[0] = $rt_s(6878);
         $ptr = 35;
     case 35:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832316,7 +832771,7 @@ cssuc_v0_6_X_Changes_add_v0_6_4_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V064_TALISMAN;
         var$8 = $rt_s(4927);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6864);
+        var$7.data[0] = $rt_s(6879);
         $ptr = 37;
     case 37:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832363,9 +832818,9 @@ cssuc_v0_6_X_Changes_add_v0_6_4_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V064_PARALYSIS;
-        var$8 = $rt_s(6865);
+        var$8 = $rt_s(6880);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6866);
+        var$7.data[0] = $rt_s(6881);
         $ptr = 43;
     case 43:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832380,9 +832835,9 @@ cssuc_v0_6_X_Changes_add_v0_6_4_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V064_CHASM;
-        var$8 = $rt_s(6867);
+        var$8 = $rt_s(6882);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6868);
+        var$7.data[0] = $rt_s(6883);
         $ptr = 45;
     case 45:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832397,9 +832852,9 @@ cssuc_v0_6_X_Changes_add_v0_6_4_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V064_SEED_SUNGRASS;
-        var$8 = $rt_s(6869);
+        var$8 = $rt_s(6884);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6870);
+        var$7.data[0] = $rt_s(6885);
         $ptr = 47;
     case 47:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832416,7 +832871,7 @@ cssuc_v0_6_X_Changes_add_v0_6_4_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V023_POTION_CRIMSON;
         var$8 = $rt_s(3384);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6871);
+        var$7.data[0] = $rt_s(6886);
         $ptr = 49;
     case 49:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832444,7 +832899,7 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
     main: while (true) { switch ($ptr) {
     case 0:
         $changes = new cssuc_ChangeInfo;
-        var$3 = $rt_s(6872);
+        var$3 = $rt_s(6887);
         var$4 = 1;
         var$5 = $rt_s(70);
         $ptr = 1;
@@ -832503,7 +832958,7 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         var$8 = cssuc_ChangeIcons_V021_SHPX;
         var$9 = $rt_s(480);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6873);
+        var$7.data[0] = $rt_s(6888);
         $ptr = 8;
     case 8:
         cssuc_ChangeButton__init_(var$6, var$8, var$9, var$7);
@@ -832518,9 +832973,9 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V063_TRIDENT;
-        var$8 = $rt_s(6874);
+        var$8 = $rt_s(6889);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6875);
+        var$7.data[0] = $rt_s(6890);
         $ptr = 10;
     case 10:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -832535,9 +832990,9 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V063_HUNTRESS_CLOTH;
-        var$8 = $rt_s(6842);
+        var$8 = $rt_s(6857);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6876);
+        var$7.data[0] = $rt_s(6891);
         $ptr = 12;
     case 12:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -832552,9 +833007,9 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V063_DART_ICECAP;
-        var$8 = $rt_s(6877);
+        var$8 = $rt_s(6892);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6878);
+        var$7.data[0] = $rt_s(6893);
         $ptr = 14;
     case 14:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -832569,9 +833024,9 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V061_RING_TOPAZ;
-        var$8 = $rt_s(6879);
+        var$8 = $rt_s(6894);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6880);
+        var$7.data[0] = $rt_s(6895);
         $ptr = 16;
     case 16:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -832618,9 +833073,9 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V063_BUFFS_BURNING;
-        var$8 = $rt_s(6881);
+        var$8 = $rt_s(6896);
         var$10 = $rt_createArray(jl_String, 1);
-        var$10.data[0] = $rt_s(6882);
+        var$10.data[0] = $rt_s(6897);
         $ptr = 22;
     case 22:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$10);
@@ -832635,9 +833090,9 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V063_CORROSION;
-        var$8 = $rt_s(6883);
+        var$8 = $rt_s(6898);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6884);
+        var$7.data[0] = $rt_s(6899);
         $ptr = 24;
     case 24:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832663,7 +833118,7 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         }
         var$8 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6885);
+        var$7.data[0] = $rt_s(6900);
         $ptr = 27;
     case 27:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832689,7 +833144,7 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         }
         var$8 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6886);
+        var$7.data[0] = $rt_s(6901);
         $ptr = 30;
     case 30:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832715,7 +833170,7 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         }
         var$8 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6887);
+        var$7.data[0] = $rt_s(6902);
         $ptr = 33;
     case 33:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832762,9 +833217,9 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V063_RING_EMERALD;
-        var$8 = $rt_s(6888);
+        var$8 = $rt_s(6903);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6889);
+        var$7.data[0] = $rt_s(6904);
         $ptr = 39;
     case 39:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832779,9 +833234,9 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V063_MAGE_HEROARM;
-        var$8 = $rt_s(6840);
+        var$8 = $rt_s(6855);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6890);
+        var$7.data[0] = $rt_s(6905);
         $ptr = 41;
     case 41:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832796,9 +833251,9 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V063_MAGICMISSILE;
-        var$8 = $rt_s(6891);
+        var$8 = $rt_s(6906);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6892);
+        var$7.data[0] = $rt_s(6907);
         $ptr = 43;
     case 43:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832813,9 +833268,9 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V043_FLAIL;
-        var$8 = $rt_s(6893);
+        var$8 = $rt_s(6908);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6894);
+        var$7.data[0] = $rt_s(6909);
         $ptr = 45;
     case 45:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832862,9 +833317,9 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V035_WARRIOR_HEROARM;
-        var$8 = $rt_s(6653);
+        var$8 = $rt_s(6668);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6895);
+        var$7.data[0] = $rt_s(6910);
         $ptr = 51;
     case 51:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832879,9 +833334,9 @@ cssuc_v0_6_X_Changes_add_v0_6_3_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V063_RING_ONYX;
-        var$8 = $rt_s(6896);
+        var$8 = $rt_s(6911);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6897);
+        var$7.data[0] = $rt_s(6912);
         $ptr = 53;
     case 53:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -832909,7 +833364,7 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
     main: while (true) { switch ($ptr) {
     case 0:
         $changes = new cssuc_ChangeInfo;
-        var$3 = $rt_s(6898);
+        var$3 = $rt_s(6913);
         var$4 = 1;
         var$5 = $rt_s(70);
         $ptr = 1;
@@ -832968,7 +833423,7 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         var$8 = cssuc_ChangeIcons_V021_SHPX;
         var$9 = $rt_s(480);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6899);
+        var$7.data[0] = $rt_s(6914);
         $ptr = 8;
     case 8:
         cssuc_ChangeButton__init_(var$6, var$8, var$9, var$7);
@@ -832983,9 +833438,9 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V061_STAIRS;
-        var$8 = $rt_s(6900);
+        var$8 = $rt_s(6915);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6901);
+        var$7.data[0] = $rt_s(6916);
         $ptr = 10;
     case 10:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -833000,9 +833455,9 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V062_ROGUE_CLOTH;
-        var$8 = $rt_s(6902);
+        var$8 = $rt_s(6917);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6903);
+        var$7.data[0] = $rt_s(6918);
         $ptr = 12;
     case 12:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -833017,9 +833472,9 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V062_ROGUE_HEROARM;
-        var$8 = $rt_s(6904);
+        var$8 = $rt_s(6919);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6905);
+        var$7.data[0] = $rt_s(6920);
         $ptr = 14;
     case 14:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -833034,9 +833489,9 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V062_FIRE_TRAP;
-        var$8 = $rt_s(6906);
+        var$8 = $rt_s(6921);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6907);
+        var$7.data[0] = $rt_s(6922);
         $ptr = 16;
     case 16:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -833051,9 +833506,9 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V062_GOLD_CHEST;
-        var$8 = $rt_s(6908);
+        var$8 = $rt_s(6923);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6909);
+        var$7.data[0] = $rt_s(6924);
         $ptr = 18;
     case 18:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -833068,9 +833523,9 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V062_IRON_KEY;
-        var$8 = $rt_s(6910);
+        var$8 = $rt_s(6925);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6911);
+        var$7.data[0] = $rt_s(6926);
         $ptr = 20;
     case 20:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -833119,7 +833574,7 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V062_CORRUPTION;
         var$8 = $rt_s(3237);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6912);
+        var$7.data[0] = $rt_s(6927);
         $ptr = 26;
     case 26:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833134,9 +833589,9 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V061_STATUE;
-        var$8 = $rt_s(6913);
+        var$8 = $rt_s(6928);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6914);
+        var$7.data[0] = $rt_s(6929);
         $ptr = 28;
     case 28:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833162,7 +833617,7 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         }
         var$8 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6915);
+        var$7.data[0] = $rt_s(6930);
         $ptr = 31;
     case 31:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833188,7 +833643,7 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         }
         var$5 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6916);
+        var$7.data[0] = $rt_s(6931);
         $ptr = 34;
     case 34:
         cssuc_ChangeButton__init_(var$8, var$9, var$5, var$7);
@@ -833214,7 +833669,7 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         }
         var$8 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6917);
+        var$7.data[0] = $rt_s(6932);
         $ptr = 37;
     case 37:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833261,9 +833716,9 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V062_CLOAK;
-        var$8 = $rt_s(6918);
+        var$8 = $rt_s(6933);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6919);
+        var$7.data[0] = $rt_s(6934);
         $ptr = 43;
     case 43:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833278,9 +833733,9 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V062_DAGGER;
-        var$8 = $rt_s(6920);
+        var$8 = $rt_s(6935);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6921);
+        var$7.data[0] = $rt_s(6936);
         $ptr = 45;
     case 45:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833297,7 +833752,7 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V043_FLAIL;
         var$8 = $rt_s(4914);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6922);
+        var$7.data[0] = $rt_s(6937);
         $ptr = 47;
     case 47:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833312,9 +833767,9 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V062_POTION_GOLDEN;
-        var$8 = $rt_s(6923);
+        var$8 = $rt_s(6938);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6924);
+        var$7.data[0] = $rt_s(6939);
         $ptr = 49;
     case 49:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833361,9 +833816,9 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V035_WARRIOR_HEROARM;
-        var$8 = $rt_s(6653);
+        var$8 = $rt_s(6668);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6925);
+        var$7.data[0] = $rt_s(6940);
         $ptr = 55;
     case 55:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833380,7 +833835,7 @@ cssuc_v0_6_X_Changes_add_v0_6_2_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V062_REMAINS;
         var$8 = $rt_s(1169);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6926);
+        var$7.data[0] = $rt_s(6941);
         $ptr = 57;
     case 57:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833408,7 +833863,7 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
     main: while (true) { switch ($ptr) {
     case 0:
         $changes = new cssuc_ChangeInfo;
-        var$3 = $rt_s(6927);
+        var$3 = $rt_s(6942);
         var$4 = 1;
         var$5 = $rt_s(70);
         $ptr = 1;
@@ -833467,7 +833922,7 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         var$8 = cssuc_ChangeIcons_V021_SHPX;
         var$9 = $rt_s(480);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6928);
+        var$7.data[0] = $rt_s(6943);
         $ptr = 8;
     case 8:
         cssuc_ChangeButton__init_(var$6, var$8, var$9, var$7);
@@ -833482,9 +833937,9 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V061_PAGE;
-        var$8 = $rt_s(6929);
+        var$8 = $rt_s(6944);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6930);
+        var$7.data[0] = $rt_s(6945);
         $ptr = 10;
     case 10:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -833499,9 +833954,9 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V061_BADGE;
-        var$8 = $rt_s(6698);
+        var$8 = $rt_s(6713);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6931);
+        var$7.data[0] = $rt_s(6946);
         $ptr = 12;
     case 12:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -833518,7 +833973,7 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V061_STAIRS;
         var$8 = $rt_s(6119);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6932);
+        var$7.data[0] = $rt_s(6947);
         $ptr = 14;
     case 14:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -833535,7 +833990,7 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V061_RING_TOPAZ;
         var$8 = $rt_s(4894);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6933);
+        var$7.data[0] = $rt_s(6948);
         $ptr = 16;
     case 16:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -833550,9 +834005,9 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V061_CHEST;
-        var$8 = $rt_s(6934);
+        var$8 = $rt_s(6949);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6935);
+        var$7.data[0] = $rt_s(6950);
         $ptr = 18;
     case 18:
         cssuc_ChangeButton__init_(var$3, var$6, var$8, var$7);
@@ -833599,9 +834054,9 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V020_RING_DIAMOND;
-        var$8 = $rt_s(6936);
+        var$8 = $rt_s(6951);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6937);
+        var$7.data[0] = $rt_s(6952);
         $ptr = 24;
     case 24:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833618,7 +834073,7 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V061_RING_AMETHYST;
         var$8 = $rt_s(4904);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6938);
+        var$7.data[0] = $rt_s(6953);
         $ptr = 26;
     case 26:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833635,7 +834090,7 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         var$5 = cssuc_ChangeIcons_V023_POTION_CRIMSON;
         var$8 = $rt_s(3384);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6939);
+        var$7.data[0] = $rt_s(6954);
         $ptr = 28;
     case 28:
         cssuc_ChangeButton__init_(var$6, var$5, var$8, var$7);
@@ -833650,9 +834105,9 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V061_DEW_VIAL;
-        var$8 = $rt_s(6940);
+        var$8 = $rt_s(6955);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6941);
+        var$7.data[0] = $rt_s(6956);
         $ptr = 30;
     case 30:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833667,9 +834122,9 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V061_STATUE;
-        var$8 = $rt_s(6942);
+        var$8 = $rt_s(6957);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6943);
+        var$7.data[0] = $rt_s(6958);
         $ptr = 32;
     case 32:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833695,7 +834150,7 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         }
         var$8 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6944);
+        var$7.data[0] = $rt_s(6959);
         $ptr = 35;
     case 35:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833721,7 +834176,7 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         }
         var$8 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6945);
+        var$7.data[0] = $rt_s(6960);
         $ptr = 38;
     case 38:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833747,7 +834202,7 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         }
         var$8 = $tmp;
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6946);
+        var$7.data[0] = $rt_s(6961);
         $ptr = 41;
     case 41:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833796,7 +834251,7 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V061_SPELLBOOK;
         var$8 = $rt_s(3367);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6947);
+        var$7.data[0] = $rt_s(6962);
         $ptr = 47;
     case 47:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833813,7 +834268,7 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V061_ROSE;
         var$8 = $rt_s(3251);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6948);
+        var$7.data[0] = $rt_s(6963);
         $ptr = 49;
     case 49:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833828,9 +834283,9 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V061_INVENTORY;
-        var$8 = $rt_s(6949);
+        var$8 = $rt_s(6964);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6950);
+        var$7.data[0] = $rt_s(6965);
         $ptr = 51;
     case 51:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833877,9 +834332,9 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V020_HORN;
-        var$8 = $rt_s(6951);
+        var$8 = $rt_s(6966);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6952);
+        var$7.data[0] = $rt_s(6967);
         $ptr = 57;
     case 57:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833894,9 +834349,9 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V061_RING_GARNET;
-        var$8 = $rt_s(6953);
+        var$8 = $rt_s(6968);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6954);
+        var$7.data[0] = $rt_s(6969);
         $ptr = 59;
     case 59:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833911,9 +834366,9 @@ cssuc_v0_6_X_Changes_add_v0_6_1_Changes = $changeInfos => {
         }
         var$5 = new cssuc_ChangeButton;
         var$6 = cssuc_ChangeIcons_V061_ETHEREAL_CHAINS;
-        var$8 = $rt_s(6955);
+        var$8 = $rt_s(6970);
         var$7 = $rt_createArray(jl_String, 1);
-        var$7.data[0] = $rt_s(6956);
+        var$7.data[0] = $rt_s(6971);
         $ptr = 61;
     case 61:
         cssuc_ChangeButton__init_(var$5, var$6, var$8, var$7);
@@ -833941,7 +834396,7 @@ cssuc_v0_6_X_Changes_add_v0_6_0_Changes = $changeInfos => {
     main: while (true) { switch ($ptr) {
     case 0:
         $changes = new cssuc_ChangeInfo;
-        var$3 = $rt_s(6957);
+        var$3 = $rt_s(6972);
         var$4 = 1;
         var$5 = $rt_s(70);
         $ptr = 1;
@@ -833968,7 +834423,7 @@ cssuc_v0_6_X_Changes_add_v0_6_0_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V021_SHPX;
         var$7 = $rt_s(480);
         var$8 = $rt_createArray(jl_String, 1);
-        var$8.data[0] = $rt_s(6958);
+        var$8.data[0] = $rt_s(6973);
         $ptr = 4;
     case 4:
         cssuc_ChangeButton__init_(var$5, var$6, var$7, var$8);
@@ -833983,9 +834438,9 @@ cssuc_v0_6_X_Changes_add_v0_6_0_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$5 = cssuc_ChangeIcons_V050_STAIRS;
-        var$6 = $rt_s(6959);
+        var$6 = $rt_s(6974);
         var$8 = $rt_createArray(jl_String, 1);
-        var$8.data[0] = $rt_s(6960);
+        var$8.data[0] = $rt_s(6975);
         $ptr = 6;
     case 6:
         cssuc_ChangeButton__init_(var$3, var$5, var$6, var$8);
@@ -834000,9 +834455,9 @@ cssuc_v0_6_X_Changes_add_v0_6_0_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$5 = cssuc_ChangeIcons_V060_TORCH;
-        var$6 = $rt_s(6961);
+        var$6 = $rt_s(6976);
         var$8 = $rt_createArray(jl_String, 1);
-        var$8.data[0] = $rt_s(6962);
+        var$8.data[0] = $rt_s(6977);
         $ptr = 8;
     case 8:
         cssuc_ChangeButton__init_(var$3, var$5, var$6, var$8);
@@ -834017,9 +834472,9 @@ cssuc_v0_6_X_Changes_add_v0_6_0_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$5 = cssuc_ChangeIcons_V060_RATION;
-        var$6 = $rt_s(6963);
+        var$6 = $rt_s(6978);
         var$8 = $rt_createArray(jl_String, 1);
-        var$8.data[0] = $rt_s(6964);
+        var$8.data[0] = $rt_s(6979);
         $ptr = 10;
     case 10:
         cssuc_ChangeButton__init_(var$3, var$5, var$6, var$8);
@@ -834034,9 +834489,9 @@ cssuc_v0_6_X_Changes_add_v0_6_0_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$5 = cssuc_ChangeIcons_V060_GREATAXE;
-        var$7 = $rt_s(6965);
+        var$7 = $rt_s(6980);
         var$8 = $rt_createArray(jl_String, 1);
-        var$8.data[0] = $rt_s(6966);
+        var$8.data[0] = $rt_s(6981);
         $ptr = 12;
     case 12:
         cssuc_ChangeButton__init_(var$3, var$5, var$7, var$8);
@@ -834051,9 +834506,9 @@ cssuc_v0_6_X_Changes_add_v0_6_0_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$5 = cssuc_ChangeIcons_V040_STYLUS;
-        var$6 = $rt_s(6967);
+        var$6 = $rt_s(6982);
         var$8 = $rt_createArray(jl_String, 1);
-        var$8.data[0] = $rt_s(6968);
+        var$8.data[0] = $rt_s(6983);
         $ptr = 14;
     case 14:
         cssuc_ChangeButton__init_(var$3, var$5, var$6, var$8);
@@ -834079,7 +834534,7 @@ cssuc_v0_6_X_Changes_add_v0_6_0_Changes = $changeInfos => {
         }
         var$6 = $tmp;
         var$8 = $rt_createArray(jl_String, 1);
-        var$8.data[0] = $rt_s(6969);
+        var$8.data[0] = $rt_s(6984);
         $ptr = 17;
     case 17:
         cssuc_ChangeButton__init_(var$3, var$5, var$6, var$8);
@@ -834528,10 +834983,10 @@ cssu_TalentButton$Mode_$values = () => {
     return var$1;
 },
 cssu_TalentButton$Mode__clinit_ = () => {
-    cssu_TalentButton$Mode_INFO = cssu_TalentButton$Mode__init_($rt_s(6432), 0);
-    cssu_TalentButton$Mode_UPGRADE = cssu_TalentButton$Mode__init_($rt_s(6970), 1);
-    cssu_TalentButton$Mode_METAMORPH_CHOOSE = cssu_TalentButton$Mode__init_($rt_s(6971), 2);
-    cssu_TalentButton$Mode_METAMORPH_REPLACE = cssu_TalentButton$Mode__init_($rt_s(6972), 3);
+    cssu_TalentButton$Mode_INFO = cssu_TalentButton$Mode__init_($rt_s(6447), 0);
+    cssu_TalentButton$Mode_UPGRADE = cssu_TalentButton$Mode__init_($rt_s(6985), 1);
+    cssu_TalentButton$Mode_METAMORPH_CHOOSE = cssu_TalentButton$Mode__init_($rt_s(6986), 2);
+    cssu_TalentButton$Mode_METAMORPH_REPLACE = cssu_TalentButton$Mode__init_($rt_s(6987), 3);
     cssu_TalentButton$Mode_$VALUES = cssu_TalentButton$Mode_$values();
 };
 function cssw_WndSettings() {
@@ -836187,22 +836642,22 @@ css_Chrome$Type_$values = () => {
     return var$1;
 },
 css_Chrome$Type__clinit_ = () => {
-    css_Chrome$Type_TOAST = css_Chrome$Type__init_($rt_s(6973), 0);
-    css_Chrome$Type_TOAST_TR = css_Chrome$Type__init_($rt_s(6974), 1);
-    css_Chrome$Type_TOAST_TR_HEAVY = css_Chrome$Type__init_($rt_s(6975), 2);
-    css_Chrome$Type_TOAST_WHITE = css_Chrome$Type__init_($rt_s(6976), 3);
-    css_Chrome$Type_WINDOW = css_Chrome$Type__init_($rt_s(6977), 4);
-    css_Chrome$Type_WINDOW_SILVER = css_Chrome$Type__init_($rt_s(6978), 5);
-    css_Chrome$Type_RED_BUTTON = css_Chrome$Type__init_($rt_s(6979), 6);
-    css_Chrome$Type_GREY_BUTTON = css_Chrome$Type__init_($rt_s(6980), 7);
-    css_Chrome$Type_GREY_BUTTON_TR = css_Chrome$Type__init_($rt_s(6981), 8);
-    css_Chrome$Type_TAG = css_Chrome$Type__init_($rt_s(6982), 9);
-    css_Chrome$Type_GEM = css_Chrome$Type__init_($rt_s(6983), 10);
+    css_Chrome$Type_TOAST = css_Chrome$Type__init_($rt_s(6988), 0);
+    css_Chrome$Type_TOAST_TR = css_Chrome$Type__init_($rt_s(6989), 1);
+    css_Chrome$Type_TOAST_TR_HEAVY = css_Chrome$Type__init_($rt_s(6990), 2);
+    css_Chrome$Type_TOAST_WHITE = css_Chrome$Type__init_($rt_s(6991), 3);
+    css_Chrome$Type_WINDOW = css_Chrome$Type__init_($rt_s(6992), 4);
+    css_Chrome$Type_WINDOW_SILVER = css_Chrome$Type__init_($rt_s(6993), 5);
+    css_Chrome$Type_RED_BUTTON = css_Chrome$Type__init_($rt_s(6994), 6);
+    css_Chrome$Type_GREY_BUTTON = css_Chrome$Type__init_($rt_s(6995), 7);
+    css_Chrome$Type_GREY_BUTTON_TR = css_Chrome$Type__init_($rt_s(6996), 8);
+    css_Chrome$Type_TAG = css_Chrome$Type__init_($rt_s(6997), 9);
+    css_Chrome$Type_GEM = css_Chrome$Type__init_($rt_s(6998), 10);
     css_Chrome$Type_SCROLL = css_Chrome$Type__init_($rt_s(4680), 11);
-    css_Chrome$Type_TAB_SET = css_Chrome$Type__init_($rt_s(6984), 12);
-    css_Chrome$Type_TAB_SELECTED = css_Chrome$Type__init_($rt_s(6985), 13);
-    css_Chrome$Type_TAB_UNSELECTED = css_Chrome$Type__init_($rt_s(6986), 14);
-    css_Chrome$Type_BLANK = css_Chrome$Type__init_($rt_s(6987), 15);
+    css_Chrome$Type_TAB_SET = css_Chrome$Type__init_($rt_s(6999), 12);
+    css_Chrome$Type_TAB_SELECTED = css_Chrome$Type__init_($rt_s(7000), 13);
+    css_Chrome$Type_TAB_UNSELECTED = css_Chrome$Type__init_($rt_s(7001), 14);
+    css_Chrome$Type_BLANK = css_Chrome$Type__init_($rt_s(7002), 15);
     css_Chrome$Type_$VALUES = css_Chrome$Type_$values();
 },
 cssam_GnollGeomancer$Boulder = $rt_classWithoutFields(cssi_Item),
@@ -836862,7 +837317,7 @@ let cssis_StoneOfAugmentation$WndAugment__init_ = ($this, $this$0, $toAugment) =
         if ($rt_suspending()) {
             break main;
         }
-        var$8 = $rt_s(6988);
+        var$8 = $rt_s(7003);
         var$9 = $rt_createArray(jl_Object, 0);
         $ptr = 5;
     case 5:
@@ -836876,7 +837331,7 @@ let cssis_StoneOfAugmentation$WndAugment__init_ = ($this, $this$0, $toAugment) =
             var$8 = $toAugment.$augment;
             cssiw_Weapon$Augment_$callClinit();
             if (var$8 !== cssiw_Weapon$Augment_NONE) {
-                var$8 = $rt_s(6989);
+                var$8 = $rt_s(7004);
                 var$9 = $rt_createArray(jl_Object, 0);
                 $ptr = 6;
                 continue main;
@@ -836886,7 +837341,7 @@ let cssis_StoneOfAugmentation$WndAugment__init_ = ($this, $this$0, $toAugment) =
             var$8 = $toAugment.$augment0;
             cssia_Armor$Augment_$callClinit();
             if (var$8 !== cssia_Armor$Augment_NONE) {
-                var$8 = $rt_s(6989);
+                var$8 = $rt_s(7004);
                 var$9 = $rt_createArray(jl_Object, 0);
                 $ptr = 15;
                 continue main;
@@ -838479,7 +838934,7 @@ cssamn_RatKing_onAdd = $this => {
         if ($this.$firstAdded) {
             css_Dungeon_$callClinit();
             if (css_Dungeon_depth != 5) {
-                var$1 = $rt_s(6990);
+                var$1 = $rt_s(7005);
                 var$2 = $rt_createArray(jl_Object, 0);
                 $ptr = 2;
                 continue main;
@@ -838656,19 +839111,19 @@ cssamn_RatKing_interact = ($this, $c) => {
                 continue main;
             }
             var$2 = $rt_cls(cssamn_RatKing);
-            var$3 = $rt_s(6991);
+            var$3 = $rt_s(7006);
             var$5 = $rt_createArray(jl_Object, 0);
             $ptr = 11;
             continue main;
         }
         if (!(css_Dungeon_hero.$armorAbility instanceof cssaha_Ratmogrify)) {
-            var$2 = $rt_s(6992);
+            var$2 = $rt_s(7007);
             var$5 = $rt_createArray(jl_Object, 0);
             $ptr = 6;
             continue main;
         }
         var$2 = $rt_cls(cssamn_RatKing);
-        var$3 = $rt_s(6993);
+        var$3 = $rt_s(7008);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 8;
         continue main;
@@ -838684,7 +839139,7 @@ cssamn_RatKing_interact = ($this, $c) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6994);
+        var$2 = $rt_s(7009);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 4;
     case 4:
@@ -838762,7 +839217,7 @@ cssamn_RatKing_description = $this => {
     case 0:
         css_Dungeon_$callClinit();
         if (css_Dungeon_hero !== null && css_Dungeon_hero.$armorAbility instanceof cssaha_Ratmogrify) {
-            var$1 = $rt_s(6995);
+            var$1 = $rt_s(7010);
             var$2 = $rt_createArray(jl_Object, 0);
             $ptr = 4;
             continue main;
@@ -838778,7 +839233,7 @@ cssamn_RatKing_description = $this => {
             $ptr = 2;
             continue main;
         }
-        var$1 = $rt_s(6996);
+        var$1 = $rt_s(7011);
         var$2 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
         continue main;
@@ -838792,7 +839247,7 @@ cssamn_RatKing_description = $this => {
             $ptr = 5;
             continue main;
         }
-        var$1 = $rt_s(6997);
+        var$1 = $rt_s(7012);
         var$2 = $rt_createArray(jl_Object, 0);
         $ptr = 6;
         continue main;
@@ -840614,7 +841069,7 @@ cssam_GnollGuard_attackProc = ($this, $enemy, $damage) => {
         $dmg = $tmp;
         css_Dungeon_$callClinit();
         if ($enemy === css_Dungeon_hero && !css_Dungeon_level.$adjacent($this.$pos6, $enemy.$pos6) && $dmg > 12) {
-            var$4 = $rt_s(6998);
+            var$4 = $rt_s(7013);
             var$5 = $rt_createArray(jl_Object, 0);
             $ptr = 2;
             continue main;
@@ -840732,7 +841187,7 @@ cssam_GnollGuard_description = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$1 = $rt_s(6256);
+        var$1 = $rt_s(6271);
         var$3 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
     case 3:
@@ -840790,7 +841245,7 @@ cssam_GnollGuard_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6999);
+        var$2 = $rt_s(7014);
         var$3 = $this.$sapperID0;
         $ptr = 2;
     case 2:
@@ -840818,7 +841273,7 @@ cssam_GnollGuard_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6999);
+        var$2 = $rt_s(7014);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getInt(var$2);
@@ -840880,7 +841335,7 @@ function cbgggs_BaseShader__init_(var$0) {
 let cbgggs_BaseShader_register0 = ($this, $alias, $validator, $setter) => {
     let $existing;
     if ($this.$locations !== null)
-        $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7000)));
+        $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7015)));
     $existing = $this.$getUniformID($alias);
     if ($existing >= 0) {
         $this.$validators.$set5($existing, $validator);
@@ -840921,7 +841376,7 @@ cbgggs_BaseShader_init = ($this, $program, $renderable) => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($this.$locations !== null)
-            $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7001)));
+            $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7016)));
         $ptr = 1;
     case 1:
         $tmp = $program.$isCompiled();
@@ -841672,12 +842127,12 @@ cssis_ScrollOfMirrorImage_doRead = $this => {
         }
         var$2 = $tmp;
         if (var$2 <= 0) {
-            var$1 = $rt_s(7002);
+            var$1 = $rt_s(7017);
             var$3 = $rt_createArray(jl_Object, 0);
             $ptr = 3;
             continue main;
         }
-        var$1 = $rt_s(7003);
+        var$1 = $rt_s(7018);
         var$3 = $rt_createArray(jl_Object, 0);
         $ptr = 5;
         continue main;
@@ -841937,8 +842392,8 @@ cbgg_Pixmap$Filter_$values = () => {
     return var$1;
 },
 cbgg_Pixmap$Filter__clinit_ = () => {
-    cbgg_Pixmap$Filter_NearestNeighbour = cbgg_Pixmap$Filter__init_($rt_s(7004), 0);
-    cbgg_Pixmap$Filter_BiLinear = cbgg_Pixmap$Filter__init_($rt_s(7005), 1);
+    cbgg_Pixmap$Filter_NearestNeighbour = cbgg_Pixmap$Filter__init_($rt_s(7019), 0);
+    cbgg_Pixmap$Filter_BiLinear = cbgg_Pixmap$Filter__init_($rt_s(7020), 1);
     cbgg_Pixmap$Filter_$VALUES = cbgg_Pixmap$Filter_$values();
 };
 function cssw_WndVictoryCongrats$2() {
@@ -842417,7 +842872,7 @@ cssiwm_Mace_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 },
 cssiwm_Mace_heavyBlowAbility = ($hero, $target, $dmgMulti, $dmgBoost, $wep) => {
@@ -842576,7 +843031,7 @@ cbgm_RandomXS128_nextInt0 = ($this, $n) => {
 cbgm_RandomXS128_nextLong0 = ($this, $n) => {
     let $bits, $value;
     if (Long_le($n, Long_ZERO))
-        $rt_throw(jl_IllegalArgumentException__init_($rt_s(7006)));
+        $rt_throw(jl_IllegalArgumentException__init_($rt_s(7021)));
     while (true) {
         $bits = Long_shru($this.$nextLong(), 1);
         $value = Long_rem($bits, $n);
@@ -844225,11 +844680,11 @@ jm_BigInteger__init_2 = ($this, $val, $radix) => {
             $rt_throw(jl_NullPointerException__init_());
         if ($radix >= 2 && $radix <= 36) {
             if (!jl_String_length($val))
-                $rt_throw(jl_NumberFormatException__init_1($rt_s(7007)));
+                $rt_throw(jl_NumberFormatException__init_1($rt_s(7022)));
             $ptr = 1;
             continue main;
         }
-        $rt_throw(jl_NumberFormatException__init_1($rt_s(7008)));
+        $rt_throw(jl_NumberFormatException__init_1($rt_s(7023)));
     case 1:
         jm_BigInteger_setFromString($this, $val, $radix);
         if ($rt_suspending()) {
@@ -844449,7 +844904,7 @@ jm_BigInteger_testBit = ($this, $n) => {
     if (!$n)
         return !($this.$digits.data[0] & 1) ? 0 : 1;
     if ($n < 0)
-        $rt_throw(jl_ArithmeticException__init_($rt_s(7009)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(7024)));
     $intCount = $n >> 5;
     if ($intCount >= $this.$numberLength)
         return $this.$sign1 >= 0 ? 0 : 1;
@@ -844568,7 +845023,7 @@ jm_BigInteger_multiply = ($this, $val) => {
 jm_BigInteger_pow = ($this, $exp) => {
     let $x;
     if ($exp < 0)
-        $rt_throw(jl_ArithmeticException__init_($rt_s(7010)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(7025)));
     if (!$exp) {
         jm_BigInteger_$callClinit();
         return jm_BigInteger_ONE;
@@ -844591,7 +845046,7 @@ jm_BigInteger_divideAndRemainder = ($this, $divisor) => {
     let $divisorSign, $divisorLen, $divisorDigits, $thisDigits, $thisLen, var$7, $cmp, var$9, var$10, $thisSign, $quotientLength, $quotientSign, $quotientDigits, $remainderDigits, $result0, $result1;
     $divisorSign = $divisor.$sign1;
     if (!$divisorSign)
-        $rt_throw(jl_ArithmeticException__init_($rt_s(7011)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(7026)));
     $divisorLen = $divisor.$numberLength;
     $divisorDigits = $divisor.$digits;
     if ($divisorLen == 1)
@@ -844622,7 +845077,7 @@ jm_BigInteger_divideAndRemainder = ($this, $divisor) => {
 jm_BigInteger_divide = ($this, $divisor) => {
     let $divisorSign, $thisSign, $thisLen, $divisorLen, $val, var$7, $cmp, $resLength, $resDigits, $resSign, $result;
     if (!$divisor.$sign1)
-        $rt_throw(jl_ArithmeticException__init_($rt_s(7011)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(7026)));
     $divisorSign = $divisor.$sign1;
     if ($divisor.$isOne()) {
         if ($divisor.$sign1 <= 0)
@@ -844658,7 +845113,7 @@ jm_BigInteger_divide = ($this, $divisor) => {
 jm_BigInteger_remainder = ($this, $divisor) => {
     let $thisLen, $divisorLen, var$4, $resDigits, $qLen, $result;
     if (!$divisor.$sign1)
-        $rt_throw(jl_ArithmeticException__init_($rt_s(7011)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(7026)));
     $thisLen = $this.$numberLength;
     $divisorLen = $divisor.$numberLength;
     var$4 = $rt_compare($thisLen, $divisorLen);
@@ -845669,7 +846124,7 @@ cbggg_BitmapFontCache__init_ = ($this, $font, $integer) => {
     $this.$integer0 = $integer;
     $pageCount = $font.$regions.$size10;
     if (!$pageCount)
-        $rt_throw(jl_IllegalArgumentException__init_($rt_s(7012)));
+        $rt_throw(jl_IllegalArgumentException__init_($rt_s(7027)));
     a: {
         $this.$pageVertices = $rt_createArray($rt_arraycls($rt_floatcls), $pageCount);
         $this.$idx0 = $rt_createIntArray($pageCount);
@@ -846231,7 +846686,7 @@ cssu_CustomNoteButton$CustomNoteWindow$3_onClick = $this => {
         }
         var$2 = $tmp;
         var$4 = $rt_cls(cssu_CustomNoteButton$CustomNoteWindow);
-        var$6 = $rt_s(7013);
+        var$6 = $rt_s(7028);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
     case 3:
@@ -846337,7 +846792,7 @@ cssam_Swarm_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7014);
+        var$2 = $rt_s(7029);
         var$3 = $this.$generation;
         $ptr = 2;
     case 2:
@@ -846365,7 +846820,7 @@ cssam_Swarm_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7014);
+        var$2 = $rt_s(7029);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getInt(var$2);
@@ -847207,21 +847662,21 @@ cssuc_WndChangesTabbed_numToNumeral = ($this, $num) => {
         case 1:
             break;
         case 2:
-            return $rt_s(7015);
+            return $rt_s(7030);
         case 3:
-            return $rt_s(7016);
+            return $rt_s(7031);
         case 4:
-            return $rt_s(7017);
+            return $rt_s(7032);
         case 5:
             return $rt_s(1959);
         case 6:
-            return $rt_s(7018);
+            return $rt_s(7033);
         case 7:
-            return $rt_s(7019);
+            return $rt_s(7034);
         case 8:
-            return $rt_s(7020);
+            return $rt_s(7035);
         case 9:
-            return $rt_s(7021);
+            return $rt_s(7036);
         case 10:
             return $rt_s(1960);
         default:
@@ -848186,7 +848641,7 @@ jur_EmptySet_findBack = ($this, $stringIndex, $startSearch, $testString, $matchR
     $rt_nativeThread().push($this, $stringIndex, $startSearch, $testString, $matchResult, $strLength, $startStr, var$7, var$8, $low, $high, $ptr);
 },
 jur_EmptySet_getName = $this => {
-    return $rt_s(7022);
+    return $rt_s(7037);
 },
 jur_EmptySet_hasConsumed = ($this, $mr) => {
     return 0;
@@ -848902,7 +849357,7 @@ cssw_WebBenchLauncher_main = $args => {
     case 0:
         cssw_WebBenchLauncher_$callClinit();
         cwn_Game_$callClinit();
-        cwn_Game_version = $rt_s(7023);
+        cwn_Game_version = $rt_s(7038);
         cwn_Game_versionCode = 932;
         cbg_Files$FileType_$callClinit();
         cwu_FileUtils_setDefaultFileProperties(cbg_Files$FileType_Local, $rt_s(70));
@@ -848948,7 +849403,7 @@ cssw_WebBenchLauncher_logBoot = $msg => {
     case 0:
         cssw_WebBenchLauncher_$callClinit();
         var$2 = cbg_Gdx_app;
-        var$3 = $rt_s(7024);
+        var$3 = $rt_s(7039);
         $ptr = 1;
     case 1:
         var$2.$log(var$3, $msg);
@@ -849583,7 +850038,7 @@ cbgssu_Window__init_ = ($this, $title, $style) => {
         $this.$resizeBorder = 8;
         $this.$keepWithinStage0 = 1;
         if ($title === null)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7025)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7040)));
         cbgss_Touchable_$callClinit();
         var$3 = cbgss_Touchable_enabled;
         $ptr = 2;
@@ -850690,7 +851145,7 @@ cbgssu_Dialog_text = ($this, $text) => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($this.$skin0 === null)
-            $rt_throw(jl_IllegalStateException__init_($rt_s(7026)));
+            $rt_throw(jl_IllegalStateException__init_($rt_s(7041)));
         var$2 = $this.$skin0;
         var$3 = $rt_cls(cbgssu_Label$LabelStyle);
         $ptr = 1;
@@ -850794,7 +851249,7 @@ cbgssu_Dialog_button = ($this, $text, $object) => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($this.$skin0 === null)
-            $rt_throw(jl_IllegalStateException__init_($rt_s(7026)));
+            $rt_throw(jl_IllegalStateException__init_($rt_s(7041)));
         var$3 = $this.$skin0;
         var$4 = $rt_cls(cbgssu_TextButton$TextButtonStyle);
         $ptr = 1;
@@ -852301,7 +852756,7 @@ cssia_SandalsOfNature$1_onSelect = ($this, $item) => {
             continue main;
         }
         var$3 = $rt_cls(cssia_SandalsOfNature);
-        var$5 = $rt_s(7027);
+        var$5 = $rt_s(7042);
         var$7 = $rt_createArray(jl_Object, 0);
         $ptr = 4;
     case 4:
@@ -852638,7 +853093,7 @@ cssab_Preparation$1_onSelect = ($this, $cell) => {
             continue main;
         }
         var$4 = $rt_cls(cssab_Preparation);
-        var$5 = $rt_s(7028);
+        var$5 = $rt_s(7043);
         var$6 = $rt_createArray(jl_Object, 0);
         $ptr = 10;
         continue main;
@@ -852682,7 +853137,7 @@ cssab_Preparation$1_onSelect = ($this, $cell) => {
             continue main;
         }
         var$4 = $rt_cls(cssab_Preparation);
-        var$5 = $rt_s(7028);
+        var$5 = $rt_s(7043);
         var$6 = $rt_createArray(jl_Object, 0);
         $ptr = 10;
     case 10:
@@ -852931,7 +853386,7 @@ cssw_WndJournal$8_onClick = ($this, $x, $y) => {
             var$3 = new cssw_WndJournalItem;
             var$4 = $rt_s(421);
             var$9 = $rt_cls(cssw_WndJournal$CatalogTab);
-            var$10 = $rt_s(7029);
+            var$10 = $rt_s(7044);
             var$11 = $rt_createArray(jl_Object, 0);
             $ptr = 11;
             continue main;
@@ -852940,7 +853395,7 @@ cssw_WndJournal$8_onClick = ($this, $x, $y) => {
         var$10 = new cssw_WndJournalItem;
         var$12 = $rt_s(421);
         var$3 = $rt_cls(cssw_WndJournal$CatalogTab);
-        var$4 = $rt_s(7029);
+        var$4 = $rt_s(7044);
         var$11 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
     case 3:
@@ -854092,19 +854547,19 @@ cssu_TalentsPane__init_ = ($this, $mode, $talents) => {
             break main;
         }
         if (var$6 == 1) {
-            var$3 = $rt_s(7030);
+            var$3 = $rt_s(7045);
             var$7 = $rt_createArray(jl_Object, 0);
             $ptr = 12;
             continue main;
         }
         if (var$6 == 2) {
-            var$3 = $rt_s(7031);
+            var$3 = $rt_s(7046);
             var$7 = $rt_createArray(jl_Object, 0);
             $ptr = 22;
             continue main;
         }
         if (var$6 == 3) {
-            var$3 = $rt_s(7032);
+            var$3 = $rt_s(7047);
             var$7 = $rt_createArray(jl_Object, 0);
             $ptr = 25;
             continue main;
@@ -855144,7 +855599,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
     main: while (true) { switch ($ptr) {
     case 0:
         $type = $rt_str($e.type);
-        var$3 = $rt_s(7033);
+        var$3 = $rt_s(7048);
         $ptr = 1;
     case 1:
         $tmp = jl_String_equals($type, var$3);
@@ -855153,7 +855608,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
         }
         var$4 = $tmp;
         if (!var$4) {
-            var$3 = $rt_s(7034);
+            var$3 = $rt_s(7049);
             $ptr = 2;
             continue main;
         }
@@ -855185,7 +855640,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
             if ($this.$processor === null) {
                 $e.preventDefault();
                 $e.stopPropagation();
-                var$3 = $rt_s(7035);
+                var$3 = $rt_s(7050);
                 $ptr = 6;
                 continue main;
             }
@@ -855209,7 +855664,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
         }
         var$4 = $tmp;
         if (!var$4) {
-            var$3 = $rt_s(7036);
+            var$3 = $rt_s(7051);
             $ptr = 3;
             continue main;
         }
@@ -855233,7 +855688,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
         $this.$currentEventTimeStamp = cbgu_TimeUtils_nanoTime();
         $this.$touched.data[0] = 0;
         if ($this.$processor === null) {
-            var$3 = $rt_s(7035);
+            var$3 = $rt_s(7050);
             $ptr = 6;
             continue main;
         }
@@ -855251,7 +855706,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
         }
         var$4 = $tmp;
         if (!var$4) {
-            var$3 = $rt_s(7037);
+            var$3 = $rt_s(7052);
             $ptr = 4;
             continue main;
         }
@@ -855271,7 +855726,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
         }
         $this.$currentEventTimeStamp = cbgu_TimeUtils_nanoTime();
         if ($this.$processor === null) {
-            var$3 = $rt_s(7035);
+            var$3 = $rt_s(7050);
             $ptr = 6;
             continue main;
         }
@@ -855295,14 +855750,14 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
         }
         var$4 = $tmp;
         if (!var$4) {
-            var$3 = $rt_s(7038);
+            var$3 = $rt_s(7053);
             $ptr = 5;
             continue main;
         }
         $wheel = $e;
         if ($this.$processor === null) {
             $this.$currentEventTimeStamp = cbgu_TimeUtils_nanoTime();
-            var$3 = $rt_s(7035);
+            var$3 = $rt_s(7050);
             $ptr = 6;
             continue main;
         }
@@ -855334,7 +855789,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
             $this.$currentEventTimeStamp = cbgu_TimeUtils_nanoTime();
             $e.preventDefault();
         }
-        var$3 = $rt_s(7035);
+        var$3 = $rt_s(7050);
         $ptr = 6;
     case 6:
         $tmp = jl_String_equals($type, var$3);
@@ -855366,7 +855821,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
             $this.$currentEventTimeStamp = cbgu_TimeUtils_nanoTime();
             $e.preventDefault();
         }
-        var$3 = $rt_s(7039);
+        var$3 = $rt_s(7054);
         $ptr = 8;
         continue main;
     case 7:
@@ -855375,7 +855830,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
             break main;
         }
         $this.$currentEventTimeStamp = cbgu_TimeUtils_nanoTime();
-        var$3 = $rt_s(7035);
+        var$3 = $rt_s(7050);
         $ptr = 6;
         continue main;
     case 8:
@@ -855413,7 +855868,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
             $this.$currentEventTimeStamp = cbgu_TimeUtils_nanoTime();
             $e.preventDefault();
         }
-        var$3 = $rt_s(7040);
+        var$3 = $rt_s(7055);
         $ptr = 9;
     case 9:
         $tmp = jl_String_equals($type, var$3);
@@ -855475,7 +855930,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
         if ($i >= $j) {
             $this.$currentEventTimeStamp = cbgu_TimeUtils_nanoTime();
             $e.preventDefault();
-            var$3 = $rt_s(7035);
+            var$3 = $rt_s(7050);
             $ptr = 6;
             continue main;
         }
@@ -855488,7 +855943,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(7035);
+        var$3 = $rt_s(7050);
         $ptr = 6;
         continue main;
     case 12:
@@ -855496,7 +855951,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(7035);
+        var$3 = $rt_s(7050);
         $ptr = 6;
         continue main;
     case 13:
@@ -855508,7 +855963,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
         if ($i >= $j) {
             $this.$currentEventTimeStamp = cbgu_TimeUtils_nanoTime();
             $e.preventDefault();
-            var$3 = $rt_s(7035);
+            var$3 = $rt_s(7050);
             $ptr = 6;
             continue main;
         }
@@ -855522,7 +855977,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(7035);
+        var$3 = $rt_s(7050);
         $ptr = 6;
         continue main;
     case 15:
@@ -855532,7 +855987,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
         }
         $e.preventDefault();
         $e.stopPropagation();
-        var$3 = $rt_s(7035);
+        var$3 = $rt_s(7050);
         $ptr = 6;
         continue main;
     case 16:
@@ -855545,7 +856000,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
             if ($i >= $j) {
                 $this.$currentEventTimeStamp = cbgu_TimeUtils_nanoTime();
                 $e.preventDefault();
-                var$3 = $rt_s(7039);
+                var$3 = $rt_s(7054);
                 $ptr = 8;
                 continue main;
             }
@@ -855595,7 +856050,7 @@ cgxgtbw_WebInput_handleMouseEvents = ($this, $e) => {
         }
         $this.$currentEventTimeStamp = cbgu_TimeUtils_nanoTime();
         $e.preventDefault();
-        var$3 = $rt_s(7040);
+        var$3 = $rt_s(7055);
         $ptr = 9;
         continue main;
     case 18:
@@ -855654,7 +856109,7 @@ cgxgtbw_WebInput_handleKeyboardEvents = ($this, $e) => {
     main: while (true) { switch ($ptr) {
     case 0:
         $type = $rt_str($e.type);
-        var$3 = $rt_s(7041);
+        var$3 = $rt_s(7056);
         $ptr = 1;
     case 1:
         $tmp = jl_String_equals($type, var$3);
@@ -855709,7 +856164,7 @@ cgxgtbw_WebInput_handleKeyboardEvents = ($this, $e) => {
             }
             return;
         }
-        var$3 = $rt_s(7042);
+        var$3 = $rt_s(7057);
         $ptr = 2;
     case 2:
         $tmp = jl_String_equals($type, var$3);
@@ -855731,7 +856186,7 @@ cgxgtbw_WebInput_handleKeyboardEvents = ($this, $e) => {
             $ptr = 5;
             continue main;
         }
-        var$3 = $rt_s(7043);
+        var$3 = $rt_s(7058);
         $ptr = 3;
     case 3:
         $tmp = jl_String_equals($type, var$3);
@@ -855740,7 +856195,7 @@ cgxgtbw_WebInput_handleKeyboardEvents = ($this, $e) => {
         }
         var$4 = $tmp;
         if (!var$4) {
-            var$3 = $rt_s(7044);
+            var$3 = $rt_s(7059);
             $ptr = 4;
             continue main;
         }
@@ -855932,7 +856387,7 @@ cgxgtbw_WebInput_getCompatMode = ($this, $element) => {
     let $doc, $compatMode, $isComp;
     $doc = $element;
     $compatMode = $rt_str($doc.compatMode);
-    $isComp = jl_String_equals($compatMode, $rt_s(7045));
+    $isComp = jl_String_equals($compatMode, $rt_s(7060));
     if ($isComp)
         $element = $element.documentElement;
     return $element;
@@ -856959,7 +857414,7 @@ cbgu_CharArray_resizeBuffer = ($this, $minCapacity) => {
         $newCapacity = $minCapacity;
     if (($newCapacity ^ (-2147483648)) > (-9)) {
         if ($minCapacity < 0)
-            $rt_throw(jl_RuntimeException__init_1((((jl_StringBuilder__init_()).$append1($rt_s(7046))).$append17(Long_and(Long_fromInt($minCapacity), Long_create(4294967295, 0)))).$toString()));
+            $rt_throw(jl_RuntimeException__init_1((((jl_StringBuilder__init_()).$append1($rt_s(7061))).$append17(Long_and(Long_fromInt($minCapacity), Long_create(4294967295, 0)))).$toString()));
         $newCapacity = jl_Math_max0($minCapacity, 2147483639);
     }
     $this.$resize7($newCapacity);
@@ -857039,7 +857494,7 @@ cbgu_CharArray_append3 = ($this, $value) => {
 cbgu_CharArray_append8 = ($this, $value, $minLength, $prefix) => {
     let $j;
     if ($value == (-2147483648)) {
-        $this.$append48($rt_s(7047));
+        $this.$append48($rt_s(7062));
         return $this;
     }
     if ($value < 0) {
@@ -857206,15 +857661,15 @@ cbgu_CharArray_charAt = ($this, $index) => {
 },
 cbgu_CharArray_getChars = ($this, $start, $end, $target, $targetIndex) => {
     if ($start < 0)
-        $rt_throw(jl_IndexOutOfBoundsException__init_0((((jl_StringBuilder__init_()).$append1($rt_s(7048))).$append2($start)).$toString()));
+        $rt_throw(jl_IndexOutOfBoundsException__init_0((((jl_StringBuilder__init_()).$append1($rt_s(7063))).$append2($start)).$toString()));
     if ($end >= 0 && $end <= $this.$size15) {
         if ($start <= $end) {
             jl_System_fastArraycopy($this.$items8, $start, $target, $targetIndex, $end - $start | 0);
             return;
         }
-        $rt_throw(jl_IndexOutOfBoundsException__init_0($rt_s(7049)));
+        $rt_throw(jl_IndexOutOfBoundsException__init_0($rt_s(7064)));
     }
-    $rt_throw(jl_IndexOutOfBoundsException__init_0((((((jl_StringBuilder__init_()).$append1($rt_s(7050))).$append2($end)).$append1($rt_s(1526))).$append2($this.$size15)).$toString()));
+    $rt_throw(jl_IndexOutOfBoundsException__init_0((((((jl_StringBuilder__init_()).$append1($rt_s(7065))).$append2($end)).$append1($rt_s(1526))).$append2($this.$size15)).$toString()));
 },
 cbgu_CharArray_indexOf = ($this, $ch, $start) => {
     let var$3, $thisBuf, $n;
@@ -857238,7 +857693,7 @@ cbgu_CharArray_indexOf1 = ($this, $str) => {
 cbgu_CharArray_indexOf0 = ($this, $str, $start) => {
     let $i, $strLen, $thisBuf, $searchLen, $found, $j, var$9;
     if ($str === null)
-        $rt_throw(jl_IllegalArgumentException__init_($rt_s(7051)));
+        $rt_throw(jl_IllegalArgumentException__init_($rt_s(7066)));
     $i = jl_Math_max0(0, $start);
     if ($i >= $this.$size15)
         return (-1);
@@ -857286,12 +857741,12 @@ cbgu_CharArray_toString = $this => {
 },
 cbgu_CharArray_validateRange = ($this, $start, $end) => {
     if ($start < 0)
-        $rt_throw(jl_IndexOutOfBoundsException__init_0((((jl_StringBuilder__init_()).$append1($rt_s(7048))).$append2($start)).$toString()));
+        $rt_throw(jl_IndexOutOfBoundsException__init_0((((jl_StringBuilder__init_()).$append1($rt_s(7063))).$append2($start)).$toString()));
     if ($end > $this.$size15)
-        $rt_throw(jl_IndexOutOfBoundsException__init_0((((((jl_StringBuilder__init_()).$append1($rt_s(7050))).$append2($end)).$append1($rt_s(1526))).$append2($this.$size15)).$toString()));
+        $rt_throw(jl_IndexOutOfBoundsException__init_0((((((jl_StringBuilder__init_()).$append1($rt_s(7065))).$append2($end)).$append1($rt_s(1526))).$append2($this.$size15)).$toString()));
     if ($start <= $end)
         return $end;
-    $rt_throw(jl_IndexOutOfBoundsException__init_0((((((jl_StringBuilder__init_()).$append1($rt_s(7048))).$append2($start)).$append1($rt_s(7052))).$append2($end)).$toString()));
+    $rt_throw(jl_IndexOutOfBoundsException__init_0((((((jl_StringBuilder__init_()).$append1($rt_s(7063))).$append2($start)).$append1($rt_s(7067))).$append2($end)).$toString()));
 },
 cbgu_CharArray_equals = ($this, $object) => {
     let $other, $length, $chars, $chars2, $i, var$7;
@@ -857444,7 +857899,7 @@ cssab_Burning_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7053);
+        var$2 = $rt_s(7068);
         var$4 = $this.$burnIncrement;
         $ptr = 4;
     case 4:
@@ -857452,7 +857907,7 @@ cssab_Burning_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7054);
+        var$2 = $rt_s(7069);
         var$4 = $this.$nextHit;
         $ptr = 5;
     case 5:
@@ -857498,7 +857953,7 @@ cssab_Burning_restoreFromBundle = ($this, $bundle) => {
         }
         var$4 = $tmp;
         $this.$acted = var$4;
-        var$2 = $rt_s(7053);
+        var$2 = $rt_s(7068);
         $ptr = 4;
     case 4:
         $tmp = $bundle.$getInt(var$2);
@@ -857507,7 +857962,7 @@ cssab_Burning_restoreFromBundle = ($this, $bundle) => {
         }
         var$4 = $tmp;
         $this.$burnIncrement = var$4;
-        var$2 = $rt_s(7054);
+        var$2 = $rt_s(7069);
         $ptr = 5;
     case 5:
         $tmp = $bundle.$getInt(var$2);
@@ -857877,7 +858332,7 @@ cssab_Burning_act = $this => {
             break main;
         }
         $toBurn = $tmp;
-        var$1 = $rt_s(7055);
+        var$1 = $rt_s(7070);
         var$13 = $rt_createArray(jl_Object, 1);
         var$14 = var$13.data;
         var$2 = 0;
@@ -858584,7 +859039,7 @@ jur_MultiLineSOLSet_hasConsumed = ($this, $matchResult) => {
     return 0;
 },
 jur_MultiLineSOLSet_getName = $this => {
-    return $rt_s(7056);
+    return $rt_s(7071);
 };
 function cssw_WndChooseSubclass$1() {
     let a = this; cssu_IconButton.call(a);
@@ -858989,7 +859444,7 @@ cssw_WndJournal$NotesTab_updateList = $this => {
         var$2 = $tmp;
         var$4 = jl_StringBuilder__init_();
         var$5 = 95;
-        var$6 = jl_StringBuilder_append0(var$4, var$5);
+        var$6 = jl_StringBuilder_append1(var$4, var$5);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_append(var$6, var$2);
@@ -858997,7 +859452,7 @@ cssw_WndJournal$NotesTab_updateList = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, var$5);
+        jl_StringBuilder_append1(var$2, var$5);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -859041,7 +859496,7 @@ cssw_WndJournal$NotesTab_updateList = $this => {
         $customRecs = $tmp;
         if (!$customRecs.$isEmpty()) {
             var$2 = $this.$grid0;
-            var$1 = $rt_s(7057);
+            var$1 = $rt_s(7072);
             var$3 = $rt_createArray(jl_Object, 0);
             $ptr = 8;
             continue main;
@@ -859064,7 +859519,7 @@ cssw_WndJournal$NotesTab_updateList = $this => {
         var$7 = $customRecs.$size();
         var$8 = cssj_Notes_customRecordLimit();
         var$4 = jl_StringBuilder__init_();
-        var$6 = jl_StringBuilder_append0(var$4, var$5);
+        var$6 = jl_StringBuilder_append1(var$4, var$5);
         $ptr = 9;
     case 9:
         $tmp = jl_StringBuilder_append(var$6, var$1);
@@ -859080,7 +859535,7 @@ cssw_WndJournal$NotesTab_updateList = $this => {
             break main;
         }
         var$1 = $tmp;
-        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$1, var$7), 47), var$8), 41);
+        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$1, var$7), 47), var$8), 41);
         $ptr = 11;
     case 11:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -859167,14 +859622,14 @@ cssw_WndJournal$NotesTab_updateList = $this => {
         css_Dungeon_$callClinit();
         if ($i != css_Dungeon_depth) {
             var$2 = $this.$grid0;
-            var$1 = $rt_s(7058);
+            var$1 = $rt_s(7073);
             var$3 = $rt_createArray(jl_Object, 1);
             var$3.data[0] = jl_Integer_valueOf($i);
             $ptr = 24;
             continue main;
         }
         var$6 = $this.$grid0;
-        var$1 = $rt_s(7058);
+        var$1 = $rt_s(7073);
         var$16 = $rt_createArray(jl_Object, 1);
         var$16.data[0] = jl_Integer_valueOf($i);
         $ptr = 26;
@@ -859236,7 +859691,7 @@ cssw_WndJournal$NotesTab_updateList = $this => {
         }
         var$2 = $tmp;
         var$1 = jl_StringBuilder__init_();
-        var$4 = jl_StringBuilder_append0(var$1, var$5);
+        var$4 = jl_StringBuilder_append1(var$1, var$5);
         $ptr = 27;
     case 27:
         $tmp = jl_StringBuilder_append(var$4, var$2);
@@ -859244,7 +859699,7 @@ cssw_WndJournal$NotesTab_updateList = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, var$5);
+        jl_StringBuilder_append1(var$2, var$5);
         $ptr = 28;
     case 28:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -859779,7 +860234,7 @@ cssia_SandalsOfNature$2_prompt = $this => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$1 = $rt_cls(cssia_SandalsOfNature);
-        var$2 = $rt_s(7059);
+        var$2 = $rt_s(7074);
         var$3 = $rt_createArray(jl_Object, 0);
         $ptr = 1;
     case 1:
@@ -859822,7 +860277,7 @@ cssl_PrisonBossLevel$ExitVisualWalls_$callClinit = () => {
 cssl_PrisonBossLevel$ExitVisualWalls__init_ = $this => {
     cssl_PrisonBossLevel$ExitVisualWalls_$callClinit();
     csst_CustomTilemap__init_($this);
-    $this.$texture1 = $rt_s(6500);
+    $this.$texture1 = $rt_s(6515);
     $this.$tileW = 14;
     $this.$tileH = 22;
     $this.$TEX_WIDTH4 = 256;
@@ -861124,7 +861579,7 @@ css_Rankings_submit = ($this, $win, $cause) => {
             break main;
         }
         $rec = css_Rankings$Record__init_0();
-        var$4 = $rt_s(7068);
+        var$4 = $rt_s(7083);
         $ptr = 2;
     case 2:
         $tmp = jur_Pattern_compile(var$4);
@@ -861158,7 +861613,7 @@ css_Rankings_submit = ($this, $win, $cause) => {
         }
         var$8 = $tmp;
         var$9 = jl_StringBuilder__init_();
-        var$4 = jl_StringBuilder_append0(var$9, 118);
+        var$4 = jl_StringBuilder_append1(var$9, 118);
         $ptr = 5;
     case 5:
         jl_StringBuilder_append(var$4, var$8);
@@ -861737,7 +862192,7 @@ css_Rankings_saveGameData = ($this, $rec) => {
             continue main;
         }
         var$3 = $rec.$gameData;
-        var$10 = $rt_s(6206);
+        var$10 = $rt_s(6216);
         var$12 = css_Dungeon_hero;
         $ptr = 6;
         continue main;
@@ -861816,7 +862271,7 @@ css_Rankings_saveGameData = ($this, $rec) => {
             break main;
         }
         var$3 = $rec.$gameData;
-        var$10 = $rt_s(6212);
+        var$10 = $rt_s(6222);
         $ptr = 10;
     case 10:
         var$3.$put15(var$10, $badges);
@@ -861894,7 +862349,7 @@ css_Rankings_saveGameData = ($this, $rec) => {
             break main;
         }
         var$3 = $rec.$gameData;
-        var$10 = $rt_s(7060);
+        var$10 = $rt_s(7075);
         $ptr = 17;
     case 17:
         var$3.$put15(var$10, $handler);
@@ -861912,7 +862367,7 @@ css_Rankings_saveGameData = ($this, $rec) => {
             break main;
         }
         var$3 = $rec.$gameData;
-        var$10 = $rt_s(7061);
+        var$10 = $rt_s(7076);
         var$11 = css_Dungeon_initialVersion;
         $ptr = 19;
     case 19:
@@ -861948,7 +862403,7 @@ css_Rankings_saveGameData = ($this, $rec) => {
             break main;
         }
         var$3 = $rec.$gameData;
-        var$10 = $rt_s(6204);
+        var$10 = $rt_s(6214);
         var$11 = css_Dungeon_dailyReplay;
         $ptr = 23;
     case 23:
@@ -862073,7 +862528,7 @@ css_Rankings_loadGameData = ($this, $rec) => {
         cssu_Toolbar_swappedQuickslots = 0;
         if ($data === null)
             return;
-        var$3 = $rt_s(7060);
+        var$3 = $rt_s(7075);
         $ptr = 2;
     case 2:
         $tmp = $data.$getBundle(var$3);
@@ -862099,7 +862554,7 @@ css_Rankings_loadGameData = ($this, $rec) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(6212);
+        var$3 = $rt_s(6222);
         $ptr = 6;
     case 6:
         $tmp = $data.$getBundle(var$3);
@@ -862113,7 +862568,7 @@ css_Rankings_loadGameData = ($this, $rec) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(6206);
+        var$3 = $rt_s(6216);
         $ptr = 8;
     case 8:
         $tmp = $data.$get8(var$3);
@@ -862152,7 +862607,7 @@ css_Rankings_loadGameData = ($this, $rec) => {
         }
         var$5 = $tmp;
         css_Dungeon_challenges = var$5;
-        var$3 = $rt_s(7061);
+        var$3 = $rt_s(7076);
         $ptr = 13;
     case 13:
         $tmp = $data.$getInt(var$3);
@@ -862218,7 +862673,7 @@ css_Rankings_loadGameData = ($this, $rec) => {
         var$5 = $tmp;
         css_Dungeon_daily = var$5;
         var$3 = $rec.$gameData;
-        var$6 = $rt_s(6204);
+        var$6 = $rt_s(6214);
         $ptr = 19;
     case 19:
         $tmp = var$3.$getBoolean(var$6);
@@ -862242,7 +862697,7 @@ css_Rankings_save = $this => {
     main: while (true) { switch ($ptr) {
     case 0:
         $bundle = cwu_Bundle__init_();
-        var$2 = $rt_s(7062);
+        var$2 = $rt_s(7077);
         var$3 = $this.$records;
         $ptr = 1;
     case 1:
@@ -862250,7 +862705,7 @@ css_Rankings_save = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7063);
+        var$2 = $rt_s(7078);
         var$4 = $this.$lastRecord;
         $ptr = 2;
     case 2:
@@ -862258,7 +862713,7 @@ css_Rankings_save = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7064);
+        var$2 = $rt_s(7079);
         var$4 = $this.$totalNumber;
         $ptr = 3;
     case 3:
@@ -862274,7 +862729,7 @@ css_Rankings_save = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7065);
+        var$2 = $rt_s(7080);
         var$3 = $this.$latestDaily;
         $ptr = 5;
     case 5:
@@ -862294,7 +862749,7 @@ css_Rankings_save = $this => {
         }
         var$4 = $tmp;
         if (!var$4) {
-            var$2 = $rt_s(7066);
+            var$2 = $rt_s(7081);
             $ptr = 7;
             continue main;
         }
@@ -862307,7 +862762,7 @@ css_Rankings_save = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7067);
+        var$2 = $rt_s(7082);
         $ptr = 8;
     case 8:
         $bundle.$put4(var$2, $scores);
@@ -862408,7 +862863,7 @@ css_Rankings_load = $this => {
                 break main;
             }
             $bundle = $tmp;
-            var$1 = $rt_s(7062);
+            var$1 = $rt_s(7077);
             $ptr = 2;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -862446,7 +862901,7 @@ css_Rankings_load = $this => {
                 $ptr = 6;
                 continue main;
             }
-            var$1 = $rt_s(7063);
+            var$1 = $rt_s(7078);
             $ptr = 4;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -862464,7 +862919,7 @@ css_Rankings_load = $this => {
             }
             var$3 = $tmp;
             $this.$lastRecord = var$3;
-            var$1 = $rt_s(7064);
+            var$1 = $rt_s(7079);
             $ptr = 5;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -862539,7 +862994,7 @@ css_Rankings_load = $this => {
             var$3 = $tmp;
             $this.$wonNumber = var$3;
             if ($this.$wonNumber) {
-                var$1 = $rt_s(7065);
+                var$1 = $rt_s(7080);
                 $ptr = 9;
                 continue main;
             }
@@ -862564,7 +863019,7 @@ css_Rankings_load = $this => {
                 var$3 = $tmp;
                 if (!var$3)
                     break a;
-                var$1 = $rt_s(7065);
+                var$1 = $rt_s(7080);
                 $ptr = 10;
                 continue main;
             } catch ($$e) {
@@ -862586,7 +863041,7 @@ css_Rankings_load = $this => {
             var$1 = $tmp;
             $this.$latestDaily = var$1;
             $this.$dailyScoreHistory.$clear();
-            var$1 = $rt_s(7067);
+            var$1 = $rt_s(7082);
             $ptr = 11;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -862605,7 +863060,7 @@ css_Rankings_load = $this => {
             $scores = $tmp;
             $i = 0;
             $latestDate = Long_ZERO;
-            var$1 = $rt_s(7066);
+            var$1 = $rt_s(7081);
             $ptr = 12;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -862655,7 +863110,7 @@ css_Rankings_load = $this => {
                 $ptr = 14;
                 continue main;
             }
-            var$1 = $rt_s(7065);
+            var$1 = $rt_s(7080);
             $ptr = 9;
             continue main;
         } catch ($$e) {
@@ -862773,7 +863228,7 @@ css_Rankings_$values = () => {
     return var$1;
 },
 css_Rankings__clinit_ = () => {
-    css_Rankings_INSTANCE = css_Rankings__init_($rt_s(6268), 0);
+    css_Rankings_INSTANCE = css_Rankings__init_($rt_s(6283), 0);
     css_Rankings_$VALUES = css_Rankings_$values();
     css_Rankings_scoreComparator = css_Rankings$1__init_0();
 },
@@ -866395,7 +866850,7 @@ csss_InterlevelScene$5_run = $this => {
             $t = $e;
             if ($t !== null) {
                 $sb = jl_StringBuilder__init_();
-                var$4 = $sb.$append1($rt_s(7069));
+                var$4 = $sb.$append1($rt_s(7084));
                 var$5 = jl_Object_getClass($t);
                 $ptr = 10;
                 continue main;
@@ -866453,7 +866908,7 @@ csss_InterlevelScene$5_run = $this => {
                         $t = $e;
                         if ($t !== null) {
                             $sb = jl_StringBuilder__init_();
-                            var$4 = $sb.$append1($rt_s(7069));
+                            var$4 = $sb.$append1($rt_s(7084));
                             var$5 = jl_Object_getClass($t);
                             $ptr = 10;
                             continue main;
@@ -866485,7 +866940,7 @@ csss_InterlevelScene$5_run = $this => {
                         $t = $e;
                         if ($t !== null) {
                             $sb = jl_StringBuilder__init_();
-                            var$4 = $sb.$append1($rt_s(7069));
+                            var$4 = $sb.$append1($rt_s(7084));
                             var$5 = jl_Object_getClass($t);
                             $ptr = 10;
                             continue main;
@@ -866517,7 +866972,7 @@ csss_InterlevelScene$5_run = $this => {
                         $t = $e;
                         if ($t !== null) {
                             $sb = jl_StringBuilder__init_();
-                            var$4 = $sb.$append1($rt_s(7069));
+                            var$4 = $sb.$append1($rt_s(7084));
                             var$5 = jl_Object_getClass($t);
                             $ptr = 10;
                             continue main;
@@ -866549,7 +867004,7 @@ csss_InterlevelScene$5_run = $this => {
                         $t = $e;
                         if ($t !== null) {
                             $sb = jl_StringBuilder__init_();
-                            var$4 = $sb.$append1($rt_s(7069));
+                            var$4 = $sb.$append1($rt_s(7084));
                             var$5 = jl_Object_getClass($t);
                             $ptr = 10;
                             continue main;
@@ -866581,7 +867036,7 @@ csss_InterlevelScene$5_run = $this => {
                         $t = $e;
                         if ($t !== null) {
                             $sb = jl_StringBuilder__init_();
-                            var$4 = $sb.$append1($rt_s(7069));
+                            var$4 = $sb.$append1($rt_s(7084));
                             var$5 = jl_Object_getClass($t);
                             $ptr = 10;
                             continue main;
@@ -866613,7 +867068,7 @@ csss_InterlevelScene$5_run = $this => {
                         $t = $e;
                         if ($t !== null) {
                             $sb = jl_StringBuilder__init_();
-                            var$4 = $sb.$append1($rt_s(7069));
+                            var$4 = $sb.$append1($rt_s(7084));
                             var$5 = jl_Object_getClass($t);
                             $ptr = 10;
                             continue main;
@@ -866645,7 +867100,7 @@ csss_InterlevelScene$5_run = $this => {
                         $t = $e;
                         if ($t !== null) {
                             $sb = jl_StringBuilder__init_();
-                            var$4 = $sb.$append1($rt_s(7069));
+                            var$4 = $sb.$append1($rt_s(7084));
                             var$5 = jl_Object_getClass($t);
                             $ptr = 10;
                             continue main;
@@ -866677,7 +867132,7 @@ csss_InterlevelScene$5_run = $this => {
                         $t = $e;
                         if ($t !== null) {
                             $sb = jl_StringBuilder__init_();
-                            var$4 = $sb.$append1($rt_s(7069));
+                            var$4 = $sb.$append1($rt_s(7084));
                             var$5 = jl_Object_getClass($t);
                             $ptr = 10;
                             continue main;
@@ -866747,7 +867202,7 @@ csss_InterlevelScene$5_run = $this => {
         }
         try {
             var$4 = jl_Object_getClass($t);
-            var$5 = $rt_s(7070);
+            var$5 = $rt_s(7085);
             $ptr = 12;
             continue main;
         } catch ($$e) {
@@ -866766,7 +867221,7 @@ csss_InterlevelScene$5_run = $this => {
                     var$9 = 0;
                     if (var$9 < var$8) {
                         $ff = var$7[var$9];
-                        var$4 = $sb.$append1($rt_s(7071));
+                        var$4 = $sb.$append1($rt_s(7086));
                         $ptr = 20;
                         continue main;
                     }
@@ -866805,7 +867260,7 @@ csss_InterlevelScene$5_run = $this => {
                             var$9 = 0;
                             if (var$9 < var$8) {
                                 $ff = var$7[var$9];
-                                var$4 = $sb.$append1($rt_s(7071));
+                                var$4 = $sb.$append1($rt_s(7086));
                                 $ptr = 20;
                                 continue main;
                             }
@@ -866838,7 +867293,7 @@ csss_InterlevelScene$5_run = $this => {
                 $je = $tmp;
                 if ($je === null)
                     break b;
-                var$4 = $sb.$append1($rt_s(7072));
+                var$4 = $sb.$append1($rt_s(7087));
                 $ptr = 16;
                 continue main;
             } catch ($$e) {
@@ -866852,7 +867307,7 @@ csss_InterlevelScene$5_run = $this => {
                             var$9 = 0;
                             if (var$9 < var$8) {
                                 $ff = var$7[var$9];
-                                var$4 = $sb.$append1($rt_s(7071));
+                                var$4 = $sb.$append1($rt_s(7086));
                                 $ptr = 20;
                                 continue main;
                             }
@@ -866884,7 +867339,7 @@ csss_InterlevelScene$5_run = $this => {
         var$4.$append1(var$5);
         try {
             var$4 = jl_Object_getClass($t);
-            var$5 = $rt_s(7070);
+            var$5 = $rt_s(7085);
             $ptr = 12;
             continue main;
         } catch ($$e) {
@@ -866903,7 +867358,7 @@ csss_InterlevelScene$5_run = $this => {
                     var$9 = 0;
                     if (var$9 < var$8) {
                         $ff = var$7[var$9];
-                        var$4 = $sb.$append1($rt_s(7071));
+                        var$4 = $sb.$append1($rt_s(7086));
                         $ptr = 20;
                         continue main;
                     }
@@ -866961,7 +867416,7 @@ csss_InterlevelScene$5_run = $this => {
                             var$9 = 0;
                             if (var$9 < var$8) {
                                 $ff = var$7[var$9];
-                                var$4 = $sb.$append1($rt_s(7071));
+                                var$4 = $sb.$append1($rt_s(7086));
                                 $ptr = 20;
                                 continue main;
                             }
@@ -867009,7 +867464,7 @@ csss_InterlevelScene$5_run = $this => {
             continue main;
         }
         $sb = jl_StringBuilder__init_();
-        var$4 = $sb.$append1($rt_s(7069));
+        var$4 = $sb.$append1($rt_s(7084));
         var$5 = jl_Object_getClass($t);
         $ptr = 10;
         continue main;
@@ -867039,7 +867494,7 @@ csss_InterlevelScene$5_run = $this => {
                     while (true) {
                         if (var$9 < var$8) {
                             $ff = var$7[var$9];
-                            var$4 = $sb.$append1($rt_s(7071));
+                            var$4 = $sb.$append1($rt_s(7086));
                             continue main;
                         }
                         $c = jl_Class_getSuperclass($c);
@@ -867095,7 +867550,7 @@ csss_InterlevelScene$5_run = $this => {
                 while (true) {
                     if (var$9 < var$8) {
                         $ff = var$7[var$9];
-                        var$4 = $sb.$append1($rt_s(7071));
+                        var$4 = $sb.$append1($rt_s(7086));
                         $ptr = 20;
                         continue main;
                     }
@@ -867147,7 +867602,7 @@ csss_InterlevelScene$5_run = $this => {
                 while (true) {
                     if (var$9 < var$8) {
                         $ff = var$7[var$9];
-                        var$4 = $sb.$append1($rt_s(7071));
+                        var$4 = $sb.$append1($rt_s(7086));
                         $ptr = 20;
                         continue main;
                     }
@@ -869276,7 +869731,7 @@ cbgssu_Skin__init_0 = ($this, $skinFile) => {
             $ptr = 4;
             continue main;
         }
-        var$6 = ((jl_StringBuilder__init_()).$append1($skinFile.$nameWithoutExtension())).$append1($rt_s(7073));
+        var$6 = ((jl_StringBuilder__init_()).$append1($skinFile.$nameWithoutExtension())).$append1($rt_s(7088));
         $ptr = 1;
     case 1:
         $tmp = var$6.$toString();
@@ -869324,7 +869779,7 @@ cbgssu_Skin__init_0 = ($this, $skinFile) => {
             $ptr = 4;
             continue main;
         }
-        var$6 = ((jl_StringBuilder__init_()).$append1($skinFile.$nameWithoutExtension())).$append1($rt_s(7073));
+        var$6 = ((jl_StringBuilder__init_()).$append1($skinFile.$nameWithoutExtension())).$append1($rt_s(7088));
         $ptr = 1;
         continue main;
     case 6:
@@ -869657,9 +870112,9 @@ cbgssu_Skin_add0 = ($this, $name, $resource, $type) => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($name === null)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7074)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7089)));
         if ($resource === null)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7075)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7090)));
         var$4 = $this.$resources;
         $ptr = 1;
     case 1:
@@ -869704,7 +870159,7 @@ cbgssu_Skin_remove = ($this, $name, $type) => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($name === null)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7074)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7089)));
         var$3 = $this.$resources;
         $ptr = 1;
     case 1:
@@ -869757,9 +870212,9 @@ cbgssu_Skin_get = ($this, $name, $type) => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($name === null)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7074)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7089)));
         if ($type === null)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7076)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7091)));
         if ($type === $rt_cls(cbgssu_Drawable)) {
             $ptr = 1;
             continue main;
@@ -869812,7 +870267,7 @@ cbgssu_Skin_get = ($this, $name, $type) => {
             continue main;
         }
         var$3 = new cbgu_GdxRuntimeException;
-        var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7077));
+        var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7092));
         $ptr = 7;
         continue main;
     case 5:
@@ -869831,7 +870286,7 @@ cbgssu_Skin_get = ($this, $name, $type) => {
         if ($resource !== null)
             return $resource;
         var$5 = new cbgu_GdxRuntimeException;
-        var$3 = (jl_StringBuilder__init_()).$append1($rt_s(7077));
+        var$3 = (jl_StringBuilder__init_()).$append1($rt_s(7092));
         $ptr = 9;
         continue main;
     case 7:
@@ -869840,7 +870295,7 @@ cbgssu_Skin_get = ($this, $name, $type) => {
             break main;
         }
         var$7 = $tmp;
-        var$5 = ((var$5.$append1(var$7)).$append1($rt_s(7078))).$append1($name);
+        var$5 = ((var$5.$append1(var$7)).$append1($rt_s(7093))).$append1($name);
         $ptr = 8;
     case 8:
         $tmp = var$5.$toString();
@@ -869856,7 +870311,7 @@ cbgssu_Skin_get = ($this, $name, $type) => {
             break main;
         }
         var$7 = $tmp;
-        var$3 = ((var$3.$append1(var$7)).$append1($rt_s(7078))).$append1($name);
+        var$3 = ((var$3.$append1(var$7)).$append1($rt_s(7093))).$append1($name);
         $ptr = 10;
     case 10:
         $tmp = var$3.$toString();
@@ -869880,9 +870335,9 @@ cbgssu_Skin_optional = ($this, $name, $type) => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($name === null)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7074)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7089)));
         if ($type === null)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7076)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7091)));
         var$3 = $this.$resources;
         $ptr = 1;
     case 1:
@@ -870040,7 +870495,7 @@ cbgssu_Skin_getRegion = ($this, $name) => {
             continue main;
         }
         var$2 = new cbgu_GdxRuntimeException;
-        var$5 = ((jl_StringBuilder__init_()).$append1($rt_s(7079))).$append1($name);
+        var$5 = ((jl_StringBuilder__init_()).$append1($rt_s(7094))).$append1($name);
         $ptr = 4;
         continue main;
     case 3:
@@ -870207,7 +870662,7 @@ cbgssu_Skin_getPatch = ($this, $name) => {
             }
         }
         var$2 = new cbgu_GdxRuntimeException;
-        var$4 = ((jl_StringBuilder__init_()).$append1($rt_s(7080))).$append1($name);
+        var$4 = ((jl_StringBuilder__init_()).$append1($rt_s(7095))).$append1($name);
         $ptr = 3;
         continue main;
     case 2:
@@ -870223,7 +870678,7 @@ cbgssu_Skin_getPatch = ($this, $name) => {
                 if ($splits !== null) {
                     var$7 = $splits.data;
                     $patch = cbggg_NinePatch__init_4($region, var$7[0], var$7[1], var$7[2], var$7[3]);
-                    $pads = var$2.$findValue($rt_s(7081));
+                    $pads = var$2.$findValue($rt_s(7096));
                     if ($pads !== null) {
                         var$7 = $pads.data;
                         $patch.$setPadding(var$7[0], var$7[1], var$7[2], var$7[3]);
@@ -870241,7 +870696,7 @@ cbgssu_Skin_getPatch = ($this, $name) => {
             $$je = $rt_wrapException($$e);
             if ($$je instanceof cbgu_GdxRuntimeException) {
                 var$2 = new cbgu_GdxRuntimeException;
-                var$4 = ((jl_StringBuilder__init_()).$append1($rt_s(7080))).$append1($name);
+                var$4 = ((jl_StringBuilder__init_()).$append1($rt_s(7095))).$append1($name);
                 $ptr = 3;
             } else {
                 throw $$e;
@@ -870273,7 +870728,7 @@ cbgssu_Skin_getPatch = ($this, $name) => {
             return $patch;
         }
         var$2 = new cbgu_GdxRuntimeException;
-        var$4 = ((jl_StringBuilder__init_()).$append1($rt_s(7080))).$append1($name);
+        var$4 = ((jl_StringBuilder__init_()).$append1($rt_s(7095))).$append1($name);
         $ptr = 3;
         continue main;
     default: $rt_invalidPointer();
@@ -870311,7 +870766,7 @@ cbgssu_Skin_getSprite = ($this, $name) => {
             }
         }
         var$2 = new cbgu_GdxRuntimeException;
-        var$4 = ((jl_StringBuilder__init_()).$append1($rt_s(7080))).$append1($name);
+        var$4 = ((jl_StringBuilder__init_()).$append1($rt_s(7095))).$append1($name);
         $ptr = 3;
         continue main;
     case 2:
@@ -870337,7 +870792,7 @@ cbgssu_Skin_getSprite = ($this, $name) => {
             $$je = $rt_wrapException($$e);
             if ($$je instanceof cbgu_GdxRuntimeException) {
                 var$2 = new cbgu_GdxRuntimeException;
-                var$4 = ((jl_StringBuilder__init_()).$append1($rt_s(7080))).$append1($name);
+                var$4 = ((jl_StringBuilder__init_()).$append1($rt_s(7095))).$append1($name);
                 $ptr = 3;
             } else {
                 throw $$e;
@@ -870369,7 +870824,7 @@ cbgssu_Skin_getSprite = ($this, $name) => {
             return $sprite;
         }
         var$2 = new cbgu_GdxRuntimeException;
-        var$4 = ((jl_StringBuilder__init_()).$append1($rt_s(7080))).$append1($name);
+        var$4 = ((jl_StringBuilder__init_()).$append1($rt_s(7095))).$append1($name);
         $ptr = 3;
         continue main;
     default: $rt_invalidPointer();
@@ -870594,7 +871049,7 @@ cbgssu_Skin_getDrawable = ($this, $name) => {
         $sprite = var$2;
         if ($sprite === null) {
             var$2 = new cbgu_GdxRuntimeException;
-            var$4 = ((jl_StringBuilder__init_()).$append1($rt_s(7082))).$append1($name);
+            var$4 = ((jl_StringBuilder__init_()).$append1($rt_s(7097))).$append1($name);
             $ptr = 8;
             continue main;
         }
@@ -870760,7 +871215,7 @@ cbgssu_Skin_newDrawable = ($this, $drawable) => {
         if ($drawable instanceof cbgssu_SpriteDrawable)
             return cbgssu_SpriteDrawable__init_3($drawable);
         var$2 = new cbgu_GdxRuntimeException;
-        var$3 = (jl_StringBuilder__init_()).$append1($rt_s(7083));
+        var$3 = (jl_StringBuilder__init_()).$append1($rt_s(7098));
         var$4 = jl_Object_getClass($drawable);
         $ptr = 1;
     case 1:
@@ -870820,7 +871275,7 @@ cbgssu_Skin_newDrawable0 = ($this, $drawable, $tint) => {
         else {
             if (!($drawable instanceof cbgssu_SpriteDrawable)) {
                 var$4 = new cbgu_GdxRuntimeException;
-                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7083));
+                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7098));
                 var$6 = jl_Object_getClass($drawable);
                 $ptr = 1;
                 continue main;
@@ -870920,7 +871375,7 @@ cbgssu_Skin_setEnabled = ($this, $styleable, $enabled) => {
         if ($name === null)
             return;
         var$5 = jl_StringBuilder__init_();
-        var$6 = $rt_s(7084);
+        var$6 = $rt_s(7099);
         var$7 = $rt_s(70);
         $ptr = 2;
     case 2:
@@ -870929,7 +871384,7 @@ cbgssu_Skin_setEnabled = ($this, $styleable, $enabled) => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = (var$5.$append1(var$6)).$append1(!$enabled ? $rt_s(7084) : $rt_s(70));
+        var$6 = (var$5.$append1(var$6)).$append1(!$enabled ? $rt_s(7099) : $rt_s(70));
         $ptr = 3;
     case 3:
         $tmp = var$6.$toString();
@@ -870966,7 +871421,7 @@ cbgssu_Skin_setEnabledReflection = ($this, $actor, $enabled) => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$3 = jl_Object_getClass($actor);
-        var$4 = $rt_s(7085);
+        var$4 = $rt_s(7100);
         $ptr = 1;
     case 1:
         $tmp = cbgssu_Skin_findMethod(var$3, var$4);
@@ -871016,7 +871471,7 @@ cbgssu_Skin_setEnabledReflection = ($this, $actor, $enabled) => {
         if ($name === null)
             return;
         var$3 = jl_StringBuilder__init_();
-        var$9 = $rt_s(7084);
+        var$9 = $rt_s(7099);
         var$4 = $rt_s(70);
         $ptr = 4;
     case 4:
@@ -871025,7 +871480,7 @@ cbgssu_Skin_setEnabledReflection = ($this, $actor, $enabled) => {
             break main;
         }
         var$4 = $tmp;
-        var$4 = (var$3.$append1(var$4)).$append1(!$enabled ? $rt_s(7084) : $rt_s(70));
+        var$4 = (var$3.$append1(var$4)).$append1(!$enabled ? $rt_s(7099) : $rt_s(70));
         $ptr = 5;
     case 5:
         $tmp = var$4.$toString();
@@ -871042,7 +871497,7 @@ cbgssu_Skin_setEnabledReflection = ($this, $actor, $enabled) => {
         }
         var$4 = $tmp;
         var$3 = jl_Object_getClass($actor);
-        var$9 = $rt_s(7086);
+        var$9 = $rt_s(7101);
         $ptr = 7;
     case 7:
         $tmp = cbgssu_Skin_findMethod(var$3, var$9);
@@ -871353,7 +871808,7 @@ cssiw_CursedWand$ForestFire_effect = ($this, $origin, $user, $bolt, $positiveOnl
             break main;
         }
         var$7 = $rt_cls(cssiw_CursedWand);
-        var$9 = $rt_s(7087);
+        var$9 = $rt_s(7102);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 4;
     case 4:
@@ -871372,7 +871827,7 @@ cssiw_CursedWand$ForestFire_effect = ($this, $origin, $user, $bolt, $positiveOnl
         if ($positiveOnly)
             return 1;
         var$7 = $rt_cls(cssiw_CursedWand);
-        var$9 = $rt_s(7088);
+        var$9 = $rt_s(7103);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 8;
         continue main;
@@ -871939,12 +872394,12 @@ let cssw_WndScoreBreakdown__init_ = $this => {
         $num = $tmp;
         css_Dungeon_$callClinit();
         if (css_Dungeon_initialVersion <= 628) {
-            var$2 = $rt_s(7089);
+            var$2 = $rt_s(7104);
             var$4 = $rt_createArray(jl_Object, 0);
             $ptr = 9;
             continue main;
         }
-        var$2 = $rt_s(7089);
+        var$2 = $rt_s(7104);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 11;
         continue main;
@@ -871990,7 +872445,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$2 = $rt_s(7090);
+        var$2 = $rt_s(7105);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 14;
     case 14:
@@ -872006,7 +872461,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$2 = $rt_s(7091);
+        var$2 = $rt_s(7106);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 16;
     case 16:
@@ -872032,7 +872487,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$2 = $rt_s(7090);
+        var$2 = $rt_s(7105);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 19;
     case 19:
@@ -872048,7 +872503,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$2 = $rt_s(7091);
+        var$2 = $rt_s(7106);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 21;
     case 21:
@@ -872074,7 +872529,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$2 = $rt_s(7092);
+        var$2 = $rt_s(7107);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 24;
     case 24:
@@ -872092,18 +872547,18 @@ let cssw_WndScoreBreakdown__init_ = $this => {
         var$5 = $tmp;
         css_Statistics_$callClinit();
         if (css_Statistics_winMultiplier > 1.0) {
-            var$2 = $rt_s(7093);
+            var$2 = $rt_s(7108);
             var$4 = $rt_createArray(jl_Object, 0);
             $ptr = 31;
             continue main;
         }
         if (css_Statistics_chalMultiplier > 1.0) {
-            var$2 = $rt_s(7094);
+            var$2 = $rt_s(7109);
             var$4 = $rt_createArray(jl_Object, 0);
             $ptr = 41;
             continue main;
         }
-        var$2 = $rt_s(7064);
+        var$2 = $rt_s(7079);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 51;
         continue main;
@@ -872113,7 +872568,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$2 = $rt_s(7095);
+        var$2 = $rt_s(7110);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 27;
     case 27:
@@ -872129,7 +872584,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$2 = $rt_s(7096);
+        var$2 = $rt_s(7111);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 29;
     case 29:
@@ -872172,7 +872627,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(var$3, 120);
+        jl_StringBuilder_append1(var$3, 120);
         $ptr = 34;
     case 34:
         $tmp = jl_StringBuilder_toString(var$14);
@@ -872189,12 +872644,12 @@ let cssw_WndScoreBreakdown__init_ = $this => {
         }
         var$5 = $tmp;
         if (css_Statistics_chalMultiplier > 1.0) {
-            var$2 = $rt_s(7094);
+            var$2 = $rt_s(7109);
             var$4 = $rt_createArray(jl_Object, 0);
             $ptr = 41;
             continue main;
         }
-        var$2 = $rt_s(7064);
+        var$2 = $rt_s(7079);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 51;
         continue main;
@@ -872204,7 +872659,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$2 = $rt_s(7097);
+        var$2 = $rt_s(7112);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 37;
     case 37:
@@ -872220,7 +872675,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$2 = $rt_s(7098);
+        var$2 = $rt_s(7113);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 39;
     case 39:
@@ -872263,7 +872718,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(var$3, 120);
+        jl_StringBuilder_append1(var$3, 120);
         $ptr = 44;
     case 44:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -872279,7 +872734,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$2 = $rt_s(7064);
+        var$2 = $rt_s(7079);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 51;
         continue main;
@@ -872289,7 +872744,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$2 = $rt_s(7099);
+        var$2 = $rt_s(7114);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 47;
     case 47:
@@ -872305,7 +872760,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$2 = $rt_s(7100);
+        var$2 = $rt_s(7115);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 49;
     case 49:
@@ -872348,7 +872803,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
         }
         var$5 = $tmp;
         if (css_Dungeon_initialVersion <= 628) {
-            var$2 = $rt_s(7101);
+            var$2 = $rt_s(7116);
             var$4 = $rt_createArray(jl_Object, 0);
             $ptr = 54;
             continue main;
@@ -872380,7 +872835,7 @@ let cssw_WndScoreBreakdown__init_ = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$2 = $rt_s(7102);
+        var$2 = $rt_s(7117);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 57;
     case 57:
@@ -872398,18 +872853,18 @@ let cssw_WndScoreBreakdown__init_ = $this => {
         var$5 = $tmp;
         css_Statistics_$callClinit();
         if (css_Statistics_winMultiplier > 1.0) {
-            var$2 = $rt_s(7093);
+            var$2 = $rt_s(7108);
             var$4 = $rt_createArray(jl_Object, 0);
             $ptr = 31;
             continue main;
         }
         if (css_Statistics_chalMultiplier > 1.0) {
-            var$2 = $rt_s(7094);
+            var$2 = $rt_s(7109);
             var$4 = $rt_createArray(jl_Object, 0);
             $ptr = 41;
             continue main;
         }
-        var$2 = $rt_s(7064);
+        var$2 = $rt_s(7079);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 51;
         continue main;
@@ -872811,7 +873266,7 @@ cbgm_Matrix3_inv = $this => {
     let $det, $inv_det, $val, var$4, $v00, $v10, $v20, $v01, $v11, $v21, $v02, $v12, $v22;
     $det = $this.$det();
     if ($det === 0.0)
-        $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7103)));
+        $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7118)));
     $inv_det = 1.0 / $det;
     $val = $this.$val0;
     var$4 = $val.data;
@@ -872979,7 +873434,7 @@ cssipe_PotionOfDivineInspiration_drink = ($this, $hero) => {
                 $i = $i + 1 | 0;
             }
             if ($allBoosted) {
-                var$5 = $rt_s(7104);
+                var$5 = $rt_s(7119);
                 var$4 = $rt_createArray(jl_Object, 0);
                 $ptr = 19;
                 continue main;
@@ -873008,7 +873463,7 @@ cssipe_PotionOfDivineInspiration_drink = ($this, $hero) => {
         }
         var$11 = $tmp;
         var$5 = $rt_cls(cssipe_PotionOfDivineInspiration);
-        var$12 = $rt_s(7105);
+        var$12 = $rt_s(7120);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 8;
     case 8:
@@ -873601,7 +874056,7 @@ cssw_WndClericSpells$SpellButton_onRightClick = $this => {
         var$6 = var$5.data;
         var$7 = 0;
         var$3 = $rt_cls(cssw_WndClericSpells);
-        var$8 = $rt_s(7106);
+        var$8 = $rt_s(7121);
         var$9 = $rt_createArray(jl_Object, 0);
         $ptr = 5;
     case 5:
@@ -873625,7 +874080,7 @@ cssw_WndClericSpells$SpellButton_onRightClick = $this => {
         var$6[var$10] = var$3;
         var$7 = 2;
         var$3 = $rt_cls(cssw_WndClericSpells);
-        var$8 = $rt_s(7107);
+        var$8 = $rt_s(7122);
         var$9 = $rt_createArray(jl_Object, 0);
         $ptr = 7;
     case 7:
@@ -873697,7 +874152,7 @@ cssw_WndClericSpells$SpellButton_hoverText = $this => {
         }
         var$2 = $tmp;
         var$3 = jl_StringBuilder__init_();
-        var$4 = jl_StringBuilder_append0(var$3, 95);
+        var$4 = jl_StringBuilder_append1(var$3, 95);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_append(var$4, var$1);
@@ -874929,7 +875384,7 @@ cssam_CrystalSpire_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7108);
+        var$2 = $rt_s(7123);
         var$4 = $this.$hits;
         $ptr = 3;
     case 3:
@@ -874981,7 +875436,7 @@ cssam_CrystalSpire_storeInBundle = ($this, $bundle) => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, $i);
+        jl_StringBuilder_append0(var$3, $i);
         $ptr = 8;
     case 8:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -875048,7 +875503,7 @@ cssam_CrystalSpire_restoreFromBundle = ($this, $bundle) => {
         }
         var$2 = $tmp;
         $this.$spriteClass = var$2;
-        var$2 = $rt_s(7108);
+        var$2 = $rt_s(7123);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getInt(var$2);
@@ -875085,7 +875540,7 @@ cssam_CrystalSpire_restoreFromBundle = ($this, $bundle) => {
             break main;
         }
         var$6 = $tmp;
-        jl_StringBuilder_append1(var$6, $i);
+        jl_StringBuilder_append0(var$6, $i);
         $ptr = 7;
     case 7:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -875112,7 +875567,7 @@ cssam_CrystalSpire_restoreFromBundle = ($this, $bundle) => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append1(var$2, $i);
+        jl_StringBuilder_append0(var$2, $i);
         $ptr = 10;
     case 10:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -875695,9 +876150,9 @@ cbgm_Matrix4_toString = $this => {
         var$15 = $this.$val.data[11];
         var$16 = $this.$val.data[15];
         var$17 = jl_StringBuilder__init_();
-        var$18 = jl_StringBuilder_append3(jl_StringBuilder_append0(var$17, 91), var$1);
+        var$18 = jl_StringBuilder_append3(jl_StringBuilder_append1(var$17, 91), var$1);
         var$19 = 124;
-        var$18 = jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(var$18, var$19), var$2), var$19), var$3), var$19), var$4);
+        var$18 = jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(var$18, var$19), var$2), var$19), var$3), var$19), var$4);
         var$20 = $rt_s(1615);
         $ptr = 1;
     case 1:
@@ -875706,7 +876161,7 @@ cbgm_Matrix4_toString = $this => {
             break main;
         }
         var$18 = $tmp;
-        var$18 = jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(var$18, var$5), var$19), var$6), var$19), var$7), var$19), var$8);
+        var$18 = jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(var$18, var$5), var$19), var$6), var$19), var$7), var$19), var$8);
         var$20 = $rt_s(1615);
         $ptr = 2;
     case 2:
@@ -875715,7 +876170,7 @@ cbgm_Matrix4_toString = $this => {
             break main;
         }
         var$18 = $tmp;
-        var$18 = jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(var$18, var$9), var$19), var$10), var$19), var$11), var$19), var$12);
+        var$18 = jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(var$18, var$9), var$19), var$10), var$19), var$11), var$19), var$12);
         var$20 = $rt_s(1615);
         $ptr = 3;
     case 3:
@@ -875724,8 +876179,8 @@ cbgm_Matrix4_toString = $this => {
             break main;
         }
         var$18 = $tmp;
-        var$18 = jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(jl_StringBuilder_append0(jl_StringBuilder_append3(var$18, var$13), var$19), var$14), var$19), var$15), var$19), var$16);
-        var$20 = $rt_s(7109);
+        var$18 = jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(jl_StringBuilder_append1(jl_StringBuilder_append3(var$18, var$13), var$19), var$14), var$19), var$15), var$19), var$16);
+        var$20 = $rt_s(7124);
         $ptr = 4;
     case 4:
         jl_StringBuilder_append(var$18, var$20);
@@ -877251,7 +877706,7 @@ cssiq_CorpseDust$DustGhostSpawner_restoreFromBundle = ($this, $bundle) => {
     $rt_nativeThread().push($this, $bundle, var$2, var$3, $ptr);
 },
 cssiq_CorpseDust$DustGhostSpawner__clinit_ = () => {
-    cssiq_CorpseDust$DustGhostSpawner_SPAWNPOWER = $rt_s(7110);
+    cssiq_CorpseDust$DustGhostSpawner_SPAWNPOWER = $rt_s(7125);
 },
 cssu_ItemSlot$5 = $rt_classWithoutFields(cssi_Item),
 cssu_ItemSlot$5__init_ = $this => {
@@ -877292,7 +877747,7 @@ cssu_ItemSlot$5_name = $this => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$1 = $rt_cls(cssi_Heap);
-        var$2 = $rt_s(6809);
+        var$2 = $rt_s(6824);
         var$3 = $rt_createArray(jl_Object, 0);
         $ptr = 1;
     case 1:
@@ -877345,7 +877800,7 @@ cssu_ItemSlot$4_name = $this => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$1 = $rt_cls(cssi_Heap);
-        var$2 = $rt_s(6808);
+        var$2 = $rt_s(6823);
         var$3 = $rt_createArray(jl_Object, 0);
         $ptr = 1;
     case 1:
@@ -877613,10 +878068,10 @@ cssab_Preparation$AttackLevel_$values = () => {
 },
 cssab_Preparation$AttackLevel__clinit_ = () => {
     let var$1, var$2;
-    cssab_Preparation$AttackLevel_LVL_1 = cssab_Preparation$AttackLevel__init_($rt_s(7111), 0, 1, 0.10000000149011612, 1);
-    cssab_Preparation$AttackLevel_LVL_2 = cssab_Preparation$AttackLevel__init_($rt_s(7112), 1, 3, 0.20000000298023224, 1);
-    cssab_Preparation$AttackLevel_LVL_3 = cssab_Preparation$AttackLevel__init_($rt_s(7113), 2, 5, 0.3499999940395355, 2);
-    cssab_Preparation$AttackLevel_LVL_4 = cssab_Preparation$AttackLevel__init_($rt_s(7114), 3, 9, 0.5, 3);
+    cssab_Preparation$AttackLevel_LVL_1 = cssab_Preparation$AttackLevel__init_($rt_s(7126), 0, 1, 0.10000000149011612, 1);
+    cssab_Preparation$AttackLevel_LVL_2 = cssab_Preparation$AttackLevel__init_($rt_s(7127), 1, 3, 0.20000000298023224, 1);
+    cssab_Preparation$AttackLevel_LVL_3 = cssab_Preparation$AttackLevel__init_($rt_s(7128), 2, 5, 0.3499999940395355, 2);
+    cssab_Preparation$AttackLevel_LVL_4 = cssab_Preparation$AttackLevel__init_($rt_s(7129), 3, 9, 0.5, 3);
     cssab_Preparation$AttackLevel_$VALUES = cssab_Preparation$AttackLevel_$values();
     var$1 = $rt_createArray($rt_arraycls($rt_floatcls), 4);
     var$2 = var$1.data;
@@ -877783,14 +878238,14 @@ cssiwe_Crystal_proc = ($this, $weapon, $attacker, $defender, $damage) => {
             $this.$visualDurability = cwu_GameMath_gate($this.$durability1 - 10.0, $this.$visualDurability, $this.$durability1);
             if ($prevHeuristicDur > 50.0 && $this.$visualDurability <= 50.0) {
                 if ($attacker instanceof cssah_Hero) {
-                    var$9 = $rt_s(7115);
+                    var$9 = $rt_s(7130);
                     var$14 = $rt_createArray(jl_Object, 0);
                     $ptr = 12;
                     continue main;
                 }
                 if (!($attacker instanceof cssia_DriedRose$GhostHero))
                     break a;
-                var$9 = $rt_s(7116);
+                var$9 = $rt_s(7131);
                 var$14 = $rt_createArray(jl_Object, 0);
                 $ptr = 18;
                 continue main;
@@ -877869,13 +878324,13 @@ cssiwe_Crystal_proc = ($this, $weapon, $attacker, $defender, $damage) => {
             break main;
         }
         if ($attacker instanceof cssah_Hero) {
-            var$9 = $rt_s(7117);
+            var$9 = $rt_s(7132);
             var$14 = $rt_createArray(jl_Object, 0);
             $ptr = 14;
             continue main;
         }
         if ($attacker instanceof cssia_DriedRose$GhostHero) {
-            var$9 = $rt_s(7118);
+            var$9 = $rt_s(7133);
             var$14 = $rt_createArray(jl_Object, 0);
             $ptr = 20;
             continue main;
@@ -877909,13 +878364,13 @@ cssiwe_Crystal_proc = ($this, $weapon, $attacker, $defender, $damage) => {
             break main;
         }
         if ($attacker instanceof cssah_Hero) {
-            var$9 = $rt_s(7119);
+            var$9 = $rt_s(7134);
             var$14 = $rt_createArray(jl_Object, 0);
             $ptr = 16;
             continue main;
         }
         if ($attacker instanceof cssia_DriedRose$GhostHero) {
-            var$9 = $rt_s(7120);
+            var$9 = $rt_s(7135);
             var$14 = $rt_createArray(jl_Object, 0);
             $ptr = 22;
             continue main;
@@ -878125,7 +878580,7 @@ cssiwe_Crystal_repair = ($this, $w, $inRose, $amount) => {
                 var$5.$repair0(var$4);
                 if (var$5.$durabilityLeft() !== 100.0)
                     break a;
-                var$5 = $rt_s(7121);
+                var$5 = $rt_s(7136);
                 var$6 = $rt_createArray(jl_Object, 0);
                 $ptr = 1;
                 continue main;
@@ -878139,36 +878594,36 @@ cssiwe_Crystal_repair = ($this, $w, $inRose, $amount) => {
                     break a;
                 }
                 if ($inRose) {
-                    var$5 = $rt_s(7122);
+                    var$5 = $rt_s(7137);
                     var$6 = $rt_createArray(jl_Object, 0);
                     $ptr = 3;
                     continue main;
                 }
-                var$5 = $rt_s(7121);
+                var$5 = $rt_s(7136);
                 var$6 = $rt_createArray(jl_Object, 0);
                 $ptr = 5;
                 continue main;
             }
             if ($prevHeuristicDur < 50.0 && $this.$visualDurability >= 50.0) {
                 if ($inRose) {
-                    var$5 = $rt_s(7123);
+                    var$5 = $rt_s(7138);
                     var$6 = $rt_createArray(jl_Object, 0);
                     $ptr = 7;
                     continue main;
                 }
-                var$5 = $rt_s(7124);
+                var$5 = $rt_s(7139);
                 var$6 = $rt_createArray(jl_Object, 0);
                 $ptr = 9;
                 continue main;
             }
             if ($prevHeuristicDur < 10.0 && $this.$visualDurability >= 10.0) {
                 if ($inRose) {
-                    var$5 = $rt_s(7125);
+                    var$5 = $rt_s(7140);
                     var$6 = $rt_createArray(jl_Object, 0);
                     $ptr = 11;
                     continue main;
                 }
-                var$5 = $rt_s(7126);
+                var$5 = $rt_s(7141);
                 var$6 = $rt_createArray(jl_Object, 0);
                 $ptr = 13;
                 continue main;
@@ -878316,30 +878771,30 @@ cssiwe_Crystal_desc = $this => {
         }
         $desc = $tmp;
         if ($this.$thrownWeapon) {
-            var$2 = $rt_s(7127);
+            var$2 = $rt_s(7142);
             var$3 = $rt_createArray(jl_Object, 0);
             $ptr = 2;
             continue main;
         }
         if ($this.$visualDurability === 100.0) {
-            var$2 = $rt_s(7128);
+            var$2 = $rt_s(7143);
             var$3 = $rt_createArray(jl_Object, 0);
             $ptr = 6;
             continue main;
         }
         if ($this.$visualDurability > 50.0) {
-            var$2 = $rt_s(7129);
+            var$2 = $rt_s(7144);
             var$3 = $rt_createArray(jl_Object, 0);
             $ptr = 10;
             continue main;
         }
         if (!($this.$visualDurability > 10.0)) {
-            var$2 = $rt_s(7130);
+            var$2 = $rt_s(7145);
             var$3 = $rt_createArray(jl_Object, 0);
             $ptr = 14;
             continue main;
         }
-        var$2 = $rt_s(7131);
+        var$2 = $rt_s(7146);
         var$3 = $rt_createArray(jl_Object, 0);
         $ptr = 19;
         continue main;
@@ -878357,7 +878812,7 @@ cssiwe_Crystal_desc = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append0(var$5, 32);
+        var$5 = jl_StringBuilder_append1(var$5, 32);
         $ptr = 4;
     case 4:
         jl_StringBuilder_append(var$5, var$2);
@@ -878386,7 +878841,7 @@ cssiwe_Crystal_desc = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append0(var$5, 32);
+        var$5 = jl_StringBuilder_append1(var$5, 32);
         $ptr = 8;
     case 8:
         jl_StringBuilder_append(var$5, var$2);
@@ -878415,7 +878870,7 @@ cssiwe_Crystal_desc = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append0(var$5, 32);
+        var$5 = jl_StringBuilder_append1(var$5, 32);
         $ptr = 12;
     case 12:
         jl_StringBuilder_append(var$5, var$2);
@@ -878459,7 +878914,7 @@ cssiwe_Crystal_desc = $this => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 95);
+        jl_StringBuilder_append1(var$2, 95);
         $ptr = 18;
     case 18:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -878482,7 +878937,7 @@ cssiwe_Crystal_desc = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append0(var$5, 32);
+        var$5 = jl_StringBuilder_append1(var$5, 32);
         $ptr = 21;
     case 21:
         jl_StringBuilder_append(var$5, var$2);
@@ -878519,7 +878974,7 @@ cssiwe_Crystal_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$durability1 = var$3;
-        var$2 = $rt_s(7132);
+        var$2 = $rt_s(7147);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getFloat(var$2);
@@ -878528,7 +878983,7 @@ cssiwe_Crystal_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$visualDurability = var$3;
-        var$2 = $rt_s(7133);
+        var$2 = $rt_s(7148);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getBoolean(var$2);
@@ -878559,7 +879014,7 @@ cssiwe_Crystal_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7132);
+        var$2 = $rt_s(7147);
         var$3 = $this.$visualDurability;
         $ptr = 2;
     case 2:
@@ -878567,7 +879022,7 @@ cssiwe_Crystal_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7133);
+        var$2 = $rt_s(7148);
         var$4 = $this.$thrownWeapon;
         $ptr = 3;
     case 3:
@@ -878624,7 +879079,7 @@ cssu_ItemSlot$6_name = $this => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$1 = $rt_cls(cssi_Heap);
-        var$2 = $rt_s(6810);
+        var$2 = $rt_s(6825);
         var$3 = $rt_createArray(jl_Object, 0);
         $ptr = 1;
     case 1:
@@ -878769,7 +879224,7 @@ let csss_WardSprite__init_ = $this => {
         }
         $this.$tierIdles = $rt_createArray(cwn_MovieClip$Animation, 7);
         $this.$baseY0 = NaN;
-        var$1 = $rt_s(7134);
+        var$1 = $rt_s(7149);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -879223,7 +879678,7 @@ cgxgtbw_WebApplication_init = $this => {
     case 0:
         cgxgtbw_WebApplication_updateBrowserErrorStack$js_body$_10();
         cgxgtbw_WebApplication_agentInfo = cgxgtbwa_WebWebAgent_computeAgentInfo();
-        var$1 = $rt_s(7135);
+        var$1 = $rt_s(7150);
         var$2 = $rt_s(70);
         $ptr = 1;
     case 1:
@@ -879231,7 +879686,7 @@ cgxgtbw_WebApplication_init = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7136);
+        var$2 = $rt_s(7151);
         var$1 = $rt_str(cgxgtbw_WebApplication_agentInfo.userAgent);
         $ptr = 2;
     case 2:
@@ -879241,19 +879696,19 @@ cgxgtbw_WebApplication_init = $this => {
         }
         if (cgxgtbw_WebApplication_agentInfo.windows ? 1 : 0) {
             var$2 = $rt_s(5140);
-            var$1 = $rt_s(7137);
+            var$1 = $rt_s(7152);
             $ptr = 3;
             continue main;
         }
         if (cgxgtbw_WebApplication_agentInfo.macOS ? 1 : 0) {
             var$2 = $rt_s(5140);
-            var$1 = $rt_s(7138);
+            var$1 = $rt_s(7153);
             $ptr = 4;
             continue main;
         }
         if (!(cgxgtbw_WebApplication_agentInfo.linux ? 1 : 0)) {
             var$2 = $rt_s(5140);
-            var$1 = $rt_s(7139);
+            var$1 = $rt_s(7154);
             $ptr = 15;
             continue main;
         }
@@ -879371,12 +879826,12 @@ cgxgtbw_WebApplication_init = $this => {
         cbg_Gdx_input = $this.$input;
         cbg_Gdx_files = $this.$files;
         cbg_Gdx_net = $this.$net;
-        $this.$window1.$addEventListener($rt_s(7140), otji_JSWrapper_unwrap(cgxgtbw_WebApplication$1__init_0($this)));
+        $this.$window1.$addEventListener($rt_s(7155), otji_JSWrapper_unwrap(cgxgtbw_WebApplication$1__init_0($this)));
         var$2 = $this.$window1.$getDocument();
         var$8 = cgxgtbw_WebApplication$2__init_0($this);
         var$2.addEventListener("visibilitychange", otji_JS_function(otji_JSWrapper_unwrap(var$8), "handleEvent"));
         if ($this.$config.$isAutoSizeApplication())
-            $this.$window1.$addEventListener($rt_s(7141), otji_JSWrapper_unwrap(cgxgtbw_WebApplication$3__init_0($this)));
+            $this.$window1.$addEventListener($rt_s(7156), otji_JSWrapper_unwrap(cgxgtbw_WebApplication$3__init_0($this)));
         $appLoop = cgxgtbw_WebApplication$4__init_0($this);
         $initialization = cgxgtbw_WebApplication$5__init_0($this, $appLoop);
         $this.$window1.$requestAnimationFrame($initialization);
@@ -879845,7 +880300,7 @@ cgxgtbw_WebApplication_printErrorStack = $obj => {
         }
         var$9 = var$8[0];
         var$10 = jl_StringBuilder__init_();
-        var$11 = $rt_s(7142);
+        var$11 = $rt_s(7157);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_append(var$10, var$11);
@@ -879877,7 +880332,7 @@ cgxgtbw_WebApplication_printErrorStack = $obj => {
             if ($i > 0) {
                 var$11 = var$8[$i];
                 var$16 = jl_StringBuilder__init_();
-                var$9 = $rt_s(7143);
+                var$9 = $rt_s(7158);
                 $ptr = 11;
                 continue main;
             }
@@ -879911,7 +880366,7 @@ cgxgtbw_WebApplication_printErrorStack = $obj => {
             break main;
         }
         var$9 = $tmp;
-        var$9 = jl_StringBuilder_append0(var$9, 32);
+        var$9 = jl_StringBuilder_append1(var$9, 32);
         $ptr = 9;
     case 9:
         jl_StringBuilder_append(var$9, $msg);
@@ -879944,7 +880399,7 @@ cgxgtbw_WebApplication_printErrorStack = $obj => {
             break main;
         }
         var$9 = $tmp;
-        var$9 = jl_StringBuilder_append1(var$9, $i_0);
+        var$9 = jl_StringBuilder_append0(var$9, $i_0);
         var$10 = $rt_s(697);
         $ptr = 12;
     case 12:
@@ -879980,7 +880435,7 @@ cgxgtbw_WebApplication_printErrorStack = $obj => {
             else {
                 var$11 = var$8[$i];
                 var$16 = jl_StringBuilder__init_();
-                var$9 = $rt_s(7143);
+                var$9 = $rt_s(7158);
                 $ptr = 11;
                 continue main;
             }
@@ -880084,7 +880539,7 @@ cgxgtbw_WebApplication_getPreferences = ($this, $name) => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = jl_StringBuilder_append0(var$2, 58);
+        var$2 = jl_StringBuilder_append1(var$2, 58);
         $ptr = 3;
     case 3:
         jl_StringBuilder_append(var$2, $name);
@@ -880191,7 +880646,7 @@ cgxgtbw_WebApplication_initGdxLibrary = $this => {
     case 0:
         $this.$addInitQueue();
         var$1 = $this.$assetLoader0;
-        var$2 = $rt_s(7144);
+        var$2 = $rt_s(7159);
         var$3 = cgxgtbw_WebApplication$6__init_0($this);
         $ptr = 1;
     case 1:
@@ -880215,7 +880670,7 @@ cgxgtbw_WebApplication_initAudio = $this => {
     case 0:
         $this.$addInitQueue();
         var$1 = $this.$assetLoader0;
-        var$2 = $rt_s(7145);
+        var$2 = $rt_s(7160);
         var$3 = cgxgtbw_WebApplication$7__init_0($this);
         $ptr = 1;
     case 1:
@@ -880250,8 +880705,8 @@ cgxgtbw_WebApplication_createGraphics = ($this, $config) => {
     $rt_nativeThread().push($this, $config, var$2, $ptr);
 },
 cgxgtbw_WebApplication__clinit_ = () => {
-    cgxgtbw_WebApplication_WEB_SCRIPT_PATH = $rt_s(7146);
-    cgxgtbw_WebApplication_WEB_ASSET_PATH = $rt_s(7147);
+    cgxgtbw_WebApplication_WEB_SCRIPT_PATH = $rt_s(7161);
+    cgxgtbw_WebApplication_WEB_ASSET_PATH = $rt_s(7162);
 },
 cgxgtbw_WebApplication_updateBrowserErrorStack$js_body$_10 = () => {
     if (typeof Error.stackTraceLimit !== 'undefined') {
@@ -880688,7 +881143,7 @@ cbggg_ParticleEmitter$SpawnEllipseSide_$values = () => {
     return var$1;
 },
 cbggg_ParticleEmitter$SpawnEllipseSide__clinit_ = () => {
-    cbggg_ParticleEmitter$SpawnEllipseSide_both = cbggg_ParticleEmitter$SpawnEllipseSide__init_($rt_s(7148), 0);
+    cbggg_ParticleEmitter$SpawnEllipseSide_both = cbggg_ParticleEmitter$SpawnEllipseSide__init_($rt_s(7163), 0);
     cbggg_ParticleEmitter$SpawnEllipseSide_top = cbggg_ParticleEmitter$SpawnEllipseSide__init_($rt_s(12), 1);
     cbggg_ParticleEmitter$SpawnEllipseSide_bottom = cbggg_ParticleEmitter$SpawnEllipseSide__init_($rt_s(14), 2);
     cbggg_ParticleEmitter$SpawnEllipseSide_$VALUES = cbggg_ParticleEmitter$SpawnEllipseSide_$values();
@@ -880723,7 +881178,7 @@ cssah_Talent$CombinedEnergyAbilityTracker_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7149);
+        var$2 = $rt_s(7164);
         var$3 = $this.$monkAbilused;
         $ptr = 2;
     case 2:
@@ -880731,7 +881186,7 @@ cssah_Talent$CombinedEnergyAbilityTracker_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7150);
+        var$2 = $rt_s(7165);
         var$3 = $this.$wepAbilUsed;
         $ptr = 3;
     case 3:
@@ -880759,7 +881214,7 @@ cssah_Talent$CombinedEnergyAbilityTracker_restoreFromBundle = ($this, $bundle) =
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7149);
+        var$2 = $rt_s(7164);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getBoolean(var$2);
@@ -880768,7 +881223,7 @@ cssah_Talent$CombinedEnergyAbilityTracker_restoreFromBundle = ($this, $bundle) =
         }
         var$3 = $tmp;
         $this.$monkAbilused = var$3;
-        var$2 = $rt_s(7150);
+        var$2 = $rt_s(7165);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getBoolean(var$2);
@@ -881407,7 +881862,7 @@ cssab_MonkEnergy_actionName = $this => {
     }
     main: while (true) { switch ($ptr) {
     case 0:
-        var$1 = $rt_s(7151);
+        var$1 = $rt_s(7166);
         var$2 = $rt_createArray(jl_Object, 0);
         $ptr = 1;
     case 1:
@@ -883289,7 +883744,7 @@ csss_VaultTokenDoorSprite__init_ = $this => {
         $this.$perspectiveRaise = 0.25;
         $this.$renderShadow = 0;
         $this.$visibleOutOfFFOV = 1;
-        var$1 = $rt_s(7152);
+        var$1 = $rt_s(7167);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -884162,7 +884617,7 @@ cssahar_SmokeBomb_activate = ($this, $armor, $hero, $target) => {
                 continue main;
             }
         }
-        var$8 = $rt_s(7153);
+        var$8 = $rt_s(7168);
         var$7 = $rt_createArray(jl_Object, 0);
         $ptr = 1;
     case 1:
@@ -884220,7 +884675,7 @@ cssahar_SmokeBomb_activate = ($this, $armor, $hero, $target) => {
             $ptr = 4;
             continue main;
         }
-        var$8 = $rt_s(7153);
+        var$8 = $rt_s(7168);
         var$7 = $rt_createArray(jl_Object, 0);
         $ptr = 1;
         continue main;
@@ -884699,7 +885154,7 @@ cssam_SpectralNecromancer_storeInBundle = ($this, $bundle) => {
         }
         var$5 = $tmp;
         if (!var$5) {
-            var$4 = $rt_s(7154);
+            var$4 = $rt_s(7169);
             $ptr = 3;
             continue main;
         }
@@ -884748,7 +885203,7 @@ cssam_SpectralNecromancer_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7154);
+        var$2 = $rt_s(7169);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getIntArray(var$2);
@@ -885262,30 +885717,30 @@ jnc_CoderResult_toString = $this => {
             case 0:
                 break;
             case 1:
-                return $rt_s(7155);
+                return $rt_s(7170);
             case 2:
                 var$1 = $this.$length7;
                 var$2 = jl_StringBuilder__init_();
-                var$3 = $rt_s(7156);
+                var$3 = $rt_s(7171);
                 $ptr = 1;
                 continue main;
             case 3:
                 var$1 = $this.$length7;
                 var$2 = jl_StringBuilder__init_();
-                var$3 = $rt_s(7157);
+                var$3 = $rt_s(7172);
                 $ptr = 3;
                 continue main;
             default:
                 $rt_throw(jl_AssertionError__init_2());
         }
-        return $rt_s(7158);
+        return $rt_s(7173);
     case 1:
         $tmp = jl_StringBuilder_append(var$2, var$3);
         if ($rt_suspending()) {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -885300,7 +885755,7 @@ jnc_CoderResult_toString = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -885412,7 +885867,7 @@ cssuc_v0_1_X_Changes_add_v0_1_1_Changes = $changeInfos => {
     main: while (true) { switch ($ptr) {
     case 0:
         $changes = new cssuc_ChangeInfo;
-        var$3 = $rt_s(7159);
+        var$3 = $rt_s(7174);
         var$4 = 0;
         var$5 = $rt_s(70);
         $ptr = 1;
@@ -885439,7 +885894,7 @@ cssuc_v0_1_X_Changes_add_v0_1_1_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V010_SHPX;
         var$7 = $rt_s(480);
         var$8 = $rt_createArray(jl_String, 1);
-        var$8.data[0] = $rt_s(7160);
+        var$8.data[0] = $rt_s(7175);
         $ptr = 4;
     case 4:
         cssuc_ChangeButton__init_(var$5, var$6, var$7, var$8);
@@ -885456,7 +885911,7 @@ cssuc_v0_1_X_Changes_add_v0_1_1_Changes = $changeInfos => {
         var$5 = cssuc_ChangeIcons_V011_BLANDFRUIT;
         var$6 = $rt_s(3365);
         var$8 = $rt_createArray(jl_String, 1);
-        var$8.data[0] = $rt_s(7161);
+        var$8.data[0] = $rt_s(7176);
         $ptr = 6;
     case 6:
         cssuc_ChangeButton__init_(var$3, var$5, var$6, var$8);
@@ -885471,9 +885926,9 @@ cssuc_v0_1_X_Changes_add_v0_1_1_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$5 = cssuc_ChangeIcons_V011_ANKH;
-        var$6 = $rt_s(7162);
+        var$6 = $rt_s(7177);
         var$8 = $rt_createArray(jl_String, 1);
-        var$8.data[0] = $rt_s(7163);
+        var$8.data[0] = $rt_s(7178);
         $ptr = 8;
     case 8:
         cssuc_ChangeButton__init_(var$3, var$5, var$6, var$8);
@@ -885488,9 +885943,9 @@ cssuc_v0_1_X_Changes_add_v0_1_1_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$5 = cssuc_ChangeIcons_V011_SCROLL_LAGUZ;
-        var$6 = $rt_s(7164);
+        var$6 = $rt_s(7179);
         var$8 = $rt_createArray(jl_String, 1);
-        var$8.data[0] = $rt_s(7165);
+        var$8.data[0] = $rt_s(7180);
         $ptr = 10;
     case 10:
         cssuc_ChangeButton__init_(var$3, var$5, var$6, var$8);
@@ -885518,7 +885973,7 @@ cssuc_v0_1_X_Changes_add_v0_1_0_Changes = $changeInfos => {
     main: while (true) { switch ($ptr) {
     case 0:
         $changes = new cssuc_ChangeInfo;
-        var$3 = $rt_s(7166);
+        var$3 = $rt_s(7181);
         var$4 = 0;
         var$5 = $rt_s(70);
         $ptr = 1;
@@ -885545,7 +886000,7 @@ cssuc_v0_1_X_Changes_add_v0_1_0_Changes = $changeInfos => {
         var$6 = cssuc_ChangeIcons_V010_SHPX;
         var$7 = $rt_s(480);
         var$8 = $rt_createArray(jl_String, 1);
-        var$8.data[0] = $rt_s(7167);
+        var$8.data[0] = $rt_s(7182);
         $ptr = 4;
     case 4:
         cssuc_ChangeButton__init_(var$5, var$6, var$7, var$8);
@@ -885560,9 +886015,9 @@ cssuc_v0_1_X_Changes_add_v0_1_0_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$5 = cssuc_ChangeIcons_V010_EARTHROOT;
-        var$6 = $rt_s(7168);
+        var$6 = $rt_s(7183);
         var$8 = $rt_createArray(jl_String, 1);
-        var$8.data[0] = $rt_s(7169);
+        var$8.data[0] = $rt_s(7184);
         $ptr = 6;
     case 6:
         cssuc_ChangeButton__init_(var$3, var$5, var$6, var$8);
@@ -885577,9 +886032,9 @@ cssuc_v0_1_X_Changes_add_v0_1_0_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$5 = cssuc_ChangeIcons_V010_POTION_SILVER;
-        var$6 = $rt_s(7170);
+        var$6 = $rt_s(7185);
         var$8 = $rt_createArray(jl_String, 1);
-        var$8.data[0] = $rt_s(7171);
+        var$8.data[0] = $rt_s(7186);
         $ptr = 8;
     case 8:
         cssuc_ChangeButton__init_(var$3, var$5, var$6, var$8);
@@ -885594,9 +886049,9 @@ cssuc_v0_1_X_Changes_add_v0_1_0_Changes = $changeInfos => {
         }
         var$3 = new cssuc_ChangeButton;
         var$5 = cssuc_ChangeIcons_V010_SCROLL_BERKANAN;
-        var$6 = $rt_s(7172);
+        var$6 = $rt_s(7187);
         var$8 = $rt_createArray(jl_String, 1);
-        var$8.data[0] = $rt_s(7173);
+        var$8.data[0] = $rt_s(7188);
         $ptr = 10;
     case 10:
         cssuc_ChangeButton__init_(var$3, var$5, var$6, var$8);
@@ -885685,7 +886140,7 @@ cssiq_EscapeCrystal$1$1_onSelect = ($this, $item) => {
         if ($item === null)
             return;
         var$2 = $rt_cls(cssiq_EscapeCrystal);
-        var$3 = $rt_s(7174);
+        var$3 = $rt_s(7189);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 1;
     case 1:
@@ -885696,14 +886151,14 @@ cssiq_EscapeCrystal$1$1_onSelect = ($this, $item) => {
         $desc = $tmp;
         if ($item instanceof cssia_Armor && $item.$checkSeal() !== null) {
             var$3 = $rt_cls(cssiq_EscapeCrystal);
-            var$2 = $rt_s(7175);
+            var$2 = $rt_s(7190);
             var$4 = $rt_createArray(jl_Object, 0);
             $ptr = 7;
             continue main;
         }
         if ($item instanceof cssiwm_MagesStaff) {
             var$3 = $rt_cls(cssiq_EscapeCrystal);
-            var$2 = $rt_s(7176);
+            var$2 = $rt_s(7191);
             var$4 = $rt_createArray(jl_Object, 0);
             $ptr = 2;
             continue main;
@@ -885893,7 +886348,7 @@ let csss_BlacksmithSprite__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7177);
+        var$1 = $rt_s(7192);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -887530,7 +887985,7 @@ cssam_GnollGeomancer_description = $this => {
             $ptr = 1;
             continue main;
         }
-        var$1 = $rt_s(7178);
+        var$1 = $rt_s(7193);
         var$2 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
         continue main;
@@ -887551,12 +888006,12 @@ cssam_GnollGeomancer_description = $this => {
         if (var$1 === null)
             return $desc;
         if (!$this.$hasSapper()) {
-            var$1 = $rt_s(6256);
+            var$1 = $rt_s(6271);
             var$2 = $rt_createArray(jl_Object, 0);
             $ptr = 4;
             continue main;
         }
-        var$1 = $rt_s(7179);
+        var$1 = $rt_s(7194);
         var$2 = $rt_createArray(jl_Object, 0);
         $ptr = 9;
         continue main;
@@ -888362,7 +888817,7 @@ cssam_GnollGeomancer_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7108);
+        var$2 = $rt_s(7123);
         var$3 = $this.$hits1;
         $ptr = 2;
     case 2:
@@ -888401,7 +888856,7 @@ cssam_GnollGeomancer_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6999);
+        var$2 = $rt_s(7014);
         var$3 = $this.$sapperID;
         $ptr = 6;
     case 6:
@@ -888411,7 +888866,7 @@ cssam_GnollGeomancer_storeInBundle = ($this, $bundle) => {
         }
         if ($this.$sapperSpawns === null)
             return;
-        var$2 = $rt_s(7180);
+        var$2 = $rt_s(7195);
         var$4 = $this.$sapperSpawns;
         $ptr = 8;
         continue main;
@@ -888449,7 +888904,7 @@ cssam_GnollGeomancer_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7108);
+        var$2 = $rt_s(7123);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getInt(var$2);
@@ -888499,7 +888954,7 @@ cssam_GnollGeomancer_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$throwingRockToPos = var$3;
-        var$2 = $rt_s(6999);
+        var$2 = $rt_s(7014);
         $ptr = 7;
     case 7:
         $tmp = $bundle.$getInt(var$2);
@@ -888508,7 +888963,7 @@ cssam_GnollGeomancer_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$sapperID = var$3;
-        var$2 = $rt_s(7180);
+        var$2 = $rt_s(7195);
         $ptr = 8;
     case 8:
         $tmp = $bundle.$contains1(var$2);
@@ -888521,7 +888976,7 @@ cssam_GnollGeomancer_restoreFromBundle = ($this, $bundle) => {
                 cssu_BossHealthBar_assignBoss($this);
             return;
         }
-        var$2 = $rt_s(7180);
+        var$2 = $rt_s(7195);
         $ptr = 10;
         continue main;
     case 9:
@@ -890360,7 +890815,7 @@ csst_FogOfWar__init_ = ($this, $mapWidth, $mapHeight) => {
         var$4 = $this.$width20;
         var$5 = $this.$height20;
         var$6 = jl_StringBuilder__init_();
-        var$7 = $rt_s(7181);
+        var$7 = $rt_s(7196);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_append(var$6, var$7);
@@ -890368,7 +890823,7 @@ csst_FogOfWar__init_ = ($this, $mapWidth, $mapHeight) => {
             break main;
         }
         var$7 = $tmp;
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$7, var$4), 120), var$5);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$7, var$4), 120), var$5);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -892868,7 +893323,7 @@ css_Badges_restore = $bundle => {
         $badges = ju_HashSet__init_();
         if ($bundle === null)
             return $badges;
-        var$3 = $rt_s(6212);
+        var$3 = $rt_s(6222);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getStringArray(var$3);
@@ -893116,7 +893571,7 @@ css_Badges_store = ($bundle, $badges) => {
         }
         var$6 = $tmp;
         if (!var$6) {
-            var$5 = $rt_s(6212);
+            var$5 = $rt_s(6222);
             $ptr = 4;
             continue main;
         }
@@ -897721,7 +898176,7 @@ css_Badges_displayBadge = $badge => {
         if ($badge.$type10 !== css_Badges$BadgeType_LOCAL)
             return;
         var$4 = $rt_cls(css_Badges);
-        var$2 = $rt_s(7182);
+        var$2 = $rt_s(7197);
         var$5 = $rt_createArray(jl_Object, 1);
         var$6 = var$5.data;
         var$3 = 0;
@@ -897774,7 +898229,7 @@ css_Badges_displayBadge = $badge => {
             break main;
         }
         var$7 = $tmp;
-        jl_StringBuilder_append0(var$7, 41);
+        jl_StringBuilder_append1(var$7, 41);
         $ptr = 9;
     case 9:
         $tmp = jl_StringBuilder_toString(var$9);
@@ -898437,7 +898892,7 @@ css_Badges_showCompletionProgress = $badge => {
             break main;
         }
         var$9 = $tmp;
-        jl_StringBuilder_append0(var$9, 10);
+        jl_StringBuilder_append1(var$9, 10);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_toString(var$8);
@@ -898473,7 +898928,7 @@ css_Badges_showCompletionProgress = $badge => {
             break main;
         }
         var$9 = $tmp;
-        jl_StringBuilder_append0(var$9, 10);
+        jl_StringBuilder_append1(var$9, 10);
         $ptr = 8;
     case 8:
         $tmp = jl_StringBuilder_toString(var$8);
@@ -898566,7 +899021,7 @@ css_Badges_showCompletionProgress = $badge => {
         }
         var$9 = $tmp;
         var$2 = 95;
-        var$9 = jl_StringBuilder_append0(var$9, var$2);
+        var$9 = jl_StringBuilder_append1(var$9, var$2);
         $ptr = 19;
     case 19:
         $tmp = jl_StringBuilder_append(var$9, var$8);
@@ -898574,7 +899029,7 @@ css_Badges_showCompletionProgress = $badge => {
             break main;
         }
         var$8 = $tmp;
-        jl_StringBuilder_append0(var$8, var$2);
+        jl_StringBuilder_append1(var$8, var$2);
         $ptr = 20;
     case 20:
         $tmp = jl_StringBuilder_toString(var$10);
@@ -898652,7 +899107,7 @@ css_Badges_showCompletionProgress = $badge => {
         }
         var$8 = $tmp;
         var$6 = 95;
-        var$8 = jl_StringBuilder_append0(var$8, var$6);
+        var$8 = jl_StringBuilder_append1(var$8, var$6);
         $ptr = 29;
     case 29:
         $tmp = jl_StringBuilder_append(var$8, var$9);
@@ -898660,7 +899115,7 @@ css_Badges_showCompletionProgress = $badge => {
             break main;
         }
         var$8 = $tmp;
-        jl_StringBuilder_append0(var$8, var$6);
+        jl_StringBuilder_append1(var$8, var$6);
         $ptr = 30;
     case 30:
         $tmp = jl_StringBuilder_toString(var$10);
@@ -898681,7 +899136,7 @@ css_Badges_showCompletionProgress = $badge => {
             break main;
         }
         var$9 = $tmp;
-        jl_StringBuilder_append0(var$9, 10);
+        jl_StringBuilder_append1(var$9, 10);
         $ptr = 32;
     case 32:
         $tmp = jl_StringBuilder_toString(var$8);
@@ -898779,7 +899234,7 @@ css_Badges_showCompletionProgress = $badge => {
         }
         var$9 = $tmp;
         var$6 = 95;
-        var$9 = jl_StringBuilder_append0(var$9, var$6);
+        var$9 = jl_StringBuilder_append1(var$9, var$6);
         $ptr = 43;
     case 43:
         $tmp = jl_StringBuilder_append(var$9, var$8);
@@ -898787,7 +899242,7 @@ css_Badges_showCompletionProgress = $badge => {
             break main;
         }
         var$8 = $tmp;
-        jl_StringBuilder_append0(var$8, var$6);
+        jl_StringBuilder_append1(var$8, var$6);
         $ptr = 44;
     case 44:
         $tmp = jl_StringBuilder_toString(var$10);
@@ -898824,7 +899279,7 @@ css_Badges__clinit_ = () => {
         css_Badges_saveNeeded = 0;
         css_Badges_removedBadges = ju_HashSet__init_();
         var$1 = css_Badges_removedBadges;
-        var$2 = $rt_s(7183);
+        var$2 = $rt_s(7198);
         $ptr = 1;
     case 1:
         var$1.$add(var$2);
@@ -898832,7 +899287,7 @@ css_Badges__clinit_ = () => {
             break main;
         }
         var$1 = css_Badges_removedBadges;
-        var$2 = $rt_s(7184);
+        var$2 = $rt_s(7199);
         $ptr = 2;
     case 2:
         var$1.$add(var$2);
@@ -898840,7 +899295,7 @@ css_Badges__clinit_ = () => {
             break main;
         }
         var$1 = css_Badges_removedBadges;
-        var$2 = $rt_s(7185);
+        var$2 = $rt_s(7200);
         $ptr = 3;
     case 3:
         var$1.$add(var$2);
@@ -898848,7 +899303,7 @@ css_Badges__clinit_ = () => {
             break main;
         }
         var$1 = css_Badges_removedBadges;
-        var$2 = $rt_s(7186);
+        var$2 = $rt_s(7201);
         $ptr = 4;
     case 4:
         var$1.$add(var$2);
@@ -898856,7 +899311,7 @@ css_Badges__clinit_ = () => {
             break main;
         }
         var$1 = css_Badges_removedBadges;
-        var$2 = $rt_s(7187);
+        var$2 = $rt_s(7202);
         $ptr = 5;
     case 5:
         var$1.$add(var$2);
@@ -898864,7 +899319,7 @@ css_Badges__clinit_ = () => {
             break main;
         }
         var$1 = css_Badges_removedBadges;
-        var$2 = $rt_s(7188);
+        var$2 = $rt_s(7203);
         $ptr = 6;
     case 6:
         var$1.$add(var$2);
@@ -898872,7 +899327,7 @@ css_Badges__clinit_ = () => {
             break main;
         }
         var$1 = css_Badges_removedBadges;
-        var$2 = $rt_s(7189);
+        var$2 = $rt_s(7204);
         $ptr = 7;
     case 7:
         var$1.$add(var$2);
@@ -898880,7 +899335,7 @@ css_Badges__clinit_ = () => {
             break main;
         }
         var$1 = css_Badges_removedBadges;
-        var$2 = $rt_s(7190);
+        var$2 = $rt_s(7205);
         $ptr = 8;
     case 8:
         var$1.$add(var$2);
@@ -899902,7 +900357,7 @@ cbgu_IntSet_first = $this => {
     $n = var$2.length;
     while (true) {
         if ($i >= $n)
-            $rt_throw(jl_IllegalStateException__init_($rt_s(7191)));
+            $rt_throw(jl_IllegalStateException__init_($rt_s(7206)));
         if (var$2[$i])
             break;
         $i = $i + 1 | 0;
@@ -900285,7 +900740,7 @@ cbgu_SerializationException_getMessage = $this => {
         $sb.$append1(var$2);
         if ($sb.$length() > 0)
             $sb.$append0(10);
-        $sb.$append1($rt_s(7192));
+        $sb.$append1($rt_s(7207));
         var$2 = $this.$trace0;
         $ptr = 3;
         continue main;
@@ -900315,7 +900770,7 @@ cbgu_SerializationException_getMessage = $this => {
 },
 cbgu_SerializationException_addTrace = ($this, $info) => {
     if ($info === null)
-        $rt_throw(jl_IllegalArgumentException__init_($rt_s(7193)));
+        $rt_throw(jl_IllegalArgumentException__init_($rt_s(7208)));
     if ($this.$trace0 === null)
         $this.$trace0 = jl_StringBuilder__init_0(512);
     $this.$trace0.$append0(10);
@@ -900880,7 +901335,7 @@ cssw_WndResurrect$3_onClick = $this => {
         }
         var$4 = $tmp;
         var$1 = $rt_cls(cssw_WndResurrect);
-        var$2 = $rt_s(7194);
+        var$2 = $rt_s(7209);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 2;
     case 2:
@@ -900890,7 +901345,7 @@ cssw_WndResurrect$3_onClick = $this => {
         }
         var$6 = $tmp;
         var$1 = $rt_cls(cssw_WndResurrect);
-        var$2 = $rt_s(7195);
+        var$2 = $rt_s(7210);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
     case 3:
@@ -900903,7 +901358,7 @@ cssw_WndResurrect$3_onClick = $this => {
         var$8 = var$5.data;
         var$9 = 0;
         var$1 = $rt_cls(cssw_WndResurrect);
-        var$2 = $rt_s(7196);
+        var$2 = $rt_s(7211);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 4;
     case 4:
@@ -900915,7 +901370,7 @@ cssw_WndResurrect$3_onClick = $this => {
         var$8[var$9] = var$1;
         var$9 = 1;
         var$1 = $rt_cls(cssw_WndResurrect);
-        var$2 = $rt_s(7197);
+        var$2 = $rt_s(7212);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 5;
     case 5:
@@ -902693,7 +903148,7 @@ cssah_HeroClass_shortDesc = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$4 = $rt_s(7198);
+        var$4 = $rt_s(7213);
         $ptr = 2;
     case 2:
         jl_StringBuilder_append(var$2, var$4);
@@ -902785,36 +903240,36 @@ cssah_HeroClass_spritesheet = $this => {
         case 0:
             break;
         case 1:
-            return $rt_s(7199);
+            return $rt_s(7214);
         case 2:
             return $rt_s(3008);
         case 3:
-            return $rt_s(7200);
+            return $rt_s(7215);
         case 4:
-            return $rt_s(7201);
+            return $rt_s(7216);
         case 5:
-            return $rt_s(7202);
+            return $rt_s(7217);
         default:
     }
-    return $rt_s(7203);
+    return $rt_s(7218);
 },
 cssah_HeroClass_splashArt = $this => {
     switch (jl_Enum_ordinal($this)) {
         case 0:
             break;
         case 1:
-            return $rt_s(7204);
+            return $rt_s(7219);
         case 2:
-            return $rt_s(7205);
+            return $rt_s(7220);
         case 3:
-            return $rt_s(7206);
+            return $rt_s(7221);
         case 4:
-            return $rt_s(7207);
+            return $rt_s(7222);
         case 5:
-            return $rt_s(7208);
+            return $rt_s(7223);
         default:
     }
-    return $rt_s(7209);
+    return $rt_s(7224);
 },
 cssah_HeroClass_isUnlocked = $this => {
     let var$1, var$2, $ptr, $tmp;
@@ -902930,7 +903385,7 @@ cssah_HeroClass_unlockMsg = $this => {
             break main;
         }
         var$3 = $tmp;
-        var$5 = $rt_s(7210);
+        var$5 = $rt_s(7225);
         $ptr = 3;
     case 3:
         jl_StringBuilder_append(var$3, var$5);
@@ -903007,42 +903462,42 @@ cssah_HeroClass__clinit_ = () => {
     cssah_HeroSubClass_$callClinit();
     var$3[0] = cssah_HeroSubClass_BERSERKER;
     var$3[1] = cssah_HeroSubClass_GLADIATOR;
-    cssah_HeroClass__init_(var$1, $rt_s(7211), 0, var$2);
+    cssah_HeroClass__init_(var$1, $rt_s(7226), 0, var$2);
     cssah_HeroClass_WARRIOR = var$1;
     var$1 = new cssah_HeroClass;
     var$2 = $rt_createArray(cssah_HeroSubClass, 2);
     var$3 = var$2.data;
     var$3[0] = cssah_HeroSubClass_BATTLEMAGE;
     var$3[1] = cssah_HeroSubClass_WARLOCK;
-    cssah_HeroClass__init_(var$1, $rt_s(7212), 1, var$2);
+    cssah_HeroClass__init_(var$1, $rt_s(7227), 1, var$2);
     cssah_HeroClass_MAGE = var$1;
     var$1 = new cssah_HeroClass;
     var$2 = $rt_createArray(cssah_HeroSubClass, 2);
     var$3 = var$2.data;
     var$3[0] = cssah_HeroSubClass_ASSASSIN;
     var$3[1] = cssah_HeroSubClass_FREERUNNER;
-    cssah_HeroClass__init_(var$1, $rt_s(7213), 2, var$2);
+    cssah_HeroClass__init_(var$1, $rt_s(7228), 2, var$2);
     cssah_HeroClass_ROGUE = var$1;
     var$1 = new cssah_HeroClass;
     var$2 = $rt_createArray(cssah_HeroSubClass, 2);
     var$3 = var$2.data;
     var$3[0] = cssah_HeroSubClass_SNIPER;
     var$3[1] = cssah_HeroSubClass_WARDEN;
-    cssah_HeroClass__init_(var$1, $rt_s(7214), 3, var$2);
+    cssah_HeroClass__init_(var$1, $rt_s(7229), 3, var$2);
     cssah_HeroClass_HUNTRESS = var$1;
     var$1 = new cssah_HeroClass;
     var$2 = $rt_createArray(cssah_HeroSubClass, 2);
     var$3 = var$2.data;
     var$3[0] = cssah_HeroSubClass_CHAMPION;
     var$3[1] = cssah_HeroSubClass_MONK;
-    cssah_HeroClass__init_(var$1, $rt_s(7215), 4, var$2);
+    cssah_HeroClass__init_(var$1, $rt_s(7230), 4, var$2);
     cssah_HeroClass_DUELIST = var$1;
     var$1 = new cssah_HeroClass;
     var$2 = $rt_createArray(cssah_HeroSubClass, 2);
     var$3 = var$2.data;
     var$3[0] = cssah_HeroSubClass_PRIEST;
     var$3[1] = cssah_HeroSubClass_PALADIN;
-    cssah_HeroClass__init_(var$1, $rt_s(7216), 5, var$2);
+    cssah_HeroClass__init_(var$1, $rt_s(7231), 5, var$2);
     cssah_HeroClass_CLERIC = var$1;
     cssah_HeroClass_$VALUES = cssah_HeroClass_$values();
 },
@@ -903116,7 +903571,7 @@ cbgg_Colors_reset = () => {
         }
         cbgg_Colors_map.$clear();
         var$1 = cbgg_Colors_map;
-        var$2 = $rt_s(7217);
+        var$2 = $rt_s(7232);
         cbgg_Color_$callClinit();
         var$3 = cbgg_Color_CLEAR;
         $ptr = 2;
@@ -903126,7 +903581,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7218);
+        var$3 = $rt_s(7233);
         var$1 = cbgg_Color_CLEAR_WHITE;
         $ptr = 3;
     case 3:
@@ -903135,7 +903590,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7219);
+        var$3 = $rt_s(7234);
         var$1 = cbgg_Color_BLACK;
         $ptr = 4;
     case 4:
@@ -903144,7 +903599,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7220);
+        var$3 = $rt_s(7235);
         var$1 = cbgg_Color_WHITE;
         $ptr = 5;
     case 5:
@@ -903153,7 +903608,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7221);
+        var$3 = $rt_s(7236);
         var$1 = cbgg_Color_LIGHT_GRAY;
         $ptr = 6;
     case 6:
@@ -903162,7 +903617,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7222);
+        var$3 = $rt_s(7237);
         var$1 = cbgg_Color_GRAY;
         $ptr = 7;
     case 7:
@@ -903171,7 +903626,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7223);
+        var$3 = $rt_s(7238);
         var$1 = cbgg_Color_DARK_GRAY;
         $ptr = 8;
     case 8:
@@ -903180,7 +903635,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7224);
+        var$3 = $rt_s(7239);
         var$1 = cbgg_Color_BLUE;
         $ptr = 9;
     case 9:
@@ -903189,7 +903644,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7225);
+        var$3 = $rt_s(7240);
         var$1 = cbgg_Color_NAVY;
         $ptr = 10;
     case 10:
@@ -903198,7 +903653,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7226);
+        var$3 = $rt_s(7241);
         var$1 = cbgg_Color_ROYAL;
         $ptr = 11;
     case 11:
@@ -903207,7 +903662,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7227);
+        var$3 = $rt_s(7242);
         var$1 = cbgg_Color_SLATE;
         $ptr = 12;
     case 12:
@@ -903216,7 +903671,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7228);
+        var$3 = $rt_s(7243);
         var$1 = cbgg_Color_SKY;
         $ptr = 13;
     case 13:
@@ -903225,7 +903680,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7229);
+        var$3 = $rt_s(7244);
         var$1 = cbgg_Color_CYAN;
         $ptr = 14;
     case 14:
@@ -903234,7 +903689,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7230);
+        var$3 = $rt_s(7245);
         var$1 = cbgg_Color_TEAL;
         $ptr = 15;
     case 15:
@@ -903243,7 +903698,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7231);
+        var$3 = $rt_s(7246);
         var$1 = cbgg_Color_GREEN;
         $ptr = 16;
     case 16:
@@ -903252,7 +903707,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7232);
+        var$3 = $rt_s(7247);
         var$1 = cbgg_Color_CHARTREUSE;
         $ptr = 17;
     case 17:
@@ -903261,7 +903716,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7233);
+        var$3 = $rt_s(7248);
         var$1 = cbgg_Color_LIME;
         $ptr = 18;
     case 18:
@@ -903270,7 +903725,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7234);
+        var$3 = $rt_s(7249);
         var$1 = cbgg_Color_FOREST;
         $ptr = 19;
     case 19:
@@ -903279,7 +903734,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7235);
+        var$3 = $rt_s(7250);
         var$1 = cbgg_Color_OLIVE;
         $ptr = 20;
     case 20:
@@ -903288,7 +903743,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7236);
+        var$3 = $rt_s(7251);
         var$1 = cbgg_Color_YELLOW;
         $ptr = 21;
     case 21:
@@ -903306,7 +903761,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7237);
+        var$3 = $rt_s(7252);
         var$1 = cbgg_Color_GOLDENROD;
         $ptr = 23;
     case 23:
@@ -903315,7 +903770,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7238);
+        var$3 = $rt_s(7253);
         var$1 = cbgg_Color_ORANGE;
         $ptr = 24;
     case 24:
@@ -903324,7 +903779,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7239);
+        var$3 = $rt_s(7254);
         var$1 = cbgg_Color_BROWN;
         $ptr = 25;
     case 25:
@@ -903333,7 +903788,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7240);
+        var$3 = $rt_s(7255);
         var$1 = cbgg_Color_TAN;
         $ptr = 26;
     case 26:
@@ -903342,7 +903797,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7241);
+        var$3 = $rt_s(7256);
         var$1 = cbgg_Color_FIREBRICK;
         $ptr = 27;
     case 27:
@@ -903351,7 +903806,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7242);
+        var$3 = $rt_s(7257);
         var$1 = cbgg_Color_RED;
         $ptr = 28;
     case 28:
@@ -903360,7 +903815,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7243);
+        var$3 = $rt_s(7258);
         var$1 = cbgg_Color_SCARLET;
         $ptr = 29;
     case 29:
@@ -903369,7 +903824,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7244);
+        var$3 = $rt_s(7259);
         var$1 = cbgg_Color_CORAL;
         $ptr = 30;
     case 30:
@@ -903378,7 +903833,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7245);
+        var$3 = $rt_s(7260);
         var$1 = cbgg_Color_SALMON;
         $ptr = 31;
     case 31:
@@ -903387,7 +903842,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7246);
+        var$3 = $rt_s(7261);
         var$1 = cbgg_Color_PINK;
         $ptr = 32;
     case 32:
@@ -903396,7 +903851,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7247);
+        var$3 = $rt_s(7262);
         var$1 = cbgg_Color_MAGENTA;
         $ptr = 33;
     case 33:
@@ -903405,7 +903860,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7248);
+        var$3 = $rt_s(7263);
         var$1 = cbgg_Color_PURPLE;
         $ptr = 34;
     case 34:
@@ -903414,7 +903869,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7249);
+        var$3 = $rt_s(7264);
         var$1 = cbgg_Color_VIOLET;
         $ptr = 35;
     case 35:
@@ -903423,7 +903878,7 @@ cbgg_Colors_reset = () => {
             break main;
         }
         var$2 = cbgg_Colors_map;
-        var$3 = $rt_s(7250);
+        var$3 = $rt_s(7265);
         var$1 = cbgg_Color_MAROON;
         $ptr = 36;
     case 36:
@@ -903796,7 +904251,7 @@ cbggga_CubemapAttribute_$callClinit = () => {
     cbggga_CubemapAttribute__clinit_();
 },
 cbggga_CubemapAttribute__clinit_ = () => {
-    cbggga_CubemapAttribute_EnvironmentMap = cbggg_Attribute_register($rt_s(7251));
+    cbggga_CubemapAttribute_EnvironmentMap = cbggg_Attribute_register($rt_s(7266));
     cbggga_CubemapAttribute_Mask = cbggga_CubemapAttribute_EnvironmentMap;
 },
 cgxgtbwdt_TypedArrays = $rt_classWithoutFields(),
@@ -903954,7 +904409,7 @@ oj_JSONTokener_back = $this => {
         $this.$eof1 = 0;
         return;
     }
-    $rt_throw(oj_JSONException__init_0($rt_s(7252)));
+    $rt_throw(oj_JSONException__init_0($rt_s(7267)));
 },
 oj_JSONTokener_end = $this => {
     return $this.$eof1 && !$this.$usePrevious ? 1 : 0;
@@ -904074,7 +904529,7 @@ oj_JSONTokener_next = ($this, $n) => {
         var$5 = $tmp;
         var$4[$pos] = var$5;
         if ($this.$end5())
-            $rt_throw($this.$syntaxError($rt_s(7253)));
+            $rt_throw($this.$syntaxError($rt_s(7268)));
         $pos = $pos + 1 | 0;
         if ($pos >= $n)
             return jl_String__init_0($chars);
@@ -904141,7 +904596,7 @@ oj_JSONTokener_nextString = ($this, $quote) => {
                 $sb.$append0($c);
                 continue main;
         }
-        $rt_throw($this.$syntaxError($rt_s(7254)));
+        $rt_throw($this.$syntaxError($rt_s(7269)));
     case 2:
         a: {
             $tmp = $this.$next16();
@@ -904183,9 +904638,9 @@ oj_JSONTokener_nextString = ($this, $quote) => {
                             throw $$e;
                         }
                     }
-                    $rt_throw($this.$syntaxError0($rt_s(7255), $e));
+                    $rt_throw($this.$syntaxError0($rt_s(7270), $e));
                 default:
-                    $rt_throw($this.$syntaxError($rt_s(7255)));
+                    $rt_throw($this.$syntaxError($rt_s(7270)));
             }
             $sb.$append0(var$4);
         }
@@ -904204,7 +904659,7 @@ oj_JSONTokener_nextString = ($this, $quote) => {
             $$je = $rt_wrapException($$e);
             if ($$je instanceof jl_NumberFormatException) {
                 $e = $$je;
-                $rt_throw($this.$syntaxError0($rt_s(7255), $e));
+                $rt_throw($this.$syntaxError0($rt_s(7270), $e));
             } else {
                 throw $$e;
             }
@@ -904223,7 +904678,7 @@ oj_JSONTokener_nextString = ($this, $quote) => {
                 $$je = $rt_wrapException($$e);
                 if ($$je instanceof jl_NumberFormatException) {
                     $e = $$je;
-                    $rt_throw($this.$syntaxError0($rt_s(7255), $e));
+                    $rt_throw($this.$syntaxError0($rt_s(7270), $e));
                 } else {
                     throw $$e;
                 }
@@ -904274,7 +904729,7 @@ oj_JSONTokener_nextValue = $this => {
                 continue main;
             default:
                 $sb = jl_StringBuilder__init_();
-                if ($c >= 32 && jl_String_indexOf0($rt_s(7256), $c) < 0) {
+                if ($c >= 32 && jl_String_indexOf0($rt_s(7271), $c) < 0) {
                     $sb.$append0($c);
                     $ptr = 8;
                     continue main;
@@ -904319,7 +904774,7 @@ oj_JSONTokener_nextValue = $this => {
         }
         var$5 = $tmp;
         if (var$5)
-            $rt_throw($this.$syntaxError($rt_s(7257)));
+            $rt_throw($this.$syntaxError($rt_s(7272)));
         $ptr = 7;
     case 7:
         $tmp = oj_JSONObject_stringToValue($string);
@@ -904334,7 +904789,7 @@ oj_JSONTokener_nextValue = $this => {
             break main;
         }
         $c = $tmp;
-        if ($c >= 32 && jl_String_indexOf0($rt_s(7256), $c) < 0) {
+        if ($c >= 32 && jl_String_indexOf0($rt_s(7271), $c) < 0) {
             $sb.$append0($c);
             continue main;
         }
@@ -904352,7 +904807,7 @@ oj_JSONTokener_syntaxError0 = ($this, $message, $causedBy) => {
     return oj_JSONException__init_3((((jl_StringBuilder__init_()).$append1($message)).$append1($this.$toString())).$toString(), $causedBy);
 },
 oj_JSONTokener_toString = $this => {
-    return ((((((((jl_StringBuilder__init_()).$append1($rt_s(1075))).$append17($this.$index15)).$append1($rt_s(7258))).$append17($this.$character)).$append1($rt_s(7259))).$append17($this.$line0)).$append1($rt_s(441))).$toString();
+    return ((((((((jl_StringBuilder__init_()).$append1($rt_s(1075))).$append17($this.$index15)).$append1($rt_s(7273))).$append17($this.$character)).$append1($rt_s(7274))).$append17($this.$line0)).$append1($rt_s(441))).$toString();
 },
 cssiwm_Glaive = $rt_classWithoutFields(cssiwm_MeleeWeapon),
 cssiwm_Glaive__init_ = $this => {
@@ -904455,7 +904910,7 @@ cssiwm_Glaive_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 },
 cssiwm_Glaive_abilityInfo = $this => {
@@ -904888,7 +905343,7 @@ cbggg_FileTextureData_prepare = $this => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($this.$isPrepared0)
-            $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7260)));
+            $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7275)));
         if ($this.$pixmap !== null) {
             $this.$isPrepared0 = 1;
             return;
@@ -904990,7 +905445,7 @@ cbggg_FileTextureData_ensurePot = ($this, $pixmap) => {
 cbggg_FileTextureData_consumePixmap = $this => {
     let $pixmap;
     if (!$this.$isPrepared0)
-        $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7261)));
+        $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7276)));
     $this.$isPrepared0 = 0;
     $pixmap = $this.$pixmap;
     $this.$pixmap = null;
@@ -905762,7 +906217,7 @@ csss_RankingsScene_create = $this => {
             break main;
         }
         if (css_Rankings_INSTANCE.$records.$size() <= 0) {
-            var$10 = $rt_s(7262);
+            var$10 = $rt_s(7277);
             var$2 = $rt_createArray(jl_Object, 0);
             $ptr = 14;
             continue main;
@@ -905930,7 +906385,7 @@ csss_RankingsScene_create = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$10 = $rt_s(7064);
+        var$10 = $rt_s(7079);
         var$2 = $rt_createArray(jl_Object, 0);
         $ptr = 31;
     case 31:
@@ -905957,8 +906412,8 @@ csss_RankingsScene_create = $this => {
             break main;
         }
         var$10 = $tmp;
-        var$10 = jl_StringBuilder_append1(var$10, var$4);
-        var$25 = $rt_s(7263);
+        var$10 = jl_StringBuilder_append0(var$10, var$4);
+        var$25 = $rt_s(7278);
         $ptr = 34;
     case 34:
         $tmp = jl_StringBuilder_append(var$10, var$25);
@@ -905966,7 +906421,7 @@ csss_RankingsScene_create = $this => {
             break main;
         }
         var$10 = $tmp;
-        jl_StringBuilder_append1(var$10, var$9);
+        jl_StringBuilder_append0(var$10, var$9);
         $ptr = 35;
     case 35:
         $tmp = jl_StringBuilder_toString(var$1);
@@ -906341,7 +906796,7 @@ cbggg_ImmediateModeRenderer20__init_ = ($this, $maxVertices, $hasNormals, $hasCo
         if ($i >= $numTexCoords)
             return;
         var$11 = $this.$shaderUniformNames.data;
-        var$7 = ((jl_StringBuilder__init_()).$append1($rt_s(7264))).$append2($i);
+        var$7 = ((jl_StringBuilder__init_()).$append1($rt_s(7279))).$append2($i);
         $ptr = 10;
         continue main;
     case 9:
@@ -906357,7 +906812,7 @@ cbggg_ImmediateModeRenderer20__init_ = ($this, $maxVertices, $hasNormals, $hasCo
         if ($i >= $numTexCoords)
             return;
         var$11 = $this.$shaderUniformNames.data;
-        var$7 = ((jl_StringBuilder__init_()).$append1($rt_s(7264))).$append2($i);
+        var$7 = ((jl_StringBuilder__init_()).$append1($rt_s(7279))).$append2($i);
         $ptr = 10;
     case 10:
         $tmp = var$7.$toString();
@@ -906370,7 +906825,7 @@ cbggg_ImmediateModeRenderer20__init_ = ($this, $maxVertices, $hasNormals, $hasCo
         if ($i >= $numTexCoords)
             return;
         var$11 = $this.$shaderUniformNames.data;
-        var$7 = ((jl_StringBuilder__init_()).$append1($rt_s(7264))).$append2($i);
+        var$7 = ((jl_StringBuilder__init_()).$append1($rt_s(7279))).$append2($i);
         continue main;
     default: $rt_invalidPointer();
     }}
@@ -906441,7 +906896,7 @@ cbggg_ImmediateModeRenderer20_flush = $this => {
             break main;
         }
         var$2 = $this.$shader2;
-        var$1 = $rt_s(7265);
+        var$1 = $rt_s(7280);
         var$3 = $this.$projModelView;
         $ptr = 2;
     case 2:
@@ -906563,54 +907018,54 @@ cbggg_ImmediateModeRenderer20_dispose = $this => {
 },
 cbggg_ImmediateModeRenderer20_createVertexShader = ($hasNormals, $hasColors, $numTexCoords) => {
     let var$4, $shader, $i;
-    var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7266));
-    var$4 = var$4.$append1(!$hasNormals ? $rt_s(70) : $rt_s(7267));
-    $shader = (var$4.$append1(!$hasColors ? $rt_s(70) : $rt_s(7268))).$toString();
+    var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7281));
+    var$4 = var$4.$append1(!$hasNormals ? $rt_s(70) : $rt_s(7282));
+    $shader = (var$4.$append1(!$hasColors ? $rt_s(70) : $rt_s(7283))).$toString();
     $i = 0;
     while ($i < $numTexCoords) {
-        $shader = (((((jl_StringBuilder__init_()).$append1($shader)).$append1($rt_s(7269))).$append2($i)).$append1($rt_s(7270))).$toString();
+        $shader = (((((jl_StringBuilder__init_()).$append1($shader)).$append1($rt_s(7284))).$append2($i)).$append1($rt_s(7285))).$toString();
         $i = $i + 1 | 0;
     }
-    var$4 = ((jl_StringBuilder__init_()).$append1($shader)).$append1($rt_s(7271));
-    var$4 = (var$4.$append1(!$hasColors ? $rt_s(70) : $rt_s(7272))).$toString();
+    var$4 = ((jl_StringBuilder__init_()).$append1($shader)).$append1($rt_s(7286));
+    var$4 = (var$4.$append1(!$hasColors ? $rt_s(70) : $rt_s(7287))).$toString();
     $i = 0;
     while ($i < $numTexCoords) {
-        var$4 = (((((jl_StringBuilder__init_()).$append1(var$4)).$append1($rt_s(7273))).$append2($i)).$append1($rt_s(7270))).$toString();
+        var$4 = (((((jl_StringBuilder__init_()).$append1(var$4)).$append1($rt_s(7288))).$append2($i)).$append1($rt_s(7285))).$toString();
         $i = $i + 1 | 0;
     }
-    var$4 = (((jl_StringBuilder__init_()).$append1(var$4)).$append1($rt_s(7274))).$toString();
+    var$4 = (((jl_StringBuilder__init_()).$append1(var$4)).$append1($rt_s(7289))).$toString();
     if ($hasColors)
-        var$4 = (((jl_StringBuilder__init_()).$append1(var$4)).$append1($rt_s(7275))).$toString();
+        var$4 = (((jl_StringBuilder__init_()).$append1(var$4)).$append1($rt_s(7290))).$toString();
     $i = 0;
     while ($i < $numTexCoords) {
-        var$4 = ((((((((jl_StringBuilder__init_()).$append1(var$4)).$append1($rt_s(7276))).$append2($i)).$append1($rt_s(7277))).$append1($rt_s(762))).$append2($i)).$append1($rt_s(7270))).$toString();
+        var$4 = ((((((((jl_StringBuilder__init_()).$append1(var$4)).$append1($rt_s(7291))).$append2($i)).$append1($rt_s(7292))).$append1($rt_s(762))).$append2($i)).$append1($rt_s(7285))).$toString();
         $i = $i + 1 | 0;
     }
-    var$4 = (((jl_StringBuilder__init_()).$append1(var$4)).$append1($rt_s(7278))).$toString();
+    var$4 = (((jl_StringBuilder__init_()).$append1(var$4)).$append1($rt_s(7293))).$toString();
     return var$4;
 },
 cbggg_ImmediateModeRenderer20_createFragmentShader = ($hasNormals, $hasColors, $numTexCoords) => {
     let $shader, $i, var$6, var$7;
-    $shader = $rt_s(7279);
+    $shader = $rt_s(7294);
     if ($hasColors)
-        $shader = (((jl_StringBuilder__init_()).$append1($shader)).$append1($rt_s(7272))).$toString();
+        $shader = (((jl_StringBuilder__init_()).$append1($shader)).$append1($rt_s(7287))).$toString();
     $i = 0;
     while ($i < $numTexCoords) {
-        var$6 = (((((jl_StringBuilder__init_()).$append1($shader)).$append1($rt_s(7273))).$append2($i)).$append1($rt_s(7270))).$toString();
-        $shader = (((((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7280))).$append2($i)).$append1($rt_s(7270))).$toString();
+        var$6 = (((((jl_StringBuilder__init_()).$append1($shader)).$append1($rt_s(7288))).$append2($i)).$append1($rt_s(7285))).$toString();
+        $shader = (((((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7295))).$append2($i)).$append1($rt_s(7285))).$toString();
         $i = $i + 1 | 0;
     }
-    var$6 = ((jl_StringBuilder__init_()).$append1($shader)).$append1($rt_s(7281));
-    var$7 = !$hasColors ? $rt_s(7282) : $rt_s(7283);
+    var$6 = ((jl_StringBuilder__init_()).$append1($shader)).$append1($rt_s(7296));
+    var$7 = !$hasColors ? $rt_s(7297) : $rt_s(7298);
     var$6 = (var$6.$append1(var$7)).$toString();
     if ($numTexCoords > 0)
         var$6 = (((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(4198))).$toString();
     $i = 0;
     while ($i < $numTexCoords) {
-        var$6 = $i != ($numTexCoords - 1 | 0) ? (((((((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7284))).$append2($i)).$append1($rt_s(7285))).$append2($i)).$append1($rt_s(7286))).$toString() : (((((((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7284))).$append2($i)).$append1($rt_s(7285))).$append2($i)).$append1($rt_s(1204))).$toString();
+        var$6 = $i != ($numTexCoords - 1 | 0) ? (((((((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7299))).$append2($i)).$append1($rt_s(7300))).$append2($i)).$append1($rt_s(7301))).$toString() : (((((((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7299))).$append2($i)).$append1($rt_s(7300))).$append2($i)).$append1($rt_s(1204))).$toString();
         $i = $i + 1 | 0;
     }
-    var$6 = (((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7287))).$toString();
+    var$6 = (((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7302))).$toString();
     return var$6;
 },
 cbggg_ImmediateModeRenderer20_createDefaultShader = ($hasNormals, $hasColors, $numTexCoords) => {
@@ -906830,7 +907285,7 @@ cssah_HeroSubClass_shortDesc = $this => {
             break main;
         }
         var$1 = $tmp;
-        var$3 = $rt_s(7288);
+        var$3 = $rt_s(7303);
         $ptr = 2;
     case 2:
         jl_StringBuilder_append(var$1, var$3);
@@ -907029,18 +907484,18 @@ cssah_HeroSubClass_$values = () => {
 },
 cssah_HeroSubClass__clinit_ = () => {
     cssah_HeroSubClass_NONE = cssah_HeroSubClass__init_($rt_s(767), 0, 127);
-    cssah_HeroSubClass_BERSERKER = cssah_HeroSubClass__init_($rt_s(7289), 1, 0);
-    cssah_HeroSubClass_GLADIATOR = cssah_HeroSubClass__init_($rt_s(7290), 2, 1);
-    cssah_HeroSubClass_BATTLEMAGE = cssah_HeroSubClass__init_($rt_s(7291), 3, 2);
-    cssah_HeroSubClass_WARLOCK = cssah_HeroSubClass__init_($rt_s(7292), 4, 3);
-    cssah_HeroSubClass_ASSASSIN = cssah_HeroSubClass__init_($rt_s(7293), 5, 4);
-    cssah_HeroSubClass_FREERUNNER = cssah_HeroSubClass__init_($rt_s(7294), 6, 5);
-    cssah_HeroSubClass_SNIPER = cssah_HeroSubClass__init_($rt_s(7295), 7, 6);
-    cssah_HeroSubClass_WARDEN = cssah_HeroSubClass__init_($rt_s(7296), 8, 7);
-    cssah_HeroSubClass_CHAMPION = cssah_HeroSubClass__init_($rt_s(7297), 9, 8);
-    cssah_HeroSubClass_MONK = cssah_HeroSubClass__init_($rt_s(7298), 10, 9);
-    cssah_HeroSubClass_PRIEST = cssah_HeroSubClass__init_($rt_s(7299), 11, 10);
-    cssah_HeroSubClass_PALADIN = cssah_HeroSubClass__init_($rt_s(7300), 12, 11);
+    cssah_HeroSubClass_BERSERKER = cssah_HeroSubClass__init_($rt_s(7304), 1, 0);
+    cssah_HeroSubClass_GLADIATOR = cssah_HeroSubClass__init_($rt_s(7305), 2, 1);
+    cssah_HeroSubClass_BATTLEMAGE = cssah_HeroSubClass__init_($rt_s(7306), 3, 2);
+    cssah_HeroSubClass_WARLOCK = cssah_HeroSubClass__init_($rt_s(7307), 4, 3);
+    cssah_HeroSubClass_ASSASSIN = cssah_HeroSubClass__init_($rt_s(7308), 5, 4);
+    cssah_HeroSubClass_FREERUNNER = cssah_HeroSubClass__init_($rt_s(7309), 6, 5);
+    cssah_HeroSubClass_SNIPER = cssah_HeroSubClass__init_($rt_s(7310), 7, 6);
+    cssah_HeroSubClass_WARDEN = cssah_HeroSubClass__init_($rt_s(7311), 8, 7);
+    cssah_HeroSubClass_CHAMPION = cssah_HeroSubClass__init_($rt_s(7312), 9, 8);
+    cssah_HeroSubClass_MONK = cssah_HeroSubClass__init_($rt_s(7313), 10, 9);
+    cssah_HeroSubClass_PRIEST = cssah_HeroSubClass__init_($rt_s(7314), 11, 10);
+    cssah_HeroSubClass_PALADIN = cssah_HeroSubClass__init_($rt_s(7315), 12, 11);
     cssah_HeroSubClass_$VALUES = cssah_HeroSubClass_$values();
 };
 function oj_JSONObject() {
@@ -907081,7 +907536,7 @@ oj_JSONObject__init_1 = ($this, $x) => {
         }
         var$2 = $tmp;
         if (var$2 != 123)
-            $rt_throw($x.$syntaxError($rt_s(7301)));
+            $rt_throw($x.$syntaxError($rt_s(7316)));
         $ptr = 2;
     case 2:
         $tmp = $x.$nextClean();
@@ -907091,7 +907546,7 @@ oj_JSONObject__init_1 = ($this, $x) => {
         $c = $tmp;
         switch ($c) {
             case 0:
-                $rt_throw($x.$syntaxError($rt_s(7302)));
+                $rt_throw($x.$syntaxError($rt_s(7317)));
             case 125:
                 break;
             default:
@@ -907121,7 +907576,7 @@ oj_JSONObject__init_1 = ($this, $x) => {
         }
         var$6 = $tmp;
         if (var$6 != 58)
-            $rt_throw($x.$syntaxError($rt_s(7303)));
+            $rt_throw($x.$syntaxError($rt_s(7318)));
         $ptr = 6;
     case 6:
         $tmp = $x.$nextValue();
@@ -907150,7 +907605,7 @@ oj_JSONObject__init_1 = ($this, $x) => {
             case 125:
                 break;
             default:
-                $rt_throw($x.$syntaxError($rt_s(7304)));
+                $rt_throw($x.$syntaxError($rt_s(7319)));
         }
         return;
     case 9:
@@ -907280,7 +907735,7 @@ oj_JSONObject_get = ($this, $key) => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($key === null)
-            $rt_throw(oj_JSONException__init_0($rt_s(7305)));
+            $rt_throw(oj_JSONException__init_0($rt_s(7320)));
         $ptr = 1;
     case 1:
         $tmp = $this.$opt0($key);
@@ -907291,7 +907746,7 @@ oj_JSONObject_get = ($this, $key) => {
         if ($object !== null)
             return $object;
         var$3 = new oj_JSONException;
-        var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7306));
+        var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7321));
         $ptr = 2;
     case 2:
         $tmp = oj_JSONObject_quote($key);
@@ -907368,7 +907823,7 @@ oj_JSONObject_getBoolean = ($this, $key) => {
             return 1;
         }
         var$6 = new oj_JSONException;
-        var$3 = (jl_StringBuilder__init_()).$append1($rt_s(7306));
+        var$3 = (jl_StringBuilder__init_()).$append1($rt_s(7321));
         $ptr = 4;
     case 4:
         $tmp = oj_JSONObject_quote($key);
@@ -907376,7 +907831,7 @@ oj_JSONObject_getBoolean = ($this, $key) => {
             break main;
         }
         var$7 = $tmp;
-        var$3 = (var$3.$append1(var$7)).$append1($rt_s(7307));
+        var$3 = (var$3.$append1(var$7)).$append1($rt_s(7322));
         $ptr = 5;
     case 5:
         $tmp = var$3.$toString();
@@ -907424,7 +907879,7 @@ oj_JSONObject_getDouble = ($this, $key) => {
             return var$4;
         }
         var$5 = new oj_JSONException;
-        var$3 = (jl_StringBuilder__init_()).$append1($rt_s(7306));
+        var$3 = (jl_StringBuilder__init_()).$append1($rt_s(7321));
         $ptr = 2;
     case 2:
         $tmp = oj_JSONObject_quote($key);
@@ -907492,7 +907947,7 @@ oj_JSONObject_getInt = ($this, $key) => {
             }
         }
         var$5 = new oj_JSONException;
-        var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7306));
+        var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7321));
         $ptr = 2;
     case 2:
         $tmp = oj_JSONObject_quote($key);
@@ -907500,7 +907955,7 @@ oj_JSONObject_getInt = ($this, $key) => {
             break main;
         }
         var$6 = $tmp;
-        var$4 = (var$4.$append1(var$6)).$append1($rt_s(7308));
+        var$4 = (var$4.$append1(var$6)).$append1($rt_s(7323));
         $ptr = 3;
     case 3:
         $tmp = var$4.$toString();
@@ -907529,7 +907984,7 @@ oj_JSONObject_getInt = ($this, $key) => {
             return var$3;
         }
         var$5 = new oj_JSONException;
-        var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7306));
+        var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7321));
         $ptr = 2;
         continue main;
     default: $rt_invalidPointer();
@@ -907555,7 +908010,7 @@ oj_JSONObject_getJSONArray = ($this, $key) => {
         if ($object instanceof oj_JSONArray)
             return $object;
         var$3 = new oj_JSONException;
-        var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7306));
+        var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7321));
         $ptr = 2;
     case 2:
         $tmp = oj_JSONObject_quote($key);
@@ -907563,7 +908018,7 @@ oj_JSONObject_getJSONArray = ($this, $key) => {
             break main;
         }
         var$5 = $tmp;
-        var$4 = (var$4.$append1(var$5)).$append1($rt_s(7309));
+        var$4 = (var$4.$append1(var$5)).$append1($rt_s(7324));
         $ptr = 3;
     case 3:
         $tmp = var$4.$toString();
@@ -907623,7 +908078,7 @@ oj_JSONObject_getLong = ($this, $key) => {
             }
         }
         var$5 = new oj_JSONException;
-        var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7306));
+        var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7321));
         $ptr = 2;
     case 2:
         $tmp = oj_JSONObject_quote($key);
@@ -907631,7 +908086,7 @@ oj_JSONObject_getLong = ($this, $key) => {
             break main;
         }
         var$6 = $tmp;
-        var$4 = (var$4.$append1(var$6)).$append1($rt_s(7310));
+        var$4 = (var$4.$append1(var$6)).$append1($rt_s(7325));
         $ptr = 3;
     case 3:
         $tmp = var$4.$toString();
@@ -907660,7 +908115,7 @@ oj_JSONObject_getLong = ($this, $key) => {
             return var$3;
         }
         var$5 = new oj_JSONException;
-        var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7306));
+        var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7321));
         $ptr = 2;
         continue main;
     default: $rt_invalidPointer();
@@ -907686,7 +908141,7 @@ oj_JSONObject_getString = ($this, $key) => {
         if ($object instanceof jl_String)
             return $object;
         var$3 = new oj_JSONException;
-        var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7306));
+        var$4 = (jl_StringBuilder__init_()).$append1($rt_s(7321));
         $ptr = 2;
     case 2:
         $tmp = oj_JSONObject_quote($key);
@@ -907758,7 +908213,7 @@ oj_JSONObject_numberToString = $number => {
     case 0:
         oj_JSONObject_$callClinit();
         if ($number === null)
-            $rt_throw(oj_JSONException__init_0($rt_s(7311)));
+            $rt_throw(oj_JSONException__init_0($rt_s(7326)));
         oj_JSONObject_testValidity($number);
         $ptr = 1;
     case 1:
@@ -908201,12 +908656,12 @@ oj_JSONObject_populateMap = ($this, $bean) => {
                 }
                 $name = $tmp;
                 $key = $rt_s(70);
-                if (jl_String_startsWith($name, $rt_s(7312))) {
-                    var$10 = $rt_s(7313);
+                if (jl_String_startsWith($name, $rt_s(7327))) {
+                    var$10 = $rt_s(7328);
                     $ptr = 3;
                     continue main;
                 }
-                if (jl_String_startsWith($name, $rt_s(7314)))
+                if (jl_String_startsWith($name, $rt_s(7329)))
                     $key = jl_String_substring0($name, 2);
                 if (jl_String_length($key) <= 0)
                     break c;
@@ -908251,7 +908706,7 @@ oj_JSONObject_populateMap = ($this, $bean) => {
                 }
                 var$11 = $tmp;
                 if (!var$11) {
-                    var$10 = $rt_s(7315);
+                    var$10 = $rt_s(7330);
                     $ptr = 4;
                     continue main;
                 }
@@ -908726,7 +909181,7 @@ oj_JSONObject_put2 = ($this, $key, $value) => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($key === null)
-            $rt_throw(jl_NullPointerException__init_0($rt_s(7305)));
+            $rt_throw(jl_NullPointerException__init_0($rt_s(7320)));
         if ($value === null) {
             $ptr = 1;
             continue main;
@@ -908776,7 +909231,7 @@ oj_JSONObject_putOnce = ($this, $key, $value) => {
             continue main;
         }
         var$3 = new oj_JSONException;
-        var$4 = (((jl_StringBuilder__init_()).$append1($rt_s(7316))).$append1($key)).$append1($rt_s(2105));
+        var$4 = (((jl_StringBuilder__init_()).$append1($rt_s(7331))).$append1($key)).$append1($rt_s(2105));
         $ptr = 3;
         continue main;
     case 2:
@@ -908930,7 +909385,7 @@ oj_JSONObject_quote0 = ($string, $w) => {
             $ptr = 2;
             continue main;
         }
-        var$6 = $rt_s(7317);
+        var$6 = $rt_s(7332);
         $ptr = 1;
     case 1:
         $w.$write4(var$6);
@@ -908975,7 +909430,7 @@ oj_JSONObject_quote0 = ($string, $w) => {
                 $ptr = 7;
                 continue main;
             case 12:
-                var$6 = $rt_s(7318);
+                var$6 = $rt_s(7333);
                 $ptr = 8;
                 continue main;
             case 13:
@@ -909003,14 +909458,14 @@ oj_JSONObject_quote0 = ($string, $w) => {
                         if (var$8 >= 8448)
                             break a;
                     }
-                    var$6 = $rt_s(7319);
+                    var$6 = $rt_s(7334);
                     $ptr = 14;
                     continue main;
                 }
                 $ptr = 17;
                 continue main;
         }
-        var$6 = $rt_s(7320);
+        var$6 = $rt_s(7335);
         $ptr = 5;
     case 5:
         $w.$write4(var$6);
@@ -909129,7 +909584,7 @@ oj_JSONObject_quote0 = ($string, $w) => {
             break main;
         }
         $hhhh = jl_Integer_toHexString(var$8);
-        var$6 = $rt_s(7321);
+        var$6 = $rt_s(7336);
         var$5 = 0;
         var$10 = 4 - jl_String_length($hhhh) | 0;
         $ptr = 15;
@@ -909275,7 +909730,7 @@ oj_JSONObject_stringToValue = $string => {
                         }
                     }
                     try {
-                        var$2 = $rt_s(7322);
+                        var$2 = $rt_s(7337);
                         $ptr = 3;
                         continue main;
                     } catch ($$e) {
@@ -909444,7 +909899,7 @@ oj_JSONObject_testValidity = $o => {
                     var$2 = $o;
                     if (!var$2.$isInfinite1() && !var$2.$isNaN())
                         break b;
-                    $rt_throw(oj_JSONException__init_0($rt_s(7323)));
+                    $rt_throw(oj_JSONException__init_0($rt_s(7338)));
                 }
                 if ($o instanceof jl_Float) {
                     var$2 = $o;
@@ -909457,7 +909912,7 @@ oj_JSONObject_testValidity = $o => {
         }
         return;
     }
-    $rt_throw(oj_JSONException__init_0($rt_s(7323)));
+    $rt_throw(oj_JSONException__init_0($rt_s(7338)));
 },
 oj_JSONObject_toString0 = $this => {
     let var$1, var$2, $$je, $ptr, $tmp;
@@ -909780,7 +910235,7 @@ oj_JSONObject_wrap = $object => {
             }
             $objectPackage = $tmp;
             $objectPackageName = $objectPackage === null ? $rt_s(70) : $objectPackage.$getName();
-            if (!jl_String_startsWith($objectPackageName, $rt_s(7324)) && !jl_String_startsWith($objectPackageName, $rt_s(7325)) && jl_Class_getClassLoader(jl_Object_getClass($object)) !== null) {
+            if (!jl_String_startsWith($objectPackageName, $rt_s(7339)) && !jl_String_startsWith($objectPackageName, $rt_s(7340)) && jl_Class_getClassLoader(jl_Object_getClass($object)) !== null) {
                 var$2 = new oj_JSONObject;
                 $ptr = 7;
                 continue main;
@@ -911015,7 +911470,7 @@ cssir_RingOfMight_upgradeStat2 = ($this, $level) => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 37);
+        jl_StringBuilder_append1(var$2, 37);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -911566,7 +912021,7 @@ cbgssa_Actions_action = $type => {
             return $action;
         }
         var$5 = new cbgu_GdxRuntimeException;
-        var$2 = (jl_StringBuilder__init_()).$append1($rt_s(7326));
+        var$2 = (jl_StringBuilder__init_()).$append1($rt_s(7341));
         $ptr = 3;
     case 3:
         $tmp = var$2.$append($type);
@@ -911574,7 +912029,7 @@ cbgssa_Actions_action = $type => {
             break main;
         }
         var$2 = $tmp;
-        var$2 = var$2.$append1($rt_s(7327));
+        var$2 = var$2.$append1($rt_s(7342));
         $ptr = 4;
     case 4:
         $tmp = var$2.$toString();
@@ -914495,7 +914950,7 @@ cssw_WndKeyBindings$WndChangeBinding$1_onClick = $this => {
             var$2 = cwn_Game_scene();
             var$1 = new cssw_WndMessage;
             var$3 = $rt_cls(cssw_WndKeyBindings$WndChangeBinding);
-            var$4 = $rt_s(7328);
+            var$4 = $rt_s(7343);
             var$5 = $rt_createArray(jl_Object, 0);
             $ptr = 2;
             continue main;
@@ -915598,7 +916053,7 @@ cssam_Bee_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7329);
+        var$2 = $rt_s(7344);
         var$3 = $this.$potPos0;
         $ptr = 3;
     case 3:
@@ -915606,7 +916061,7 @@ cssam_Bee_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7330);
+        var$2 = $rt_s(7345);
         var$3 = $this.$potHolder;
         $ptr = 4;
     case 4:
@@ -915651,7 +916106,7 @@ cssam_Bee_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$spawn0(var$3);
-        var$2 = $rt_s(7329);
+        var$2 = $rt_s(7344);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getInt(var$2);
@@ -915660,7 +916115,7 @@ cssam_Bee_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$potPos0 = var$3;
-        var$2 = $rt_s(7330);
+        var$2 = $rt_s(7345);
         $ptr = 4;
     case 4:
         $tmp = $bundle.$getInt(var$2);
@@ -916183,7 +916638,7 @@ cssam_Bee_description = $this => {
             $ptr = 1;
             continue main;
         }
-        var$2 = $rt_s(7331);
+        var$2 = $rt_s(7346);
         var$3 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
     case 3:
@@ -918378,7 +918833,7 @@ jt_MessageFormat_applyPattern = ($this, $template) => {
             $arg = 0;
             $offset = $position.$getIndex();
             if ($offset >= $length)
-                $rt_throw(jl_IllegalArgumentException__init_($rt_s(7332)));
+                $rt_throw(jl_IllegalArgumentException__init_($rt_s(7347)));
             var$12 = $offset + 1 | 0;
             $ptr = 4;
             continue main;
@@ -918445,7 +918900,7 @@ jt_MessageFormat_applyPattern = ($this, $template) => {
             $arg = 0;
             $offset = $position.$getIndex();
             if ($offset >= $length)
-                $rt_throw(jl_IllegalArgumentException__init_($rt_s(7332)));
+                $rt_throw(jl_IllegalArgumentException__init_($rt_s(7347)));
             var$12 = $offset + 1 | 0;
             $ptr = 4;
             continue main;
@@ -918482,9 +918937,9 @@ jt_MessageFormat_applyPattern = ($this, $template) => {
                     var$12 = $offset + 1 | 0;
                     continue main;
                 }
-                $rt_throw(jl_IllegalArgumentException__init_($rt_s(7332)));
+                $rt_throw(jl_IllegalArgumentException__init_($rt_s(7347)));
             }
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7332)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7347)));
         }
         var$14 = $args.data;
         var$17 = var$12 + (-1) | 0;
@@ -919215,7 +919670,7 @@ jt_MessageFormat_parseVariable = ($this, $string, $position) => {
         $length = jl_String_length($string);
         $offset = $position.$getIndex();
         if ($offset >= $length)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7333)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7348)));
         var$5 = $offset + 1 | 0;
         $ptr = 1;
     case 1:
@@ -919226,13 +919681,13 @@ jt_MessageFormat_parseVariable = ($this, $string, $position) => {
         $ch = $tmp;
         var$7 = $rt_compare($ch, 125);
         if (var$7 && $ch != 44)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7333)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7348)));
         $position.$setIndex(var$5);
         if (!var$7)
             return null;
-        $type = jt_MessageFormat_match($this, $string, $position, 0, $rt_wrapArray(jl_String, [$rt_s(43), $rt_s(6048), $rt_s(4153), $rt_s(6988)]));
+        $type = jt_MessageFormat_match($this, $string, $position, 0, $rt_wrapArray(jl_String, [$rt_s(43), $rt_s(6048), $rt_s(4153), $rt_s(7003)]));
         if ($type == (-1))
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7334)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7349)));
         $buffer = jl_StringBuffer__init_();
         var$10 = $position.$getIndex() - 1 | 0;
         $ptr = 2;
@@ -919257,7 +919712,7 @@ jt_MessageFormat_parseVariable = ($this, $string, $position) => {
                     $ptr = 7;
                     continue main;
                 }
-                $dateStyle = jt_MessageFormat_match($this, $string, $position, 1, $rt_wrapArray(jl_String, [$rt_s(575), $rt_s(7335), $rt_s(7336), $rt_s(7337)]));
+                $dateStyle = jt_MessageFormat_match($this, $string, $position, 1, $rt_wrapArray(jl_String, [$rt_s(575), $rt_s(7350), $rt_s(7351), $rt_s(7352)]));
                 if ($dateStyle == (-1)) {
                     jt_Format_upToWithQuotes($string, $position, $buffer, 125, 123);
                     var$11 = new jt_SimpleDateFormat;
@@ -919294,7 +919749,7 @@ jt_MessageFormat_parseVariable = ($this, $string, $position) => {
                     $ptr = 3;
                     continue main;
                 }
-                $numberStyle = jt_MessageFormat_match($this, $string, $position, 1, $rt_wrapArray(jl_String, [$rt_s(7338), $rt_s(6200), $rt_s(7339)]));
+                $numberStyle = jt_MessageFormat_match($this, $string, $position, 1, $rt_wrapArray(jl_String, [$rt_s(7353), $rt_s(6200), $rt_s(7354)]));
                 if ($numberStyle != (-1)) {
                     switch ($numberStyle) {
                         case 0:
@@ -919614,63 +920069,63 @@ cbgur_FieldGen_getElementType = (var$1, var$2, var$3) => {
         var$5 = $tmp;
         switch (var$5) {
             case -713463262:
-                var$6 = $rt_s(7340);
+                var$6 = $rt_s(7355);
                 $ptr = 3;
                 continue main;
             case -22761181:
-                var$6 = $rt_s(7341);
+                var$6 = $rt_s(7356);
                 $ptr = 4;
                 continue main;
             case -724591197:
-                var$6 = $rt_s(7342);
+                var$6 = $rt_s(7357);
                 $ptr = 5;
                 continue main;
             case 2062152074:
-                var$6 = $rt_s(7343);
+                var$6 = $rt_s(7358);
                 $ptr = 6;
                 continue main;
             case 1304319739:
-                var$6 = $rt_s(7344);
+                var$6 = $rt_s(7359);
                 $ptr = 7;
                 continue main;
             case -1123006883:
-                var$6 = $rt_s(7345);
+                var$6 = $rt_s(7360);
                 $ptr = 8;
                 continue main;
             case 1881882597:
-                var$6 = $rt_s(7346);
+                var$6 = $rt_s(7361);
                 $ptr = 9;
                 continue main;
             case -1110702266:
-                var$6 = $rt_s(7347);
+                var$6 = $rt_s(7362);
                 $ptr = 10;
                 continue main;
             case -730574567:
-                var$6 = $rt_s(7348);
+                var$6 = $rt_s(7363);
                 $ptr = 11;
                 continue main;
             case -861978805:
-                var$6 = $rt_s(7349);
+                var$6 = $rt_s(7364);
                 $ptr = 12;
                 continue main;
             case 816709881:
-                var$6 = $rt_s(7350);
+                var$6 = $rt_s(7365);
                 $ptr = 13;
                 continue main;
             case 1779825168:
-                var$6 = $rt_s(7351);
+                var$6 = $rt_s(7366);
                 $ptr = 14;
                 continue main;
             case 1509752697:
-                var$6 = $rt_s(7352);
+                var$6 = $rt_s(7367);
                 $ptr = 15;
                 continue main;
             case -1313961432:
-                var$6 = $rt_s(7353);
+                var$6 = $rt_s(7368);
                 $ptr = 16;
                 continue main;
             case -869401211:
-                var$6 = $rt_s(7354);
+                var$6 = $rt_s(7369);
                 $ptr = 17;
                 continue main;
             default:
@@ -920448,13 +920903,13 @@ cssu_BossHealthBar_update = $this => {
             if ($shield <= 0) {
                 var$1 = $this.$hpText0;
                 var$3 = jl_StringBuilder__init_();
-                jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, $health), 47), $max);
+                jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, $health), 47), $max);
                 $ptr = 9;
                 continue main;
             }
             var$1 = $this.$hpText0;
             var$3 = jl_StringBuilder__init_();
-            jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, $health), 43), $shield), 47), $max);
+            jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, $health), 43), $shield), 47), $max);
             $ptr = 8;
             continue main;
         }
@@ -920501,13 +920956,13 @@ cssu_BossHealthBar_update = $this => {
         if ($shield <= 0) {
             var$1 = $this.$hpText0;
             var$3 = jl_StringBuilder__init_();
-            jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, $health), 47), $max);
+            jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, $health), 47), $max);
             $ptr = 9;
             continue main;
         }
         var$1 = $this.$hpText0;
         var$3 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, $health), 43), $shield), 47), $max);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, $health), 43), $shield), 47), $max);
         $ptr = 8;
         continue main;
     default: $rt_invalidPointer();
@@ -920594,7 +921049,7 @@ cssu_BossHealthBar_isBleeding = () => {
     $rt_nativeThread().push(var$1, $ptr);
 },
 cssu_BossHealthBar__clinit_ = () => {
-    cssu_BossHealthBar_asset = $rt_s(7355);
+    cssu_BossHealthBar_asset = $rt_s(7370);
 },
 cssipe_ElixirOfFeatherFall = $rt_classWithoutFields(cssipe_Elixir),
 cssipe_ElixirOfFeatherFall__init_ = $this => {
@@ -920656,7 +921111,7 @@ cssipe_ElixirOfFeatherFall_apply = ($this, $hero) => {
         }
         var$2 = $tmp;
         var$2.$burst(csse_Speck_factory(106), 20);
-        var$2 = $rt_s(7356);
+        var$2 = $rt_s(7371);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
     case 3:
@@ -921484,7 +921939,7 @@ cssamn_VaultSentry_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7357);
+        var$2 = $rt_s(7372);
         var$3 = $this.$scanWidth;
         $ptr = 2;
     case 2:
@@ -921492,7 +921947,7 @@ cssamn_VaultSentry_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7358);
+        var$2 = $rt_s(7373);
         var$3 = $this.$scanLength;
         $ptr = 3;
     case 3:
@@ -921500,7 +921955,7 @@ cssamn_VaultSentry_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7359);
+        var$2 = $rt_s(7374);
         var$4 = $this.$scanDirIdx;
         $ptr = 4;
     case 4:
@@ -921508,7 +921963,7 @@ cssamn_VaultSentry_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7360);
+        var$2 = $rt_s(7375);
         var$4 = $this.$scanDirs.data.length;
         $ptr = 5;
     case 5:
@@ -921518,13 +921973,13 @@ cssamn_VaultSentry_storeInBundle = ($this, $bundle) => {
         }
         $i = 0;
         if ($i >= $this.$scanDirs.data.length) {
-            var$2 = $rt_s(6313);
+            var$2 = $rt_s(6328);
             var$4 = $this.$afterScanCooldown;
             $ptr = 6;
             continue main;
         }
         var$6 = jl_StringBuilder__init_();
-        var$2 = $rt_s(7361);
+        var$2 = $rt_s(7376);
         $ptr = 11;
         continue main;
     case 6:
@@ -921532,7 +921987,7 @@ cssamn_VaultSentry_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6314);
+        var$2 = $rt_s(6329);
         var$4 = $this.$curCooldown0;
         $ptr = 7;
     case 7:
@@ -921540,7 +921995,7 @@ cssamn_VaultSentry_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6315);
+        var$2 = $rt_s(6330);
         var$4 = $this.$scansAfterCooldown;
         $ptr = 8;
     case 8:
@@ -921548,7 +922003,7 @@ cssamn_VaultSentry_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(6316);
+        var$2 = $rt_s(6331);
         var$4 = $this.$scansMade;
         $ptr = 9;
     case 9:
@@ -921568,7 +922023,7 @@ cssamn_VaultSentry_storeInBundle = ($this, $bundle) => {
         $i = 0;
         var$8 = $recent.data;
         if ($i >= var$8.length) {
-            var$2 = $rt_s(7362);
+            var$2 = $rt_s(7377);
             $ptr = 14;
             continue main;
         }
@@ -921581,7 +922036,7 @@ cssamn_VaultSentry_storeInBundle = ($this, $bundle) => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append1(var$2, $i);
+        jl_StringBuilder_append0(var$2, $i);
         $ptr = 12;
     case 12:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -921598,13 +922053,13 @@ cssamn_VaultSentry_storeInBundle = ($this, $bundle) => {
         }
         $i = $i + 1 | 0;
         if ($i >= $this.$scanDirs.data.length) {
-            var$2 = $rt_s(6313);
+            var$2 = $rt_s(6328);
             var$4 = $this.$afterScanCooldown;
             $ptr = 6;
             continue main;
         }
         var$6 = jl_StringBuilder__init_();
-        var$2 = $rt_s(7361);
+        var$2 = $rt_s(7376);
         $ptr = 11;
         continue main;
     case 14:
@@ -921623,7 +922078,7 @@ cssamn_VaultSentry_storeInBundle = ($this, $bundle) => {
         $i = $i + 1 | 0;
         var$8 = $recent.data;
         if ($i >= var$8.length) {
-            var$2 = $rt_s(7362);
+            var$2 = $rt_s(7377);
             $ptr = 14;
             continue main;
         }
@@ -921648,7 +922103,7 @@ cssamn_VaultSentry_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7357);
+        var$2 = $rt_s(7372);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getFloat(var$2);
@@ -921657,7 +922112,7 @@ cssamn_VaultSentry_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$scanWidth = var$3;
-        var$2 = $rt_s(7358);
+        var$2 = $rt_s(7373);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getFloat(var$2);
@@ -921666,7 +922121,7 @@ cssamn_VaultSentry_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$scanLength = var$3;
-        var$2 = $rt_s(7359);
+        var$2 = $rt_s(7374);
         $ptr = 4;
     case 4:
         $tmp = $bundle.$getInt(var$2);
@@ -921675,7 +922130,7 @@ cssamn_VaultSentry_restoreFromBundle = ($this, $bundle) => {
         }
         var$4 = $tmp;
         $this.$scanDirIdx = var$4;
-        var$2 = $rt_s(7360);
+        var$2 = $rt_s(7375);
         $ptr = 5;
     case 5:
         $tmp = $bundle.$getInt(var$2);
@@ -921686,13 +922141,13 @@ cssamn_VaultSentry_restoreFromBundle = ($this, $bundle) => {
         $this.$scanDirs = $rt_createArray($rt_arraycls($rt_intcls), var$4);
         $i = 0;
         if ($i >= $this.$scanDirs.data.length) {
-            var$2 = $rt_s(6313);
+            var$2 = $rt_s(6328);
             $ptr = 6;
             continue main;
         }
         var$6 = $this.$scanDirs.data;
         var$2 = jl_StringBuilder__init_();
-        var$7 = $rt_s(7361);
+        var$7 = $rt_s(7376);
         $ptr = 7;
         continue main;
     case 6:
@@ -921702,11 +922157,11 @@ cssamn_VaultSentry_restoreFromBundle = ($this, $bundle) => {
         }
         var$4 = $tmp;
         if (!var$4) {
-            var$2 = $rt_s(7362);
+            var$2 = $rt_s(7377);
             $ptr = 10;
             continue main;
         }
-        var$2 = $rt_s(6313);
+        var$2 = $rt_s(6328);
         $ptr = 11;
         continue main;
     case 7:
@@ -921715,7 +922170,7 @@ cssamn_VaultSentry_restoreFromBundle = ($this, $bundle) => {
             break main;
         }
         var$7 = $tmp;
-        jl_StringBuilder_append1(var$7, $i);
+        jl_StringBuilder_append0(var$7, $i);
         $ptr = 8;
     case 8:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -921733,13 +922188,13 @@ cssamn_VaultSentry_restoreFromBundle = ($this, $bundle) => {
         var$6[$i] = var$8;
         $i = $i + 1 | 0;
         if ($i >= $this.$scanDirs.data.length) {
-            var$2 = $rt_s(6313);
+            var$2 = $rt_s(6328);
             $ptr = 6;
             continue main;
         }
         var$6 = $this.$scanDirs.data;
         var$2 = jl_StringBuilder__init_();
-        var$7 = $rt_s(7361);
+        var$7 = $rt_s(7376);
         $ptr = 7;
         continue main;
     case 10:
@@ -921760,7 +922215,7 @@ cssamn_VaultSentry_restoreFromBundle = ($this, $bundle) => {
         }
         var$4 = $tmp;
         $this.$afterScanCooldown = var$4;
-        var$2 = $rt_s(6314);
+        var$2 = $rt_s(6329);
         $ptr = 12;
     case 12:
         $tmp = $bundle.$getInt(var$2);
@@ -921769,7 +922224,7 @@ cssamn_VaultSentry_restoreFromBundle = ($this, $bundle) => {
         }
         var$4 = $tmp;
         $this.$curCooldown0 = var$4;
-        var$2 = $rt_s(6315);
+        var$2 = $rt_s(6330);
         $ptr = 13;
     case 13:
         $tmp = $bundle.$getInt(var$2);
@@ -921778,7 +922233,7 @@ cssamn_VaultSentry_restoreFromBundle = ($this, $bundle) => {
         }
         var$4 = $tmp;
         $this.$scansAfterCooldown = var$4;
-        var$2 = $rt_s(6316);
+        var$2 = $rt_s(6331);
         $ptr = 14;
     case 14:
         $tmp = $bundle.$getInt(var$2);
@@ -921796,7 +922251,7 @@ cssamn_VaultSentry_restoreFromBundle = ($this, $bundle) => {
         }
         var$4 = $tmp;
         $this.$giveWarning0 = var$4;
-        var$2 = $rt_s(7362);
+        var$2 = $rt_s(7377);
         $ptr = 10;
         continue main;
     case 16:
@@ -921804,7 +922259,7 @@ cssamn_VaultSentry_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7362);
+        var$2 = $rt_s(7377);
         $ptr = 17;
     case 17:
         $tmp = $bundle.$getIntArray(var$2);
@@ -922361,7 +922816,7 @@ cssw_WndEnergizeItem_energize = $item => {
         }
         var$5 = $tmp;
         var$6 = jl_StringBuilder__init_();
-        var$7 = $rt_s(7363);
+        var$7 = $rt_s(7378);
         $ptr = 7;
     case 7:
         $tmp = jl_StringBuilder_append(var$6, var$7);
@@ -922612,7 +923067,7 @@ cssiwm_MissileWeapon$UpgradedSetTracker_storeInBundle = ($this, $bundle) => {
         }
         var$6 = $tmp;
         if (!var$6) {
-            var$7 = $rt_s(7364);
+            var$7 = $rt_s(7379);
             $ptr = 3;
             continue main;
         }
@@ -922625,7 +923080,7 @@ cssiwm_MissileWeapon$UpgradedSetTracker_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$7 = $rt_s(7365);
+        var$7 = $rt_s(7380);
         $ptr = 4;
     case 4:
         $bundle.$put4(var$7, $levels);
@@ -922665,7 +923120,7 @@ cssiwm_MissileWeapon$UpgradedSetTracker_storeInBundle = ($this, $bundle) => {
         }
         var$12 = $tmp;
         if (!var$12) {
-            var$7 = $rt_s(7366);
+            var$7 = $rt_s(7381);
             $ptr = 8;
             continue main;
         }
@@ -922678,7 +923133,7 @@ cssiwm_MissileWeapon$UpgradedSetTracker_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$7 = $rt_s(7367);
+        var$7 = $rt_s(7382);
         $ptr = 9;
     case 9:
         $bundle.$put12(var$7, $enchants);
@@ -922725,7 +923180,7 @@ cssiwm_MissileWeapon$UpgradedSetTracker_restoreFromBundle = ($this, $bundle) => 
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7364);
+        var$2 = $rt_s(7379);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getLongArray(var$2);
@@ -922733,7 +923188,7 @@ cssiwm_MissileWeapon$UpgradedSetTracker_restoreFromBundle = ($this, $bundle) => 
             break main;
         }
         $IDs = $tmp;
-        var$2 = $rt_s(7365);
+        var$2 = $rt_s(7380);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getIntArray(var$2);
@@ -922745,7 +923200,7 @@ cssiwm_MissileWeapon$UpgradedSetTracker_restoreFromBundle = ($this, $bundle) => 
         $i = 0;
         var$6 = $IDs.data;
         if ($i >= var$6.length) {
-            var$2 = $rt_s(7366);
+            var$2 = $rt_s(7381);
             $ptr = 4;
             continue main;
         }
@@ -922765,7 +923220,7 @@ cssiwm_MissileWeapon$UpgradedSetTracker_restoreFromBundle = ($this, $bundle) => 
             $this.$appliedEnchants = ju_HashMap__init_();
             return;
         }
-        var$2 = $rt_s(7366);
+        var$2 = $rt_s(7381);
         $ptr = 6;
         continue main;
     case 5:
@@ -922776,7 +923231,7 @@ cssiwm_MissileWeapon$UpgradedSetTracker_restoreFromBundle = ($this, $bundle) => 
         $i = $i + 1 | 0;
         var$6 = $IDs.data;
         if ($i >= var$6.length) {
-            var$2 = $rt_s(7366);
+            var$2 = $rt_s(7381);
             $ptr = 4;
             continue main;
         }
@@ -922791,7 +923246,7 @@ cssiwm_MissileWeapon$UpgradedSetTracker_restoreFromBundle = ($this, $bundle) => 
             break main;
         }
         var$7 = $tmp;
-        var$2 = $rt_s(7367);
+        var$2 = $rt_s(7382);
         $ptr = 7;
     case 7:
         $tmp = $bundle.$getClassArray(var$2);
@@ -923081,7 +923536,7 @@ cssiwm_Whip_upgradeAbilityStat = ($this, $level) => {
     var$2 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level));
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level));
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$4, var$2), 45), var$3);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$4, var$2), 45), var$3);
     return jl_StringBuilder_toString(var$4);
 },
 ju_HashMap$ValueIterator = $rt_classWithoutFields(ju_HashMap$AbstractMapIterator),
@@ -923952,7 +924407,7 @@ cssamn_RatKing$1_call = $this => {
         }
         var$4 = $tmp;
         var$2 = $rt_cls(cssamn_RatKing);
-        var$5 = $rt_s(7368);
+        var$5 = $rt_s(7383);
         var$6 = $rt_createArray(jl_Object, 0);
         $ptr = 4;
     case 4:
@@ -923965,7 +924420,7 @@ cssamn_RatKing$1_call = $this => {
         var$8 = var$6.data;
         var$9 = 0;
         var$2 = $rt_cls(cssamn_RatKing);
-        var$5 = $rt_s(7369);
+        var$5 = $rt_s(7384);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 5;
     case 5:
@@ -923977,7 +924432,7 @@ cssamn_RatKing$1_call = $this => {
         var$8[var$9] = var$2;
         var$9 = 1;
         var$2 = $rt_cls(cssamn_RatKing);
-        var$5 = $rt_s(7370);
+        var$5 = $rt_s(7385);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 6;
     case 6:
@@ -923989,7 +924444,7 @@ cssamn_RatKing$1_call = $this => {
         var$8[var$9] = var$2;
         var$9 = 2;
         var$2 = $rt_cls(cssamn_RatKing);
-        var$5 = $rt_s(7371);
+        var$5 = $rt_s(7386);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 7;
     case 7:
@@ -924119,7 +924574,7 @@ cssis_Scroll$1__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7372);
+        var$1 = $rt_s(7387);
         var$2 = jl_Integer_valueOf(csss_ItemSpriteSheet_SCROLL_SOWILO);
         $ptr = 3;
     case 3:
@@ -924127,7 +924582,7 @@ cssis_Scroll$1__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7373);
+        var$1 = $rt_s(7388);
         var$2 = jl_Integer_valueOf(csss_ItemSpriteSheet_SCROLL_LAGUZ);
         $ptr = 4;
     case 4:
@@ -924135,7 +924590,7 @@ cssis_Scroll$1__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7374);
+        var$1 = $rt_s(7389);
         var$2 = jl_Integer_valueOf(csss_ItemSpriteSheet_SCROLL_YNGVI);
         $ptr = 5;
     case 5:
@@ -924143,7 +924598,7 @@ cssis_Scroll$1__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7375);
+        var$1 = $rt_s(7390);
         var$2 = jl_Integer_valueOf(csss_ItemSpriteSheet_SCROLL_GYFU);
         $ptr = 6;
     case 6:
@@ -924151,7 +924606,7 @@ cssis_Scroll$1__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7376);
+        var$1 = $rt_s(7391);
         var$2 = jl_Integer_valueOf(csss_ItemSpriteSheet_SCROLL_RAIDO);
         $ptr = 7;
     case 7:
@@ -924159,7 +924614,7 @@ cssis_Scroll$1__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7377);
+        var$1 = $rt_s(7392);
         var$2 = jl_Integer_valueOf(csss_ItemSpriteSheet_SCROLL_ISAZ);
         $ptr = 8;
     case 8:
@@ -924167,7 +924622,7 @@ cssis_Scroll$1__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7378);
+        var$1 = $rt_s(7393);
         var$2 = jl_Integer_valueOf(csss_ItemSpriteSheet_SCROLL_MANNAZ);
         $ptr = 9;
     case 9:
@@ -924175,7 +924630,7 @@ cssis_Scroll$1__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7379);
+        var$1 = $rt_s(7394);
         var$2 = jl_Integer_valueOf(csss_ItemSpriteSheet_SCROLL_NAUDIZ);
         $ptr = 10;
     case 10:
@@ -924183,7 +924638,7 @@ cssis_Scroll$1__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7380);
+        var$1 = $rt_s(7395);
         var$2 = jl_Integer_valueOf(csss_ItemSpriteSheet_SCROLL_BERKANAN);
         $ptr = 11;
     case 11:
@@ -924191,7 +924646,7 @@ cssis_Scroll$1__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7381);
+        var$1 = $rt_s(7396);
         var$2 = jl_Integer_valueOf(csss_ItemSpriteSheet_SCROLL_ODAL);
         $ptr = 12;
     case 12:
@@ -924199,7 +924654,7 @@ cssis_Scroll$1__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7382);
+        var$1 = $rt_s(7397);
         var$2 = jl_Integer_valueOf(csss_ItemSpriteSheet_SCROLL_TIWAZ);
         $ptr = 13;
     case 13:
@@ -924418,7 +924873,7 @@ jm_BigDecimal__init_2 = ($this, $in, $offset, $len) => {
         $newScale = Long_sub(var$14, Long_fromInt(var$12));
         $this.$scale9 = Long_lo($newScale);
         if (Long_ne($newScale, Long_fromInt($this.$scale9)))
-            $rt_throw(jl_NumberFormatException__init_1($rt_s(7383)));
+            $rt_throw(jl_NumberFormatException__init_1($rt_s(7398)));
         if (var$11 < 19) {
             $ptr = 3;
             continue main;
@@ -924526,7 +924981,7 @@ jm_BigDecimal_divide = ($this, $divisor) => {
     $i = 1;
     $lastPow = jm_BigDecimal_FIVE_POW.data.length - 1 | 0;
     if (jm_BigDecimal_isZero($divisor))
-        $rt_throw(jl_ArithmeticException__init_($rt_s(7384)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(7399)));
     if (!$p.$signum())
         return jm_BigDecimal_zeroScaledBy($diffScale);
     $gcd = $p.$gcd($q);
@@ -924549,7 +925004,7 @@ jm_BigDecimal_divide = ($this, $divisor) => {
         $i = 1;
     }
     if (!(var$10.$abs3()).$equals(jm_BigInteger_ONE))
-        $rt_throw(jl_ArithmeticException__init_($rt_s(7385)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(7400)));
     if (var$10.$signum() < 0)
         var$9 = var$9.$negate0();
     $newScale = jm_BigDecimal_toIntScale(Long_add($diffScale, Long_fromInt(jl_Math_max0($k, $l))));
@@ -924694,7 +925149,7 @@ jm_BigDecimal_toString = $this => {
         if (Long_ge($exponent, Long_ZERO))
             $result.$insert17($end - $this.$scale9 | 0, 46);
         else {
-            $result.$insert21($begin - 1 | 0, $rt_s(7386));
+            $result.$insert21($begin - 1 | 0, $rt_s(7401));
             $result.$insert13($begin + 1 | 0, jm_BigDecimal_CH_ZEROS, 0, ( -Long_lo($exponent) | 0) - 1 | 0);
         }
     } else {
@@ -924806,10 +925261,10 @@ jm_BigDecimal_aproxPrecision = $this => {
 jm_BigDecimal_toIntScale = $longScale => {
     jm_BigDecimal_$callClinit();
     if (Long_lt($longScale, Long_fromInt(-2147483648)))
-        $rt_throw(jl_ArithmeticException__init_($rt_s(7387)));
+        $rt_throw(jl_ArithmeticException__init_($rt_s(7402)));
     if (Long_le($longScale, Long_fromInt(2147483647)))
         return Long_lo($longScale);
-    $rt_throw(jl_ArithmeticException__init_($rt_s(7388)));
+    $rt_throw(jl_ArithmeticException__init_($rt_s(7403)));
 },
 jm_BigDecimal_zeroScaledBy = $longScale => {
     let var$2;
@@ -925637,7 +926092,7 @@ css_GamesInProgress_gameFolder = $slot => {
     main: while (true) { switch ($ptr) {
     case 0:
         css_GamesInProgress_$callClinit();
-        var$2 = $rt_s(7389);
+        var$2 = $rt_s(7404);
         var$3 = $rt_createArray(jl_Object, 1);
         var$3.data[0] = jl_Integer_valueOf($slot);
         $ptr = 1;
@@ -925677,7 +926132,7 @@ css_GamesInProgress_gameFile = $slot => {
             break main;
         }
         var$2 = $tmp;
-        var$4 = $rt_s(7390);
+        var$4 = $rt_s(7405);
         $ptr = 3;
     case 3:
         jl_StringBuilder_append(var$2, var$4);
@@ -925718,7 +926173,7 @@ css_GamesInProgress_depthFile = ($slot, $depth, $branch) => {
             break main;
         }
         var$4 = $tmp;
-        var$5 = $rt_s(7391);
+        var$5 = $rt_s(7406);
         var$6 = $rt_createArray(jl_Object, 2);
         var$7 = var$6.data;
         var$7[0] = jl_Integer_valueOf($depth);
@@ -925738,7 +926193,7 @@ css_GamesInProgress_depthFile = ($slot, $depth, $branch) => {
             break main;
         }
         var$4 = $tmp;
-        var$4 = jl_StringBuilder_append0(var$4, 47);
+        var$4 = jl_StringBuilder_append1(var$4, 47);
         $ptr = 4;
     case 4:
         jl_StringBuilder_append(var$4, var$5);
@@ -925759,7 +926214,7 @@ css_GamesInProgress_depthFile = ($slot, $depth, $branch) => {
             break main;
         }
         var$5 = $tmp;
-        var$4 = $rt_s(7392);
+        var$4 = $rt_s(7407);
         var$6 = $rt_createArray(jl_Object, 1);
         var$6.data[0] = jl_Integer_valueOf($depth);
         $ptr = 7;
@@ -925777,7 +926232,7 @@ css_GamesInProgress_depthFile = ($slot, $depth, $branch) => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append0(var$5, 47);
+        var$5 = jl_StringBuilder_append1(var$5, 47);
         $ptr = 9;
     case 9:
         jl_StringBuilder_append(var$5, var$4);
@@ -926802,7 +927257,7 @@ cbgu_Queue_resize = ($this, $newSize) => {
 cbgu_Queue_removeFirst = $this => {
     let $values, var$2, $result;
     if (!$this.$size16)
-        $rt_throw(ju_NoSuchElementException__init_0($rt_s(7393)));
+        $rt_throw(ju_NoSuchElementException__init_0($rt_s(7408)));
     $values = $this.$values46;
     var$2 = $values.data;
     $result = var$2[$this.$head];
@@ -926816,7 +927271,7 @@ cbgu_Queue_removeFirst = $this => {
 cbgu_Queue_removeLast = $this => {
     let $values, $tail, var$3, var$4, $result;
     if (!$this.$size16)
-        $rt_throw(ju_NoSuchElementException__init_0($rt_s(7393)));
+        $rt_throw(ju_NoSuchElementException__init_0($rt_s(7408)));
     $values = $this.$values46;
     $tail = $this.$tail;
     var$3 = $tail + (-1) | 0;
@@ -926977,7 +927432,7 @@ cbgu_Queue_removeValue = ($this, $value, $identity) => {
 cbgu_Queue_removeIndex = ($this, $index) => {
     let $values, $head, $tail, var$5, var$6, $value, var$8, var$9;
     if ($index < 0)
-        $rt_throw(jl_IndexOutOfBoundsException__init_0((((jl_StringBuilder__init_()).$append1($rt_s(7394))).$append2($index)).$toString()));
+        $rt_throw(jl_IndexOutOfBoundsException__init_0((((jl_StringBuilder__init_()).$append1($rt_s(7409))).$append2($index)).$toString()));
     if ($index >= $this.$size16)
         $rt_throw(jl_IndexOutOfBoundsException__init_0((((((jl_StringBuilder__init_()).$append1($rt_s(56))).$append2($index)).$append1($rt_s(57))).$append2($this.$size16)).$toString()));
     $values = $this.$values46;
@@ -927018,13 +927473,13 @@ cbgu_Queue_isEmpty = $this => {
 },
 cbgu_Queue_first = $this => {
     if (!$this.$size16)
-        $rt_throw(ju_NoSuchElementException__init_0($rt_s(7393)));
+        $rt_throw(ju_NoSuchElementException__init_0($rt_s(7408)));
     return $this.$values46.data[$this.$head];
 },
 cbgu_Queue_last = $this => {
     let $values, $tail, var$3;
     if (!$this.$size16)
-        $rt_throw(ju_NoSuchElementException__init_0($rt_s(7393)));
+        $rt_throw(ju_NoSuchElementException__init_0($rt_s(7408)));
     $values = $this.$values46;
     $tail = $this.$tail;
     var$3 = $tail + (-1) | 0;
@@ -927035,7 +927490,7 @@ cbgu_Queue_last = $this => {
 cbgu_Queue_get = ($this, $index) => {
     let $values, var$3, $i, var$5;
     if ($index < 0)
-        $rt_throw(jl_IndexOutOfBoundsException__init_0((((jl_StringBuilder__init_()).$append1($rt_s(7394))).$append2($index)).$toString()));
+        $rt_throw(jl_IndexOutOfBoundsException__init_0((((jl_StringBuilder__init_()).$append1($rt_s(7409))).$append2($index)).$toString()));
     if ($index >= $this.$size16)
         $rt_throw(jl_IndexOutOfBoundsException__init_0((((((jl_StringBuilder__init_()).$append1($rt_s(56))).$append2($index)).$append1($rt_s(57))).$append2($this.$size16)).$toString()));
     $values = $this.$values46;
@@ -927794,7 +928249,7 @@ cssir_RingOfSharpshooting_upgradeStat2 = ($this, $level) => {
             break main;
         }
         var$2 = $tmp;
-        jl_StringBuilder_append0(var$2, 37);
+        jl_StringBuilder_append1(var$2, 37);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$4);
@@ -927865,7 +928320,7 @@ cssia_SandalsOfNature__init_ = $this => {
         $this.$levelCap = 3;
         $this.$charge5 = 0;
         $this.$chargeCap0 = 100;
-        $this.$defaultAction0 = $rt_s(7395);
+        $this.$defaultAction0 = $rt_s(7410);
         $this.$seeds = ju_ArrayList__init_();
         $this.$curSeedEffect = null;
         $this.$itemSelector15 = cssia_SandalsOfNature$1__init_0($this);
@@ -927907,7 +928362,7 @@ cssia_SandalsOfNature_actions = ($this, $hero) => {
         if (var$3 !== null)
             return $actions;
         if ($this.$isEquipped($hero) && !$this.$cursed) {
-            var$3 = $rt_s(7396);
+            var$3 = $rt_s(7411);
             $ptr = 3;
             continue main;
         }
@@ -927940,7 +928395,7 @@ cssia_SandalsOfNature_actions = ($this, $hero) => {
         var$3 = $tmp;
         if (var$4 < var$3.$intValue())
             return $actions;
-        var$3 = $rt_s(7395);
+        var$3 = $rt_s(7410);
         $ptr = 5;
     case 5:
         $actions.$add(var$3);
@@ -927977,7 +928432,7 @@ cssia_SandalsOfNature_execute = ($this, $hero, $action) => {
         var$3 = $tmp;
         if (var$3 !== null)
             return;
-        var$3 = $rt_s(7396);
+        var$3 = $rt_s(7411);
         $ptr = 3;
     case 3:
         $tmp = jl_String_equals($action, var$3);
@@ -927986,7 +928441,7 @@ cssia_SandalsOfNature_execute = ($this, $hero, $action) => {
         }
         var$4 = $tmp;
         if (!var$4) {
-            var$3 = $rt_s(7395);
+            var$3 = $rt_s(7410);
             $ptr = 4;
             continue main;
         }
@@ -928014,7 +928469,7 @@ cssia_SandalsOfNature_execute = ($this, $hero, $action) => {
                 $ptr = 8;
                 continue main;
             }
-            var$3 = $rt_s(7397);
+            var$3 = $rt_s(7412);
             var$6 = $rt_createArray(jl_Object, 0);
             $ptr = 9;
             continue main;
@@ -928201,7 +928656,7 @@ cssia_SandalsOfNature_name = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -928248,7 +928703,7 @@ cssia_SandalsOfNature_desc = $this => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append1(var$3, var$1);
+        jl_StringBuilder_append0(var$3, var$1);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -928271,7 +928726,7 @@ cssia_SandalsOfNature_desc = $this => {
             continue main;
         }
         if ($this.$curSeedEffect !== null) {
-            var$3 = $rt_s(7398);
+            var$3 = $rt_s(7413);
             var$4 = $rt_createArray(jl_Object, 2);
             var$6 = var$4.data;
             var$7 = 0;
@@ -928283,7 +928738,7 @@ cssia_SandalsOfNature_desc = $this => {
         }
         if ($this.$seeds.$isEmpty())
             return $desc;
-        var$2 = $rt_s(7399);
+        var$2 = $rt_s(7414);
         var$4 = $rt_createArray(jl_Object, 1);
         var$4.data[0] = jl_Integer_valueOf($this.$seeds.$size());
         $ptr = 23;
@@ -928346,7 +928801,7 @@ cssia_SandalsOfNature_desc = $this => {
         }
         $desc = $tmp;
         if ($this.$curSeedEffect !== null) {
-            var$3 = $rt_s(7398);
+            var$3 = $rt_s(7413);
             var$4 = $rt_createArray(jl_Object, 2);
             var$6 = var$4.data;
             var$7 = 0;
@@ -928358,7 +928813,7 @@ cssia_SandalsOfNature_desc = $this => {
         }
         if ($this.$seeds.$isEmpty())
             return $desc;
-        var$2 = $rt_s(7399);
+        var$2 = $rt_s(7414);
         var$4 = $rt_createArray(jl_Object, 1);
         var$4.data[0] = jl_Integer_valueOf($this.$seeds.$size());
         $ptr = 23;
@@ -928391,7 +928846,7 @@ cssia_SandalsOfNature_desc = $this => {
         }
         $desc = $tmp;
         if ($this.$curSeedEffect !== null) {
-            var$3 = $rt_s(7398);
+            var$3 = $rt_s(7413);
             var$4 = $rt_createArray(jl_Object, 2);
             var$6 = var$4.data;
             var$7 = 0;
@@ -928403,7 +928858,7 @@ cssia_SandalsOfNature_desc = $this => {
         }
         if ($this.$seeds.$isEmpty())
             return $desc;
-        var$2 = $rt_s(7399);
+        var$2 = $rt_s(7414);
         var$4 = $rt_createArray(jl_Object, 1);
         var$4.data[0] = jl_Integer_valueOf($this.$seeds.$size());
         $ptr = 23;
@@ -928471,7 +928926,7 @@ cssia_SandalsOfNature_desc = $this => {
         $desc = $tmp;
         if ($this.$seeds.$isEmpty())
             return $desc;
-        var$2 = $rt_s(7399);
+        var$2 = $rt_s(7414);
         var$4 = $rt_createArray(jl_Object, 1);
         var$4.data[0] = jl_Integer_valueOf($this.$seeds.$size());
         $ptr = 23;
@@ -928658,7 +929113,7 @@ cssia_SandalsOfNature_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7400);
+        var$2 = $rt_s(7415);
         var$3 = $this.$seeds;
         var$4 = $rt_createArray(jl_Class, 0);
         $ptr = 2;
@@ -928675,7 +929130,7 @@ cssia_SandalsOfNature_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7401);
+        var$2 = $rt_s(7416);
         var$3 = $this.$curSeedEffect;
         $ptr = 4;
     case 4:
@@ -928710,7 +929165,7 @@ cssia_SandalsOfNature_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7400);
+        var$2 = $rt_s(7415);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$contains1(var$2);
@@ -928719,11 +929174,11 @@ cssia_SandalsOfNature_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         if (!var$3) {
-            var$2 = $rt_s(7401);
+            var$2 = $rt_s(7416);
             $ptr = 4;
             continue main;
         }
-        var$2 = $rt_s(7400);
+        var$2 = $rt_s(7415);
         $ptr = 5;
         continue main;
     case 4:
@@ -928752,11 +929207,11 @@ cssia_SandalsOfNature_restoreFromBundle = ($this, $bundle) => {
         }
         var$4 = $tmp;
         if (var$4 === null) {
-            var$2 = $rt_s(7401);
+            var$2 = $rt_s(7416);
             $ptr = 4;
             continue main;
         }
-        var$2 = $rt_s(7400);
+        var$2 = $rt_s(7415);
         $ptr = 7;
         continue main;
     case 6:
@@ -928784,7 +929239,7 @@ cssia_SandalsOfNature_restoreFromBundle = ($this, $bundle) => {
             }
             var$5 = var$5 + 1 | 0;
         }
-        var$2 = $rt_s(7401);
+        var$2 = $rt_s(7416);
         $ptr = 4;
         continue main;
     case 8:
@@ -928809,7 +929264,7 @@ cssia_SandalsOfNature_restoreFromBundle = ($this, $bundle) => {
         while (true) {
             var$5 = var$5 + 1 | 0;
             if (var$5 >= var$3) {
-                var$2 = $rt_s(7401);
+                var$2 = $rt_s(7416);
                 $ptr = 4;
                 continue main;
             }
@@ -929759,7 +930214,7 @@ cssj_Notes$KeyRecord_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7402);
+        var$2 = $rt_s(7417);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$get8(var$2);
@@ -929788,7 +930243,7 @@ cssj_Notes$KeyRecord_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7402);
+        var$2 = $rt_s(7417);
         var$3 = $this.$key5;
         $ptr = 2;
     case 2:
@@ -930313,7 +930768,7 @@ let cssu_CustomNoteButton$WndDepthSelect__init_ = ($this, var$1) => {
         }
         var$2 = $tmp;
         var$4 = $rt_cls(cssu_CustomNoteButton);
-        var$6 = $rt_s(7403);
+        var$6 = $rt_s(7418);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
     case 3:
@@ -930775,12 +931230,12 @@ cssiw_WandOfLivingEarth$EarthGuardian_description = $this => {
         if (!var$4)
             return $desc;
         if (css_Dungeon_isChallenged(2)) {
-            var$1 = $rt_s(7404);
+            var$1 = $rt_s(7419);
             var$2 = $rt_wrapArray(jl_Object, [jl_Integer_valueOf($this.$wandLevel), jl_Integer_valueOf(2 + $this.$wandLevel | 0)]);
             $ptr = 9;
             continue main;
         }
-        var$1 = $rt_s(7404);
+        var$1 = $rt_s(7419);
         var$2 = $rt_createArray(jl_Object, 2);
         var$5 = var$2.data;
         var$5[0] = jl_Integer_valueOf($this.$wandLevel);
@@ -930966,7 +931421,7 @@ css_Chrome_get = $type => {
     }
     main: while (true) { switch ($ptr) {
     case 0:
-        $Asset = $rt_s(7405);
+        $Asset = $rt_s(7420);
         switch (jl_Enum_ordinal($type)) {
             case 0:
                 var$3 = new cwn_NinePatch;
@@ -931354,7 +931809,7 @@ cssiw_WandOfBlastWave$1_call = $this => {
         if (var$2 === css_Dungeon_hero) {
             if (!($this.$val$cause instanceof cssiw_Wand) && !($this.$val$cause instanceof cssiw_Weapon$Enchantment)) {
                 var$2 = $rt_cls(cssiw_WandOfBlastWave);
-                var$4 = $rt_s(7406);
+                var$4 = $rt_s(7421);
                 var$6 = $rt_createArray(jl_Object, 0);
                 $ptr = 13;
                 continue main;
@@ -931425,7 +931880,7 @@ cssiw_WandOfBlastWave$1_call = $this => {
             break main;
         }
         var$2 = $rt_cls(cssiw_WandOfBlastWave);
-        var$4 = $rt_s(7406);
+        var$4 = $rt_s(7421);
         var$6 = $rt_createArray(jl_Object, 0);
         $ptr = 13;
     case 13:
@@ -932588,7 +933043,7 @@ csss_SupporterScene$SupporterMessage_createChildren = $this => {
             break main;
         }
         var$5 = $tmp;
-        var$5 = jl_StringBuilder_append0(var$5, 10);
+        var$5 = jl_StringBuilder_append1(var$5, 10);
         $ptr = 12;
     case 12:
         jl_StringBuilder_append(var$5, var$1);
@@ -932610,7 +933065,7 @@ csss_SupporterScene$SupporterMessage_createChildren = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$5 = $rt_s(7407);
+        var$5 = $rt_s(7422);
         $ptr = 15;
     case 15:
         jl_StringBuilder_append(var$2, var$5);
@@ -932762,8 +933217,8 @@ cssia_Armor$Augment_$values = () => {
     return var$1;
 },
 cssia_Armor$Augment__clinit_ = () => {
-    cssia_Armor$Augment_EVASION = cssia_Armor$Augment__init_($rt_s(7408), 0, 2.0, (-1.0));
-    cssia_Armor$Augment_DEFENSE = cssia_Armor$Augment__init_($rt_s(7409), 1, (-2.0), 1.0);
+    cssia_Armor$Augment_EVASION = cssia_Armor$Augment__init_($rt_s(7423), 0, 2.0, (-1.0));
+    cssia_Armor$Augment_DEFENSE = cssia_Armor$Augment__init_($rt_s(7424), 1, (-2.0), 1.0);
     cssia_Armor$Augment_NONE = cssia_Armor$Augment__init_($rt_s(767), 2, 0.0, 0.0);
     cssia_Armor$Augment_$VALUES = cssia_Armor$Augment_$values();
 };
@@ -933770,7 +934225,7 @@ cssahar_DeathMark$DeathMarkTracker_restoreFromBundle = ($this, $bundle) => {
 },
 cssahar_DeathMark$DeathMarkTracker__clinit_ = () => {
     cssahar_DeathMark$DeathMarkTracker_DURATION = 5.0;
-    cssahar_DeathMark$DeathMarkTracker_INITIAL_HP = $rt_s(7410);
+    cssahar_DeathMark$DeathMarkTracker_INITIAL_HP = $rt_s(7425);
 },
 csslrqv_VaultEntranceRoom = $rt_classWithoutFields(csslrqv_VaultRoom),
 csslrqv_VaultEntranceRoom__init_ = $this => {
@@ -934203,7 +934658,7 @@ jur_PatternSyntaxException_getMessage = $this => {
             var$4 = $this.$index26;
             var$5 = $this.$pattern2;
             var$6 = jl_StringBuilder__init_();
-            var$7 = jl_StringBuilder_append1(var$6, var$4);
+            var$7 = jl_StringBuilder_append0(var$6, var$4);
             var$8 = $rt_s(69);
             $ptr = 4;
             continue main;
@@ -935084,7 +935539,7 @@ cssj_Catalog_store = $bundle => {
         $i = 0;
         var$5 = $storeCls.data;
         if ($i >= var$5.length) {
-            var$13 = $rt_s(7411);
+            var$13 = $rt_s(7426);
             $ptr = 5;
             continue main;
         }
@@ -935122,7 +935577,7 @@ cssj_Catalog_store = $bundle => {
         $i = 0;
         var$5 = $storeCls.data;
         if ($i >= var$5.length) {
-            var$13 = $rt_s(7411);
+            var$13 = $rt_s(7426);
             $ptr = 5;
             continue main;
         }
@@ -935135,14 +935590,14 @@ cssj_Catalog_store = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$13 = $rt_s(7412);
+        var$13 = $rt_s(7427);
         $ptr = 6;
     case 6:
         $bundle.$put11(var$13, $storeSeen);
         if ($rt_suspending()) {
             break main;
         }
-        var$13 = $rt_s(7413);
+        var$13 = $rt_s(7428);
         $ptr = 7;
     case 7:
         $bundle.$put4(var$13, $storeUses);
@@ -935176,7 +935631,7 @@ cssj_Catalog_store = $bundle => {
         $i = $i + 1 | 0;
         var$5 = $storeCls.data;
         if ($i >= var$5.length) {
-            var$13 = $rt_s(7411);
+            var$13 = $rt_s(7426);
             $ptr = 5;
             continue main;
         }
@@ -935274,7 +935729,7 @@ cssj_Catalog_restore = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7411);
+        var$2 = $rt_s(7426);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$contains1(var$2);
@@ -935284,7 +935739,7 @@ cssj_Catalog_restore = $bundle => {
         var$3 = $tmp;
         if (!var$3)
             return;
-        var$2 = $rt_s(7411);
+        var$2 = $rt_s(7426);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getClassArray(var$2);
@@ -935292,7 +935747,7 @@ cssj_Catalog_restore = $bundle => {
             break main;
         }
         $classes = $tmp;
-        var$2 = $rt_s(7412);
+        var$2 = $rt_s(7427);
         $ptr = 4;
     case 4:
         $tmp = $bundle.$getBooleanArray(var$2);
@@ -935300,7 +935755,7 @@ cssj_Catalog_restore = $bundle => {
             break main;
         }
         $seen = $tmp;
-        var$2 = $rt_s(7413);
+        var$2 = $rt_s(7428);
         $ptr = 5;
     case 5:
         $tmp = $bundle.$getIntArray(var$2);
@@ -935523,7 +935978,7 @@ cssj_Catalog__clinit_ = () => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7414);
+        var$2 = $rt_s(7429);
         var$3 = 0;
         $ptr = 1;
     case 1:
@@ -935543,7 +935998,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_ARMOR = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7415);
+        var$2 = $rt_s(7430);
         var$3 = 2;
         $ptr = 3;
     case 3:
@@ -935553,7 +936008,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_ENCHANTMENTS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7416);
+        var$2 = $rt_s(7431);
         var$3 = 3;
         $ptr = 4;
     case 4:
@@ -935563,7 +936018,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_GLYPHS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7417);
+        var$2 = $rt_s(7432);
         var$3 = 4;
         $ptr = 5;
     case 5:
@@ -935573,7 +936028,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_THROWN_WEAPONS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7418);
+        var$2 = $rt_s(7433);
         var$3 = 5;
         $ptr = 6;
     case 6:
@@ -935583,7 +936038,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_WANDS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7419);
+        var$2 = $rt_s(7434);
         var$3 = 6;
         $ptr = 7;
     case 7:
@@ -935593,7 +936048,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_RINGS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7420);
+        var$2 = $rt_s(7435);
         var$3 = 7;
         $ptr = 8;
     case 8:
@@ -935603,7 +936058,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_ARTIFACTS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7421);
+        var$2 = $rt_s(7436);
         var$3 = 8;
         $ptr = 9;
     case 9:
@@ -935613,7 +936068,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_TRINKETS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7422);
+        var$2 = $rt_s(7437);
         var$3 = 9;
         $ptr = 10;
     case 10:
@@ -935623,7 +936078,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_MISC_EQUIPMENT = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7423);
+        var$2 = $rt_s(7438);
         var$3 = 10;
         $ptr = 11;
     case 11:
@@ -935633,7 +936088,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_POTIONS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7424);
+        var$2 = $rt_s(7439);
         var$3 = 11;
         $ptr = 12;
     case 12:
@@ -935643,7 +936098,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_SEEDS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7425);
+        var$2 = $rt_s(7440);
         var$3 = 12;
         $ptr = 13;
     case 13:
@@ -935653,7 +936108,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_SCROLLS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7426);
+        var$2 = $rt_s(7441);
         var$3 = 13;
         $ptr = 14;
     case 14:
@@ -935673,7 +936128,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_FOOD = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7427);
+        var$2 = $rt_s(7442);
         var$3 = 15;
         $ptr = 16;
     case 16:
@@ -935683,7 +936138,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_EXOTIC_POTIONS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7428);
+        var$2 = $rt_s(7443);
         var$3 = 16;
         $ptr = 17;
     case 17:
@@ -935693,7 +936148,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_EXOTIC_SCROLLS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7429);
+        var$2 = $rt_s(7444);
         var$3 = 17;
         $ptr = 18;
     case 18:
@@ -935703,7 +936158,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_BOMBS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7430);
+        var$2 = $rt_s(7445);
         var$3 = 18;
         $ptr = 19;
     case 19:
@@ -935713,7 +936168,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_TIPPED_DARTS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7431);
+        var$2 = $rt_s(7446);
         var$3 = 19;
         $ptr = 20;
     case 20:
@@ -935723,7 +936178,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_BREWS_ELIXIRS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7432);
+        var$2 = $rt_s(7447);
         var$3 = 20;
         $ptr = 21;
     case 21:
@@ -935733,7 +936188,7 @@ cssj_Catalog__clinit_ = () => {
         }
         cssj_Catalog_SPELLS = var$1;
         var$1 = new cssj_Catalog;
-        var$2 = $rt_s(7433);
+        var$2 = $rt_s(7448);
         var$3 = 21;
         $ptr = 22;
     case 22:
@@ -936691,7 +937146,7 @@ csse_FloatingText_reset = ($this, $x, $y, $text, $color, $iconIdx, $left) => {
         }
         if ($iconIdx != csse_FloatingText_NO_ICON) {
             var$8 = new cwn_Image;
-            var$9 = $rt_s(7434);
+            var$9 = $rt_s(7449);
             $ptr = 5;
             continue main;
         }
@@ -938413,7 +938868,7 @@ csse_FloatingText__clinit_ = () => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$1 = new cwn_TextureFilm;
-        var$2 = $rt_s(7434);
+        var$2 = $rt_s(7449);
         var$3 = 7;
         var$4 = 8;
         $ptr = 1;
@@ -938916,7 +939371,7 @@ cssahad_Challenge$DuelParticipant_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7435);
+        var$2 = $rt_s(7450);
         var$3 = $this.$takenDmg;
         $ptr = 3;
     case 3:
@@ -938953,7 +939408,7 @@ cssahad_Challenge$DuelParticipant_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$left32 = var$3;
-        var$2 = $rt_s(7435);
+        var$2 = $rt_s(7450);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getInt(var$2);
@@ -940780,11 +941235,11 @@ cssl_PrisonBossLevel$State_$values = () => {
     return var$1;
 },
 cssl_PrisonBossLevel$State__clinit_ = () => {
-    cssl_PrisonBossLevel$State_START = cssl_PrisonBossLevel$State__init_($rt_s(7436), 0);
-    cssl_PrisonBossLevel$State_FIGHT_START = cssl_PrisonBossLevel$State__init_($rt_s(7437), 1);
-    cssl_PrisonBossLevel$State_FIGHT_PAUSE = cssl_PrisonBossLevel$State__init_($rt_s(7438), 2);
-    cssl_PrisonBossLevel$State_FIGHT_ARENA = cssl_PrisonBossLevel$State__init_($rt_s(7439), 3);
-    cssl_PrisonBossLevel$State_WON = cssl_PrisonBossLevel$State__init_($rt_s(7440), 4);
+    cssl_PrisonBossLevel$State_START = cssl_PrisonBossLevel$State__init_($rt_s(7451), 0);
+    cssl_PrisonBossLevel$State_FIGHT_START = cssl_PrisonBossLevel$State__init_($rt_s(7452), 1);
+    cssl_PrisonBossLevel$State_FIGHT_PAUSE = cssl_PrisonBossLevel$State__init_($rt_s(7453), 2);
+    cssl_PrisonBossLevel$State_FIGHT_ARENA = cssl_PrisonBossLevel$State__init_($rt_s(7454), 3);
+    cssl_PrisonBossLevel$State_WON = cssl_PrisonBossLevel$State__init_($rt_s(7455), 4);
     cssl_PrisonBossLevel$State_$VALUES = cssl_PrisonBossLevel$State_$values();
 };
 function cjj_Inflate$Return() {
@@ -941364,7 +941819,7 @@ cssahah_SpiritHawk$HawkAlly_description = $this => {
         var$4 = $tmp;
         if (!var$4)
             return $message;
-        var$1 = $rt_s(7441);
+        var$1 = $rt_s(7456);
         var$2 = $rt_createArray(jl_Object, 1);
         var$2.data[0] = jl_Integer_valueOf($this.$timeRemaining | 0);
         $ptr = 4;
@@ -941418,7 +941873,7 @@ cssahah_SpiritHawk$HawkAlly_description = $this => {
         var$9 = $tmp;
         if (var$4 >= $rt_imul(var$8, var$9))
             return $message;
-        var$6 = $rt_s(7442);
+        var$6 = $rt_s(7457);
         var$2 = $rt_createArray(jl_Object, 1);
         var$10 = var$2.data;
         var$8 = 0;
@@ -941448,7 +941903,7 @@ cssahah_SpiritHawk$HawkAlly_description = $this => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = jl_StringBuilder_append0(var$6, 10);
+        var$6 = jl_StringBuilder_append1(var$6, 10);
         $ptr = 13;
     case 13:
         jl_StringBuilder_append(var$6, var$1);
@@ -941482,7 +941937,7 @@ cssahah_SpiritHawk$HawkAlly_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7443);
+        var$2 = $rt_s(7458);
         var$3 = $this.$dodgesUsed;
         $ptr = 2;
     case 2:
@@ -941490,7 +941945,7 @@ cssahah_SpiritHawk$HawkAlly_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7444);
+        var$2 = $rt_s(7459);
         var$4 = $this.$timeRemaining;
         $ptr = 3;
     case 3:
@@ -941518,7 +941973,7 @@ cssahah_SpiritHawk$HawkAlly_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7443);
+        var$2 = $rt_s(7458);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getInt(var$2);
@@ -941527,7 +941982,7 @@ cssahah_SpiritHawk$HawkAlly_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$dodgesUsed = var$3;
-        var$2 = $rt_s(7444);
+        var$2 = $rt_s(7459);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getFloat(var$2);
@@ -942468,7 +942923,7 @@ cssip_PotionOfHealing_heal = $ch => {
         if ($ch !== css_Dungeon_hero)
             return;
         var$2 = $rt_cls(cssip_PotionOfHealing);
-        var$8 = $rt_s(7445);
+        var$8 = $rt_s(7460);
         var$9 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
     case 3:
@@ -942830,7 +943285,7 @@ cssah_Talent$SwiftEquipCooldown_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7446);
+        var$2 = $rt_s(7461);
         var$3 = $this.$secondUse;
         $ptr = 2;
     case 2:
@@ -942858,7 +943313,7 @@ cssah_Talent$SwiftEquipCooldown_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7446);
+        var$2 = $rt_s(7461);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getBoolean(var$2);
@@ -943129,9 +943584,9 @@ cjj_InfTree_inflate_trees_bits = ($this, $c, $bb, $tb, $hp, $z) => {
     $this.$hn.data[0] = 0;
     $result = cjj_InfTree_huft_build($this, $c, 0, 19, 19, null, null, $tb, $bb, $hp, $this.$hn, $this.$v0);
     if ($result == (-3))
-        $z.$msg = $rt_s(7447);
+        $z.$msg = $rt_s(7462);
     else if (!($result != (-5) && $bb.data[0])) {
-        $z.$msg = $rt_s(7448);
+        $z.$msg = $rt_s(7463);
         $result = (-3);
     }
     return $result;
@@ -943147,20 +943602,20 @@ cjj_InfTree_inflate_trees_dynamic = ($this, $nl, $nd, $c, $bl, $bd, $tl, $td, $h
         if (!var$11 && !(!$bd.data[0] && $nl > 257))
             return 0;
         if (var$11 == (-3))
-            $z.$msg = $rt_s(7449);
+            $z.$msg = $rt_s(7464);
         else if (var$11 == (-5)) {
-            $z.$msg = $rt_s(7450);
+            $z.$msg = $rt_s(7465);
             var$11 = (-3);
         } else if (var$11 != (-4)) {
-            $z.$msg = $rt_s(7451);
+            $z.$msg = $rt_s(7466);
             var$11 = (-3);
         }
         return var$11;
     }
     if ($result == (-3))
-        $z.$msg = $rt_s(7452);
+        $z.$msg = $rt_s(7467);
     else if ($result != (-4)) {
-        $z.$msg = $rt_s(7453);
+        $z.$msg = $rt_s(7468);
         $result = (-3);
     }
     return $result;
@@ -944626,7 +945081,7 @@ let csss_PylonSprite__init_ = $this => {
         }
         $this.$perspectiveRaise = 0.3125;
         $this.$renderShadow = 0;
-        var$1 = $rt_s(7454);
+        var$1 = $rt_s(7469);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -944961,7 +945416,7 @@ csss_HeroSelectScene$GameOptions$3_onClick = $this => {
         }
         var$6 = $tmp;
         var$7 = $rt_cls(csss_HeroSelectScene);
-        var$9 = $rt_s(7455);
+        var$9 = $rt_s(7470);
         var$8 = $rt_createArray(jl_Object, 0);
         $ptr = 8;
     case 8:
@@ -945095,7 +945550,7 @@ let csss_HeroSelectScene$GameOptions$2__init_ = ($this, $this$1, $type, $label, 
         }
         $this.$timeToUpdate = Long_ZERO;
         var$5 = new jt_SimpleDateFormat;
-        var$6 = $rt_s(7456);
+        var$6 = $rt_s(7471);
         ju_Locale_$callClinit();
         var$7 = ju_Locale_ROOT;
         $ptr = 2;
@@ -945171,7 +945626,7 @@ csss_HeroSelectScene$GameOptions$2_onClick = $this => {
         var$1 = cwn_Game_scene();
         var$6 = new cssw_WndMessage;
         var$7 = $rt_cls(csss_HeroSelectScene);
-        var$8 = $rt_s(7457);
+        var$8 = $rt_s(7472);
         var$9 = $rt_createArray(jl_Object, 1);
         var$9.data[0] = jl_Long_valueOf(Long_add(Long_div($diff, Long_fromInt(86400000)), Long_fromInt(1)));
         $ptr = 6;
@@ -945237,7 +945692,7 @@ csss_HeroSelectScene$GameOptions$2_onClick = $this => {
         }
         var$8 = $tmp;
         var$10 = $rt_cls(csss_HeroSelectScene);
-        var$11 = $rt_s(7458);
+        var$11 = $rt_s(7473);
         var$9 = $rt_createArray(jl_Object, 0);
         $ptr = 11;
     case 11:
@@ -945304,7 +945759,7 @@ csss_HeroSelectScene$GameOptions$2_onClick = $this => {
         var$1 = cwn_Game_scene();
         var$6 = new cssw_WndMessage;
         var$7 = $rt_cls(csss_HeroSelectScene);
-        var$8 = $rt_s(7459);
+        var$8 = $rt_s(7474);
         var$9 = $rt_createArray(jl_Object, 0);
         $ptr = 17;
     case 17:
@@ -945334,13 +945789,13 @@ csss_HeroSelectScene$GameOptions$2_onClick = $this => {
         var$10 = $tmp;
         if (var$13 <= 0) {
             var$1 = $rt_cls(csss_HeroSelectScene);
-            var$6 = $rt_s(7460);
+            var$6 = $rt_s(7475);
             var$9 = $rt_createArray(jl_Object, 0);
             $ptr = 21;
             continue main;
         }
         var$1 = $rt_cls(csss_HeroSelectScene);
-        var$6 = $rt_s(7461);
+        var$6 = $rt_s(7476);
         var$9 = $rt_createArray(jl_Object, 0);
         $ptr = 22;
         continue main;
@@ -945354,7 +945809,7 @@ csss_HeroSelectScene$GameOptions$2_onClick = $this => {
         var$16 = var$15.data;
         var$2 = 0;
         var$1 = $rt_cls(csss_HeroSelectScene);
-        var$6 = $rt_s(7462);
+        var$6 = $rt_s(7477);
         var$9 = $rt_createArray(jl_Object, 0);
         $ptr = 23;
         continue main;
@@ -945368,7 +945823,7 @@ csss_HeroSelectScene$GameOptions$2_onClick = $this => {
         var$16 = var$15.data;
         var$2 = 0;
         var$1 = $rt_cls(csss_HeroSelectScene);
-        var$6 = $rt_s(7462);
+        var$6 = $rt_s(7477);
         var$9 = $rt_createArray(jl_Object, 0);
         $ptr = 23;
     case 23:
@@ -945380,7 +945835,7 @@ csss_HeroSelectScene$GameOptions$2_onClick = $this => {
         var$16[var$2] = var$1;
         var$13 = 1;
         var$6 = $rt_cls(csss_HeroSelectScene);
-        var$1 = $rt_s(7463);
+        var$1 = $rt_s(7478);
         var$9 = $rt_createArray(jl_Object, 0);
         $ptr = 24;
     case 24:
@@ -945443,7 +945898,7 @@ csss_HeroSelectScene$GameOptions$2_update = $this => {
             continue main;
         }
         if (Long_gt($diff, Long_fromInt(108000000))) {
-            var$3 = $rt_s(7464);
+            var$3 = $rt_s(7479);
             $ptr = 7;
             continue main;
         }
@@ -945760,7 +946215,7 @@ csss_HeroSelectScene$GameOptions$1_onClick = $this => {
         var$4 = cwn_Game_scene();
         var$1 = new csss_HeroSelectScene$GameOptions$1$1;
         var$5 = $rt_cls(csss_HeroSelectScene);
-        var$6 = $rt_s(7465);
+        var$6 = $rt_s(7480);
         var$7 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
     case 3:
@@ -945770,7 +946225,7 @@ csss_HeroSelectScene$GameOptions$1_onClick = $this => {
         }
         var$8 = $tmp;
         var$5 = $rt_cls(csss_HeroSelectScene);
-        var$6 = $rt_s(7466);
+        var$6 = $rt_s(7481);
         var$7 = $rt_createArray(jl_Object, 0);
         $ptr = 4;
     case 4:
@@ -945782,7 +946237,7 @@ csss_HeroSelectScene$GameOptions$1_onClick = $this => {
         var$10 = 20;
         var$2 = 0;
         var$5 = $rt_cls(csss_HeroSelectScene);
-        var$6 = $rt_s(7467);
+        var$6 = $rt_s(7482);
         var$7 = $rt_createArray(jl_Object, 0);
         $ptr = 5;
     case 5:
@@ -945792,7 +946247,7 @@ csss_HeroSelectScene$GameOptions$1_onClick = $this => {
         }
         var$5 = $tmp;
         var$6 = $rt_cls(csss_HeroSelectScene);
-        var$11 = $rt_s(7468);
+        var$11 = $rt_s(7483);
         var$7 = $rt_createArray(jl_Object, 0);
         $ptr = 6;
     case 6:
@@ -945846,7 +946301,7 @@ csss_HeroSelectScene$GameOptions$1_onClick = $this => {
         }
         var$9 = $tmp;
         var$4 = $rt_cls(csss_HeroSelectScene);
-        var$8 = $rt_s(7469);
+        var$8 = $rt_s(7484);
         var$7 = $rt_createArray(jl_Object, 0);
         $ptr = 12;
     case 12:
@@ -946030,7 +946485,7 @@ let otji_IDBFactory_getInstance = () => {
     $factory = indexedDB || mozIndexedDB || webkitIndexedDB || msIndexedDB;
     if (!(typeof $factory === 'undefined' ? 1 : 0))
         return $factory;
-    $rt_throw(jl_IllegalStateException__init_($rt_s(7470)));
+    $rt_throw(jl_IllegalStateException__init_($rt_s(7485)));
 };
 function csse_Enchanting() {
     let a = this; csss_ItemSprite.call(a);
@@ -947654,7 +948109,7 @@ cssm_ArabicUtils__clinit_ = () => {
     }
     main: while (true) { switch ($ptr) {
     case 0:
-        var$1 = $rt_s(7471);
+        var$1 = $rt_s(7486);
         $ptr = 1;
     case 1:
         $tmp = jur_Pattern_compile(var$1);
@@ -948299,7 +948754,7 @@ cssir_RingOfForce_upgradeStat1 = ($this, $level) => {
         var$5 = cssir_RingOfForce_min(var$4, $tier);
         var$4 = cssir_RingOfForce_max(var$4, $tier);
         var$2 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$2, var$5), 45), var$4);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$2, var$5), 45), var$4);
         $ptr = 2;
         continue main;
     case 1:
@@ -948313,7 +948768,7 @@ cssir_RingOfForce_upgradeStat1 = ($this, $level) => {
         var$5 = cssir_RingOfForce_min(var$4, $tier);
         var$4 = cssir_RingOfForce_max(var$4, $tier);
         var$2 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$2, var$5), 45), var$4);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$2, var$5), 45), var$4);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -948334,7 +948789,7 @@ cssir_RingOfForce_upgradeStat2 = ($this, $level) => {
     var$3 = jl_Math_abs(var$2);
     var$4 = 3 * jl_Math_abs(var$2) | 0;
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$2), 45), var$3), 47), var$2), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$2), 45), var$3), 47), var$2), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 },
 cssir_RingOfForce_upgradeStat3 = ($this, $level) => {
@@ -948364,7 +948819,7 @@ cssir_RingOfForce_upgradeStat3 = ($this, $level) => {
                 var$7 = cssir_RingOfForce_min(var$6, $tier) + $bonus | 0;
                 var$6 = cssir_RingOfForce_max(var$6, $tier) + $bonus | 0;
                 var$3 = jl_StringBuilder__init_();
-                jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, var$7), 45), var$6);
+                jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, var$7), 45), var$6);
                 $ptr = 2;
                 continue main;
             }
@@ -948382,7 +948837,7 @@ cssir_RingOfForce_upgradeStat3 = ($this, $level) => {
         var$7 = cssir_RingOfForce_min(var$6, $tier) + $bonus | 0;
         var$6 = cssir_RingOfForce_max(var$6, $tier) + $bonus | 0;
         var$3 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, var$7), 45), var$6);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, var$7), 45), var$6);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$3);
@@ -950026,7 +950481,7 @@ cssiw_WandOfFireblast_upgradeStat1 = ($this, $level) => {
     var$2 = 1 + $level | 0;
     var$3 = 2 + (2 * $level | 0) | 0;
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$4, var$2), 45), var$3);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$4, var$2), 45), var$3);
     return jl_StringBuilder_toString(var$4);
 },
 cssiw_WandOfFireblast_upgradeStat2 = ($this, $level) => {
@@ -950035,7 +950490,7 @@ cssiw_WandOfFireblast_upgradeStat2 = ($this, $level) => {
     var$3 = 2 + var$2 | 0;
     var$2 = 2 * (4 + var$2 | 0) | 0;
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$4, var$3), 45), var$2);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$4, var$3), 45), var$2);
     return jl_StringBuilder_toString(var$4);
 },
 cssiw_WandOfFireblast_upgradeStat3 = ($this, $level) => {
@@ -950043,7 +950498,7 @@ cssiw_WandOfFireblast_upgradeStat3 = ($this, $level) => {
     var$2 = 3 + (3 * $level | 0) | 0;
     var$3 = 3 * (6 + (2 * $level | 0) | 0) | 0;
     var$4 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$4, var$2), 45), var$3);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$4, var$2), 45), var$3);
     return jl_StringBuilder_toString(var$4);
 },
 cssiw_WandOfFireblast_staffFx = ($this, $particle) => {
@@ -950217,7 +950672,7 @@ cssj_Notes_storeInBundle = $bundle => {
     main: while (true) { switch ($ptr) {
     case 0:
         cssj_Notes_$callClinit();
-        var$2 = $rt_s(7062);
+        var$2 = $rt_s(7077);
         var$3 = cssj_Notes_records;
         $ptr = 1;
     case 1:
@@ -950225,7 +950680,7 @@ cssj_Notes_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7472);
+        var$2 = $rt_s(7487);
         var$4 = cssj_Notes_nextCustomID;
         $ptr = 2;
     case 2:
@@ -950249,7 +950704,7 @@ cssj_Notes_restoreFromBundle = $bundle => {
     case 0:
         cssj_Notes_$callClinit();
         cssj_Notes_records = ju_ArrayList__init_();
-        var$2 = $rt_s(7472);
+        var$2 = $rt_s(7487);
         $ptr = 1;
     case 1:
         $tmp = $bundle.$getInt(var$2);
@@ -950258,7 +950713,7 @@ cssj_Notes_restoreFromBundle = $bundle => {
         }
         var$3 = $tmp;
         cssj_Notes_nextCustomID = var$3;
-        var$2 = $rt_s(7062);
+        var$2 = $rt_s(7077);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getCollection(var$2);
@@ -951196,7 +951651,7 @@ cssw_WndClericSpells__init_ = ($this, $tome, $cleric, $info) => {
             break main;
         }
         var$6 = $tmp;
-        var$5 = $rt_s(7473);
+        var$5 = $rt_s(7488);
         var$7 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
     case 3:
@@ -951229,7 +951684,7 @@ cssw_WndClericSpells__init_ = ($this, $tome, $cleric, $info) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$6 = $rt_s(7474);
+        var$6 = $rt_s(7489);
         var$7 = $rt_createArray(jl_Object, 0);
         $ptr = 7;
     case 7:
@@ -951312,18 +951767,18 @@ cssw_WndClericSpells__init_ = ($this, $tome, $cleric, $info) => {
             break main;
         }
         if ($info) {
-            var$5 = $rt_s(7475);
+            var$5 = $rt_s(7490);
             var$7 = $rt_createArray(jl_Object, 0);
             $ptr = 17;
             continue main;
         }
         if (!cwu_DeviceCompat_isDesktop()) {
-            var$5 = $rt_s(7476);
+            var$5 = $rt_s(7491);
             var$7 = $rt_createArray(jl_Object, 0);
             $ptr = 19;
             continue main;
         }
-        var$5 = $rt_s(7477);
+        var$5 = $rt_s(7492);
         var$7 = $rt_createArray(jl_Object, 0);
         $ptr = 21;
         continue main;
@@ -951634,7 +952089,7 @@ cssiw_CursedWand$HeroShapeShift_effect = ($this, $origin, $user, $bolt, $positiv
             break main;
         }
         var$6 = $rt_cls(cssiw_CursedWand);
-        var$8 = $rt_s(7478);
+        var$8 = $rt_s(7493);
         var$9 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
     case 3:
@@ -951667,7 +952122,7 @@ cssiw_CursedWand$HeroShapeShift_effect = ($this, $origin, $user, $bolt, $positiv
             break main;
         }
         var$6 = $rt_cls(cssiw_CursedWand);
-        var$8 = $rt_s(7478);
+        var$8 = $rt_s(7493);
         var$9 = $rt_createArray(jl_Object, 0);
         $ptr = 7;
     case 7:
@@ -953812,7 +954267,7 @@ cssahad_ElementalStrike_desc = $this => {
             var$1 = $w;
             if (var$1.$enchantment !== null) {
                 var$1 = var$1.$enchantment;
-                var$5 = $rt_s(7479);
+                var$5 = $rt_s(7494);
                 var$2 = $rt_createArray(jl_Object, 0);
                 $ptr = 17;
                 continue main;
@@ -954825,7 +955280,7 @@ cssit_TrinketCatalyst$WndTrinket__init_ = ($this, $cata) => {
             break main;
         }
         var$3 = $rt_cls(cssit_TrinketCatalyst);
-        var$4 = $rt_s(7480);
+        var$4 = $rt_s(7495);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 5;
     case 5:
@@ -954864,7 +955319,7 @@ cssit_TrinketCatalyst$WndTrinket__init_ = ($this, $cata) => {
             break main;
         }
         var$4 = $rt_cls(cssit_TrinketCatalyst);
-        var$3 = $rt_s(7481);
+        var$3 = $rt_s(7496);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 10;
     case 10:
@@ -955102,7 +955557,7 @@ cssamn_Blacksmith$Quest_storeInBundle = $bundle => {
             break main;
         }
         if (!cssamn_Blacksmith$Quest_spawned) {
-            var$3 = $rt_s(7482);
+            var$3 = $rt_s(7497);
             $ptr = 2;
             continue main;
         }
@@ -955129,7 +955584,7 @@ cssamn_Blacksmith$Quest_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(7483);
+        var$3 = $rt_s(7498);
         var$4 = cssamn_Blacksmith$Quest_started;
         $ptr = 5;
     case 5:
@@ -955137,7 +955592,7 @@ cssamn_Blacksmith$Quest_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(7484);
+        var$3 = $rt_s(7499);
         var$4 = cssamn_Blacksmith$Quest_bossBeaten;
         $ptr = 6;
     case 6:
@@ -955153,7 +955608,7 @@ cssamn_Blacksmith$Quest_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(7485);
+        var$3 = $rt_s(7500);
         var$4 = cssamn_Blacksmith$Quest_favor;
         $ptr = 8;
     case 8:
@@ -955162,7 +955617,7 @@ cssamn_Blacksmith$Quest_storeInBundle = $bundle => {
             break main;
         }
         if (cssamn_Blacksmith$Quest_pickaxe === null) {
-            var$3 = $rt_s(7486);
+            var$3 = $rt_s(7501);
             var$4 = cssamn_Blacksmith$Quest_freePickaxe;
             $ptr = 9;
             continue main;
@@ -955176,7 +955631,7 @@ cssamn_Blacksmith$Quest_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(7487);
+        var$3 = $rt_s(7502);
         var$4 = cssamn_Blacksmith$Quest_reforges;
         $ptr = 10;
     case 10:
@@ -955184,7 +955639,7 @@ cssamn_Blacksmith$Quest_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(7488);
+        var$3 = $rt_s(7503);
         var$4 = cssamn_Blacksmith$Quest_hardens;
         $ptr = 11;
     case 11:
@@ -955192,7 +955647,7 @@ cssamn_Blacksmith$Quest_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(7489);
+        var$3 = $rt_s(7504);
         var$4 = cssamn_Blacksmith$Quest_upgrades;
         $ptr = 12;
     case 12:
@@ -955200,7 +955655,7 @@ cssamn_Blacksmith$Quest_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(7490);
+        var$3 = $rt_s(7505);
         var$4 = cssamn_Blacksmith$Quest_smiths;
         $ptr = 13;
     case 13:
@@ -955209,11 +955664,11 @@ cssamn_Blacksmith$Quest_storeInBundle = $bundle => {
             break main;
         }
         if (cssamn_Blacksmith$Quest_smithRewards === null) {
-            var$3 = $rt_s(7482);
+            var$3 = $rt_s(7497);
             $ptr = 2;
             continue main;
         }
-        var$3 = $rt_s(7491);
+        var$3 = $rt_s(7506);
         var$5 = cssamn_Blacksmith$Quest_smithRewards;
         $ptr = 15;
         continue main;
@@ -955222,7 +955677,7 @@ cssamn_Blacksmith$Quest_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(7486);
+        var$3 = $rt_s(7501);
         var$4 = cssamn_Blacksmith$Quest_freePickaxe;
         $ptr = 9;
         continue main;
@@ -955232,7 +955687,7 @@ cssamn_Blacksmith$Quest_storeInBundle = $bundle => {
             break main;
         }
         if (cssamn_Blacksmith$Quest_smithEnchant === null) {
-            var$3 = $rt_s(7482);
+            var$3 = $rt_s(7497);
             $ptr = 2;
             continue main;
         }
@@ -955252,7 +955707,7 @@ cssamn_Blacksmith$Quest_storeInBundle = $bundle => {
         if ($rt_suspending()) {
             break main;
         }
-        var$3 = $rt_s(7482);
+        var$3 = $rt_s(7497);
         $ptr = 2;
         continue main;
     default: $rt_invalidPointer();
@@ -955269,7 +955724,7 @@ cssamn_Blacksmith$Quest_restoreFromBundle = $bundle => {
     main: while (true) { switch ($ptr) {
     case 0:
         cssamn_Blacksmith$Quest_$callClinit();
-        var$2 = $rt_s(7482);
+        var$2 = $rt_s(7497);
         $ptr = 1;
     case 1:
         $tmp = $bundle.$getBundle(var$2);
@@ -955319,7 +955774,7 @@ cssamn_Blacksmith$Quest_restoreFromBundle = $bundle => {
         }
         var$4 = $tmp;
         cssamn_Blacksmith$Quest_given = var$4;
-        var$2 = $rt_s(7483);
+        var$2 = $rt_s(7498);
         $ptr = 6;
     case 6:
         $tmp = $node.$getBoolean(var$2);
@@ -955328,7 +955783,7 @@ cssamn_Blacksmith$Quest_restoreFromBundle = $bundle => {
         }
         var$4 = $tmp;
         cssamn_Blacksmith$Quest_started = var$4;
-        var$2 = $rt_s(7484);
+        var$2 = $rt_s(7499);
         $ptr = 7;
     case 7:
         $tmp = $node.$getBoolean(var$2);
@@ -955346,7 +955801,7 @@ cssamn_Blacksmith$Quest_restoreFromBundle = $bundle => {
         }
         var$4 = $tmp;
         cssamn_Blacksmith$Quest_completed = var$4;
-        var$2 = $rt_s(7485);
+        var$2 = $rt_s(7500);
         $ptr = 9;
     case 9:
         $tmp = $node.$getInt(var$2);
@@ -955369,7 +955824,7 @@ cssamn_Blacksmith$Quest_restoreFromBundle = $bundle => {
             continue main;
         }
         cssamn_Blacksmith$Quest_pickaxe = null;
-        var$2 = $rt_s(7486);
+        var$2 = $rt_s(7501);
         $ptr = 12;
         continue main;
     case 11:
@@ -955379,7 +955834,7 @@ cssamn_Blacksmith$Quest_restoreFromBundle = $bundle => {
         }
         var$2 = $tmp;
         cssamn_Blacksmith$Quest_pickaxe = var$2;
-        var$2 = $rt_s(7486);
+        var$2 = $rt_s(7501);
         $ptr = 12;
     case 12:
         $tmp = $node.$contains1(var$2);
@@ -955388,11 +955843,11 @@ cssamn_Blacksmith$Quest_restoreFromBundle = $bundle => {
         }
         var$4 = $tmp;
         if (!var$4) {
-            var$2 = $rt_s(7487);
+            var$2 = $rt_s(7502);
             $ptr = 13;
             continue main;
         }
-        var$2 = $rt_s(7486);
+        var$2 = $rt_s(7501);
         $ptr = 18;
         continue main;
     case 13:
@@ -955402,7 +955857,7 @@ cssamn_Blacksmith$Quest_restoreFromBundle = $bundle => {
         }
         var$4 = $tmp;
         cssamn_Blacksmith$Quest_reforges = var$4;
-        var$2 = $rt_s(7488);
+        var$2 = $rt_s(7503);
         $ptr = 14;
     case 14:
         $tmp = $node.$getInt(var$2);
@@ -955411,7 +955866,7 @@ cssamn_Blacksmith$Quest_restoreFromBundle = $bundle => {
         }
         var$4 = $tmp;
         cssamn_Blacksmith$Quest_hardens = var$4;
-        var$2 = $rt_s(7489);
+        var$2 = $rt_s(7504);
         $ptr = 15;
     case 15:
         $tmp = $node.$getInt(var$2);
@@ -955420,7 +955875,7 @@ cssamn_Blacksmith$Quest_restoreFromBundle = $bundle => {
         }
         var$4 = $tmp;
         cssamn_Blacksmith$Quest_upgrades = var$4;
-        var$2 = $rt_s(7490);
+        var$2 = $rt_s(7505);
         $ptr = 16;
     case 16:
         $tmp = $node.$getInt(var$2);
@@ -955429,7 +955884,7 @@ cssamn_Blacksmith$Quest_restoreFromBundle = $bundle => {
         }
         var$4 = $tmp;
         cssamn_Blacksmith$Quest_smiths = var$4;
-        var$2 = $rt_s(7491);
+        var$2 = $rt_s(7506);
         $ptr = 17;
     case 17:
         $tmp = $node.$contains1(var$2);
@@ -955442,7 +955897,7 @@ cssamn_Blacksmith$Quest_restoreFromBundle = $bundle => {
             return;
         }
         var$5 = new ju_ArrayList;
-        var$2 = $rt_s(7491);
+        var$2 = $rt_s(7506);
         $ptr = 19;
         continue main;
     case 18:
@@ -955452,7 +955907,7 @@ cssamn_Blacksmith$Quest_restoreFromBundle = $bundle => {
         }
         var$4 = $tmp;
         cssamn_Blacksmith$Quest_freePickaxe = var$4;
-        var$2 = $rt_s(7487);
+        var$2 = $rt_s(7502);
         $ptr = 13;
         continue main;
     case 19:
@@ -957842,7 +958297,7 @@ let csss_EyeSprite__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7492);
+        var$1 = $rt_s(7507);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -958346,7 +958801,7 @@ cbggg_ModelBatch_begin = ($this, $cam) => {
     main: while (true) { switch ($ptr) {
     case 0:
         if ($this.$camera5 !== null)
-            $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7493)));
+            $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7508)));
         $this.$camera5 = $cam;
         if (!$this.$ownContext)
             return;
@@ -958617,7 +959072,7 @@ cssia_DriedRose$1_prompt = $this => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$1 = $rt_cls(cssia_DriedRose$GhostHero);
-        var$2 = $rt_s(7494);
+        var$2 = $rt_s(7509);
         var$3 = $rt_createArray(jl_Object, 0);
         $ptr = 1;
     case 1:
@@ -958628,7 +959083,7 @@ cssia_DriedRose$1_prompt = $this => {
         var$1 = $tmp;
         var$2 = jl_StringBuilder__init_();
         var$4 = 34;
-        var$5 = jl_StringBuilder_append0(var$2, var$4);
+        var$5 = jl_StringBuilder_append1(var$2, var$4);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_append(var$5, var$1);
@@ -958636,7 +959091,7 @@ cssia_DriedRose$1_prompt = $this => {
             break main;
         }
         var$1 = $tmp;
-        jl_StringBuilder_append0(var$1, var$4);
+        jl_StringBuilder_append1(var$1, var$4);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_toString(var$2);
@@ -958701,12 +959156,12 @@ csse_BannerSprites$Type_$values = () => {
     return var$1;
 },
 csse_BannerSprites$Type__clinit_ = () => {
-    csse_BannerSprites$Type_TITLE_PORT = csse_BannerSprites$Type__init_($rt_s(7495), 0);
-    csse_BannerSprites$Type_TITLE_GLOW_PORT = csse_BannerSprites$Type__init_($rt_s(7496), 1);
-    csse_BannerSprites$Type_TITLE_LAND = csse_BannerSprites$Type__init_($rt_s(7497), 2);
-    csse_BannerSprites$Type_TITLE_GLOW_LAND = csse_BannerSprites$Type__init_($rt_s(7498), 3);
-    csse_BannerSprites$Type_BOSS_SLAIN = csse_BannerSprites$Type__init_($rt_s(7499), 4);
-    csse_BannerSprites$Type_GAME_OVER = csse_BannerSprites$Type__init_($rt_s(7500), 5);
+    csse_BannerSprites$Type_TITLE_PORT = csse_BannerSprites$Type__init_($rt_s(7510), 0);
+    csse_BannerSprites$Type_TITLE_GLOW_PORT = csse_BannerSprites$Type__init_($rt_s(7511), 1);
+    csse_BannerSprites$Type_TITLE_LAND = csse_BannerSprites$Type__init_($rt_s(7512), 2);
+    csse_BannerSprites$Type_TITLE_GLOW_LAND = csse_BannerSprites$Type__init_($rt_s(7513), 3);
+    csse_BannerSprites$Type_BOSS_SLAIN = csse_BannerSprites$Type__init_($rt_s(7514), 4);
+    csse_BannerSprites$Type_GAME_OVER = csse_BannerSprites$Type__init_($rt_s(7515), 5);
     csse_BannerSprites$Type_$VALUES = csse_BannerSprites$Type_$values();
 },
 cbgu_Scaling$3 = $rt_classWithoutFields(cbgu_Scaling),
@@ -959771,7 +960226,7 @@ cssw_WndRanking__init_ = ($this, $rec) => {
                     throw $$e;
                 }
             }
-            var$5 = jl_RuntimeException__init_2($rt_s(7501), $e);
+            var$5 = jl_RuntimeException__init_2($rt_s(7516), $e);
             $ptr = 7;
             continue main;
         }
@@ -959796,7 +960251,7 @@ cssw_WndRanking__init_ = ($this, $rec) => {
                 throw $$e;
             }
         }
-        var$5 = jl_RuntimeException__init_2($rt_s(7501), $e);
+        var$5 = jl_RuntimeException__init_2($rt_s(7516), $e);
         $ptr = 7;
         continue main;
     case 4:
@@ -959812,7 +960267,7 @@ cssw_WndRanking__init_ = ($this, $rec) => {
             $$je = $rt_wrapException($$e);
             if ($$je instanceof jl_Exception) {
                 $e = $$je;
-                var$5 = jl_RuntimeException__init_2($rt_s(7501), $e);
+                var$5 = jl_RuntimeException__init_2($rt_s(7516), $e);
                 $ptr = 7;
                 continue main;
             } else {
@@ -959830,7 +960285,7 @@ cssw_WndRanking__init_ = ($this, $rec) => {
             $$je = $rt_wrapException($$e);
             if ($$je instanceof jl_Exception) {
                 $e = $$je;
-                var$5 = jl_RuntimeException__init_2($rt_s(7501), $e);
+                var$5 = jl_RuntimeException__init_2($rt_s(7516), $e);
                 $ptr = 7;
                 continue main;
             } else {
@@ -959855,7 +960310,7 @@ cssw_WndRanking__init_ = ($this, $rec) => {
             }
             return;
         }
-        var$5 = jl_RuntimeException__init_2($rt_s(7501), $e);
+        var$5 = jl_RuntimeException__init_2($rt_s(7516), $e);
         $ptr = 7;
     case 7:
         cwn_Game_reportException(var$5);
@@ -960430,7 +960885,7 @@ cbgggm_Node_insertChild = ($this, $index, $child) => {
                 break;
             $p = $p.$getParent2();
         }
-        $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7502)));
+        $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7517)));
     case 1:
         $tmp = $p.$removeChild($child);
         if ($rt_suspending()) {
@@ -960438,7 +960893,7 @@ cbgggm_Node_insertChild = ($this, $index, $child) => {
         }
         var$4 = $tmp;
         if (!var$4)
-            $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7503)));
+            $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7518)));
         if ($index >= 0 && $index < $this.$children2.$size10)
             $this.$children2.$insert0($index, $child);
         else {
@@ -960679,7 +961134,7 @@ cssis_SummonElemental$1_textPrompt = $this => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$1 = $rt_cls(cssis_SummonElemental);
-        var$2 = $rt_s(7504);
+        var$2 = $rt_s(7519);
         var$3 = $rt_createArray(jl_Object, 0);
         $ptr = 1;
     case 1:
@@ -960920,7 +961375,7 @@ csss_RotLasherSprite__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7505);
+        var$1 = $rt_s(7520);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -961422,7 +961877,7 @@ cbggg_ParticleEffect_loadEmitters = ($this, $effectFile) => {
                 }
                 var$4 = $reader;
                 var$6 = new cbgu_GdxRuntimeException;
-                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7506));
+                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7521));
                 $ptr = 3;
                 continue main;
             } catch ($$e) {
@@ -961451,7 +961906,7 @@ cbggg_ParticleEffect_loadEmitters = ($this, $effectFile) => {
                 $ex = $$je;
                 var$4 = $reader;
                 var$6 = new cbgu_GdxRuntimeException;
-                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7506));
+                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7521));
                 $ptr = 3;
             } else{
                 var$6 = $$je;
@@ -961510,7 +961965,7 @@ cbggg_ParticleEffect_loadEmitters = ($this, $effectFile) => {
                 $ex = $$je;
                 var$4 = $reader;
                 var$6 = new cbgu_GdxRuntimeException;
-                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7506));
+                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7521));
                 $ptr = 3;
                 continue main;
             } else{
@@ -961567,7 +962022,7 @@ cbggg_ParticleEffect_loadEmitters = ($this, $effectFile) => {
             try {
                 var$4 = $reader;
                 var$6 = new cbgu_GdxRuntimeException;
-                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7506));
+                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7521));
                 $ptr = 3;
                 continue main;
             } catch ($$e) {
@@ -961665,7 +962120,7 @@ cbggg_ParticleEffect_loadEmitterImages = ($this, $atlas, $atlasPrefix) => {
             continue main;
         }
         var$9 = new jl_IllegalArgumentException;
-        var$11 = ((jl_StringBuilder__init_()).$append1($rt_s(7507))).$append1($imageName);
+        var$11 = ((jl_StringBuilder__init_()).$append1($rt_s(7522))).$append1($imageName);
         $ptr = 5;
         continue main;
     case 4:
@@ -961681,7 +962136,7 @@ cbggg_ParticleEffect_loadEmitterImages = ($this, $atlas, $atlasPrefix) => {
             continue main;
         }
         var$9 = new jl_IllegalArgumentException;
-        var$11 = ((jl_StringBuilder__init_()).$append1($rt_s(7507))).$append1($imageName);
+        var$11 = ((jl_StringBuilder__init_()).$append1($rt_s(7522))).$append1($imageName);
         $ptr = 5;
     case 5:
         $tmp = var$11.$toString();
@@ -962251,7 +962706,7 @@ cssia_TimekeepersHourglass$sandBag_doPickUp = ($this, $hero, $pos) => {
             $ptr = 6;
             continue main;
         }
-        var$3 = $rt_s(7508);
+        var$3 = $rt_s(7523);
         var$6 = $rt_createArray(jl_Object, 0);
         $ptr = 4;
     case 4:
@@ -963813,7 +964268,7 @@ juz_Deflater_deflate0 = ($this, $buf, $off, $nbytes, $flushParam) => {
                     default:
                         var$9 = new jl_RuntimeException;
                         var$10 = jl_StringBuilder__init_();
-                        var$11 = $rt_s(7509);
+                        var$11 = $rt_s(7524);
                         $ptr = 1;
                         continue main;
                 }
@@ -963828,7 +964283,7 @@ juz_Deflater_deflate0 = ($this, $buf, $off, $nbytes, $flushParam) => {
             break main;
         }
         var$11 = $tmp;
-        jl_StringBuilder_append1(var$11, $err);
+        jl_StringBuilder_append0(var$11, $err);
         $ptr = 2;
     case 2:
         $tmp = jl_StringBuilder_toString(var$10);
@@ -964944,7 +965399,7 @@ cssab_SwarmIntelTracker_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7510);
+        var$2 = $rt_s(7525);
         var$3 = $this.$alertRange;
         $ptr = 2;
     case 2:
@@ -964980,7 +965435,7 @@ cssab_SwarmIntelTracker_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7510);
+        var$2 = $rt_s(7525);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getInt(var$2);
@@ -965161,7 +965616,7 @@ csslf_LevelTransition_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7511);
+        var$2 = $rt_s(7526);
         var$3 = $this.$destDepth;
         $ptr = 7;
     case 7:
@@ -965169,7 +965624,7 @@ csslf_LevelTransition_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7512);
+        var$2 = $rt_s(7527);
         var$3 = $this.$destBranch;
         $ptr = 8;
     case 8:
@@ -965177,7 +965632,7 @@ csslf_LevelTransition_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7513);
+        var$2 = $rt_s(7528);
         var$4 = $this.$destType;
         $ptr = 9;
     case 9:
@@ -965254,7 +965709,7 @@ csslf_LevelTransition_restoreFromBundle = ($this, $bundle) => {
         }
         var$2 = $tmp;
         $this.$type8 = var$2;
-        var$2 = $rt_s(7511);
+        var$2 = $rt_s(7526);
         $ptr = 7;
     case 7:
         $tmp = $bundle.$getInt(var$2);
@@ -965263,7 +965718,7 @@ csslf_LevelTransition_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$destDepth = var$3;
-        var$2 = $rt_s(7512);
+        var$2 = $rt_s(7527);
         $ptr = 8;
     case 8:
         $tmp = $bundle.$getInt(var$2);
@@ -965272,7 +965727,7 @@ csslf_LevelTransition_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$destBranch = var$3;
-        var$2 = $rt_s(7513);
+        var$2 = $rt_s(7528);
         $ptr = 9;
     case 9:
         $tmp = $bundle.$contains1(var$2);
@@ -965282,7 +965737,7 @@ csslf_LevelTransition_restoreFromBundle = ($this, $bundle) => {
         var$3 = $tmp;
         if (!var$3)
             return;
-        var$2 = $rt_s(7513);
+        var$2 = $rt_s(7528);
         var$4 = $rt_cls(csslf_LevelTransition$Type);
         $ptr = 10;
     case 10:
@@ -966245,7 +966700,7 @@ cssise_ScrollOfDivination_doRead = $this => {
             $ptr = 8;
             continue main;
         }
-        var$1 = $rt_s(7514);
+        var$1 = $rt_s(7529);
         var$12 = $rt_createArray(jl_Object, 0);
         $ptr = 10;
         continue main;
@@ -966374,7 +966829,7 @@ cssise_ScrollOfDivination_doRead = $this => {
             $ptr = 8;
             continue main;
         }
-        var$1 = $rt_s(7514);
+        var$1 = $rt_s(7529);
         var$12 = $rt_createArray(jl_Object, 0);
         $ptr = 10;
         continue main;
@@ -966464,7 +966919,7 @@ cssise_ScrollOfDivination_doRead = $this => {
             $ptr = 8;
             continue main;
         }
-        var$1 = $rt_s(7514);
+        var$1 = $rt_s(7529);
         var$12 = $rt_createArray(jl_Object, 0);
         $ptr = 10;
         continue main;
@@ -966554,7 +967009,7 @@ cssise_ScrollOfDivination_doRead = $this => {
             $ptr = 8;
             continue main;
         }
-        var$1 = $rt_s(7514);
+        var$1 = $rt_s(7529);
         var$12 = $rt_createArray(jl_Object, 0);
         $ptr = 10;
         continue main;
@@ -966692,7 +967147,7 @@ cssu_StatusPane__init_ = ($this, $large) => {
         $this.$oldHP = 0;
         $this.$oldShield = 0;
         $this.$oldMax = 0;
-        $asset = $rt_s(7515);
+        $asset = $rt_s(7530);
         $this.$large0 = $large;
         if (!$large) {
             var$3 = new cwn_NinePatch;
@@ -967461,20 +967916,20 @@ cssu_StatusPane_update = $this => {
             var$6 = css_Dungeon_hero.$exp0;
             var$12 = css_Dungeon_hero.$maxExp0();
             var$13 = jl_StringBuilder__init_();
-            jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$13, var$6), 47), var$12);
+            jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$13, var$6), 47), var$12);
             $ptr = 7;
             continue main;
         }
         if ($shield <= 0) {
             var$2 = $this.$hpText;
             var$13 = jl_StringBuilder__init_();
-            jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$13, $health), 47), $max);
+            jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$13, $health), 47), $max);
             $ptr = 6;
             continue main;
         }
         var$2 = $this.$hpText;
         var$13 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$13, $health), 43), $shield), 47), $max);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$13, $health), 43), $shield), 47), $max);
         $ptr = 5;
     case 5:
         $tmp = jl_StringBuilder_toString(var$13);
@@ -967499,7 +967954,7 @@ cssu_StatusPane_update = $this => {
         var$6 = css_Dungeon_hero.$exp0;
         var$12 = css_Dungeon_hero.$maxExp0();
         var$13 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$13, var$6), 47), var$12);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$13, var$6), 47), var$12);
         $ptr = 7;
         continue main;
     case 6:
@@ -967525,7 +967980,7 @@ cssu_StatusPane_update = $this => {
         var$6 = css_Dungeon_hero.$exp0;
         var$12 = css_Dungeon_hero.$maxExp0();
         var$13 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$13, var$6), 47), var$12);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$13, var$6), 47), var$12);
         $ptr = 7;
     case 7:
         $tmp = jl_StringBuilder_toString(var$13);
@@ -967560,7 +968015,7 @@ cssu_StatusPane_update = $this => {
         var$2 = $this.$level7;
         var$6 = $this.$lastLvl;
         var$13 = jl_StringBuilder__init_();
-        var$15 = $rt_s(7516);
+        var$15 = $rt_s(7531);
         $ptr = 14;
         continue main;
     case 8:
@@ -967573,7 +968028,7 @@ cssu_StatusPane_update = $this => {
         var$6 = css_Dungeon_hero.$exp0;
         var$12 = css_Dungeon_hero.$maxExp0();
         var$13 = jl_StringBuilder__init_();
-        jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$13, var$6), 47), var$12);
+        jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$13, var$6), 47), var$12);
         $ptr = 9;
     case 9:
         $tmp = jl_StringBuilder_toString(var$13);
@@ -967616,7 +968071,7 @@ cssu_StatusPane_update = $this => {
         var$2 = $this.$level7;
         var$6 = $this.$lastLvl;
         var$13 = jl_StringBuilder__init_();
-        var$15 = $rt_s(7516);
+        var$15 = $rt_s(7531);
         $ptr = 14;
         continue main;
     case 11:
@@ -967643,7 +968098,7 @@ cssu_StatusPane_update = $this => {
         var$2 = $this.$level7;
         var$6 = $this.$lastLvl;
         var$13 = jl_StringBuilder__init_();
-        var$15 = $rt_s(7516);
+        var$15 = $rt_s(7531);
         $ptr = 14;
         continue main;
     case 13:
@@ -967673,7 +968128,7 @@ cssu_StatusPane_update = $this => {
             break main;
         }
         var$15 = $tmp;
-        jl_StringBuilder_append1(var$15, var$6);
+        jl_StringBuilder_append0(var$15, var$6);
         $ptr = 15;
     case 15:
         $tmp = jl_StringBuilder_toString(var$13);
@@ -967803,7 +968258,7 @@ csss_GhostSprite__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7517);
+        var$1 = $rt_s(7532);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -967997,8 +968452,8 @@ cssw_WndSettings$WndArabicWarn__init_ = $this => {
             break main;
         }
         var$2 = $tmp;
-        var$1 = $rt_s(7518);
-        var$3 = $rt_s(7519);
+        var$1 = $rt_s(7533);
+        var$3 = $rt_s(7534);
         $ptr = 2;
     case 2:
         cssw_WndTitledMessage__init_($this, var$2, var$1, var$3);
@@ -968013,7 +968468,7 @@ cssw_WndSettings$WndArabicWarn__init_ = $this => {
             break main;
         }
         $text = $tmp;
-        var$1 = $rt_s(7520);
+        var$1 = $rt_s(7535);
         var$4 = $this.$width11;
         $ptr = 4;
     case 4:
@@ -969887,7 +970342,7 @@ otcit_DateTimeZoneBuilder_getGMT = () => {
     case 0:
         if (otcit_DateTimeZoneBuilder_gmtCache !== null)
             return otcit_DateTimeZoneBuilder_gmtCache;
-        var$1 = $rt_s(7521);
+        var$1 = $rt_s(7536);
         $ptr = 1;
     case 1:
         $tmp = ju_TimeZone_getTimeZone(var$1);
@@ -970114,7 +970569,7 @@ let csss_VaultBossElementalSprite__init_ = $this => {
             break main;
         }
         $this.$perspectiveRaise = 0.125;
-        var$1 = $rt_s(7522);
+        var$1 = $rt_s(7537);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -970895,7 +971350,7 @@ jur_DotAllSet_matches = ($this, $stringIndex, $testString, $matchResult) => {
     $rt_nativeThread().push($this, $stringIndex, $testString, $matchResult, $strLength, var$5, $high, var$7, var$8, $low, $ptr);
 },
 jur_DotAllSet_getName = $this => {
-    return $rt_s(7523);
+    return $rt_s(7538);
 },
 jur_DotAllSet_setNext = ($this, $next) => {
     $this.$next18 = $next;
@@ -970916,7 +971371,7 @@ csse_ShadowBox__init_ = $this => {
     }
     main: while (true) { switch ($ptr) {
     case 0:
-        var$1 = $rt_s(7524);
+        var$1 = $rt_s(7539);
         var$2 = 1;
         $ptr = 1;
     case 1:
@@ -971529,7 +971984,7 @@ cssab_SuperNovaTracker_act = $this => {
                 var$6 = $this.$pos18;
                 var$1 = $this.$turnsLeft;
                 var$3 = jl_StringBuilder__init_();
-                var$7 = jl_StringBuilder_append1(var$3, var$1);
+                var$7 = jl_StringBuilder_append0(var$3, var$1);
                 var$8 = $rt_s(446);
                 $ptr = 5;
                 continue main;
@@ -971573,7 +972028,7 @@ cssab_SuperNovaTracker_act = $this => {
             var$6 = $this.$pos18;
             var$1 = $this.$turnsLeft;
             var$3 = jl_StringBuilder__init_();
-            var$7 = jl_StringBuilder_append1(var$3, var$1);
+            var$7 = jl_StringBuilder_append0(var$3, var$1);
             var$8 = $rt_s(446);
             $ptr = 5;
             continue main;
@@ -971938,7 +972393,7 @@ cssab_SuperNovaTracker_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7525);
+        var$2 = $rt_s(7540);
         var$3 = $this.$harmsAllies;
         $ptr = 6;
     case 6:
@@ -972002,7 +972457,7 @@ cssab_SuperNovaTracker_restoreFromBundle = ($this, $bundle) => {
         }
         var$3 = $tmp;
         $this.$turnsLeft = var$3;
-        var$2 = $rt_s(7525);
+        var$2 = $rt_s(7540);
         $ptr = 6;
     case 6:
         $tmp = $bundle.$getBoolean(var$2);
@@ -972335,7 +972790,7 @@ csss_AlchemyScene$2$1_onSelect = ($this, $idx, $alt) => {
             var$3 = cwn_Game_scene();
             var$7 = new cssw_WndMessage;
             var$8 = $rt_cls(csss_AlchemyScene);
-            var$9 = $rt_s(7526);
+            var$9 = $rt_s(7541);
             var$10 = $rt_createArray(jl_Object, 0);
             $ptr = 6;
             continue main;
@@ -972492,7 +972947,7 @@ csss_AlchemyScene$2$1_onSelect = ($this, $idx, $alt) => {
         }
         var$3 = $tmp;
         var$7 = $rt_cls(cssu_Toolbar);
-        var$8 = $rt_s(6495);
+        var$8 = $rt_s(6510);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 19;
     case 19:
@@ -972531,7 +972986,7 @@ csss_AlchemyScene$2$1_onSelect = ($this, $idx, $alt) => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(var$3, 10);
+        jl_StringBuilder_append1(var$3, 10);
         $ptr = 24;
     case 24:
         $tmp = jl_StringBuilder_toString(var$8);
@@ -972550,7 +973005,7 @@ csss_AlchemyScene$2$1_onSelect = ($this, $idx, $alt) => {
         var$6 = $tmp;
         var$3 = cwi_KeyBindings_getKeyName(var$6);
         var$7 = $rt_cls(cssu_Toolbar);
-        var$8 = $rt_s(6497);
+        var$8 = $rt_s(6512);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 26;
     case 26:
@@ -972598,7 +973053,7 @@ csss_AlchemyScene$2$1_onSelect = ($this, $idx, $alt) => {
         var$8 = cwn_Game_scene();
         var$9 = new csss_AlchemyScene$2$1$1;
         var$17 = $rt_cls(cssu_Toolbar);
-        var$3 = $rt_s(6498);
+        var$3 = $rt_s(6513);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 46;
         continue main;
@@ -972610,7 +973065,7 @@ csss_AlchemyScene$2$1_onSelect = ($this, $idx, $alt) => {
         var$6 = $tmp;
         var$3 = cwi_KeyBindings_getKeyName(var$6);
         var$7 = $rt_cls(cssu_Toolbar);
-        var$8 = $rt_s(6495);
+        var$8 = $rt_s(6510);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 33;
     case 33:
@@ -972649,7 +973104,7 @@ csss_AlchemyScene$2$1_onSelect = ($this, $idx, $alt) => {
             break main;
         }
         var$3 = $tmp;
-        jl_StringBuilder_append0(var$3, 10);
+        jl_StringBuilder_append1(var$3, 10);
         $ptr = 38;
     case 38:
         $tmp = jl_StringBuilder_toString(var$8);
@@ -972668,7 +973123,7 @@ csss_AlchemyScene$2$1_onSelect = ($this, $idx, $alt) => {
         var$6 = $tmp;
         var$3 = cwi_KeyBindings_getKeyName(var$6);
         var$7 = $rt_cls(cssu_Toolbar);
-        var$8 = $rt_s(6497);
+        var$8 = $rt_s(6512);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 40;
     case 40:
@@ -972716,7 +973171,7 @@ csss_AlchemyScene$2$1_onSelect = ($this, $idx, $alt) => {
         var$8 = cwn_Game_scene();
         var$9 = new csss_AlchemyScene$2$1$1;
         var$17 = $rt_cls(cssu_Toolbar);
-        var$3 = $rt_s(6498);
+        var$3 = $rt_s(6513);
         var$10 = $rt_createArray(jl_Object, 0);
         $ptr = 46;
     case 46:
@@ -973105,8 +973560,8 @@ cssiw_Weapon$Augment_$values = () => {
     return var$1;
 },
 cssiw_Weapon$Augment__clinit_ = () => {
-    cssiw_Weapon$Augment_SPEED = cssiw_Weapon$Augment__init_($rt_s(7527), 0, 0.699999988079071, 0.6666666865348816);
-    cssiw_Weapon$Augment_DAMAGE = cssiw_Weapon$Augment__init_($rt_s(7528), 1, 1.5, 1.6666666269302368);
+    cssiw_Weapon$Augment_SPEED = cssiw_Weapon$Augment__init_($rt_s(7542), 0, 0.699999988079071, 0.6666666865348816);
+    cssiw_Weapon$Augment_DAMAGE = cssiw_Weapon$Augment__init_($rt_s(7543), 1, 1.5, 1.6666666269302368);
     cssiw_Weapon$Augment_NONE = cssiw_Weapon$Augment__init_($rt_s(767), 2, 1.0, 1.0);
     cssiw_Weapon$Augment_$VALUES = cssiw_Weapon$Augment_$values();
 };
@@ -973537,7 +973992,7 @@ cgxgtbwa_AssetDownloadImpl$1_onSuccess = ($this, $url, $result) => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$3 = $this.$this$0160;
-        var$4 = $rt_s(7529);
+        var$4 = $rt_s(7544);
         var$5 = $result === null ? 0 : 1;
         var$6 = jl_StringBuilder__init_();
         var$7 = $rt_s(5463);
@@ -973555,7 +974010,7 @@ cgxgtbwa_AssetDownloadImpl$1_onSuccess = ($this, $url, $result) => {
             break main;
         }
         var$7 = $tmp;
-        var$8 = $rt_s(7530);
+        var$8 = $rt_s(7545);
         $ptr = 3;
     case 3:
         $tmp = jl_StringBuilder_append(var$7, var$8);
@@ -973581,7 +974036,7 @@ cgxgtbwa_AssetDownloadImpl$1_onSuccess = ($this, $url, $result) => {
         }
         var$6 = jl_System_out();
         var$7 = jl_StringBuilder__init_();
-        var$8 = $rt_s(7531);
+        var$8 = $rt_s(7546);
         $ptr = 5;
     case 5:
         $tmp = jl_StringBuilder_append(var$7, var$8);
@@ -973632,7 +974087,7 @@ cgxgtbwa_AssetDownloadImpl$1_onFailure = ($this, $url) => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$2 = $this.$this$0160;
-        var$3 = $rt_s(7532);
+        var$3 = $rt_s(7547);
         var$4 = jl_StringBuilder__init_();
         var$5 = $rt_s(5463);
         $ptr = 1;
@@ -973665,7 +974120,7 @@ cgxgtbwa_AssetDownloadImpl$1_onFailure = ($this, $url) => {
         }
         var$3 = jl_System_err();
         var$2 = jl_StringBuilder__init_();
-        var$5 = $rt_s(7533);
+        var$5 = $rt_s(7548);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_append(var$2, var$5);
@@ -973716,7 +974171,7 @@ cgxgtbwa_AssetDownloadImpl$1_onProgress = ($this, $total, $loaded) => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$3 = $this.$this$0160;
-        var$4 = $rt_s(7534);
+        var$4 = $rt_s(7549);
         var$5 = $this.$val$url0;
         var$6 = jl_StringBuilder__init_();
         var$7 = $rt_s(5463);
@@ -973742,7 +974197,7 @@ cgxgtbwa_AssetDownloadImpl$1_onProgress = ($this, $total, $loaded) => {
             break main;
         }
         var$7 = $tmp;
-        var$7 = jl_StringBuilder_append1(var$7, $loaded);
+        var$7 = jl_StringBuilder_append0(var$7, $loaded);
         var$5 = $rt_s(5477);
         $ptr = 4;
     case 4:
@@ -973751,7 +974206,7 @@ cgxgtbwa_AssetDownloadImpl$1_onProgress = ($this, $total, $loaded) => {
             break main;
         }
         var$7 = $tmp;
-        jl_StringBuilder_append1(var$7, $total);
+        jl_StringBuilder_append0(var$7, $total);
         $ptr = 5;
     case 5:
         $tmp = jl_StringBuilder_toString(var$6);
@@ -973822,7 +974277,7 @@ cgxgtbwa_AssetDownloadImpl$2_handleEvent = ($this, $event) => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$2 = $this.$this$0268;
-        var$3 = $rt_s(7535);
+        var$3 = $rt_s(7550);
         var$4 = $this.$val$url;
         var$5 = jl_StringBuilder__init_();
         var$6 = $rt_s(5463);
@@ -973851,7 +974306,7 @@ cgxgtbwa_AssetDownloadImpl$2_handleEvent = ($this, $event) => {
             var$3 = jl_System_out();
             var$2 = $this.$val$url;
             var$4 = jl_StringBuilder__init_();
-            var$5 = $rt_s(7536);
+            var$5 = $rt_s(7551);
             $ptr = 4;
             continue main;
         }
@@ -974191,7 +974646,7 @@ cbgssu_Skin$5_read = ($this, $json, $jsonData, $type) => {
         }
         var$4 = $tmp;
         $name = var$4;
-        var$4 = $rt_s(7537);
+        var$4 = $rt_s(7552);
         var$5 = $rt_cls(cbgg_Color);
         $ptr = 2;
     case 2:
@@ -974207,7 +974662,7 @@ cbgssu_Skin$5_read = ($this, $json, $jsonData, $type) => {
             continue main;
         }
         var$4 = new cbgu_SerializationException;
-        var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7538));
+        var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7553));
         $ptr = 4;
         continue main;
     case 3:
@@ -974294,7 +974749,7 @@ cgxgtbw_WebApplication$6_onSuccess0 = ($this, $url, $result) => {
     $this.$this$0457.$subtractInitQueue();
 },
 cgxgtbw_WebApplication$6_onFailure = ($this, $url) => {
-    $rt_throw(jl_RuntimeException__init_1($rt_s(7539)));
+    $rt_throw(jl_RuntimeException__init_1($rt_s(7554)));
 },
 cgxgtbw_WebApplication$6_onSuccess = ($this, var$1, var$2) => {
     $this.$onSuccess2(var$1, var$2);
@@ -974512,7 +974967,7 @@ cbgssu_Skin$1_readValue = ($this, $type, $elementType, $jsonData) => {
     $rt_nativeThread().push($this, $type, $elementType, $jsonData, var$4, var$5, $ptr);
 },
 cbgssu_Skin$1_ignoreUnknownField = ($this, $object, $value) => {
-    return jl_String_equals($value.$name3, $rt_s(7540));
+    return jl_String_equals($value.$name3, $rt_s(7555));
 },
 cbgssu_Skin$1_readFields = ($this, $object, $jsonMap) => {
     let var$3, var$4, $parentName, $parentType, $se, $$je, $ptr, $tmp;
@@ -974523,11 +974978,11 @@ cbgssu_Skin$1_readFields = ($this, $object, $jsonMap) => {
     }
     main: while (true) { switch ($ptr) {
     case 0:
-        if (!$jsonMap.$has0($rt_s(7540))) {
+        if (!$jsonMap.$has0($rt_s(7555))) {
             $ptr = 1;
             continue main;
         }
-        var$3 = $rt_s(7540);
+        var$3 = $rt_s(7555);
         var$4 = $rt_cls(jl_String);
         $ptr = 2;
         continue main;
@@ -974562,7 +975017,7 @@ cbgssu_Skin$1_readFields = ($this, $object, $jsonMap) => {
                 break;
         }
         $se = new cbgu_SerializationException;
-        var$3 = ((jl_StringBuilder__init_()).$append1($rt_s(7541))).$append1($parentName);
+        var$3 = ((jl_StringBuilder__init_()).$append1($rt_s(7556))).$append1($parentName);
         $ptr = 5;
         continue main;
     case 3:
@@ -974593,7 +975048,7 @@ cbgssu_Skin$1_readFields = ($this, $object, $jsonMap) => {
                     }
                 }
                 $se = new cbgu_SerializationException;
-                var$3 = ((jl_StringBuilder__init_()).$append1($rt_s(7541))).$append1($parentName);
+                var$3 = ((jl_StringBuilder__init_()).$append1($rt_s(7556))).$append1($parentName);
                 $ptr = 5;
                 continue main;
             } else {
@@ -974636,7 +975091,7 @@ cbgssu_Skin$1_readFields = ($this, $object, $jsonMap) => {
             }
         }
         $se = new cbgu_SerializationException;
-        var$3 = ((jl_StringBuilder__init_()).$append1($rt_s(7541))).$append1($parentName);
+        var$3 = ((jl_StringBuilder__init_()).$append1($rt_s(7556))).$append1($parentName);
         $ptr = 5;
     case 5:
         $tmp = var$3.$toString();
@@ -975158,7 +975613,7 @@ cbgssu_Skin$2_readNamedObjects = ($this, $json, $type, $valueMap) => {
             }
         }
         var$7 = new cbgu_SerializationException;
-        var$8 = (jl_StringBuilder__init_()).$append1($rt_s(7542));
+        var$8 = (jl_StringBuilder__init_()).$append1($rt_s(7557));
         $ptr = 3;
         continue main;
     case 2:
@@ -975203,7 +975658,7 @@ cbgssu_Skin$2_readNamedObjects = ($this, $json, $type, $valueMap) => {
             }
         }
         var$7 = new cbgu_SerializationException;
-        var$8 = (jl_StringBuilder__init_()).$append1($rt_s(7542));
+        var$8 = (jl_StringBuilder__init_()).$append1($rt_s(7557));
         $ptr = 3;
     case 3:
         $tmp = cbgur_ClassReflection_getSimpleName($type);
@@ -975244,7 +975699,7 @@ cbgssu_Skin$2_readNamedObjects = ($this, $json, $type, $valueMap) => {
             continue main;
         }
         var$7 = new cbgu_SerializationException;
-        var$8 = (jl_StringBuilder__init_()).$append1($rt_s(7542));
+        var$8 = (jl_StringBuilder__init_()).$append1($rt_s(7557));
         $ptr = 3;
         continue main;
     default: $rt_invalidPointer();
@@ -975299,7 +975754,7 @@ cgxgtbw_WebApplication$2_handleEvent = ($this, $evt) => {
         if (var$2 !== cgxgtbw_WebApplication$AppState_APP_LOOP)
             return;
         $state = $rt_str(($this.$this$0102.$window1.$getDocument()).visibilityState);
-        var$4 = $rt_s(6816);
+        var$4 = $rt_s(6831);
         $ptr = 1;
     case 1:
         $tmp = jl_String_equals($state, var$4);
@@ -975535,7 +975990,7 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
     }
     main: while (true) { switch ($ptr) {
     case 0:
-        var$4 = $rt_s(7543);
+        var$4 = $rt_s(7558);
         var$5 = $rt_cls(jl_String);
         $ptr = 1;
     case 1:
@@ -975545,7 +976000,7 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
         }
         var$4 = $tmp;
         $path = var$4;
-        var$4 = $rt_s(7544);
+        var$4 = $rt_s(7559);
         var$5 = $rt_cls($rt_floatcls);
         var$7 = jl_Float_valueOf((-1.0));
         $ptr = 2;
@@ -975556,7 +976011,7 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
         }
         var$4 = $tmp;
         $scaledSize = var$4.$floatValue();
-        var$4 = $rt_s(7545);
+        var$4 = $rt_s(7560);
         var$5 = $rt_cls(jl_Boolean);
         var$7 = jl_Boolean_valueOf(0);
         $ptr = 3;
@@ -975567,7 +976022,7 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
         }
         var$4 = $tmp;
         $flip = var$4;
-        var$4 = $rt_s(7546);
+        var$4 = $rt_s(7561);
         var$5 = $rt_cls(jl_Boolean);
         var$7 = jl_Boolean_valueOf(0);
         $ptr = 4;
@@ -975578,7 +976033,7 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
         }
         var$4 = $tmp;
         $markupEnabled = var$4;
-        var$4 = $rt_s(7547);
+        var$4 = $rt_s(7562);
         var$5 = $rt_cls(jl_Boolean);
         var$7 = jl_Boolean_valueOf(1);
         $ptr = 5;
@@ -975646,12 +976101,12 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
                 }
             }
             var$4 = new cbgu_SerializationException;
-            var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7548));
+            var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7563));
             $ptr = 14;
             continue main;
         }
         var$4 = new cbgu_SerializationException;
-        var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7549));
+        var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7564));
         $ptr = 11;
     case 11:
         $tmp = var$5.$append($fontFile);
@@ -975691,7 +976146,7 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
             if ($$je instanceof jl_RuntimeException) {
                 $ex = $$je;
                 var$4 = new cbgu_SerializationException;
-                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7548));
+                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7563));
                 $ptr = 14;
             } else {
                 throw $$e;
@@ -975733,7 +976188,7 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
             if ($$je instanceof jl_RuntimeException) {
                 $ex = $$je;
                 var$4 = new cbgu_SerializationException;
-                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7548));
+                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7563));
                 $ptr = 14;
                 continue main;
             } else {
@@ -975753,7 +976208,7 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
             if ($$je instanceof jl_RuntimeException) {
                 $ex = $$je;
                 var$4 = new cbgu_SerializationException;
-                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7548));
+                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7563));
                 $ptr = 14;
                 continue main;
             } else {
@@ -975783,7 +976238,7 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
             return $font;
         }
         var$4 = new cbgu_SerializationException;
-        var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7548));
+        var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7563));
         $ptr = 14;
         continue main;
     case 19:
@@ -975793,14 +976248,14 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
                 break main;
             }
             var$4 = $tmp;
-            var$5 = ((jl_StringBuilder__init_()).$append1($regionName)).$append1($rt_s(7550));
+            var$5 = ((jl_StringBuilder__init_()).$append1($regionName)).$append1($rt_s(7565));
             $ptr = 20;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
             if ($$je instanceof jl_RuntimeException) {
                 $ex = $$je;
                 var$4 = new cbgu_SerializationException;
-                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7548));
+                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7563));
                 $ptr = 14;
                 continue main;
             } else {
@@ -975820,7 +976275,7 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
             if ($$je instanceof jl_RuntimeException) {
                 $ex = $$je;
                 var$4 = new cbgu_SerializationException;
-                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7548));
+                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7563));
                 $ptr = 14;
                 continue main;
             } else {
@@ -975840,7 +976295,7 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
             if ($$je instanceof jl_RuntimeException) {
                 $ex = $$je;
                 var$4 = new cbgu_SerializationException;
-                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7548));
+                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7563));
                 $ptr = 14;
                 continue main;
             } else {
@@ -975869,7 +976324,7 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
             if ($$je instanceof jl_RuntimeException) {
                 $ex = $$je;
                 var$4 = new cbgu_SerializationException;
-                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7548));
+                var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7563));
                 $ptr = 14;
                 continue main;
             } else {
@@ -975899,7 +976354,7 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
             return $font;
         }
         var$4 = new cbgu_SerializationException;
-        var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7548));
+        var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7563));
         $ptr = 14;
         continue main;
     case 24:
@@ -975925,7 +976380,7 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
             return $font;
         }
         var$4 = new cbgu_SerializationException;
-        var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7548));
+        var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7563));
         $ptr = 14;
         continue main;
     case 25:
@@ -975951,7 +976406,7 @@ cbgssu_Skin$3_read = ($this, $json, $jsonData, $type) => {
             return $font;
         }
         var$4 = new cbgu_SerializationException;
-        var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7548));
+        var$5 = (jl_StringBuilder__init_()).$append1($rt_s(7563));
         $ptr = 14;
         continue main;
     default: $rt_invalidPointer();
@@ -976143,7 +976598,7 @@ cbgssu_Skin$4_read = ($this, $json, $jsonData, $type) => {
             $ptr = 2;
             continue main;
         }
-        var$4 = $rt_s(7551);
+        var$4 = $rt_s(7566);
         var$5 = $rt_cls(jl_String);
         var$6 = null;
         $ptr = 1;
@@ -976158,7 +976613,7 @@ cbgssu_Skin$4_read = ($this, $json, $jsonData, $type) => {
             $ptr = 8;
             continue main;
         }
-        var$4 = $rt_s(7552);
+        var$4 = $rt_s(7567);
         var$5 = $rt_cls($rt_floatcls);
         var$6 = jl_Float_valueOf(0.0);
         $ptr = 4;
@@ -976185,7 +976640,7 @@ cbgssu_Skin$4_read = ($this, $json, $jsonData, $type) => {
         }
         var$4 = $tmp;
         $r = var$4.$floatValue();
-        var$4 = $rt_s(7553);
+        var$4 = $rt_s(7568);
         var$5 = $rt_cls($rt_floatcls);
         var$6 = jl_Float_valueOf(0.0);
         $ptr = 5;
@@ -976765,7 +977220,7 @@ csslrqv_VaultFinalRoom_processHeroStep = ($this, $hero) => {
             }
             if ($distance == 4 && $this.$warnState < 2) {
                 var$5 = $rt_cls(csslrqv_VaultFinalRoom);
-                var$6 = $rt_s(7554);
+                var$6 = $rt_s(7569);
                 var$7 = $rt_createArray(jl_Object, 0);
                 $ptr = 2;
                 continue main;
@@ -977076,7 +977531,7 @@ csslrqv_VaultFinalRoom_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7555);
+        var$2 = $rt_s(7570);
         var$3 = $this.$entryDoor.$x;
         $ptr = 2;
     case 2:
@@ -977084,7 +977539,7 @@ csslrqv_VaultFinalRoom_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7556);
+        var$2 = $rt_s(7571);
         var$3 = $this.$entryDoor.$y;
         $ptr = 3;
     case 3:
@@ -977092,7 +977547,7 @@ csslrqv_VaultFinalRoom_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7557);
+        var$2 = $rt_s(7572);
         var$3 = $this.$lockedDoor.$x;
         $ptr = 4;
     case 4:
@@ -977100,7 +977555,7 @@ csslrqv_VaultFinalRoom_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7558);
+        var$2 = $rt_s(7573);
         var$3 = $this.$lockedDoor.$y;
         $ptr = 5;
     case 5:
@@ -977108,7 +977563,7 @@ csslrqv_VaultFinalRoom_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7559);
+        var$2 = $rt_s(7574);
         var$3 = $this.$warnState;
         $ptr = 6;
     case 6:
@@ -977116,7 +977571,7 @@ csslrqv_VaultFinalRoom_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7560);
+        var$2 = $rt_s(7575);
         var$3 = $this.$lockTriggered;
         $ptr = 7;
     case 7:
@@ -977146,7 +977601,7 @@ csslrqv_VaultFinalRoom_restoreFromBundle = ($this, $bundle) => {
         }
         $this.$entryDoor = cwu_Point__init_2();
         var$2 = $this.$entryDoor;
-        var$3 = $rt_s(7555);
+        var$3 = $rt_s(7570);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getInt(var$3);
@@ -977156,7 +977611,7 @@ csslrqv_VaultFinalRoom_restoreFromBundle = ($this, $bundle) => {
         var$4 = $tmp;
         var$2.$x = var$4;
         var$2 = $this.$entryDoor;
-        var$3 = $rt_s(7556);
+        var$3 = $rt_s(7571);
         $ptr = 3;
     case 3:
         $tmp = $bundle.$getInt(var$3);
@@ -977167,7 +977622,7 @@ csslrqv_VaultFinalRoom_restoreFromBundle = ($this, $bundle) => {
         var$2.$y = var$4;
         $this.$lockedDoor = cwu_Point__init_2();
         var$2 = $this.$lockedDoor;
-        var$3 = $rt_s(7557);
+        var$3 = $rt_s(7572);
         $ptr = 4;
     case 4:
         $tmp = $bundle.$getInt(var$3);
@@ -977177,7 +977632,7 @@ csslrqv_VaultFinalRoom_restoreFromBundle = ($this, $bundle) => {
         var$4 = $tmp;
         var$2.$x = var$4;
         var$2 = $this.$lockedDoor;
-        var$3 = $rt_s(7558);
+        var$3 = $rt_s(7573);
         $ptr = 5;
     case 5:
         $tmp = $bundle.$getInt(var$3);
@@ -977186,7 +977641,7 @@ csslrqv_VaultFinalRoom_restoreFromBundle = ($this, $bundle) => {
         }
         var$4 = $tmp;
         var$2.$y = var$4;
-        var$2 = $rt_s(7559);
+        var$2 = $rt_s(7574);
         $ptr = 6;
     case 6:
         $tmp = $bundle.$getInt(var$2);
@@ -977195,7 +977650,7 @@ csslrqv_VaultFinalRoom_restoreFromBundle = ($this, $bundle) => {
         }
         var$4 = $tmp;
         $this.$warnState = var$4;
-        var$2 = $rt_s(7560);
+        var$2 = $rt_s(7575);
         $ptr = 7;
     case 7:
         $tmp = $bundle.$getBoolean(var$2);
@@ -978575,9 +979030,9 @@ cbgss_Stage__init_0 = ($this, $viewport, $batch) => {
         $this.$debugTableUnderMouse = cbgssu_Table$Debug_none;
         $this.$debugColor = cbgg_Color__init_(0.0, 1.0, 0.0, 0.8500000238418579);
         if ($viewport === null)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7561)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7576)));
         if ($batch === null)
-            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7562)));
+            $rt_throw(jl_IllegalArgumentException__init_($rt_s(7577)));
         $this.$viewport = $viewport;
         $this.$batch = $batch;
         var$3 = $this.$pools;
@@ -981394,7 +981849,7 @@ cssw_WndSettings$AudioTab_createChildren = $this => {
             break main;
         }
         var$1 = new cssw_WndSettings$AudioTab$2;
-        var$6 = $rt_s(7563);
+        var$6 = $rt_s(7578);
         var$2 = $rt_createArray(jl_Object, 0);
         $ptr = 11;
     case 11:
@@ -981488,7 +981943,7 @@ cssw_WndSettings$AudioTab_createChildren = $this => {
             break main;
         }
         var$1 = new cssw_WndSettings$AudioTab$4;
-        var$6 = $rt_s(7564);
+        var$6 = $rt_s(7579);
         var$2 = $rt_createArray(jl_Object, 0);
         $ptr = 22;
     case 22:
@@ -981892,7 +982347,7 @@ let cssw_WndSadGhost__init_ = ($this, $ghost, $type) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$4 = $rt_s(7565);
+        var$4 = $rt_s(7580);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 5;
     case 5:
@@ -981907,7 +982362,7 @@ let cssw_WndSadGhost__init_ = ($this, $ghost, $type) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$4 = $rt_s(7566);
+        var$4 = $rt_s(7581);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 7;
     case 7:
@@ -981916,7 +982371,7 @@ let cssw_WndSadGhost__init_ = ($this, $ghost, $type) => {
             break main;
         }
         var$4 = $tmp;
-        var$6 = $rt_s(7567);
+        var$6 = $rt_s(7582);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 8;
     case 8:
@@ -981979,7 +982434,7 @@ let cssw_WndSadGhost__init_ = ($this, $ghost, $type) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$4 = $rt_s(7568);
+        var$4 = $rt_s(7583);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 16;
     case 16:
@@ -981994,7 +982449,7 @@ let cssw_WndSadGhost__init_ = ($this, $ghost, $type) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$4 = $rt_s(7569);
+        var$4 = $rt_s(7584);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 18;
     case 18:
@@ -982003,7 +982458,7 @@ let cssw_WndSadGhost__init_ = ($this, $ghost, $type) => {
             break main;
         }
         var$4 = $tmp;
-        var$6 = $rt_s(7567);
+        var$6 = $rt_s(7582);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 19;
     case 19:
@@ -982066,7 +982521,7 @@ let cssw_WndSadGhost__init_ = ($this, $ghost, $type) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$4 = $rt_s(7570);
+        var$4 = $rt_s(7585);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 27;
     case 27:
@@ -982081,7 +982536,7 @@ let cssw_WndSadGhost__init_ = ($this, $ghost, $type) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$4 = $rt_s(7571);
+        var$4 = $rt_s(7586);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 29;
     case 29:
@@ -982090,7 +982545,7 @@ let cssw_WndSadGhost__init_ = ($this, $ghost, $type) => {
             break main;
         }
         var$4 = $tmp;
-        var$6 = $rt_s(7567);
+        var$6 = $rt_s(7582);
         var$5 = $rt_createArray(jl_Object, 0);
         $ptr = 30;
     case 30:
@@ -982822,7 +983277,7 @@ cssiw_WandOfRegrowth$Lotus_description = $this => {
         if (!var$4)
             return $desc;
         $preservation = jl_Math_round($this.$seedPreservation() * 100.0);
-        var$1 = $rt_s(7404);
+        var$1 = $rt_s(7419);
         var$2 = $rt_createArray(jl_Object, 3);
         var$6 = var$2.data;
         var$6[0] = jl_Integer_valueOf($this.$wandLvl);
@@ -982884,7 +983339,7 @@ cssiw_WandOfRegrowth$Lotus_storeInBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7572);
+        var$2 = $rt_s(7587);
         var$3 = $this.$wandLvl;
         $ptr = 2;
     case 2:
@@ -982912,7 +983367,7 @@ cssiw_WandOfRegrowth$Lotus_restoreFromBundle = ($this, $bundle) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7572);
+        var$2 = $rt_s(7587);
         $ptr = 2;
     case 2:
         $tmp = $bundle.$getInt(var$2);
@@ -983488,7 +983943,7 @@ cssahac_Trinity$WndUseTrinity$4_onClick = $this => {
         var$3 = $tmp;
         if (var$3) {
             var$1 = $rt_cls(cssahac_Trinity);
-            var$2 = $rt_s(7573);
+            var$2 = $rt_s(7588);
             var$4 = $rt_createArray(jl_Object, 0);
             $ptr = 3;
             continue main;
@@ -983517,7 +983972,7 @@ cssahac_Trinity$WndUseTrinity$4_onClick = $this => {
         var$3 = $tmp;
         if (var$3) {
             var$1 = $rt_cls(cssahac_Trinity);
-            var$2 = $rt_s(7573);
+            var$2 = $rt_s(7588);
             var$4 = $rt_createArray(jl_Object, 0);
             $ptr = 3;
             continue main;
@@ -983579,7 +984034,7 @@ cssahac_Trinity$WndUseTrinity$4_onClick = $this => {
             continue main;
         }
         var$1 = $rt_cls(cssahac_Trinity);
-        var$2 = $rt_s(7573);
+        var$2 = $rt_s(7588);
         var$4 = $rt_createArray(jl_Object, 0);
         $ptr = 3;
         continue main;
@@ -984005,7 +984460,7 @@ jur_HighSurrogateCharSet_getName = $this => {
     let var$1, var$2;
     var$1 = $this.$high;
     var$2 = jl_StringBuilder__init_();
-    jl_StringBuilder_append0(var$2, var$1);
+    jl_StringBuilder_append1(var$2, var$1);
     return jl_StringBuilder_toString(var$2);
 },
 jur_HighSurrogateCharSet_first = ($this, $set) => {
@@ -984212,7 +984667,7 @@ cssahac_Trinity$WndUseTrinity$2_onClick = $this => {
             continue main;
         }
         var$1 = $rt_cls(cssahac_Trinity);
-        var$2 = $rt_s(7573);
+        var$2 = $rt_s(7588);
         var$7 = $rt_createArray(jl_Object, 0);
         $ptr = 13;
     case 13:
@@ -984364,7 +984819,7 @@ cssahac_Trinity$WndUseTrinity$1_onClick = $this => {
             continue main;
         }
         var$1 = $rt_cls(cssahac_Trinity);
-        var$2 = $rt_s(7573);
+        var$2 = $rt_s(7588);
         var$6 = $rt_createArray(jl_Object, 0);
         $ptr = 14;
         continue main;
@@ -985505,7 +985960,7 @@ cbgggs_DefaultShader_getDefaultVertexShader = () => {
         if (cbgggs_DefaultShader_defaultVertexShader !== null)
             return cbgggs_DefaultShader_defaultVertexShader;
         var$1 = cbg_Gdx_files;
-        var$2 = $rt_s(7574);
+        var$2 = $rt_s(7589);
         $ptr = 1;
     case 1:
         $tmp = var$1.$classpath(var$2);
@@ -985539,7 +985994,7 @@ cbgggs_DefaultShader_getDefaultFragmentShader = () => {
         if (cbgggs_DefaultShader_defaultFragmentShader !== null)
             return cbgggs_DefaultShader_defaultFragmentShader;
         var$1 = cbg_Gdx_files;
-        var$2 = $rt_s(7575);
+        var$2 = $rt_s(7590);
         $ptr = 1;
     case 1:
         $tmp = var$1.$classpath(var$2);
@@ -985710,24 +986165,24 @@ cbgggs_DefaultShader__init_ = ($this, $renderable, $config, $shaderProgram) => {
     case 0:
         cbgggs_DefaultShader_$callClinit();
         cbgggs_BaseShader__init_($this);
-        $this.$u_dirLights0color = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7576)));
-        $this.$u_dirLights0direction = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7577)));
-        $this.$u_dirLights1color = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7578)));
-        $this.$u_pointLights0color = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7579)));
-        $this.$u_pointLights0position = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7580)));
-        $this.$u_pointLights0intensity = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7581)));
-        $this.$u_pointLights1color = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7582)));
-        $this.$u_spotLights0color = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7583)));
-        $this.$u_spotLights0position = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7584)));
-        $this.$u_spotLights0intensity = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7585)));
-        $this.$u_spotLights0direction = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7586)));
-        $this.$u_spotLights0cutoffAngle = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7587)));
-        $this.$u_spotLights0exponent = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7588)));
-        $this.$u_spotLights1color = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7589)));
-        $this.$u_fogColor = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7590)));
-        $this.$u_shadowMapProjViewTrans = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7591)));
-        $this.$u_shadowTexture = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7592)));
-        $this.$u_shadowPCFOffset = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7593)));
+        $this.$u_dirLights0color = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7591)));
+        $this.$u_dirLights0direction = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7592)));
+        $this.$u_dirLights1color = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7593)));
+        $this.$u_pointLights0color = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7594)));
+        $this.$u_pointLights0position = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7595)));
+        $this.$u_pointLights0intensity = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7596)));
+        $this.$u_pointLights1color = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7597)));
+        $this.$u_spotLights0color = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7598)));
+        $this.$u_spotLights0position = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7599)));
+        $this.$u_spotLights0intensity = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7600)));
+        $this.$u_spotLights0direction = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7601)));
+        $this.$u_spotLights0cutoffAngle = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7602)));
+        $this.$u_spotLights0exponent = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7603)));
+        $this.$u_spotLights1color = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7604)));
+        $this.$u_fogColor = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7605)));
+        $this.$u_shadowMapProjViewTrans = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7606)));
+        $this.$u_shadowTexture = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7607)));
+        $this.$u_shadowPCFOffset = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7608)));
         $this.$ambientCubemap = cbggge_AmbientCubemap__init_0();
         $this.$normalMatrix = cbgm_Matrix3__init_();
         $this.$tmpV10 = cbgm_Vector3__init_();
@@ -985800,13 +986255,13 @@ cbgggs_DefaultShader__init_ = ($this, $renderable, $config, $shaderProgram) => {
         }
         if (!$config.$ignoreUnimplemented && Long_ne(Long_and(cbgggs_DefaultShader_implementedFlags, $this.$attributesMask), $this.$attributesMask)) {
             var$7 = new cbgu_GdxRuntimeException;
-            var$9 = (((jl_StringBuilder__init_()).$append1($rt_s(7594))).$append17($this.$attributesMask)).$append1($rt_s(1204));
+            var$9 = (((jl_StringBuilder__init_()).$append1($rt_s(7609))).$append17($this.$attributesMask)).$append1($rt_s(1204));
             $ptr = 5;
             continue main;
         }
         if ($renderable.$bones0 !== null && $renderable.$bones0.data.length > $config.$numBones) {
             var$7 = new cbgu_GdxRuntimeException;
-            var$9 = ((((jl_StringBuilder__init_()).$append1($rt_s(7595))).$append2($renderable.$bones0.data.length)).$append1($rt_s(7596))).$append2($config.$numBones);
+            var$9 = ((((jl_StringBuilder__init_()).$append1($rt_s(7610))).$append2($renderable.$bones0.data.length)).$append1($rt_s(7611))).$append2($config.$numBones);
             $ptr = 7;
             continue main;
         }
@@ -985832,7 +986287,7 @@ cbgggs_DefaultShader__init_ = ($this, $renderable, $config, $shaderProgram) => {
             $this.$u_cameraDirection = $this.$register1(cbgggs_DefaultShader$Inputs_cameraDirection, cbgggs_DefaultShader$Setters_cameraDirection);
             $this.$u_cameraUp = $this.$register1(cbgggs_DefaultShader$Inputs_cameraUp, cbgggs_DefaultShader$Setters_cameraUp);
             $this.$u_cameraNearFar = $this.$register1(cbgggs_DefaultShader$Inputs_cameraNearFar, cbgggs_DefaultShader$Setters_cameraNearFar);
-            $this.$u_time = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7597)));
+            $this.$u_time = $this.$register2(cbgggs_BaseShader$Uniform__init_($rt_s(7612)));
             $this.$u_worldTrans = $this.$register1(cbgggs_DefaultShader$Inputs_worldTrans, cbgggs_DefaultShader$Setters_worldTrans);
             $this.$u_viewWorldTrans = $this.$register1(cbgggs_DefaultShader$Inputs_viewWorldTrans, cbgggs_DefaultShader$Setters_viewWorldTrans);
             $this.$u_projViewWorldTrans = $this.$register1(cbgggs_DefaultShader$Inputs_projViewWorldTrans, cbgggs_DefaultShader$Setters_projViewWorldTrans);
@@ -985864,7 +986319,7 @@ cbgggs_DefaultShader__init_ = ($this, $renderable, $config, $shaderProgram) => {
             return;
         }
         var$7 = new cbgu_GdxRuntimeException;
-        var$9 = ((((jl_StringBuilder__init_()).$append1($rt_s(7598))).$append2($boneWeights)).$append1($rt_s(7596))).$append2($config.$numBoneWeights);
+        var$9 = ((((jl_StringBuilder__init_()).$append1($rt_s(7613))).$append2($boneWeights)).$append1($rt_s(7611))).$append2($config.$numBoneWeights);
         $ptr = 6;
         continue main;
     case 5:
@@ -985946,7 +986401,7 @@ cbgggs_DefaultShader_init = $this => {
             $i = 0;
             if ($i < $this.$boneWeightsLocations.data.length) {
                 var$4 = $this.$boneWeightsLocations.data;
-                var$2 = ((jl_StringBuilder__init_()).$append1($rt_s(7599))).$append2($i);
+                var$2 = ((jl_StringBuilder__init_()).$append1($rt_s(7614))).$append2($i);
                 $ptr = 2;
                 continue main;
             }
@@ -985970,7 +986425,7 @@ cbgggs_DefaultShader_init = $this => {
         if ($i >= $this.$boneWeightsLocations.data.length)
             return;
         var$4 = $this.$boneWeightsLocations.data;
-        var$2 = ((jl_StringBuilder__init_()).$append1($rt_s(7599))).$append2($i);
+        var$2 = ((jl_StringBuilder__init_()).$append1($rt_s(7614))).$append2($i);
         $ptr = 2;
         continue main;
     default: $rt_invalidPointer();
@@ -986067,32 +986522,32 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         var$6 = $tmp;
         $vertexMask = cbgg_VertexAttributes_getMask(var$6);
         if (cbgggs_DefaultShader_and($vertexMask, Long_fromInt(1))) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7600));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7615));
             $ptr = 3;
             continue main;
         }
         if (cbgggs_DefaultShader_or($vertexMask, Long_fromInt(6))) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7601));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7616));
             $ptr = 4;
             continue main;
         }
         if (cbgggs_DefaultShader_and($vertexMask, Long_fromInt(256))) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7602));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7617));
             $ptr = 5;
             continue main;
         }
         if (cbgggs_DefaultShader_and($vertexMask, Long_fromInt(128))) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7603));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7618));
             $ptr = 6;
             continue main;
         }
         if (cbgggs_DefaultShader_and($vertexMask, Long_fromInt(8))) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7604));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7619));
             $ptr = 7;
             continue main;
         }
         if (!(!cbgggs_DefaultShader_and($vertexMask, Long_fromInt(8)) && !cbgggs_DefaultShader_and($vertexMask, Long_fromInt(384))) && $renderable.$environment !== null) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7605));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7620));
             $ptr = 8;
             continue main;
         }
@@ -986106,27 +986561,27 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if (cbgggs_DefaultShader_or($vertexMask, Long_fromInt(6))) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7601));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7616));
             $ptr = 4;
             continue main;
         }
         if (cbgggs_DefaultShader_and($vertexMask, Long_fromInt(256))) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7602));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7617));
             $ptr = 5;
             continue main;
         }
         if (cbgggs_DefaultShader_and($vertexMask, Long_fromInt(128))) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7603));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7618));
             $ptr = 6;
             continue main;
         }
         if (cbgggs_DefaultShader_and($vertexMask, Long_fromInt(8))) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7604));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7619));
             $ptr = 7;
             continue main;
         }
         if (!(!cbgggs_DefaultShader_and($vertexMask, Long_fromInt(8)) && !cbgggs_DefaultShader_and($vertexMask, Long_fromInt(384))) && $renderable.$environment !== null) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7605));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7620));
             $ptr = 8;
             continue main;
         }
@@ -986140,22 +986595,22 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if (cbgggs_DefaultShader_and($vertexMask, Long_fromInt(256))) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7602));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7617));
             $ptr = 5;
             continue main;
         }
         if (cbgggs_DefaultShader_and($vertexMask, Long_fromInt(128))) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7603));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7618));
             $ptr = 6;
             continue main;
         }
         if (cbgggs_DefaultShader_and($vertexMask, Long_fromInt(8))) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7604));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7619));
             $ptr = 7;
             continue main;
         }
         if (!(!cbgggs_DefaultShader_and($vertexMask, Long_fromInt(8)) && !cbgggs_DefaultShader_and($vertexMask, Long_fromInt(384))) && $renderable.$environment !== null) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7605));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7620));
             $ptr = 8;
             continue main;
         }
@@ -986169,17 +986624,17 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if (cbgggs_DefaultShader_and($vertexMask, Long_fromInt(128))) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7603));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7618));
             $ptr = 6;
             continue main;
         }
         if (cbgggs_DefaultShader_and($vertexMask, Long_fromInt(8))) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7604));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7619));
             $ptr = 7;
             continue main;
         }
         if (!(!cbgggs_DefaultShader_and($vertexMask, Long_fromInt(8)) && !cbgggs_DefaultShader_and($vertexMask, Long_fromInt(384))) && $renderable.$environment !== null) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7605));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7620));
             $ptr = 8;
             continue main;
         }
@@ -986193,12 +986648,12 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if (cbgggs_DefaultShader_and($vertexMask, Long_fromInt(8))) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7604));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7619));
             $ptr = 7;
             continue main;
         }
         if (!(!cbgggs_DefaultShader_and($vertexMask, Long_fromInt(8)) && !cbgggs_DefaultShader_and($vertexMask, Long_fromInt(384))) && $renderable.$environment !== null) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7605));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7620));
             $ptr = 8;
             continue main;
         }
@@ -986212,7 +986667,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if (!(!cbgggs_DefaultShader_and($vertexMask, Long_fromInt(8)) && !cbgggs_DefaultShader_and($vertexMask, Long_fromInt(384))) && $renderable.$environment !== null) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7605));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7620));
             $ptr = 8;
             continue main;
         }
@@ -986225,7 +986680,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = ((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7606));
+        var$6 = ((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7621));
         $ptr = 9;
     case 9:
         $tmp = var$6.$toString();
@@ -986233,7 +986688,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = ((((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7607))).$append2($config.$numDirectionalLights)).$append1($rt_s(1349));
+        var$6 = ((((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7622))).$append2($config.$numDirectionalLights)).$append1($rt_s(1349));
         $ptr = 10;
     case 10:
         $tmp = var$6.$toString();
@@ -986241,7 +986696,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = ((((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7608))).$append2($config.$numPointLights)).$append1($rt_s(1349));
+        var$6 = ((((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7623))).$append2($config.$numPointLights)).$append1($rt_s(1349));
         $ptr = 11;
     case 11:
         $tmp = var$6.$toString();
@@ -986249,7 +986704,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = ((((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7609))).$append2($config.$numSpotLights)).$append1($rt_s(1349));
+        var$6 = ((((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7624))).$append2($config.$numSpotLights)).$append1($rt_s(1349));
         $ptr = 12;
     case 12:
         $tmp = var$6.$toString();
@@ -986259,12 +986714,12 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         $prefix = $tmp;
         cbggga_ColorAttribute_$callClinit();
         if (cbggg_Attributes_has($attributes, cbggga_ColorAttribute_Fog)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7610));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7625));
             $ptr = 14;
             continue main;
         }
         if ($renderable.$environment.$shadowMap !== null) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7611));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
             $ptr = 16;
             continue main;
         }
@@ -986274,7 +986729,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
             $ptr = 13;
             continue main;
         }
-        var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7612));
+        var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
         $ptr = 18;
         continue main;
     case 13:
@@ -986293,82 +986748,82 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         if ($renderable.$bones0 !== null) {
             $i = 0;
             if ($i < $config.$numBoneWeights) {
-                var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7613))).$append2($i)).$append1($rt_s(7614));
+                var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($i)).$append1($rt_s(7629));
                 $ptr = 20;
                 continue main;
             }
         }
         cbggga_BlendingAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_BlendingAttribute_Type), cbggga_BlendingAttribute_Type)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7615));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7630));
             $ptr = 19;
             continue main;
         }
         cbggga_TextureAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Diffuse), cbggga_TextureAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7616));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7631));
             $ptr = 21;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Specular), cbggga_TextureAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7617));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7632));
             $ptr = 23;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Normal), cbggga_TextureAttribute_Normal)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7618));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7633));
             $ptr = 25;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Emissive), cbggga_TextureAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7619));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7634));
             $ptr = 27;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Reflection), cbggga_TextureAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7620));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7635));
             $ptr = 29;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Ambient), cbggga_TextureAttribute_Ambient)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7621));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7636));
             $ptr = 31;
             continue main;
         }
         cbggga_ColorAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Diffuse), cbggga_ColorAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7622));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7637));
             $ptr = 33;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Specular), cbggga_ColorAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7623));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7638));
             $ptr = 34;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Emissive), cbggga_ColorAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7624));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7639));
             $ptr = 35;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Reflection), cbggga_ColorAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7625));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7640));
             $ptr = 36;
             continue main;
         }
         cbggga_FloatAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_Shininess), cbggga_FloatAttribute_Shininess)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7641));
             $ptr = 37;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -986380,7 +986835,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if ($renderable.$environment.$shadowMap !== null) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7611));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
             $ptr = 16;
             continue main;
         }
@@ -986390,7 +986845,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
             $ptr = 13;
             continue main;
         }
-        var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7612));
+        var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
         $ptr = 18;
         continue main;
     case 15:
@@ -986401,7 +986856,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         var$6 = $tmp;
         $attr = cbgg_VertexAttributes_get(var$6, $i);
         if ($attr.$usage == 16) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7629))).$append2($attr.$unit)).$append1($rt_s(7614));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7644))).$append2($attr.$unit)).$append1($rt_s(7629));
             $ptr = 17;
             continue main;
         }
@@ -986413,82 +986868,82 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         if ($renderable.$bones0 !== null) {
             $i = 0;
             if ($i < $config.$numBoneWeights) {
-                var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7613))).$append2($i)).$append1($rt_s(7614));
+                var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($i)).$append1($rt_s(7629));
                 $ptr = 20;
                 continue main;
             }
         }
         cbggga_BlendingAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_BlendingAttribute_Type), cbggga_BlendingAttribute_Type)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7615));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7630));
             $ptr = 19;
             continue main;
         }
         cbggga_TextureAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Diffuse), cbggga_TextureAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7616));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7631));
             $ptr = 21;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Specular), cbggga_TextureAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7617));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7632));
             $ptr = 23;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Normal), cbggga_TextureAttribute_Normal)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7618));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7633));
             $ptr = 25;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Emissive), cbggga_TextureAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7619));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7634));
             $ptr = 27;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Reflection), cbggga_TextureAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7620));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7635));
             $ptr = 29;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Ambient), cbggga_TextureAttribute_Ambient)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7621));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7636));
             $ptr = 31;
             continue main;
         }
         cbggga_ColorAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Diffuse), cbggga_ColorAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7622));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7637));
             $ptr = 33;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Specular), cbggga_ColorAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7623));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7638));
             $ptr = 34;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Emissive), cbggga_ColorAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7624));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7639));
             $ptr = 35;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Reflection), cbggga_ColorAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7625));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7640));
             $ptr = 36;
             continue main;
         }
         cbggga_FloatAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_Shininess), cbggga_FloatAttribute_Shininess)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7641));
             $ptr = 37;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -986505,7 +986960,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
             $ptr = 13;
             continue main;
         }
-        var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7612));
+        var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
         $ptr = 18;
         continue main;
     case 17:
@@ -986523,82 +986978,82 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         if ($renderable.$bones0 !== null) {
             $i = 0;
             if ($i < $config.$numBoneWeights) {
-                var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7613))).$append2($i)).$append1($rt_s(7614));
+                var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($i)).$append1($rt_s(7629));
                 $ptr = 20;
                 continue main;
             }
         }
         cbggga_BlendingAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_BlendingAttribute_Type), cbggga_BlendingAttribute_Type)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7615));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7630));
             $ptr = 19;
             continue main;
         }
         cbggga_TextureAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Diffuse), cbggga_TextureAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7616));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7631));
             $ptr = 21;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Specular), cbggga_TextureAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7617));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7632));
             $ptr = 23;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Normal), cbggga_TextureAttribute_Normal)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7618));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7633));
             $ptr = 25;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Emissive), cbggga_TextureAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7619));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7634));
             $ptr = 27;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Reflection), cbggga_TextureAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7620));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7635));
             $ptr = 29;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Ambient), cbggga_TextureAttribute_Ambient)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7621));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7636));
             $ptr = 31;
             continue main;
         }
         cbggga_ColorAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Diffuse), cbggga_ColorAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7622));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7637));
             $ptr = 33;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Specular), cbggga_ColorAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7623));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7638));
             $ptr = 34;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Emissive), cbggga_ColorAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7624));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7639));
             $ptr = 35;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Reflection), cbggga_ColorAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7625));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7640));
             $ptr = 36;
             continue main;
         }
         cbggga_FloatAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_Shininess), cbggga_FloatAttribute_Shininess)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7641));
             $ptr = 37;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -986620,69 +987075,69 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         $prefix = $tmp;
         cbggga_TextureAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Diffuse), cbggga_TextureAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7616));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7631));
             $ptr = 21;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Specular), cbggga_TextureAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7617));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7632));
             $ptr = 23;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Normal), cbggga_TextureAttribute_Normal)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7618));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7633));
             $ptr = 25;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Emissive), cbggga_TextureAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7619));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7634));
             $ptr = 27;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Reflection), cbggga_TextureAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7620));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7635));
             $ptr = 29;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Ambient), cbggga_TextureAttribute_Ambient)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7621));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7636));
             $ptr = 31;
             continue main;
         }
         cbggga_ColorAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Diffuse), cbggga_ColorAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7622));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7637));
             $ptr = 33;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Specular), cbggga_ColorAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7623));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7638));
             $ptr = 34;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Emissive), cbggga_ColorAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7624));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7639));
             $ptr = 35;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Reflection), cbggga_ColorAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7625));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7640));
             $ptr = 36;
             continue main;
         }
         cbggga_FloatAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_Shininess), cbggga_FloatAttribute_Shininess)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7641));
             $ptr = 37;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -986695,80 +987150,80 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         $prefix = $tmp;
         $i = $i + 1 | 0;
         if ($i < $config.$numBoneWeights) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7613))).$append2($i)).$append1($rt_s(7614));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($i)).$append1($rt_s(7629));
             continue main;
         }
         cbggga_BlendingAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_BlendingAttribute_Type), cbggga_BlendingAttribute_Type)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7615));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7630));
             $ptr = 19;
             continue main;
         }
         cbggga_TextureAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Diffuse), cbggga_TextureAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7616));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7631));
             $ptr = 21;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Specular), cbggga_TextureAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7617));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7632));
             $ptr = 23;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Normal), cbggga_TextureAttribute_Normal)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7618));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7633));
             $ptr = 25;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Emissive), cbggga_TextureAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7619));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7634));
             $ptr = 27;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Reflection), cbggga_TextureAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7620));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7635));
             $ptr = 29;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Ambient), cbggga_TextureAttribute_Ambient)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7621));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7636));
             $ptr = 31;
             continue main;
         }
         cbggga_ColorAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Diffuse), cbggga_ColorAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7622));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7637));
             $ptr = 33;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Specular), cbggga_ColorAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7623));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7638));
             $ptr = 34;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Emissive), cbggga_ColorAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7624));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7639));
             $ptr = 35;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Reflection), cbggga_ColorAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7625));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7640));
             $ptr = 36;
             continue main;
         }
         cbggga_FloatAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_Shininess), cbggga_FloatAttribute_Shininess)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7641));
             $ptr = 37;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -986779,7 +987234,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = ((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7630));
+        var$6 = ((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7645));
         $ptr = 22;
     case 22:
         $tmp = var$6.$toString();
@@ -986788,64 +987243,64 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Specular), cbggga_TextureAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7617));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7632));
             $ptr = 23;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Normal), cbggga_TextureAttribute_Normal)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7618));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7633));
             $ptr = 25;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Emissive), cbggga_TextureAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7619));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7634));
             $ptr = 27;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Reflection), cbggga_TextureAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7620));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7635));
             $ptr = 29;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Ambient), cbggga_TextureAttribute_Ambient)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7621));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7636));
             $ptr = 31;
             continue main;
         }
         cbggga_ColorAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Diffuse), cbggga_ColorAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7622));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7637));
             $ptr = 33;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Specular), cbggga_ColorAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7623));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7638));
             $ptr = 34;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Emissive), cbggga_ColorAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7624));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7639));
             $ptr = 35;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Reflection), cbggga_ColorAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7625));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7640));
             $ptr = 36;
             continue main;
         }
         cbggga_FloatAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_Shininess), cbggga_FloatAttribute_Shininess)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7641));
             $ptr = 37;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -986856,7 +987311,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = ((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7631));
+        var$6 = ((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7646));
         $ptr = 24;
     case 24:
         $tmp = var$6.$toString();
@@ -986865,59 +987320,59 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Normal), cbggga_TextureAttribute_Normal)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7618));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7633));
             $ptr = 25;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Emissive), cbggga_TextureAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7619));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7634));
             $ptr = 27;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Reflection), cbggga_TextureAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7620));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7635));
             $ptr = 29;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Ambient), cbggga_TextureAttribute_Ambient)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7621));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7636));
             $ptr = 31;
             continue main;
         }
         cbggga_ColorAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Diffuse), cbggga_ColorAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7622));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7637));
             $ptr = 33;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Specular), cbggga_ColorAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7623));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7638));
             $ptr = 34;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Emissive), cbggga_ColorAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7624));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7639));
             $ptr = 35;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Reflection), cbggga_ColorAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7625));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7640));
             $ptr = 36;
             continue main;
         }
         cbggga_FloatAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_Shininess), cbggga_FloatAttribute_Shininess)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7641));
             $ptr = 37;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -986928,7 +987383,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = ((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7632));
+        var$6 = ((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7647));
         $ptr = 26;
     case 26:
         $tmp = var$6.$toString();
@@ -986937,54 +987392,54 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Emissive), cbggga_TextureAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7619));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7634));
             $ptr = 27;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Reflection), cbggga_TextureAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7620));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7635));
             $ptr = 29;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Ambient), cbggga_TextureAttribute_Ambient)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7621));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7636));
             $ptr = 31;
             continue main;
         }
         cbggga_ColorAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Diffuse), cbggga_ColorAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7622));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7637));
             $ptr = 33;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Specular), cbggga_ColorAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7623));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7638));
             $ptr = 34;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Emissive), cbggga_ColorAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7624));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7639));
             $ptr = 35;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Reflection), cbggga_ColorAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7625));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7640));
             $ptr = 36;
             continue main;
         }
         cbggga_FloatAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_Shininess), cbggga_FloatAttribute_Shininess)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7641));
             $ptr = 37;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -986995,7 +987450,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = ((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7633));
+        var$6 = ((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7648));
         $ptr = 28;
     case 28:
         $tmp = var$6.$toString();
@@ -987004,49 +987459,49 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Reflection), cbggga_TextureAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7620));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7635));
             $ptr = 29;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Ambient), cbggga_TextureAttribute_Ambient)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7621));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7636));
             $ptr = 31;
             continue main;
         }
         cbggga_ColorAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Diffuse), cbggga_ColorAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7622));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7637));
             $ptr = 33;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Specular), cbggga_ColorAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7623));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7638));
             $ptr = 34;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Emissive), cbggga_ColorAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7624));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7639));
             $ptr = 35;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Reflection), cbggga_ColorAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7625));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7640));
             $ptr = 36;
             continue main;
         }
         cbggga_FloatAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_Shininess), cbggga_FloatAttribute_Shininess)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7641));
             $ptr = 37;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -987057,7 +987512,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = ((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7634));
+        var$6 = ((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7649));
         $ptr = 30;
     case 30:
         $tmp = var$6.$toString();
@@ -987066,44 +987521,44 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if (Long_eq(Long_and($attributesMask, cbggga_TextureAttribute_Ambient), cbggga_TextureAttribute_Ambient)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7621));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7636));
             $ptr = 31;
             continue main;
         }
         cbggga_ColorAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Diffuse), cbggga_ColorAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7622));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7637));
             $ptr = 33;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Specular), cbggga_ColorAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7623));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7638));
             $ptr = 34;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Emissive), cbggga_ColorAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7624));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7639));
             $ptr = 35;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Reflection), cbggga_ColorAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7625));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7640));
             $ptr = 36;
             continue main;
         }
         cbggga_FloatAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_Shininess), cbggga_FloatAttribute_Shininess)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7641));
             $ptr = 37;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -987114,7 +987569,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
             break main;
         }
         var$6 = $tmp;
-        var$6 = ((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7635));
+        var$6 = ((jl_StringBuilder__init_()).$append1(var$6)).$append1($rt_s(7650));
         $ptr = 32;
     case 32:
         $tmp = var$6.$toString();
@@ -987124,38 +987579,38 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         $prefix = $tmp;
         cbggga_ColorAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Diffuse), cbggga_ColorAttribute_Diffuse)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7622));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7637));
             $ptr = 33;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Specular), cbggga_ColorAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7623));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7638));
             $ptr = 34;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Emissive), cbggga_ColorAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7624));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7639));
             $ptr = 35;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Reflection), cbggga_ColorAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7625));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7640));
             $ptr = 36;
             continue main;
         }
         cbggga_FloatAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_Shininess), cbggga_FloatAttribute_Shininess)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7641));
             $ptr = 37;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -987167,33 +987622,33 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Specular), cbggga_ColorAttribute_Specular)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7623));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7638));
             $ptr = 34;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Emissive), cbggga_ColorAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7624));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7639));
             $ptr = 35;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Reflection), cbggga_ColorAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7625));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7640));
             $ptr = 36;
             continue main;
         }
         cbggga_FloatAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_Shininess), cbggga_FloatAttribute_Shininess)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7641));
             $ptr = 37;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -987205,28 +987660,28 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Emissive), cbggga_ColorAttribute_Emissive)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7624));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7639));
             $ptr = 35;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Reflection), cbggga_ColorAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7625));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7640));
             $ptr = 36;
             continue main;
         }
         cbggga_FloatAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_Shininess), cbggga_FloatAttribute_Shininess)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7641));
             $ptr = 37;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -987238,23 +987693,23 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if (Long_eq(Long_and($attributesMask, cbggga_ColorAttribute_Reflection), cbggga_ColorAttribute_Reflection)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7625));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7640));
             $ptr = 36;
             continue main;
         }
         cbggga_FloatAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_Shininess), cbggga_FloatAttribute_Shininess)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7641));
             $ptr = 37;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -987267,17 +987722,17 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         $prefix = $tmp;
         cbggga_FloatAttribute_$callClinit();
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_Shininess), cbggga_FloatAttribute_Shininess)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7626));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7641));
             $ptr = 37;
             continue main;
         }
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -987289,12 +987744,12 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if (Long_eq(Long_and($attributesMask, cbggga_FloatAttribute_AlphaTest), cbggga_FloatAttribute_AlphaTest)) {
-            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7627));
+            var$6 = ((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7642));
             $ptr = 38;
             continue main;
         }
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -987306,7 +987761,7 @@ cbgggs_DefaultShader_createPrefix = ($renderable, $config) => {
         }
         $prefix = $tmp;
         if ($renderable.$bones0 !== null && $config.$numBones > 0) {
-            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7628))).$append2($config.$numBones)).$append1($rt_s(1349));
+            var$6 = ((((jl_StringBuilder__init_()).$append1($prefix)).$append1($rt_s(7643))).$append2($config.$numBones)).$append1($rt_s(1349));
             $ptr = 39;
             continue main;
         }
@@ -987673,7 +988128,7 @@ cbgggs_DefaultShader_bindMaterial = ($this, $attributes) => {
                 $depthMask = $dta.$depthMask0;
             } else if (!$this.$config0.$ignoreUnimplemented) {
                 var$9 = new cbgu_GdxRuntimeException;
-                var$12 = (jl_StringBuilder__init_()).$append1($rt_s(7636));
+                var$12 = (jl_StringBuilder__init_()).$append1($rt_s(7651));
                 $ptr = 9;
                 continue main;
             }
@@ -989000,7 +989455,7 @@ cgxgtbw_WebFiles_getFileHandle = ($this, $path, $type) => {
         }
         var$4 = $tmp;
         var$5 = jl_StringBuilder__init_();
-        var$6 = $rt_s(7637);
+        var$6 = $rt_s(7652);
         $ptr = 4;
     case 4:
         $tmp = jl_StringBuilder_append(var$5, var$6);
@@ -989015,7 +989470,7 @@ cgxgtbw_WebFiles_getFileHandle = ($this, $path, $type) => {
             break main;
         }
         var$4 = $tmp;
-        var$6 = $rt_s(7638);
+        var$6 = $rt_s(7653);
         $ptr = 6;
     case 6:
         jl_StringBuilder_append(var$4, var$6);
@@ -989112,10 +989567,10 @@ cgxgtbw_WebFiles_local = ($this, $path) => {
     $rt_nativeThread().push($this, $path, var$2, var$3, $ptr);
 },
 cgxgtbw_WebFiles_external = ($this, $path) => {
-    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7639)));
+    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7654)));
 },
 cgxgtbw_WebFiles_absolute = ($this, $path) => {
-    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7640)));
+    $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7655)));
 },
 cgxgtbw_WebFiles_getExternalStoragePath = $this => {
     return null;
@@ -989152,9 +989607,9 @@ css_Badges$BadgeType_$values = () => {
 },
 css_Badges$BadgeType__clinit_ = () => {
     css_Badges$BadgeType_HIDDEN = css_Badges$BadgeType__init_($rt_s(2497), 0);
-    css_Badges$BadgeType_LOCAL = css_Badges$BadgeType__init_($rt_s(7641), 1);
-    css_Badges$BadgeType_GLOBAL = css_Badges$BadgeType__init_($rt_s(7642), 2);
-    css_Badges$BadgeType_JOURNAL = css_Badges$BadgeType__init_($rt_s(6414), 3);
+    css_Badges$BadgeType_LOCAL = css_Badges$BadgeType__init_($rt_s(7656), 1);
+    css_Badges$BadgeType_GLOBAL = css_Badges$BadgeType__init_($rt_s(7657), 2);
+    css_Badges$BadgeType_JOURNAL = css_Badges$BadgeType__init_($rt_s(6429), 3);
     css_Badges$BadgeType_$VALUES = css_Badges$BadgeType_$values();
 };
 function cwu_Bundle() {
@@ -989401,7 +989856,7 @@ cwu_Bundle_getClass = ($this, $key) => {
             break main;
         }
         var$2 = $tmp;
-        var$3 = $rt_s(6802);
+        var$3 = $rt_s(6817);
         var$4 = $rt_s(70);
         $ptr = 2;
     case 2:
@@ -989489,7 +989944,7 @@ cwu_Bundle_get = $this => {
     case 0:
         if ($this.$data1 === null)
             return null;
-        var$1 = $rt_s(7643);
+        var$1 = $rt_s(7658);
         $ptr = 1;
     case 1:
         $tmp = $this.$getString(var$1);
@@ -990266,7 +990721,7 @@ cwu_Bundle_getClassArray = ($this, $key) => {
             }
             try {
                 var$8 = $array.$getString3($i);
-                var$9 = $rt_s(6802);
+                var$9 = $rt_s(6817);
                 var$2 = $rt_s(70);
                 $ptr = 3;
                 continue main;
@@ -990388,7 +990843,7 @@ cwu_Bundle_getClassArray = ($this, $key) => {
             }
             try {
                 var$8 = $array.$getString3($i);
-                var$9 = $rt_s(6802);
+                var$9 = $rt_s(6817);
                 var$2 = $rt_s(70);
                 $ptr = 3;
                 continue main;
@@ -990969,7 +991424,7 @@ cwu_Bundle_put3 = ($this, $key, $object) => {
             return;
         try {
             $bundle = cwu_Bundle__init_();
-            var$4 = $rt_s(7643);
+            var$4 = $rt_s(7658);
             var$5 = jl_Object_getClass($object);
             $ptr = 1;
             continue main;
@@ -991588,7 +992043,7 @@ cwu_Bundle_put6 = ($this, $key, $collection) => {
             continue main;
         }
         $bundle = cwu_Bundle__init_();
-        var$6 = $rt_s(7643);
+        var$6 = $rt_s(7658);
         $ptr = 5;
         continue main;
     case 4:
@@ -991821,7 +992276,7 @@ cwu_Bundle_read = $stream => {
                 }
                 if ($json instanceof oj_JSONArray) {
                     var$2 = oj_JSONObject__init_3();
-                    var$7 = $rt_s(7402);
+                    var$7 = $rt_s(7417);
                     $ptr = 10;
                     continue main;
                 }
@@ -991853,7 +992308,7 @@ cwu_Bundle_read = $stream => {
             try {
                 var$2 = new oj_JSONException;
                 var$7 = jl_StringBuilder__init_();
-                var$12 = $rt_s(7644);
+                var$12 = $rt_s(7659);
                 $ptr = 11;
                 continue main;
             } catch ($$e) {
@@ -991904,7 +992359,7 @@ cwu_Bundle_read = $stream => {
             try {
                 var$2 = new oj_JSONException;
                 var$7 = jl_StringBuilder__init_();
-                var$12 = $rt_s(7644);
+                var$12 = $rt_s(7659);
                 $ptr = 11;
                 continue main;
             } catch ($$e) {
@@ -992256,7 +992711,7 @@ csss_GuardSprite__init_ = $this => {
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $rt_s(7645);
+        var$1 = $rt_s(7660);
         $ptr = 2;
     case 2:
         $this.$texture(var$1);
@@ -992472,7 +992927,7 @@ cssia_DriedRose$WndGhostHero$1$1_textPrompt = $this => {
     main: while (true) { switch ($ptr) {
     case 0:
         var$1 = $rt_cls(cssia_DriedRose$WndGhostHero);
-        var$2 = $rt_s(7646);
+        var$2 = $rt_s(7661);
         var$3 = $rt_createArray(jl_Object, 0);
         $ptr = 1;
     case 1:
@@ -992726,53 +993181,53 @@ cbgggs_DefaultShader$Inputs_$callClinit = () => {
 cbgggs_DefaultShader$Inputs__clinit_ = () => {
     let var$1;
     cbgggs_DefaultShader$Inputs_projTrans = cbgggs_BaseShader$Uniform__init_($rt_s(5812));
-    cbgggs_DefaultShader$Inputs_viewTrans = cbgggs_BaseShader$Uniform__init_($rt_s(7647));
-    cbgggs_DefaultShader$Inputs_projViewTrans = cbgggs_BaseShader$Uniform__init_($rt_s(7648));
-    cbgggs_DefaultShader$Inputs_cameraPosition = cbgggs_BaseShader$Uniform__init_($rt_s(7649));
-    cbgggs_DefaultShader$Inputs_cameraDirection = cbgggs_BaseShader$Uniform__init_($rt_s(7650));
-    cbgggs_DefaultShader$Inputs_cameraUp = cbgggs_BaseShader$Uniform__init_($rt_s(7651));
-    cbgggs_DefaultShader$Inputs_cameraNearFar = cbgggs_BaseShader$Uniform__init_($rt_s(7652));
-    cbgggs_DefaultShader$Inputs_worldTrans = cbgggs_BaseShader$Uniform__init_($rt_s(7653));
-    cbgggs_DefaultShader$Inputs_viewWorldTrans = cbgggs_BaseShader$Uniform__init_($rt_s(7654));
-    cbgggs_DefaultShader$Inputs_projViewWorldTrans = cbgggs_BaseShader$Uniform__init_($rt_s(7655));
-    cbgggs_DefaultShader$Inputs_normalMatrix = cbgggs_BaseShader$Uniform__init_($rt_s(7656));
-    cbgggs_DefaultShader$Inputs_bones = cbgggs_BaseShader$Uniform__init_($rt_s(7657));
+    cbgggs_DefaultShader$Inputs_viewTrans = cbgggs_BaseShader$Uniform__init_($rt_s(7662));
+    cbgggs_DefaultShader$Inputs_projViewTrans = cbgggs_BaseShader$Uniform__init_($rt_s(7663));
+    cbgggs_DefaultShader$Inputs_cameraPosition = cbgggs_BaseShader$Uniform__init_($rt_s(7664));
+    cbgggs_DefaultShader$Inputs_cameraDirection = cbgggs_BaseShader$Uniform__init_($rt_s(7665));
+    cbgggs_DefaultShader$Inputs_cameraUp = cbgggs_BaseShader$Uniform__init_($rt_s(7666));
+    cbgggs_DefaultShader$Inputs_cameraNearFar = cbgggs_BaseShader$Uniform__init_($rt_s(7667));
+    cbgggs_DefaultShader$Inputs_worldTrans = cbgggs_BaseShader$Uniform__init_($rt_s(7668));
+    cbgggs_DefaultShader$Inputs_viewWorldTrans = cbgggs_BaseShader$Uniform__init_($rt_s(7669));
+    cbgggs_DefaultShader$Inputs_projViewWorldTrans = cbgggs_BaseShader$Uniform__init_($rt_s(7670));
+    cbgggs_DefaultShader$Inputs_normalMatrix = cbgggs_BaseShader$Uniform__init_($rt_s(7671));
+    cbgggs_DefaultShader$Inputs_bones = cbgggs_BaseShader$Uniform__init_($rt_s(7672));
     var$1 = new cbgggs_BaseShader$Uniform;
     cbggga_FloatAttribute_$callClinit();
-    cbgggs_BaseShader$Uniform__init_1(var$1, $rt_s(7658), cbggga_FloatAttribute_Shininess);
+    cbgggs_BaseShader$Uniform__init_1(var$1, $rt_s(7673), cbggga_FloatAttribute_Shininess);
     cbgggs_DefaultShader$Inputs_shininess = var$1;
     var$1 = new cbgggs_BaseShader$Uniform;
     cbggga_BlendingAttribute_$callClinit();
-    cbgggs_BaseShader$Uniform__init_1(var$1, $rt_s(7659), cbggga_BlendingAttribute_Type);
+    cbgggs_BaseShader$Uniform__init_1(var$1, $rt_s(7674), cbggga_BlendingAttribute_Type);
     cbgggs_DefaultShader$Inputs_opacity = var$1;
     var$1 = new cbgggs_BaseShader$Uniform;
     cbggga_ColorAttribute_$callClinit();
-    cbgggs_BaseShader$Uniform__init_1(var$1, $rt_s(7660), cbggga_ColorAttribute_Diffuse);
+    cbgggs_BaseShader$Uniform__init_1(var$1, $rt_s(7675), cbggga_ColorAttribute_Diffuse);
     cbgggs_DefaultShader$Inputs_diffuseColor = var$1;
     var$1 = new cbgggs_BaseShader$Uniform;
     cbggga_TextureAttribute_$callClinit();
-    cbgggs_BaseShader$Uniform__init_1(var$1, $rt_s(7661), cbggga_TextureAttribute_Diffuse);
+    cbgggs_BaseShader$Uniform__init_1(var$1, $rt_s(7676), cbggga_TextureAttribute_Diffuse);
     cbgggs_DefaultShader$Inputs_diffuseTexture = var$1;
-    cbgggs_DefaultShader$Inputs_diffuseUVTransform = cbgggs_BaseShader$Uniform__init_0($rt_s(7662), cbggga_TextureAttribute_Diffuse);
-    cbgggs_DefaultShader$Inputs_specularColor = cbgggs_BaseShader$Uniform__init_0($rt_s(7663), cbggga_ColorAttribute_Specular);
-    cbgggs_DefaultShader$Inputs_specularTexture = cbgggs_BaseShader$Uniform__init_0($rt_s(7664), cbggga_TextureAttribute_Specular);
-    cbgggs_DefaultShader$Inputs_specularUVTransform = cbgggs_BaseShader$Uniform__init_0($rt_s(7665), cbggga_TextureAttribute_Specular);
-    cbgggs_DefaultShader$Inputs_emissiveColor = cbgggs_BaseShader$Uniform__init_0($rt_s(7666), cbggga_ColorAttribute_Emissive);
-    cbgggs_DefaultShader$Inputs_emissiveTexture = cbgggs_BaseShader$Uniform__init_0($rt_s(7667), cbggga_TextureAttribute_Emissive);
-    cbgggs_DefaultShader$Inputs_emissiveUVTransform = cbgggs_BaseShader$Uniform__init_0($rt_s(7668), cbggga_TextureAttribute_Emissive);
-    cbgggs_DefaultShader$Inputs_reflectionColor = cbgggs_BaseShader$Uniform__init_0($rt_s(7669), cbggga_ColorAttribute_Reflection);
-    cbgggs_DefaultShader$Inputs_reflectionTexture = cbgggs_BaseShader$Uniform__init_0($rt_s(7670), cbggga_TextureAttribute_Reflection);
-    cbgggs_DefaultShader$Inputs_reflectionUVTransform = cbgggs_BaseShader$Uniform__init_0($rt_s(7671), cbggga_TextureAttribute_Reflection);
-    cbgggs_DefaultShader$Inputs_normalTexture = cbgggs_BaseShader$Uniform__init_0($rt_s(7672), cbggga_TextureAttribute_Normal);
-    cbgggs_DefaultShader$Inputs_normalUVTransform = cbgggs_BaseShader$Uniform__init_0($rt_s(7673), cbggga_TextureAttribute_Normal);
-    cbgggs_DefaultShader$Inputs_ambientTexture = cbgggs_BaseShader$Uniform__init_0($rt_s(7674), cbggga_TextureAttribute_Ambient);
-    cbgggs_DefaultShader$Inputs_ambientUVTransform = cbgggs_BaseShader$Uniform__init_0($rt_s(7675), cbggga_TextureAttribute_Ambient);
-    cbgggs_DefaultShader$Inputs_alphaTest = cbgggs_BaseShader$Uniform__init_($rt_s(7676));
-    cbgggs_DefaultShader$Inputs_ambientCube = cbgggs_BaseShader$Uniform__init_($rt_s(7677));
-    cbgggs_DefaultShader$Inputs_dirLights = cbgggs_BaseShader$Uniform__init_($rt_s(7678));
-    cbgggs_DefaultShader$Inputs_pointLights = cbgggs_BaseShader$Uniform__init_($rt_s(7679));
-    cbgggs_DefaultShader$Inputs_spotLights = cbgggs_BaseShader$Uniform__init_($rt_s(7680));
-    cbgggs_DefaultShader$Inputs_environmentCubemap = cbgggs_BaseShader$Uniform__init_($rt_s(7681));
+    cbgggs_DefaultShader$Inputs_diffuseUVTransform = cbgggs_BaseShader$Uniform__init_0($rt_s(7677), cbggga_TextureAttribute_Diffuse);
+    cbgggs_DefaultShader$Inputs_specularColor = cbgggs_BaseShader$Uniform__init_0($rt_s(7678), cbggga_ColorAttribute_Specular);
+    cbgggs_DefaultShader$Inputs_specularTexture = cbgggs_BaseShader$Uniform__init_0($rt_s(7679), cbggga_TextureAttribute_Specular);
+    cbgggs_DefaultShader$Inputs_specularUVTransform = cbgggs_BaseShader$Uniform__init_0($rt_s(7680), cbggga_TextureAttribute_Specular);
+    cbgggs_DefaultShader$Inputs_emissiveColor = cbgggs_BaseShader$Uniform__init_0($rt_s(7681), cbggga_ColorAttribute_Emissive);
+    cbgggs_DefaultShader$Inputs_emissiveTexture = cbgggs_BaseShader$Uniform__init_0($rt_s(7682), cbggga_TextureAttribute_Emissive);
+    cbgggs_DefaultShader$Inputs_emissiveUVTransform = cbgggs_BaseShader$Uniform__init_0($rt_s(7683), cbggga_TextureAttribute_Emissive);
+    cbgggs_DefaultShader$Inputs_reflectionColor = cbgggs_BaseShader$Uniform__init_0($rt_s(7684), cbggga_ColorAttribute_Reflection);
+    cbgggs_DefaultShader$Inputs_reflectionTexture = cbgggs_BaseShader$Uniform__init_0($rt_s(7685), cbggga_TextureAttribute_Reflection);
+    cbgggs_DefaultShader$Inputs_reflectionUVTransform = cbgggs_BaseShader$Uniform__init_0($rt_s(7686), cbggga_TextureAttribute_Reflection);
+    cbgggs_DefaultShader$Inputs_normalTexture = cbgggs_BaseShader$Uniform__init_0($rt_s(7687), cbggga_TextureAttribute_Normal);
+    cbgggs_DefaultShader$Inputs_normalUVTransform = cbgggs_BaseShader$Uniform__init_0($rt_s(7688), cbggga_TextureAttribute_Normal);
+    cbgggs_DefaultShader$Inputs_ambientTexture = cbgggs_BaseShader$Uniform__init_0($rt_s(7689), cbggga_TextureAttribute_Ambient);
+    cbgggs_DefaultShader$Inputs_ambientUVTransform = cbgggs_BaseShader$Uniform__init_0($rt_s(7690), cbggga_TextureAttribute_Ambient);
+    cbgggs_DefaultShader$Inputs_alphaTest = cbgggs_BaseShader$Uniform__init_($rt_s(7691));
+    cbgggs_DefaultShader$Inputs_ambientCube = cbgggs_BaseShader$Uniform__init_($rt_s(7692));
+    cbgggs_DefaultShader$Inputs_dirLights = cbgggs_BaseShader$Uniform__init_($rt_s(7693));
+    cbgggs_DefaultShader$Inputs_pointLights = cbgggs_BaseShader$Uniform__init_($rt_s(7694));
+    cbgggs_DefaultShader$Inputs_spotLights = cbgggs_BaseShader$Uniform__init_($rt_s(7695));
+    cbgggs_DefaultShader$Inputs_environmentCubemap = cbgggs_BaseShader$Uniform__init_($rt_s(7696));
 };
 function cssamn_PrismaticImage$Wandering() {
     cssam_Mob$Wandering.call(this);
@@ -993778,7 +994233,7 @@ cbgggu_DefaultTextureBinder__init_ = ($this, $method, $offset, $count) => {
             $this.$unitsLRU = $method == 1 ? $rt_createIntArray($count) : null;
             return;
         }
-        $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7682)));
+        $rt_throw(cbgu_GdxRuntimeException__init_($rt_s(7697)));
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, $method, $offset, $count, var$4, $max, $ptr);
@@ -994925,7 +995380,7 @@ cssiwm_Shortsword_upgradeAbilityStat = ($this, $level) => {
     var$3 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$min2($level) + $dmgBoost | 0);
     var$4 = cssiw_Weapon$Augment_damageFactor($this.$augment, $this.$max1($level) + $dmgBoost | 0);
     var$5 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(jl_StringBuilder_append1(var$5, var$3), 45), var$4);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(jl_StringBuilder_append0(var$5, var$3), 45), var$4);
     return jl_StringBuilder_toString(var$5);
 };
 function csslrs_MagicWellRoom() {
@@ -995190,7 +995645,7 @@ cssamn_ImpShopkeeper_act = $this => {
         }
         var$1 = $tmp;
         if (var$1 !== null) {
-            var$1 = $rt_s(7683);
+            var$1 = $rt_s(7698);
             var$4 = $rt_createArray(jl_Object, 1);
             var$5 = var$4.data;
             var$3 = 0;
@@ -995198,7 +995653,7 @@ cssamn_ImpShopkeeper_act = $this => {
             $ptr = 3;
             continue main;
         }
-        var$1 = $rt_s(7684);
+        var$1 = $rt_s(7699);
         var$4 = $rt_createArray(jl_Object, 1);
         var$5 = var$4.data;
         var$3 = 0;
@@ -995292,7 +995747,7 @@ cssia_CloakOfShadows__init_ = $this => {
         $this.$charge5 = jl_Math_min($this.$level() + 3 | 0, 10);
         $this.$partialCharge = 0.0;
         $this.$chargeCap0 = jl_Math_min($this.$level() + 3 | 0, 10);
-        $this.$defaultAction0 = $rt_s(7685);
+        $this.$defaultAction0 = $rt_s(7700);
         $this.$unique = 1;
         $this.$bones = 0;
         return;
@@ -995359,7 +995814,7 @@ cssia_CloakOfShadows_actions = ($this, $hero) => {
             }
             return $actions;
         }
-        var$3 = $rt_s(7685);
+        var$3 = $rt_s(7700);
         $ptr = 4;
     case 4:
         $actions.$add(var$3);
@@ -995396,7 +995851,7 @@ cssia_CloakOfShadows_execute = ($this, $hero, $action) => {
         var$3 = $tmp;
         if (var$3 !== null)
             return;
-        var$3 = $rt_s(7685);
+        var$3 = $rt_s(7700);
         $ptr = 3;
     case 3:
         $tmp = jl_String_equals($action, var$3);
@@ -996280,7 +996735,7 @@ cssiwm_Flail_duelistAbility = ($this, $hero, $target) => {
         var$3 = $tmp;
         $spin = var$3;
         if ($spin !== null && $spin.$spins >= 3) {
-            var$3 = $rt_s(7686);
+            var$3 = $rt_s(7701);
             var$5 = $rt_createArray(jl_Object, 0);
             $ptr = 4;
             continue main;
@@ -996441,7 +996896,7 @@ cssiwm_Flail_upgradeAbilityStat = ($this, $level) => {
     let var$2, var$3;
     var$2 = cssiw_Weapon$Augment_damageFactor($this.$augment, 8 + (2 * $level | 0) | 0);
     var$3 = jl_StringBuilder__init_();
-    jl_StringBuilder_append1(jl_StringBuilder_append0(var$3, 43), var$2);
+    jl_StringBuilder_append0(jl_StringBuilder_append1(var$3, 43), var$2);
     return jl_StringBuilder_toString(var$3);
 },
 cssiwm_Flail__clinit_ = () => {
@@ -996545,7 +997000,7 @@ csse_BadgeBanner__init_ = ($this, $index) => {
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = $rt_s(7687);
+        var$2 = $rt_s(7702);
         $ptr = 2;
     case 2:
         cwn_Image__init_($this, var$2);
@@ -996800,7 +997255,7 @@ csse_BadgeBanner_highlight = ($image, $index) => {
         }
         var$6 = $tmp;
         if (!var$6) {
-            var$4 = $rt_s(7687);
+            var$4 = $rt_s(7702);
             $ptr = 3;
             continue main;
         }
@@ -996981,7 +997436,7 @@ csse_BadgeBanner_image = $index => {
             break main;
         }
         $image = new cwn_Image;
-        var$3 = $rt_s(7687);
+        var$3 = $rt_s(7702);
         $ptr = 2;
     case 2:
         cwn_Image__init_($image, var$3);
@@ -998579,8 +999034,8 @@ jlr_ParameterizedType, "ParameterizedType", 152, jl_Object, [jlr_Type], 1537, [0
 jlr_ParameterizedTypeImpl, "ParameterizedTypeImpl", 152, jl_Object, [jlr_ParameterizedType], 0, [0,0,0], 0, ["$getTypeName", $rt_wrapFunction0(jlr_Type_getTypeName), "$_init_663", $rt_wrapFunction2(jlr_ParameterizedTypeImpl__init_), "$getActualTypeArguments", $rt_wrapFunction0(jlr_ParameterizedTypeImpl_getActualTypeArguments), "$getRawType", $rt_wrapFunction0(jlr_ParameterizedTypeImpl_getRawType), "$getOwnerType", $rt_wrapFunction0(jlr_ParameterizedTypeImpl_getOwnerType), "$equals", $rt_wrapFunction1(jlr_ParameterizedTypeImpl_equals),
 "$hashCode", $rt_wrapFunction0(jlr_ParameterizedTypeImpl_hashCode), "$toString", $rt_wrapFunction0(jlr_ParameterizedTypeImpl_toString)]]);
 $rt_metadata([cssu_ItemJournalButton$1, "ItemJournalButton$1", 31, cssw_WndTextInput, [], 0, [cssu_ItemJournalButton,0,0], 0, ["$_init_247", function(var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9) { cssu_ItemJournalButton$1__init_(this, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9); }, "$onSelect3", $rt_wrapFunction2(cssu_ItemJournalButton$1_onSelect)],
-jl_StringBuilder, "StringBuilder", 150, jl_AbstractStringBuilder, [jl_Appendable], 1, [0,0,0], 0, ["$_init_18", $rt_wrapFunction1(jl_StringBuilder__init_2), "$_init_0", $rt_wrapFunction0(jl_StringBuilder__init_3), "$_init_", $rt_wrapFunction1(jl_StringBuilder__init_1), "$append", $rt_wrapFunction1(jl_StringBuilder_append), "$append1", $rt_wrapFunction1(jl_StringBuilder_append6), "$append2", $rt_wrapFunction1(jl_StringBuilder_append1), "$append17", $rt_wrapFunction1(jl_StringBuilder_append4), "$append14", $rt_wrapFunction1(jl_StringBuilder_append3),
-"$append33", $rt_wrapFunction1(jl_StringBuilder_append5), "$append0", $rt_wrapFunction1(jl_StringBuilder_append0), "$append30", $rt_wrapFunction3(jl_StringBuilder_append10), "$append5", $rt_wrapFunction1(jl_StringBuilder_append13), "$append31", $rt_wrapFunction3(jl_StringBuilder_append8), "$append32", $rt_wrapFunction1(jl_StringBuilder_append12), "$append18", $rt_wrapFunction1(jl_StringBuilder_append2), "$insert20", $rt_wrapFunction2(jl_StringBuilder_insert2), "$insert19", $rt_wrapFunction2(jl_StringBuilder_insert9),
+jl_StringBuilder, "StringBuilder", 150, jl_AbstractStringBuilder, [jl_Appendable], 1, [0,0,0], 0, ["$_init_18", $rt_wrapFunction1(jl_StringBuilder__init_2), "$_init_0", $rt_wrapFunction0(jl_StringBuilder__init_3), "$_init_", $rt_wrapFunction1(jl_StringBuilder__init_1), "$append", $rt_wrapFunction1(jl_StringBuilder_append), "$append1", $rt_wrapFunction1(jl_StringBuilder_append6), "$append2", $rt_wrapFunction1(jl_StringBuilder_append0), "$append17", $rt_wrapFunction1(jl_StringBuilder_append4), "$append14", $rt_wrapFunction1(jl_StringBuilder_append3),
+"$append33", $rt_wrapFunction1(jl_StringBuilder_append5), "$append0", $rt_wrapFunction1(jl_StringBuilder_append1), "$append30", $rt_wrapFunction3(jl_StringBuilder_append10), "$append5", $rt_wrapFunction1(jl_StringBuilder_append13), "$append31", $rt_wrapFunction3(jl_StringBuilder_append8), "$append32", $rt_wrapFunction1(jl_StringBuilder_append12), "$append18", $rt_wrapFunction1(jl_StringBuilder_append2), "$insert20", $rt_wrapFunction2(jl_StringBuilder_insert2), "$insert19", $rt_wrapFunction2(jl_StringBuilder_insert9),
 "$insert18", $rt_wrapFunction2(jl_StringBuilder_insert0), "$insert14", $rt_wrapFunction4(jl_StringBuilder_insert3), "$insert13", $rt_wrapFunction4(jl_StringBuilder_insert5), "$insert16", $rt_wrapFunction2(jl_StringBuilder_insert10), "$insert15", $rt_wrapFunction2(jl_StringBuilder_insert13), "$insert17", $rt_wrapFunction2(jl_StringBuilder_insert6), "$delete4", $rt_wrapFunction2(jl_StringBuilder_delete), "$deleteCharAt", $rt_wrapFunction1(jl_StringBuilder_deleteCharAt), "$insert21", $rt_wrapFunction2(jl_StringBuilder_insert16),
 "$substring", $rt_wrapFunction2(jl_StringBuilder_substring), "$setLength", $rt_wrapFunction1(jl_StringBuilder_setLength), "$getChars", $rt_wrapFunction4(jl_StringBuilder_getChars), "$subSequence", $rt_wrapFunction2(jl_StringBuilder_subSequence), "$insert11", $rt_wrapFunction4(jl_StringBuilder_insert7), "$append8", $rt_wrapFunction3(jl_StringBuilder_append7), "$insert10", $rt_wrapFunction4(jl_StringBuilder_insert4), "$append7", $rt_wrapFunction3(jl_StringBuilder_append11), "$isEmpty", $rt_wrapFunction0(jl_StringBuilder_isEmpty),
 "$charAt", $rt_wrapFunction1(jl_StringBuilder_charAt), "$length", $rt_wrapFunction0(jl_StringBuilder_length), "$toString", $rt_wrapFunction0(jl_StringBuilder_toString), "$ensureCapacity", $rt_wrapFunction1(jl_StringBuilder_ensureCapacity), "$insert9", $rt_wrapFunction2(jl_StringBuilder_insert11), "$insert1", $rt_wrapFunction2(jl_StringBuilder_insert12), "$insert8", $rt_wrapFunction2(jl_StringBuilder_insert8), "$insert7", $rt_wrapFunction2(jl_StringBuilder_insert1), "$insert6", $rt_wrapFunction2(jl_StringBuilder_insert15),
@@ -1020640,7 +1021095,7 @@ cssw_WndSettings$WndArabicWarn__init_, csse_ShadowBox, csse_ShadowBox__init_, cw
 cgxgtbwu_Timer__init_, css_GamesInProgress$Info, css_GamesInProgress$Info__init_, csslf_LevelTransition, csslf_LevelTransition__init_1, cwu_Rect, cwu_Rect__init_1, cwn_MovieClip, cwn_MovieClip__init_0, cbgi_NativeInputConfiguration$_init_$lambda$_0_0, cbgi_NativeInputConfiguration$_init_$lambda$_0_0__init_, csssn_NewsService$NewsResultCallback, csssn_NewsService$NewsResultCallback__init_, csssu_UpdateService$UpdateResultCallback, csssu_UpdateService$UpdateResultCallback__init_, cbgu_I18NBundle, cbgu_I18NBundle__init_,
 ju_Formatter, ju_Formatter__init_, cssah_Hero, cssah_Hero__init_, cssa_Char, cssa_Char__init_, ju_LinkedHashSet, ju_LinkedHashSet__init_1, cssam_CrystalSpire$SpireSpike, cssam_CrystalSpire$SpireSpike__init_, cssam_GnollGeomancer$Boulder, cssam_GnollGeomancer$Boulder__init_, cssam_GnollGeomancer$GnollRockFall, cssam_GnollGeomancer$GnollRockFall__init_, csslt_GnollRockfallTrap, csslt_GnollRockfallTrap__init_, cssam_DwarfKing$KingDamager, cssam_DwarfKing$KingDamager__init_, cssam_DwarfKing$Summoning, cssam_DwarfKing$Summoning__init_,
 cssab_LifeLink, cssab_LifeLink__init_, csslf_Chasm, csslf_Chasm__init_, cssiw_WandOfBlastWave$Knockback, cssiw_WandOfBlastWave$Knockback__init_, cssi_Heap, cssi_Heap__init_, cssam_Necromancer$SummoningBlockDamage, cssam_Necromancer$SummoningBlockDamage__init_, cssia_DriedRose$GhostHero$NoRoseDamage, cssia_DriedRose$GhostHero$NoRoseDamage__init_, cwn_RenderedText, cwn_RenderedText__init_, jnci_AsciiCharset, jnci_AsciiCharset__init_, jnci_Iso8859Charset, jnci_Iso8859Charset__init_, ju_FormatterClosedException,
-ju_FormatterClosedException__init_, cssam_DelayedRockFall, cssam_DelayedRockFall__init_, cssab_FlavourBuff, cssab_FlavourBuff__init_, cssab_Buff, cssab_Buff__init_, csslt_RockfallTrap, csslt_RockfallTrap__init_, csslt_Trap, csslt_Trap__init_, cssi_EquipableItem, cssi_EquipableItem__init_, cssia_ClassArmor, cssia_ClassArmor__init_, csssu_UpdateService, csssu_UpdateService__init_, csssn_NewsService, csssn_NewsService__init_, cssw_WndSettings, cssw_WndSettings__init_, cssw_WndTabbed, cssw_WndTabbed__init_, cbgu_SerializationException,
+ju_FormatterClosedException__init_, cssam_DelayedRockFall, cssam_DelayedRockFall__init_, cssab_FlavourBuff, cssab_FlavourBuff__init_, cssab_Buff, cssab_Buff__init_, csslt_RockfallTrap, csslt_RockfallTrap__init_, csslt_Trap, csslt_Trap__init_, cssi_EquipableItem, cssi_EquipableItem__init_, cssia_ClassArmor, cssia_ClassArmor__init_, cssw_WndSettings, cssw_WndSettings__init_, cssw_WndTabbed, cssw_WndTabbed__init_, csssn_NewsService, csssn_NewsService__init_, csssu_UpdateService, csssu_UpdateService__init_, cbgu_SerializationException,
 cbgu_SerializationException__init_3, cssu_HealthBar, cssu_HealthBar__init_, cbgu_JsonValue$PrettyPrintSettings, cbgu_JsonValue$PrettyPrintSettings__init_, cssam_CrystalSpire, cssam_CrystalSpire__init_, cssam_Mob, cssam_Mob__init_, cssam_GnollGeomancer, cssam_GnollGeomancer__init_, cssam_DwarfKing, cssam_DwarfKing__init_, cssiw_WandOfBlastWave, cssiw_WandOfBlastWave__init_, cssiw_DamageWand, cssiw_DamageWand__init_, cssiw_Wand, cssiw_Wand__init_, cssam_Necromancer, cssam_Necromancer__init_, cssia_DriedRose$GhostHero,
 cssia_DriedRose$GhostHero__init_0, cssamn_DirectableAlly, cssamn_DirectableAlly__init_, cssamn_NPC, cssamn_NPC__init_, jl_NoSuchMethodException, jl_NoSuchMethodException__init_0, jl_NoSuchFieldException, jl_NoSuchFieldException__init_, cbgu_Sort, cbgu_Sort__init_, cbgu_Select, cbgu_Select__init_, cbggg_ParticleEmitter, cbggg_ParticleEmitter__init_0, ji_UnsupportedEncodingException, ji_UnsupportedEncodingException__init_0, jt_DecimalFormat, jt_DecimalFormat__init_0, jt_DecimalFormatSymbols, jt_DecimalFormatSymbols__init_0,
 cssl_Level, cssl_Level__init_, csse_Ripple, csse_Ripple__init_, jt_NumberFormat, jt_NumberFormat__init_, csss_HeroSelectScene, csss_HeroSelectScene__init_, csst_DungeonTerrainTilemap, csst_DungeonTerrainTilemap__init_, csst_GridTileMap, csst_GridTileMap__init_, csst_WallOcclusionTilemap, csst_WallOcclusionTilemap__init_, csss_HeroSprite, csss_HeroSprite__init_, csst_RaisedTerrainTilemap, csst_RaisedTerrainTilemap__init_, csst_DungeonWallsTilemap, csst_DungeonWallsTilemap__init_, csst_WallBlockingTilemap, csst_WallBlockingTilemap__init_,
@@ -1020733,79 +1021188,80 @@ cbgggu_DefaultRenderableSorter__init_, cbgggu_DefaultShaderProvider, cbgggu_Defa
 csslrs_CircleBasinRoom, csslrs_CircleBasinRoom__init_, csslrs_RegionDecoLineRoom, csslrs_RegionDecoLineRoom__init_, csslrs_SegmentedRoom, csslrs_SegmentedRoom__init_, csslrs_PillarsRoom, csslrs_PillarsRoom__init_, csslrs_ChasmBridgeRoom, csslrs_ChasmBridgeRoom__init_, csslrs_CellBlockRoom, csslrs_CellBlockRoom__init_, csslrs_CaveRoom, csslrs_CaveRoom__init_, csslrs_RegionDecoBridgeRoom, csslrs_RegionDecoBridgeRoom__init_, csslrs_CavesFissureRoom, csslrs_CavesFissureRoom__init_, csslrs_CirclePitRoom, csslrs_CirclePitRoom__init_,
 csslrs_CircleWallRoom, csslrs_CircleWallRoom__init_, csslrs_HallwayRoom, csslrs_HallwayRoom__init_, csslrs_LibraryHallRoom, csslrs_LibraryHallRoom__init_, csslrs_LibraryRingRoom, csslrs_LibraryRingRoom__init_, csslrs_StatuesRoom, csslrs_StatuesRoom__init_, csslrs_SegmentedLibraryRoom, csslrs_SegmentedLibraryRoom__init_, csslrs_RuinsRoom, csslrs_RuinsRoom__init_, csslrs_ChasmRoom, csslrs_ChasmRoom__init_, csslrs_SkullsRoom, csslrs_SkullsRoom__init_, csslrs_RitualRoom, csslrs_RitualRoom__init_, csslrs_PlantsRoom,
 csslrs_PlantsRoom__init_, csslrs_AquariumRoom, csslrs_AquariumRoom__init_, csslrs_PlatformRoom, csslrs_PlatformRoom__init_, csslrs_BurnedRoom, csslrs_BurnedRoom__init_, csslrs_FissureRoom, csslrs_FissureRoom__init_, csslrs_GrassyGraveRoom, csslrs_GrassyGraveRoom__init_, csslrs_StripedRoom, csslrs_StripedRoom__init_, csslrs_StudyRoom, csslrs_StudyRoom__init_, csslrs_SuspiciousChestRoom, csslrs_SuspiciousChestRoom__init_, csslrs_MinefieldRoom, csslrs_MinefieldRoom__init_, cssahs_AuraOfProtection$AuraBuff, cssahs_AuraOfProtection$AuraBuff__init_,
-cssahs_LifeLinkSpell$LifeLinkSpellBuff, cssahs_LifeLinkSpell$LifeLinkSpellBuff__init_, cbgggs_DefaultShader$Config, cbgggs_DefaultShader$Config__init_, csslrs_StandardBridgeRoom, csslrs_StandardBridgeRoom__init_, csslrs_PatchRoom, csslrs_PatchRoom__init_, csslrs_StatueLineRoom, csslrs_StatueLineRoom__init_, cbgggm_Node, cbgggm_Node__init_, cbgggm_NodePart, cbgggm_NodePart__init_, cssah_Talent$LethalMomentumTracker, cssah_Talent$LethalMomentumTracker__init_, cssah_Talent$LethalHasteCooldown, cssah_Talent$LethalHasteCooldown__init_,
-cssab_GreaterHaste, cssab_GreaterHaste__init_, cssab_Corruption, cssab_Corruption__init_, cssiwe_Crystal$CrystalRepair, cssiwe_Crystal$CrystalRepair__init_, cssia_LloydsBeacon, cssia_LloydsBeacon__init_, cbgggs_BaseShader, cbgggs_BaseShader__init_, cssiw_WandOfLivingEarth$RockArmor, cssiw_WandOfLivingEarth$RockArmor__init_, cssp_Earthroot$Armor, cssp_Earthroot$Armor__init_, cssahs_ShieldOfLight$ShieldOfLightTracker, cssahs_ShieldOfLight$ShieldOfLightTracker__init_, cssahs_HolyWard$HolyArmBuff, cssahs_HolyWard$HolyArmBuff__init_,
-cssahad_Challenge$SpectatorFreeze, cssahad_Challenge$SpectatorFreeze__init_, cssahad_Challenge$EliminationMatchTracker, cssahad_Challenge$EliminationMatchTracker__init_, cssib_Bomb$DoubleBomb, cssib_Bomb$DoubleBomb__init_, cssiwe_Corrupting$CorruptingTracker, cssiwe_Corrupting$CorruptingTracker__init_, cssam_Brute$BruteRage, cssam_Brute$BruteRage__init_, ju_Hashtable$4$iterator$lambda$_5_0, ju_Hashtable$4$iterator$lambda$_5_0__init_, cssia_DriedRose$Petal, cssia_DriedRose$Petal__init_, cssah_Talent$CachedRationsDropped,
+cssahs_LifeLinkSpell$LifeLinkSpellBuff, cssahs_LifeLinkSpell$LifeLinkSpellBuff__init_, cbgggs_DefaultShader$Config, cbgggs_DefaultShader$Config__init_, csslrs_StandardBridgeRoom, csslrs_StandardBridgeRoom__init_, csslrs_PatchRoom, csslrs_PatchRoom__init_, csslrs_StatueLineRoom, csslrs_StatueLineRoom__init_, cbgggm_Node, cbgggm_Node__init_, cbgggm_NodePart, cbgggm_NodePart__init_, cssam_Brute$BruteRage, cssam_Brute$BruteRage__init_, cssiwe_Crystal$CrystalRepair, cssiwe_Crystal$CrystalRepair__init_, cssah_Talent$LethalMomentumTracker,
+cssah_Talent$LethalMomentumTracker__init_, cssah_Talent$LethalHasteCooldown, cssah_Talent$LethalHasteCooldown__init_, cssab_GreaterHaste, cssab_GreaterHaste__init_, cssab_Corruption, cssab_Corruption__init_, cbgggs_BaseShader, cbgggs_BaseShader__init_, cssiw_WandOfLivingEarth$RockArmor, cssiw_WandOfLivingEarth$RockArmor__init_, cssp_Earthroot$Armor, cssp_Earthroot$Armor__init_, cssahs_ShieldOfLight$ShieldOfLightTracker, cssahs_ShieldOfLight$ShieldOfLightTracker__init_, cssahs_HolyWard$HolyArmBuff, cssahs_HolyWard$HolyArmBuff__init_,
+cssahad_Challenge$SpectatorFreeze, cssahad_Challenge$SpectatorFreeze__init_, cssahad_Challenge$EliminationMatchTracker, cssahad_Challenge$EliminationMatchTracker__init_, cssiwe_Corrupting$CorruptingTracker, cssiwe_Corrupting$CorruptingTracker__init_, cssia_LloydsBeacon, cssia_LloydsBeacon__init_, cssib_Bomb$DoubleBomb, cssib_Bomb$DoubleBomb__init_, ju_Hashtable$4$iterator$lambda$_5_0, ju_Hashtable$4$iterator$lambda$_5_0__init_, cssia_DriedRose$Petal, cssia_DriedRose$Petal__init_, cssah_Talent$CachedRationsDropped,
 cssah_Talent$CachedRationsDropped__init_, cssij_GuidePage, cssij_GuidePage__init_, csslp_CavesPainter, csslp_CavesPainter__init_, cssl_CavesBossLevel$CityEntrance, cssl_CavesBossLevel$CityEntrance__init_, cssl_CavesBossLevel$EntranceTerrain, cssl_CavesBossLevel$EntranceTerrain__init_, cssl_CavesBossLevel$EntranceOverhang, cssl_CavesBossLevel$EntranceOverhang__init_, cssl_CavesBossLevel$ArenaVisuals, cssl_CavesBossLevel$ArenaVisuals__init_, csslrs_ImpShopRoom, csslrs_ImpShopRoom__init_, csslp_CityPainter, csslp_CityPainter__init_,
 cssl_CityBossLevel$CustomGroundVisuals, cssl_CityBossLevel$CustomGroundVisuals__init_, cssl_CityBossLevel$CustomTerrainVisuals, cssl_CityBossLevel$CustomTerrainVisuals__init_, cssl_CityBossLevel$CustomWallVisuals, cssl_CityBossLevel$CustomWallVisuals__init_, cssl_HallsBossLevel$CenterPieceVisuals, cssl_HallsBossLevel$CenterPieceVisuals__init_, cssl_HallsBossLevel$CenterPieceWalls, cssl_HallsBossLevel$CenterPieceWalls__init_, cssl_LastLevel$CustomFloor, cssl_LastLevel$CustomFloor__init_, cssl_LastLevel$CenterPieceVisuals,
 cssl_LastLevel$CenterPieceVisuals__init_, cssl_LastLevel$CenterPieceWalls, cssl_LastLevel$CenterPieceWalls__init_, cssl_MiningLevel$BorderTopDarken, cssl_MiningLevel$BorderTopDarken__init_, cssl_MiningLevel$BorderWallsDarken, cssl_MiningLevel$BorderWallsDarken__init_, cssis_BeaconOfReturning$BeaconTracker, cssis_BeaconOfReturning$BeaconTracker__init_, cssahs_HolyWeapon$HolyWepBuff, cssahs_HolyWeapon$HolyWepBuff__init_, cssamqv_VaultBossElemental$PinCushionRemover, cssamqv_VaultBossElemental$PinCushionRemover__init_,
 cssis_ReclaimTrap$ReclaimedTrap, cssis_ReclaimTrap$ReclaimedTrap__init_, cssab_TimeStasis, cssab_TimeStasis__init_, cssipe_PotionOfCleansing$Cleanse, cssipe_PotionOfCleansing$Cleanse__init_, cssab_Combo, cssab_Combo__init_, cssiwm_Sai$ComboStrikeTracker, cssiwm_Sai$ComboStrikeTracker__init_, cssw_WndGame, cssw_WndGame__init_, cssipe_PotionOfDivineInspiration$DivineInspirationTracker, cssipe_PotionOfDivineInspiration$DivineInspirationTracker__init_, cssipe_ElixirOfMight$HTBoost, cssipe_ElixirOfMight$HTBoost__init_,
 cssahad_Challenge, cssahad_Challenge__init_, cssahs_BodyForm$BodyFormBuff, cssahs_BodyForm$BodyFormBuff__init_, cssu_KeyDisplay, cssu_KeyDisplay__init_, cssab_Preparation, cssab_Preparation__init_, cssiwm_RoundShield$GuardTracker, cssiwm_RoundShield$GuardTracker__init_, cssahar_DeathMark$DeathMarkTracker, cssahar_DeathMark$DeathMarkTracker__init_, cssep_ShadowParticle, cssep_ShadowParticle__init_, cwn_Halo, cwn_Halo__init_, cssep_SnowParticle, cssep_SnowParticle__init_, cssep_FlameParticle, cssep_FlameParticle__init_,
-cssep_ElmoParticle, cssep_ElmoParticle__init_, cssep_PoisonParticle, cssep_PoisonParticle__init_, cssep_WebParticle, cssep_WebParticle__init_, cssep_SparkParticle, cssep_SparkParticle__init_, css_Rankings$Record, css_Rankings$Record__init_, csslrs_ShopRoom, csslrs_ShopRoom__init_, cssij_RegionLorePage$Sewers, cssij_RegionLorePage$Sewers__init_, cssij_RegionLorePage$Prison, cssij_RegionLorePage$Prison__init_, cssij_RegionLorePage$Caves, cssij_RegionLorePage$Caves__init_, cssij_RegionLorePage$City, cssij_RegionLorePage$City__init_,
-cssij_RegionLorePage$Halls, cssij_RegionLorePage$Halls__init_, cssam_Tengu$BombAbility$BombItem, cssam_Tengu$BombAbility$BombItem__init_, cssam_Tengu$ShockerAbility$ShockerItem, cssam_Tengu$ShockerAbility$ShockerItem__init_, csslp_RegularPainter, csslp_RegularPainter__init_, csslrqv_VaultFinalRoom, csslrqv_VaultFinalRoom__init_, cssw_WndJournal, cssw_WndJournal__init_, cssw_WndJournal$BadgesTab, cssw_WndJournal$BadgesTab__init_, cssib_Bomb$Fuse, cssib_Bomb$Fuse__init_, cssam_GnollGeomancer$RockArmor, cssam_GnollGeomancer$RockArmor__init_,
-cssep_ChallengeParticle, cssep_ChallengeParticle__init_, csslr_Room$Door, csslr_Room$Door__init_0, csslrs_EmptyRoom, csslrs_EmptyRoom__init_0, csss_GooSprite$GooParticle, csss_GooSprite$GooParticle__init_, cssep_EarthParticle, cssep_EarthParticle__init_, cssah_HeroAction, cssah_HeroAction__init_, cbgggu_MeshBuilder, cbgggu_MeshBuilder__init_, cbgggm_Animation, cbgggm_Animation__init_, cbggg_Renderable, cbggg_Renderable__init_, csse_MagicMissile$MagicParticle, csse_MagicMissile$MagicParticle__init_, cssiwc_Explosive$ExplosiveCurseBomb,
-cssiwc_Explosive$ExplosiveCurseBomb__init_, cssib_Bomb$ConjuredBomb, cssib_Bomb$ConjuredBomb__init_, csslrq_MassGraveRoom, csslrq_MassGraveRoom__init_, cssiq_CorpseDust$DustGhostSpawner, cssiq_CorpseDust$DustGhostSpawner__init_, csslrq_RotGardenRoom, csslrq_RotGardenRoom__init_, csslrq_RitualSiteRoom, csslrq_RitualSiteRoom__init_, cbgggu_MeshPartBuilder$VertexInfo, cbgggu_MeshPartBuilder$VertexInfo__init_0, cbgu_ShortArray, cbgu_ShortArray__init_, cbgm_Matrix3, cbgm_Matrix3__init_0, cbgmc_BoundingBox, cbgmc_BoundingBox__init_,
-cssiw_CursedWand$BurnAndFreeze, cssiw_CursedWand$BurnAndFreeze__init_, cssiw_CursedWand$SpawnRegrowth, cssiw_CursedWand$SpawnRegrowth__init_, cssiw_CursedWand$RandomTeleport, cssiw_CursedWand$RandomTeleport__init_, cssiw_CursedWand$RandomGas, cssiw_CursedWand$RandomGas__init_, cssiw_CursedWand$RandomAreaEffect, cssiw_CursedWand$RandomAreaEffect__init_, cssiw_CursedWand$Bubbles, cssiw_CursedWand$Bubbles__init_, cssiw_CursedWand$RandomWand, cssiw_CursedWand$RandomWand__init_, cssiw_CursedWand$SelfOoze, cssiw_CursedWand$SelfOoze__init_,
-cssiw_CursedWand$RandomPlant, cssiw_CursedWand$RandomPlant__init_, cssiw_CursedWand$HealthTransfer, cssiw_CursedWand$HealthTransfer__init_, cssiw_CursedWand$Explosion, cssiw_CursedWand$Explosion__init_, cssiw_CursedWand$LightningBolt, cssiw_CursedWand$LightningBolt__init_, cssiw_CursedWand$Geyser, cssiw_CursedWand$Geyser__init_, cssiw_CursedWand$SummonSheep, cssiw_CursedWand$SummonSheep__init_, cssiw_CursedWand$Levitate, cssiw_CursedWand$Levitate__init_, cssiw_CursedWand$Alarm, cssiw_CursedWand$Alarm__init_,
-cssiw_CursedWand$SheepPolymorph, cssiw_CursedWand$SheepPolymorph__init_, cssiw_CursedWand$CurseEquipment, cssiw_CursedWand$CurseEquipment__init_, cssiw_CursedWand$InterFloorTeleport, cssiw_CursedWand$InterFloorTeleport__init_, cssiw_CursedWand$SummonMonsters, cssiw_CursedWand$SummonMonsters__init_, cssiw_CursedWand$FireBall, cssiw_CursedWand$FireBall__init_, cssiw_CursedWand$ConeOfColors, cssiw_CursedWand$ConeOfColors__init_, cssiw_CursedWand$MassInvuln, cssiw_CursedWand$MassInvuln__init_, cssiw_CursedWand$Petrify,
-cssiw_CursedWand$Petrify__init_, cssiw_CursedWand$ForestFire, cssiw_CursedWand$ForestFire__init_, cssiw_CursedWand$SpawnGoldenMimic, cssiw_CursedWand$SpawnGoldenMimic__init_, cssiw_CursedWand$AbortRetryFail, cssiw_CursedWand$AbortRetryFail__init_, cssiw_CursedWand$RandomTransmogrify, cssiw_CursedWand$RandomTransmogrify__init_, cssiw_CursedWand$HeroShapeShift, cssiw_CursedWand$HeroShapeShift__init_, cssiw_CursedWand$SuperNova, cssiw_CursedWand$SuperNova__init_, cssiw_CursedWand$SinkHole, cssiw_CursedWand$SinkHole__init_,
-cssiw_CursedWand$GravityChaos, cssiw_CursedWand$GravityChaos__init_, cbgggm_MeshPart, cbgggm_MeshPart__init_, cssiw_CursedWand$CursedEffect, cssiw_CursedWand$CursedEffect__init_, cssab_Barrier, cssab_Barrier__init_, cssia_TalismanOfForesight$CharDetectTracker, cssia_TalismanOfForesight$CharDetectTracker__init_, cssise_ScrollOfEnchantment$WndEnchantSelect, cssise_ScrollOfEnchantment$WndEnchantSelect__init_0, cssise_ScrollOfEnchantment$WndGlyphSelect, cssise_ScrollOfEnchantment$WndGlyphSelect__init_, cssise_ScrollOfSirensSong$Enthralled,
-cssise_ScrollOfSirensSong$Enthralled__init_, cssab_HoldFast, cssab_HoldFast__init_, cssah_Talent$PatientStrikeTracker, cssah_Talent$PatientStrikeTracker__init_, cssah_Talent$ProtectiveShadowsTracker, cssah_Talent$ProtectiveShadowsTracker__init_, cssab_Adrenaline, cssab_Adrenaline__init_, cssia_MasterThievesArmband$StolenTracker, cssia_MasterThievesArmband$StolenTracker__init_, cssiwe_Lucky$LuckProc, cssiwe_Lucky$LuckProc__init_, cssit_ChaoticCenser$CenserGasTracker, cssit_ChaoticCenser$CenserGasTracker__init_,
-cssir_RingOfForce$BrawlersStance, cssir_RingOfForce$BrawlersStance__init_, cssab_ArtifactRecharge, cssab_ArtifactRecharge__init_, cssab_Recharging, cssab_Recharging__init_, cssab_MonkEnergy$MonkAbility$UnarmedAbilityTracker, cssab_MonkEnergy$MonkAbility$UnarmedAbilityTracker__init_, cssahs_GuidingLight$Illuminated, cssahs_GuidingLight$Illuminated__init_, cssah_Talent$BountyHunterTracker, cssah_Talent$BountyHunterTracker__init_, cssab_Fury, cssab_Fury__init_, cssahs_BeamingRay$BeamingRayBoost, cssahs_BeamingRay$BeamingRayBoost__init_,
-cssahaw_Endure$EndureTracker, cssahaw_Endure$EndureTracker__init_, cssab_MonkEnergy$MonkAbility$Meditate$MeditateResistance, cssab_MonkEnergy$MonkAbility$Meditate$MeditateResistance__init_, cssiag_Viscosity$ViscosityTracker, cssiag_Viscosity$ViscosityTracker__init_, cssab_FireImbue, cssab_FireImbue__init_, cssab_FrostImbue, cssab_FrostImbue__init_, cssah_Talent$CombinedLethalityAbilityTracker, cssah_Talent$CombinedLethalityAbilityTracker__init_, cssab_MonkEnergy, cssab_MonkEnergy__init_, cssu_CurrencyIndicator,
-cssu_CurrencyIndicator__init_, cssahar_DeathMark, cssahar_DeathMark__init_, csslt_PitfallTrap$DelayedPit, csslt_PitfallTrap$DelayedPit__init_, cssab_Haste, cssab_Haste__init_, cssp_Sungrass$Health, cssp_Sungrass$Health__init_, cssab_ToxicImbue, cssab_ToxicImbue__init_, cssab_Levitation, cssab_Levitation__init_, cssab_Bless, cssab_Bless__init_, cssl_CavesBossLevel$PylonEnergy, cssl_CavesBossLevel$PylonEnergy__init_, cssab_EnhancedRings, cssab_EnhancedRings__init_, cssiwm_Sickle$HarvestBleedTracker, cssiwm_Sickle$HarvestBleedTracker__init_,
-cssab_ArcaneArmor, cssab_ArcaneArmor__init_, cssiwe_Grim$GrimTracker, cssiwe_Grim$GrimTracker__init_, cssiwe_Kinetic$KineticTracker, cssiwe_Kinetic$KineticTracker__init_, cssiwe_Kinetic$ConservedDamage, cssiwe_Kinetic$ConservedDamage__init_, cssiwe_Vorpal$VorpalTracker, cssiwe_Vorpal$VorpalTracker__init_, cssiag_Viscosity$DeferedDamage, cssiag_Viscosity$DeferedDamage__init_, cssam_DwarfKing$DKBarrior, cssam_DwarfKing$DKBarrior__init_, cssab_WellFed, cssab_WellFed__init_, cssam_ArmoredBrute$ArmoredRage, cssam_ArmoredBrute$ArmoredRage__init_,
-cssam_FungalSpinner, cssam_FungalSpinner__init_, csslb_FigureEightBuilder, csslb_FigureEightBuilder__init_0, csslb_LoopBuilder, csslb_LoopBuilder__init_, csslb_GridBuilder, csslb_GridBuilder__init_, csslrs_SewerBossEntranceRoom, csslrs_SewerBossEntranceRoom__init_, csslrs_SewerBossExitRoom, csslrs_SewerBossExitRoom__init_, csslrs_RatKingRoom, csslrs_RatKingRoom__init_, csslrs_DemonSpawnerRoom, csslrs_DemonSpawnerRoom__init_, csslrq_MineEntrance, csslrq_MineEntrance__init_, csslrq_MineGiantRoom, csslrq_MineGiantRoom__init_,
-csslrq_MineLargeRoom, csslrq_MineLargeRoom__init_, csslrq_MineSmallRoom, csslrq_MineSmallRoom__init_0, csslrq_MineSecretRoom, csslrq_MineSecretRoom__init_, csslrqv_VaultEntranceRoom, csslrqv_VaultEntranceRoom__init_, csslrqv_VaultTokensRoom, csslrqv_VaultTokensRoom__init_, csslrqv_VaultSimpleEnemyTreasureRoom, csslrqv_VaultSimpleEnemyTreasureRoom__init_, csslp_SewerPainter, csslp_SewerPainter__init_, csslp_PrisonPainter, csslp_PrisonPainter__init_, csslp_HallsPainter, csslp_HallsPainter__init_, csslp_MiningLevelPainter,
-csslp_MiningLevelPainter__init_, csss_SupporterScene, csss_SupporterScene__init_, csss_RankingsScene, csss_RankingsScene__init_, csss_JournalScene, csss_JournalScene__init_, csss_NewsScene, csss_NewsScene__init_, csss_ChangesScene, csss_ChangesScene__init_, csss_AboutScene, csss_AboutScene__init_, cssah_Talent$WandPreservationCounter, cssah_Talent$WandPreservationCounter__init_, cssiwm_Scimitar$SwordDance, cssiwm_Scimitar$SwordDance__init_, cbgggm_NodeAnimation, cbgggm_NodeAnimation__init_, cssah_Talent$PreciseAssaultTracker,
-cssah_Talent$PreciseAssaultTracker__init_, cssah_Talent$LiquidAgilACCTracker, cssah_Talent$LiquidAgilACCTracker__init_, cssab_SnipersMark, cssab_SnipersMark__init_, cssah_Talent$FollowupStrikeTracker, cssah_Talent$FollowupStrikeTracker__init_, cssah_Talent$DeadlyFollowupTracker, cssah_Talent$DeadlyFollowupTracker__init_, cssab_Foresight, cssab_Foresight__init_, cssahad_Feint$AfterImage$FeintConfusion, cssahad_Feint$AfterImage$FeintConfusion__init_, cssam_Monk$Focus, cssam_Monk$Focus__init_, cssep_ShaftParticle,
-cssep_ShaftParticle__init_, cssep_RainbowParticle, cssep_RainbowParticle__init_, cssep_CorrosionParticle, cssep_CorrosionParticle__init_, cssah_Talent$SearingLightCooldown, cssah_Talent$SearingLightCooldown__init_, csse_CheckedCell, csse_CheckedCell__init_, cssah_Talent$LiquidAgilEVATracker, cssah_Talent$LiquidAgilEVATracker__init_, cssw_WndJournal$GuideTab, cssw_WndJournal$GuideTab__init_, cssw_WndJournal$AlchemyTab, cssw_WndJournal$AlchemyTab__init_, cssw_WndJournal$CatalogTab, cssw_WndJournal$CatalogTab__init_,
-cssaha_Ratmogrify, cssaha_Ratmogrify__init_, cssep_BlastParticle, cssep_BlastParticle__init_, csse_MagicMissile$WardParticle, csse_MagicMissile$WardParticle__init_, cssir_RingOfWealth$TriesToDropTracker, cssir_RingOfWealth$TriesToDropTracker__init_, cssir_RingOfWealth$DropsToEquipTracker, cssir_RingOfWealth$DropsToEquipTracker__init_, cssab_WandEmpower, cssab_WandEmpower__init_, cssab_PhysicalEmpower, cssab_PhysicalEmpower__init_, cssah_Talent$SatiatedSpellsTracker, cssah_Talent$SatiatedSpellsTracker__init_,
-cssab_MonkEnergy$MonkAbility$Focus$FocusBuff, cssab_MonkEnergy$MonkAbility$Focus$FocusBuff__init_, cssia_TimekeepersHourglass$sandBag, cssia_TimekeepersHourglass$sandBag__init_, csse_Wound, csse_Wound__init_, cssep_PitfallParticle, cssep_PitfallParticle__init_, cssah_Talent$ProvokedAngerTracker, cssah_Talent$ProvokedAngerTracker__init_, cssiwm_RunicBlade$RunicSlashTracker, cssiwm_RunicBlade$RunicSlashTracker__init_, cssahs_Smite$SmiteTracker, cssahs_Smite$SmiteTracker__init_, cssahad_ElementalStrike$DirectedPowerTracker,
-cssahad_ElementalStrike$DirectedPowerTracker__init_, cssah_Talent$SpiritBladesTracker, cssah_Talent$SpiritBladesTracker__init_, cssah_Talent$StrikingWaveTracker, cssah_Talent$StrikingWaveTracker__init_, csss_FungalSpinnerSprite, csss_FungalSpinnerSprite__init_, cssab_ChampionEnemy$Blazing, cssab_ChampionEnemy$Blazing__init_, cssab_ChampionEnemy$Projecting, cssab_ChampionEnemy$Projecting__init_, cssab_ChampionEnemy$AntiMagic, cssab_ChampionEnemy$AntiMagic__init_, cssab_ChampionEnemy$Blessed, cssab_ChampionEnemy$Blessed__init_,
-cssab_ChampionEnemy$Growing, cssab_ChampionEnemy$Growing__init_, csslb_RegularBuilder, csslb_RegularBuilder__init_, csslb_Builder, csslb_Builder__init_, csslrse_EntranceRoom, csslrse_EntranceRoom__init_, csslrse_ExitRoom, csslrse_ExitRoom__init_, csslrs_LaboratoryRoom, csslrs_LaboratoryRoom__init_, csslrs_GooBossRoom, csslrs_GooBossRoom__init_, csslrs_DiamondGooRoom, csslrs_DiamondGooRoom__init_, csslrs_WalledGooRoom, csslrs_WalledGooRoom__init_, csslrs_ThinPillarsGooRoom, csslrs_ThinPillarsGooRoom__init_, csslrs_ThickPillarsGooRoom,
-csslrs_ThickPillarsGooRoom__init_, csslrq_BlacksmithRoom, csslrq_BlacksmithRoom__init_, csslrq_AmbitiousImpRoom, csslrq_AmbitiousImpRoom__init_, csslrqv_VaultRoom, csslrqv_VaultRoom__init_, csslrqv_VaultLongRoom, csslrqv_VaultLongRoom__init_, csslrqvt_VaultTreasureRoom, csslrqvt_VaultTreasureRoom__init_, cssl_PrisonBossLevel$ExitVisual, cssl_PrisonBossLevel$ExitVisual__init_, cssl_PrisonBossLevel$ExitVisualWalls, cssl_PrisonBossLevel$ExitVisualWalls__init_, cssab_ScrollEmpower, cssab_ScrollEmpower__init_, cssahs_RecallInscription$UsedItemTracker,
-cssahs_RecallInscription$UsedItemTracker__init_, cbggg_ParticleEmitter$RangedNumericValue, cbggg_ParticleEmitter$RangedNumericValue__init_0, cbggg_ParticleEmitter$IndependentScaledNumericValue, cbggg_ParticleEmitter$IndependentScaledNumericValue__init_0, cbggg_ParticleEmitter$ScaledNumericValue, cbggg_ParticleEmitter$ScaledNumericValue__init_0, cbggg_ParticleEmitter$GradientColorValue, cbggg_ParticleEmitter$GradientColorValue__init_, cbggg_ParticleEmitter$SpawnShapeValue, cbggg_ParticleEmitter$SpawnShapeValue__init_,
-cssah_Talent$AggressiveBarrierCooldown, cssah_Talent$AggressiveBarrierCooldown__init_, csss_AlchemyScene, csss_AlchemyScene__init_, cssipe_ElixirOfFeatherFall$FeatherBuff, cssipe_ElixirOfFeatherFall$FeatherBuff__init_, cssep_PurpleParticle, cssep_PurpleParticle__init_, cssj_Notes$CustomRecord, cssj_Notes$CustomRecord__init_0, cssu_CustomNoteButton, cssu_CustomNoteButton__init_, cssiwm_Quarterstaff$DefensiveStance, cssiwm_Quarterstaff$DefensiveStance__init_, cssab_Momentum, cssab_Momentum__init_, csslrse_WaterBridgeEntranceRoom,
-csslrse_WaterBridgeEntranceRoom__init_, csslrse_RegionDecoPatchEntranceRoom, csslrse_RegionDecoPatchEntranceRoom__init_, csslrse_RingEntranceRoom, csslrse_RingEntranceRoom__init_, csslrse_CircleBasinEntranceRoom, csslrse_CircleBasinEntranceRoom__init_, csslrse_RegionDecoLineEntranceRoom, csslrse_RegionDecoLineEntranceRoom__init_, csslrse_ChasmBridgeEntranceRoom, csslrse_ChasmBridgeEntranceRoom__init_, csslrse_PillarsEntranceRoom, csslrse_PillarsEntranceRoom__init_, csslrse_CellBlockEntranceRoom, csslrse_CellBlockEntranceRoom__init_,
-csslrse_CaveEntranceRoom, csslrse_CaveEntranceRoom__init_, csslrse_RegionDecoBridgeEntranceRoom, csslrse_RegionDecoBridgeEntranceRoom__init_, csslrse_CavesFissureEntranceRoom, csslrse_CavesFissureEntranceRoom__init_, csslrse_CircleWallEntranceRoom, csslrse_CircleWallEntranceRoom__init_, csslrse_HallwayEntranceRoom, csslrse_HallwayEntranceRoom__init_, csslrse_StatuesEntranceRoom, csslrse_StatuesEntranceRoom__init_, csslrse_LibraryHallEntranceRoom, csslrse_LibraryHallEntranceRoom__init_, csslrse_LibraryRingEntranceRoom,
-csslrse_LibraryRingEntranceRoom__init_, csslrse_RuinsEntranceRoom, csslrse_RuinsEntranceRoom__init_, csslrse_ChasmEntranceRoom, csslrse_ChasmEntranceRoom__init_, csslrse_RitualEntranceRoom, csslrse_RitualEntranceRoom__init_, csslrse_WaterBridgeExitRoom, csslrse_WaterBridgeExitRoom__init_, csslrse_RegionDecoPatchExitRoom, csslrse_RegionDecoPatchExitRoom__init_, csslrse_RingExitRoom, csslrse_RingExitRoom__init_, csslrse_CircleBasinExitRoom, csslrse_CircleBasinExitRoom__init_, csslrse_RegionDecoLineExitRoom, csslrse_RegionDecoLineExitRoom__init_,
-csslrse_ChasmBridgeExitRoom, csslrse_ChasmBridgeExitRoom__init_, csslrse_PillarsExitRoom, csslrse_PillarsExitRoom__init_, csslrse_CellBlockExitRoom, csslrse_CellBlockExitRoom__init_, csslrse_CaveExitRoom, csslrse_CaveExitRoom__init_, csslrse_RegionDecoBridgeExitRoom, csslrse_RegionDecoBridgeExitRoom__init_, csslrse_CavesFissureExitRoom, csslrse_CavesFissureExitRoom__init_, csslrse_CircleWallExitRoom, csslrse_CircleWallExitRoom__init_, csslrse_HallwayExitRoom, csslrse_HallwayExitRoom__init_, csslrse_StatuesExitRoom,
-csslrse_StatuesExitRoom__init_, csslrse_LibraryHallExitRoom, csslrse_LibraryHallExitRoom__init_, csslrse_LibraryRingExitRoom, csslrse_LibraryRingExitRoom__init_, csslrse_RuinsExitRoom, csslrse_RuinsExitRoom__init_, csslrse_ChasmExitRoom, csslrse_ChasmExitRoom__init_, csslrse_RitualExitRoom, csslrse_RitualExitRoom__init_, csslrqv_VaultRingRoom, csslrqv_VaultRingRoom__init_, csslrqv_VaultCrossRoom, csslrqv_VaultCrossRoom__init_, csslrqv_VaultQuadrantsRoom, csslrqv_VaultQuadrantsRoom__init_, csslrqv_VaultRingsRoom,
-csslrqv_VaultRingsRoom__init_, csslrqv_VaultEnemyCenterRoom, csslrqv_VaultEnemyCenterRoom__init_, csslrqv_VaultHallwayRoom, csslrqv_VaultHallwayRoom__init_, csslrqv_VaultLongRingsRoom, csslrqv_VaultLongRingsRoom__init_, csslrqv_VaultCircleRoom, csslrqv_VaultCircleRoom__init_, csslrqv_VaultAlternatingFireRoom, csslrqv_VaultAlternatingFireRoom__init_, csslrqv_VaultLasersRoom, csslrqv_VaultLasersRoom__init_, csslrqvt_VaultFlamePathRoom, csslrqvt_VaultFlamePathRoom__init_, csslrqvt_VaultLaserTreasureRoom, csslrqvt_VaultLaserTreasureRoom__init_,
-csslrqvt_VaultCircleScanTreasureRoom, csslrqvt_VaultCircleScanTreasureRoom__init_, csslrqvt_VaultSingleEnemyTreasureRoom, csslrqvt_VaultSingleEnemyTreasureRoom__init_, csslrqvt_VaultBookcaseTreasureRoom, csslrqvt_VaultBookcaseTreasureRoom__init_, csslrqvt_VaultFlamesTreasureRoom, csslrqvt_VaultFlamesTreasureRoom__init_, csslrqvt_VaultManyScansRoom, csslrqvt_VaultManyScansRoom__init_, csslrqvt_VaultMultipleEnemyTreasureRoom, csslrqvt_VaultMultipleEnemyTreasureRoom__init_, csslrqvt_VaultHardLaserTreasureRoom,
-csslrqvt_VaultHardLaserTreasureRoom__init_, cssl_PrisonBossLevel$FadingTraps, cssl_PrisonBossLevel$FadingTraps__init_, cbggg_ParticleEmitter$ParticleValue, cbggg_ParticleEmitter$ParticleValue__init_, cssep_EnergyParticle, cssep_EnergyParticle__init_, cssab_Stamina, cssab_Stamina__init_, csslrse_StatueLineEntranceRoom, csslrse_StatueLineEntranceRoom__init_, csslrse_StatueLineExitRoom, csslrse_StatueLineExitRoom__init_, cssiag_Flow$FlowTracker, cssiag_Flow$FlowTracker__init_, cssahaw_HeroicLeap, cssahaw_HeroicLeap__init_,
-cssahaw_Shockwave, cssahaw_Shockwave__init_, cssahaw_Endure, cssahaw_Endure__init_, cssaham_WildMagic, cssaham_WildMagic__init_, cssahah_SpectralBlades, cssahah_SpectralBlades__init_, cssahah_NaturesPower, cssahah_NaturesPower__init_, cssahad_Feint, cssahad_Feint__init_, cssahac_AscendedForm, cssahac_AscendedForm__init_, cssahac_Trinity, cssahac_Trinity__init_, cwu_PathFinder$Path, cwu_PathFinder$Path__init_, cssia_CapeOfThorns, cssia_CapeOfThorns__init_, cssu_ScrollingGridPane, cssu_ScrollingGridPane__init_,
-csse_MagicMissile, csse_MagicMissile__init_, cssl_SewerLevel$WaterParticle, cssl_SewerLevel$WaterParticle__init_, cssl_CityLevel$SmokeParticle, cssl_CityLevel$SmokeParticle__init_, cssl_CityLevel$GreenFlameParticle, cssl_CityLevel$GreenFlameParticle__init_, cssiwe_Blocking$BlockBuff, cssiwe_Blocking$BlockBuff__init_, cssl_CavesLevel$Sparkle, cssl_CavesLevel$Sparkle__init_, cssl_HallsLevel$FireParticle, cssl_HallsLevel$FireParticle__init_, cssab_MonkEnergy$MonkAbility, cssab_MonkEnergy$MonkAbility__init_, cssab_MonkEnergy$MonkAbility$Meditate,
-cssab_MonkEnergy$MonkAbility$Meditate__init_, cssahad_Feint$AfterImage, cssahad_Feint$AfterImage__init_, cssab_Invulnerability, cssab_Invulnerability__init_, cssab_MonkEnergy$MonkAbility$Focus, cssab_MonkEnergy$MonkAbility$Focus__init_, cssamn_MirrorImage$MirrorInvis, cssamn_MirrorImage$MirrorInvis__init_, cssab_Combo$ParryTracker, cssab_Combo$ParryTracker__init_, cssahad_ElementalStrike$ElementalStrikeFurrowCounter, cssahad_ElementalStrike$ElementalStrikeFurrowCounter__init_, cssahs_HallowedGround$HallowedFurrowTracker,
-cssahs_HallowedGround$HallowedFurrowTracker__init_, csslrs_WeakFloorRoom$HiddenWell, csslrs_WeakFloorRoom$HiddenWell__init_, csslrs_WeakFloorRoom$WellID, csslrs_WeakFloorRoom$WellID__init_, cssab_Foliage, cssab_Foliage__init_, cssp_BlandfruitBush$Seed, cssp_BlandfruitBush$Seed__init_0, csslrs_ToxicGasRoom$ToxicVent, csslrs_ToxicGasRoom$ToxicVent__init_, csslrs_ToxicGasRoom$ToxicGasSeed, csslrs_ToxicGasRoom$ToxicGasSeed__init_, cssiw_WandOfRegrowth$Seedpod$Seed, cssiw_WandOfRegrowth$Seedpod$Seed__init_0, cssiw_WandOfRegrowth$Dewcatcher$Seed,
-cssiw_WandOfRegrowth$Dewcatcher$Seed__init_0, cssab_Alchemy, cssab_Alchemy__init_, csstc_Carpet, csstc_Carpet__init_0, cssamn_ImpShopkeeper, cssamn_ImpShopkeeper__init_, cssab_Paralysis$ParalysisResist, cssab_Paralysis$ParalysisResist__init_, cssahac_AscendedForm$AscendBuff, cssahac_AscendedForm$AscendBuff__init_, cssaham_WildMagic$WildMagicTracker, cssaham_WildMagic$WildMagicTracker__init_, cssab_SwarmIntelTracker, cssab_SwarmIntelTracker__init_, cssis_StoneOfAggression$Aggression, cssis_StoneOfAggression$Aggression__init_,
-cssab_PrismaticGuard, cssab_PrismaticGuard__init_, cssam_DM300$FallingRockBuff, cssam_DM300$FallingRockBuff__init_, cssamqv_VaultBossElemental$FireWall, cssamqv_VaultBossElemental$FireWall__init_, cssamqv_VaultBossElemental$FrostVortex, cssamqv_VaultBossElemental$FrostVortex__init_, cssamqv_VaultBossElemental$LightningChase, cssamqv_VaultBossElemental$LightningChase__init_, cssiwm_Crossbow$ChargedShot, cssiwm_Crossbow$ChargedShot__init_, cssiwm_Flail$SpinAbilityTracker, cssiwm_Flail$SpinAbilityTracker__init_,
-cssab_Combo$RiposteTracker, cssab_Combo$RiposteTracker__init_, cssahah_NaturesPower$naturesPowerTracker, cssahah_NaturesPower$naturesPowerTracker__init_, csss_SurfaceScene, csss_SurfaceScene__init_, csss_TenguSprite$TenguShuriken, csss_TenguSprite$TenguShuriken__init_, cssiwc_Wayward$WaywardBuff, cssiwc_Wayward$WaywardBuff__init_, cssu_ScrollingListPane, cssu_ScrollingListPane__init_, csslrqv_VaultFinalRoom$MarkerTiles, csslrqv_VaultFinalRoom$MarkerTiles__init_, csslrqv_VaultFinalRoom$VaultTreasure, csslrqv_VaultFinalRoom$VaultTreasure__init_,
-csslrqv_VaultFinalRoom$FinalRoomDoor, csslrqv_VaultFinalRoom$FinalRoomDoor__init_, csslrqv_VaultFinalRoom$FinalRoomDoorOverhang, csslrqv_VaultFinalRoom$FinalRoomDoorOverhang__init_, cssep_SmokeParticle, cssep_SmokeParticle__init_, cssw_WndInfoTalent$TalentButtonCallback, cssw_WndInfoTalent$TalentButtonCallback__init_, csslrc_ConnectionRoom, csslrc_ConnectionRoom__init_, csse_Surprise, csse_Surprise__init_, cssab_MonkEnergy$MonkAbility$FlurryEmpowerTracker, cssab_MonkEnergy$MonkAbility$FlurryEmpowerTracker__init_,
-cssah_Talent$LingeringMagicTracker, cssah_Talent$LingeringMagicTracker__init_, cssah_Talent$SuckerPunchTracker, cssah_Talent$SuckerPunchTracker__init_, cssis_StoneOfIntuition$IntuitionUseTracker, cssis_StoneOfIntuition$IntuitionUseTracker__init_, cssiw_WandOfLightning$LightningCharge, cssiw_WandOfLightning$LightningCharge__init_, csse_MagicMissile$EarthParticle, csse_MagicMissile$EarthParticle__init_, cssib_Noisemaker$NoisemakerFuse, cssib_Noisemaker$NoisemakerFuse__init_, cssahs_HolyLance$HolyLanceVFX, cssahs_HolyLance$HolyLanceVFX__init_,
-csslrc_TunnelRoom, csslrc_TunnelRoom__init_, csslrc_BridgeRoom, csslrc_BridgeRoom__init_, csslrc_PerimeterRoom, csslrc_PerimeterRoom__init_, csslrc_WalkwayRoom, csslrc_WalkwayRoom__init_, csslrc_RingTunnelRoom, csslrc_RingTunnelRoom__init_, csslrc_RingBridgeRoom, csslrc_RingBridgeRoom__init_, cssit_ShardOfOblivion$WandUseTracker, cssit_ShardOfOblivion$WandUseTracker__init_, cssit_ShardOfOblivion$ThrownUseTracker, cssit_ShardOfOblivion$ThrownUseTracker__init_, cssab_MonkEnergy$MonkAbility$Flurry, cssab_MonkEnergy$MonkAbility$Flurry__init_,
-cssab_MonkEnergy$MonkAbility$Dash, cssab_MonkEnergy$MonkAbility$Dash__init_, cssab_MonkEnergy$MonkAbility$DragonKick, cssab_MonkEnergy$MonkAbility$DragonKick__init_, cbggge_AmbientCubemap, cbggge_AmbientCubemap__init_, cbggge_DirectionalLight, cbggge_DirectionalLight__init_, cbggge_PointLight, cbggge_PointLight__init_, cbggge_SpotLight, cbggge_SpotLight__init_, cbggge_BaseLight, cbggge_BaseLight__init_, cbgggs_BaseShader$LocalSetter, cbgggs_BaseShader$LocalSetter__init_, cbgggs_BaseShader$GlobalSetter, cbgggs_BaseShader$GlobalSetter__init_,
-cssw_WndDailies, cssw_WndDailies__init_, csslrq_RitualSiteRoom$Table, csslrq_RitualSiteRoom$Table__init_, csslrq_RitualSiteRoom$RitualMarker, csslrq_RitualSiteRoom$RitualMarker__init_, csslrq_BlacksmithRoom$QuestEntrance, csslrq_BlacksmithRoom$QuestEntrance__init_, csslrq_BlacksmithRoom$SmithyVisuals, csslrq_BlacksmithRoom$SmithyVisuals__init_, csslrq_BlacksmithRoom$FurnaceOverhang, csslrq_BlacksmithRoom$FurnaceOverhang__init_, cssamn_VaultTokenDoor, cssamn_VaultTokenDoor__init_, csslrqv_VaultTokensRoom$TokenDoorFloor,
-csslrqv_VaultTokensRoom$TokenDoorFloor__init_, cssamn_VaultMirror, cssamn_VaultMirror__init_, csslrqv_VaultEntranceRoom$QuestEntranceInternal, csslrqv_VaultEntranceRoom$QuestEntranceInternal__init_, csslrq_AmbitiousImpRoom$WallBanners, csslrq_AmbitiousImpRoom$WallBanners__init_, csslrq_MassGraveRoom$MassGraveDeco, csslrq_MassGraveRoom$MassGraveDeco__init_, csslrq_MassGraveRoom$StatueRaised, csslrq_MassGraveRoom$StatueRaised__init_, csslrq_AmbitiousImpRoom$QuestEntrance, csslrq_AmbitiousImpRoom$QuestEntrance__init_,
-csslrq_AmbitiousImpRoom$EntranceBarrier, csslrq_AmbitiousImpRoom$EntranceBarrier__init_, cssij_AlchemyPage, cssij_AlchemyPage__init_, csslrs_DemonSpawnerRoom$CustomFloor, csslrs_DemonSpawnerRoom$CustomFloor__init_, csslrs_RatKingRoom$RatKingRoomDeco, csslrs_RatKingRoom$RatKingRoomDeco__init_, csslrs_RatKingRoom$RatKingStatues, csslrs_RatKingRoom$RatKingStatues__init_, csslrs_RatKingRoom$StatueOverhang, csslrs_RatKingRoom$StatueOverhang__init_, csslrs_SewerBossExitRoom$SewerExit, csslrs_SewerBossExitRoom$SewerExit__init_,
-csslrs_SewerBossExitRoom$SewerExitOverhang, csslrs_SewerBossExitRoom$SewerExitOverhang__init_, cssam_FungalSentry, cssam_FungalSentry__init_, cssam_FungalCore, cssam_FungalCore__init_, csslrq_MineEntrance$QuestExit, csslrq_MineEntrance$QuestExit__init_, cssah_Talent$SeerShotCooldown, cssah_Talent$SeerShotCooldown__init_, cssiw_WandOfMagicMissile$MagicCharge, cssiw_WandOfMagicMissile$MagicCharge__init_, cssah_Talent$SwiftEquipCooldown, cssah_Talent$SwiftEquipCooldown__init_, cssiwm_Shuriken$ShurikenInstantTracker,
-cssiwm_Shuriken$ShurikenInstantTracker__init_, cssahs_GuidingLight$GuidingLightPriestCooldown, cssahs_GuidingLight$GuidingLightPriestCooldown__init_, cssahs_WallOfLight$LightWall, cssahs_WallOfLight$LightWall__init_, cssahs_GuidingLight$WasIlluminatedTracker, cssahs_GuidingLight$WasIlluminatedTracker__init_, cssahs_DivineIntervention$DivineShield, cssahs_DivineIntervention$DivineShield__init_, csslrc_MazeConnectionRoom, csslrc_MazeConnectionRoom__init_, cssah_Talent$EmpoweredStrikeTracker, cssah_Talent$EmpoweredStrikeTracker__init_,
-cssamqv_VaultBossElemental$FrostCone, cssamqv_VaultBossElemental$FrostCone__init_, cssamqv_VaultBossElemental$ShockResist, cssamqv_VaultBossElemental$ShockResist__init_, csse_MagicMissile$WhiteParticle, csse_MagicMissile$WhiteParticle__init_, csse_MagicMissile$SlowParticle, csse_MagicMissile$SlowParticle__init_, csse_MagicMissile$ForceParticle, csse_MagicMissile$ForceParticle__init_, csse_MagicMissile$ShamanParticle, csse_MagicMissile$ShamanParticle__init_, cssia_SkeletonKey$KeyWall, cssia_SkeletonKey$KeyWall__init_,
-cwnt_Delayer, cwnt_Delayer__init_0, cssit_ChaoticCenser$GasSpewer, cssit_ChaoticCenser$GasSpewer__init_, cssl_VaultLevel$VaultFlameTrap, cssl_VaultLevel$VaultFlameTrap__init_, csss_VaultTokenDoorSprite, csss_VaultTokenDoorSprite__init_, csss_VaultMirrorSprite, csss_VaultMirrorSprite__init_, csss_FungalSentrySprite, csss_FungalSentrySprite__init_, csss_FungalCoreSprite, csss_FungalCoreSprite__init_, csss_AmuletScene, csss_AmuletScene__init_, cssam_Tengu$BombAbility, cssam_Tengu$BombAbility__init_, cssam_Tengu$ShockerAbility,
-cssam_Tengu$ShockerAbility__init_, cssip_Potion$SeedToPotion, cssip_Potion$SeedToPotion__init_, cssp_Plant$Seed$PlaceHolder, cssp_Plant$Seed$PlaceHolder__init_, cssis_Scroll$ScrollToStone, cssis_Scroll$ScrollToStone__init_, cssif_StewedMeat$oneMeat, cssif_StewedMeat$oneMeat__init_, cssif_StewedMeat$twoMeat, cssif_StewedMeat$twoMeat__init_, cssif_StewedMeat$threeMeat, cssif_StewedMeat$threeMeat__init_, cssif_MeatPie$Recipe, cssif_MeatPie$Recipe__init_, cssif_MysteryMeat$PlaceHolder, cssif_MysteryMeat$PlaceHolder__init_,
-cssif_Blandfruit$CookFruit, cssif_Blandfruit$CookFruit__init_, cssipe_ExoticPotion$PotionToExotic, cssipe_ExoticPotion$PotionToExotic__init_, cssise_ExoticScroll$ScrollToExotic, cssise_ExoticScroll$ScrollToExotic__init_, cssib_Bomb$EnhanceBomb, cssib_Bomb$EnhanceBomb__init_, cssi_LiquidMetal$Recipe, cssi_LiquidMetal$Recipe__init_, cssiwm_MissileWeapon$PlaceHolder, cssiwm_MissileWeapon$PlaceHolder__init_, cssi_ArcaneResin$Recipe, cssi_ArcaneResin$Recipe__init_, cssiw_Wand$PlaceHolder, cssiw_Wand$PlaceHolder__init_,
-cssipb_UnstableBrew$Recipe, cssipb_UnstableBrew$Recipe__init_, cssip_Potion$PlaceHolder, cssip_Potion$PlaceHolder__init_, cssipb_CausticBrew$Recipe, cssipb_CausticBrew$Recipe__init_, cssipb_BlizzardBrew$Recipe, cssipb_BlizzardBrew$Recipe__init_, cssipb_ShockingBrew$Recipe, cssipb_ShockingBrew$Recipe__init_, cssipb_InfernalBrew$Recipe, cssipb_InfernalBrew$Recipe__init_, cssipb_AquaBrew$Recipe, cssipb_AquaBrew$Recipe__init_, cssipe_ElixirOfHoneyedHealing$Recipe, cssipe_ElixirOfHoneyedHealing$Recipe__init_, cssipe_ElixirOfAquaticRejuvenation$Recipe,
-cssipe_ElixirOfAquaticRejuvenation$Recipe__init_, cssipe_ElixirOfArcaneArmor$Recipe, cssipe_ElixirOfArcaneArmor$Recipe__init_, cssipe_ElixirOfIcyTouch$Recipe, cssipe_ElixirOfIcyTouch$Recipe__init_, cssipe_ElixirOfToxicEssence$Recipe, cssipe_ElixirOfToxicEssence$Recipe__init_, cssipe_ElixirOfDragonsBlood$Recipe, cssipe_ElixirOfDragonsBlood$Recipe__init_, cssipe_ElixirOfFeatherFall$Recipe, cssipe_ElixirOfFeatherFall$Recipe__init_, cssipe_ElixirOfMight$Recipe, cssipe_ElixirOfMight$Recipe__init_, cssis_UnstableSpell$Recipe,
-cssis_UnstableSpell$Recipe__init_, cssis_Scroll$PlaceHolder, cssis_Scroll$PlaceHolder__init_, cssis_Runestone$PlaceHolder, cssis_Runestone$PlaceHolder__init_, cssis_WildEnergy$Recipe, cssis_WildEnergy$Recipe__init_, cssis_TelekineticGrab$Recipe, cssis_TelekineticGrab$Recipe__init_, cssis_PhaseShift$Recipe, cssis_PhaseShift$Recipe__init_, cssis_Alchemize$Recipe, cssis_Alchemize$Recipe__init_, cssis_CurseInfusion$Recipe, cssis_CurseInfusion$Recipe__init_, cssis_MagicalInfusion$Recipe, cssis_MagicalInfusion$Recipe__init_,
-cssis_Recycle$Recipe, cssis_Recycle$Recipe__init_, cssis_ReclaimTrap$Recipe, cssis_ReclaimTrap$Recipe__init_, cssis_SummonElemental$Recipe, cssis_SummonElemental$Recipe__init_, cssis_BeaconOfReturning$Recipe, cssis_BeaconOfReturning$Recipe__init_, cssi_Recipe, cssi_Recipe__init_, cssit_TrinketCatalyst$Recipe, cssit_TrinketCatalyst$Recipe__init_, cssi_Recipe$SimpleRecipe, cssi_Recipe$SimpleRecipe__init_, cssit_Trinket$UpgradeTrinket, cssit_Trinket$UpgradeTrinket__init_, cssah_Talent$ImprovisedProjectileCooldown,
-cssah_Talent$ImprovisedProjectileCooldown__init_, cssw_WndSupportPrompt, cssw_WndSupportPrompt__init_, cssab_MonkEnergy$MonkAbility$FlurryCooldownTracker, cssab_MonkEnergy$MonkAbility$FlurryCooldownTracker__init_, cssamqv_VaultBossElemental$FrostResist, cssamqv_VaultBossElemental$FrostResist__init_, cssise_ScrollOfMetamorphosis$WndMetamorphReplace, cssise_ScrollOfMetamorphosis$WndMetamorphReplace__init_0, cssw_WndAndroidLocalBackupRestore, cssw_WndAndroidLocalBackupRestore__init_, cssamn_VaultMirror$MirrorSword,
-cssamn_VaultMirror$MirrorSword__init_, cssise_ScrollOfMetamorphosis$WndMetamorphChoose, cssise_ScrollOfMetamorphosis$WndMetamorphChoose__init_, cssab_SuperNovaTracker, cssab_SuperNovaTracker__init_, cssab_GravityChaosTracker, cssab_GravityChaosTracker__init_, csslrs_GooBossRoom$GooNest, csslrs_GooBossRoom$GooNest__init_, cbggga_DirectionalLightsAttribute, cbggga_DirectionalLightsAttribute__init_, cbggga_PointLightsAttribute, cbggga_PointLightsAttribute__init_, cbggga_SpotLightsAttribute, cbggga_SpotLightsAttribute__init_,
-cssahar_DeathMark$DoubleMarkTracker, cssahar_DeathMark$DoubleMarkTracker__init_, cssahaw_HeroicLeap$DoubleJumpTracker, cssahaw_HeroicLeap$DoubleJumpTracker__init_, cssif_Pasty$FishLeftover, cssif_Pasty$FishLeftover__init_, cssif_Berry$SeedCounter, cssif_Berry$SeedCounter__init_, cssis_SummonElemental$InvisAlly, cssis_SummonElemental$InvisAlly__init_, cssia_UnstableSpellbook$ExploitHandler, cssia_UnstableSpellbook$ExploitHandler__init_, cssipe_ElixirOfAquaticRejuvenation$AquaHealing, cssipe_ElixirOfAquaticRejuvenation$AquaHealing__init_,
-cssahs_HolyLance$LanceCooldown, cssahs_HolyLance$LanceCooldown__init_, cssiw_WandOfBlastWave$BWaveOnHitTracker, cssiw_WandOfBlastWave$BWaveOnHitTracker__init_, cssiwm_Sword$CleaveTracker, cssiwm_Sword$CleaveTracker__init_, cssiw_WandOfBlastWave$BlastWave, cssiw_WandOfBlastWave$BlastWave__init_, cssit_Trinket$PlaceHolder, cssit_Trinket$PlaceHolder__init_, cssah_Talent$VariedChargeTracker, cssah_Talent$VariedChargeTracker__init_, cssah_Talent$CounterAbilityTacker, cssah_Talent$CounterAbilityTacker__init_, cssah_Talent$CombinedEnergyAbilityTracker,
-cssah_Talent$CombinedEnergyAbilityTracker__init_, cssif_Blandfruit$Chunks, cssif_Blandfruit$Chunks__init_, cssise_ScrollOfEnchantment$WndConfirmCancel, cssise_ScrollOfEnchantment$WndConfirmCancel__init_, cssu_CustomNoteButton$WndItemtypeSelect, cssu_CustomNoteButton$WndItemtypeSelect__init_, cssaham_WarpBeacon$WarpBeaconTracker, cssaham_WarpBeacon$WarpBeaconTracker__init_, cssep_SpectralWallParticle, cssep_SpectralWallParticle__init_, cssam_Tengu$ShockerAbility$ShockerBlob, cssam_Tengu$ShockerAbility$ShockerBlob__init_,
-cssahad_Feint$AfterImage$AfterImageSprite, cssahad_Feint$AfterImage$AfterImageSprite__init_, cssab_SuperNovaTracker$NovaBombImmune, cssab_SuperNovaTracker$NovaBombImmune__init_, cssw_WndScoreBreakdown, cssw_WndScoreBreakdown__init_, cssahs_Sunray$SunRayUsedTracker, cssahs_Sunray$SunRayUsedTracker__init_, cssahs_Sunray$SunRayRecentlyBlindedTracker, cssahs_Sunray$SunRayRecentlyBlindedTracker__init_, cssahs_HallowedGround$HallowedTerrain, cssahs_HallowedGround$HallowedTerrain__init_, cssib_ArcaneBomb$ArcaneBombFuse,
-cssib_ArcaneBomb$ArcaneBombFuse__init_, cbgggm_NodePart$set$lambda$_4_0, cbgggm_NodePart$set$lambda$_4_0__init_, cbgggm_NodePart$set$lambda$_4_1, cbgggm_NodePart$set$lambda$_4_1__init_, cssahs_MindForm$targetSelector, cssahs_MindForm$targetSelector__init_, cssahad_ElementalStrike$ElementalStrikeLuckyTracker, cssahad_ElementalStrike$ElementalStrikeLuckyTracker__init_]);
+cssep_PoisonParticle, cssep_PoisonParticle__init_, cssep_WebParticle, cssep_WebParticle__init_, cssep_ChallengeParticle, cssep_ChallengeParticle__init_, cssep_SparkParticle, cssep_SparkParticle__init_, cssep_ElmoParticle, cssep_ElmoParticle__init_, css_Rankings$Record, css_Rankings$Record__init_, csslrs_ShopRoom, csslrs_ShopRoom__init_, cssij_RegionLorePage$Sewers, cssij_RegionLorePage$Sewers__init_, cssij_RegionLorePage$Prison, cssij_RegionLorePage$Prison__init_, cssij_RegionLorePage$Caves, cssij_RegionLorePage$Caves__init_,
+cssij_RegionLorePage$City, cssij_RegionLorePage$City__init_, cssij_RegionLorePage$Halls, cssij_RegionLorePage$Halls__init_, cssam_Tengu$BombAbility$BombItem, cssam_Tengu$BombAbility$BombItem__init_, cssam_Tengu$ShockerAbility$ShockerItem, cssam_Tengu$ShockerAbility$ShockerItem__init_, csslp_RegularPainter, csslp_RegularPainter__init_, csslrqv_VaultFinalRoom, csslrqv_VaultFinalRoom__init_, cssw_WndJournal, cssw_WndJournal__init_, cssw_WndJournal$BadgesTab, cssw_WndJournal$BadgesTab__init_, cssib_Bomb$Fuse, cssib_Bomb$Fuse__init_,
+cssam_GnollGeomancer$RockArmor, cssam_GnollGeomancer$RockArmor__init_, csslr_Room$Door, csslr_Room$Door__init_0, csslrs_EmptyRoom, csslrs_EmptyRoom__init_0, csss_GooSprite$GooParticle, csss_GooSprite$GooParticle__init_, cssep_EarthParticle, cssep_EarthParticle__init_, cssah_HeroAction, cssah_HeroAction__init_, cbgggu_MeshBuilder, cbgggu_MeshBuilder__init_, cbgggm_Animation, cbgggm_Animation__init_, cbggg_Renderable, cbggg_Renderable__init_, csse_MagicMissile$MagicParticle, csse_MagicMissile$MagicParticle__init_,
+cssiwc_Explosive$ExplosiveCurseBomb, cssiwc_Explosive$ExplosiveCurseBomb__init_, cssib_Bomb$ConjuredBomb, cssib_Bomb$ConjuredBomb__init_, csslrq_MassGraveRoom, csslrq_MassGraveRoom__init_, cssiq_CorpseDust$DustGhostSpawner, cssiq_CorpseDust$DustGhostSpawner__init_, csslrq_RotGardenRoom, csslrq_RotGardenRoom__init_, csslrq_RitualSiteRoom, csslrq_RitualSiteRoom__init_, cbgggu_MeshPartBuilder$VertexInfo, cbgggu_MeshPartBuilder$VertexInfo__init_0, cbgu_ShortArray, cbgu_ShortArray__init_, cbgm_Matrix3, cbgm_Matrix3__init_0,
+cbgmc_BoundingBox, cbgmc_BoundingBox__init_, cssiw_CursedWand$BurnAndFreeze, cssiw_CursedWand$BurnAndFreeze__init_, cssiw_CursedWand$SpawnRegrowth, cssiw_CursedWand$SpawnRegrowth__init_, cssiw_CursedWand$RandomTeleport, cssiw_CursedWand$RandomTeleport__init_, cssiw_CursedWand$RandomGas, cssiw_CursedWand$RandomGas__init_, cssiw_CursedWand$RandomAreaEffect, cssiw_CursedWand$RandomAreaEffect__init_, cssiw_CursedWand$Bubbles, cssiw_CursedWand$Bubbles__init_, cssiw_CursedWand$RandomWand, cssiw_CursedWand$RandomWand__init_,
+cssiw_CursedWand$SelfOoze, cssiw_CursedWand$SelfOoze__init_, cssiw_CursedWand$RandomPlant, cssiw_CursedWand$RandomPlant__init_, cssiw_CursedWand$HealthTransfer, cssiw_CursedWand$HealthTransfer__init_, cssiw_CursedWand$Explosion, cssiw_CursedWand$Explosion__init_, cssiw_CursedWand$LightningBolt, cssiw_CursedWand$LightningBolt__init_, cssiw_CursedWand$Geyser, cssiw_CursedWand$Geyser__init_, cssiw_CursedWand$SummonSheep, cssiw_CursedWand$SummonSheep__init_, cssiw_CursedWand$Levitate, cssiw_CursedWand$Levitate__init_,
+cssiw_CursedWand$Alarm, cssiw_CursedWand$Alarm__init_, cssiw_CursedWand$SheepPolymorph, cssiw_CursedWand$SheepPolymorph__init_, cssiw_CursedWand$CurseEquipment, cssiw_CursedWand$CurseEquipment__init_, cssiw_CursedWand$InterFloorTeleport, cssiw_CursedWand$InterFloorTeleport__init_, cssiw_CursedWand$SummonMonsters, cssiw_CursedWand$SummonMonsters__init_, cssiw_CursedWand$FireBall, cssiw_CursedWand$FireBall__init_, cssiw_CursedWand$ConeOfColors, cssiw_CursedWand$ConeOfColors__init_, cssiw_CursedWand$MassInvuln,
+cssiw_CursedWand$MassInvuln__init_, cssiw_CursedWand$Petrify, cssiw_CursedWand$Petrify__init_, cssiw_CursedWand$ForestFire, cssiw_CursedWand$ForestFire__init_, cssiw_CursedWand$SpawnGoldenMimic, cssiw_CursedWand$SpawnGoldenMimic__init_, cssiw_CursedWand$AbortRetryFail, cssiw_CursedWand$AbortRetryFail__init_, cssiw_CursedWand$RandomTransmogrify, cssiw_CursedWand$RandomTransmogrify__init_, cssiw_CursedWand$HeroShapeShift, cssiw_CursedWand$HeroShapeShift__init_, cssiw_CursedWand$SuperNova, cssiw_CursedWand$SuperNova__init_,
+cssiw_CursedWand$SinkHole, cssiw_CursedWand$SinkHole__init_, cssiw_CursedWand$GravityChaos, cssiw_CursedWand$GravityChaos__init_, cbgggm_MeshPart, cbgggm_MeshPart__init_, cssiw_CursedWand$CursedEffect, cssiw_CursedWand$CursedEffect__init_, cssab_Barrier, cssab_Barrier__init_, cssia_TalismanOfForesight$CharDetectTracker, cssia_TalismanOfForesight$CharDetectTracker__init_, cssise_ScrollOfEnchantment$WndEnchantSelect, cssise_ScrollOfEnchantment$WndEnchantSelect__init_0, cssise_ScrollOfEnchantment$WndGlyphSelect,
+cssise_ScrollOfEnchantment$WndGlyphSelect__init_, cssise_ScrollOfSirensSong$Enthralled, cssise_ScrollOfSirensSong$Enthralled__init_, cssab_HoldFast, cssab_HoldFast__init_, cssah_Talent$PatientStrikeTracker, cssah_Talent$PatientStrikeTracker__init_, cssah_Talent$ProtectiveShadowsTracker, cssah_Talent$ProtectiveShadowsTracker__init_, cssit_ChaoticCenser$CenserGasTracker, cssit_ChaoticCenser$CenserGasTracker__init_, cssir_RingOfForce$BrawlersStance, cssir_RingOfForce$BrawlersStance__init_, cssab_ArtifactRecharge,
+cssab_ArtifactRecharge__init_, cssab_Recharging, cssab_Recharging__init_, cssab_Adrenaline, cssab_Adrenaline__init_, cssia_MasterThievesArmband$StolenTracker, cssia_MasterThievesArmband$StolenTracker__init_, cssiwe_Lucky$LuckProc, cssiwe_Lucky$LuckProc__init_, cssab_MonkEnergy$MonkAbility$UnarmedAbilityTracker, cssab_MonkEnergy$MonkAbility$UnarmedAbilityTracker__init_, cssahs_GuidingLight$Illuminated, cssahs_GuidingLight$Illuminated__init_, cssah_Talent$BountyHunterTracker, cssah_Talent$BountyHunterTracker__init_,
+cssab_Fury, cssab_Fury__init_, cssahs_BeamingRay$BeamingRayBoost, cssahs_BeamingRay$BeamingRayBoost__init_, cssahaw_Endure$EndureTracker, cssahaw_Endure$EndureTracker__init_, cssab_MonkEnergy$MonkAbility$Meditate$MeditateResistance, cssab_MonkEnergy$MonkAbility$Meditate$MeditateResistance__init_, cssiag_Viscosity$ViscosityTracker, cssiag_Viscosity$ViscosityTracker__init_, cssab_FireImbue, cssab_FireImbue__init_, cssab_FrostImbue, cssab_FrostImbue__init_, cssah_Talent$CombinedLethalityAbilityTracker, cssah_Talent$CombinedLethalityAbilityTracker__init_,
+cssab_MonkEnergy, cssab_MonkEnergy__init_, cssu_CurrencyIndicator, cssu_CurrencyIndicator__init_, csslt_PitfallTrap$DelayedPit, csslt_PitfallTrap$DelayedPit__init_, cssab_EnhancedRings, cssab_EnhancedRings__init_, cssp_Sungrass$Health, cssp_Sungrass$Health__init_, cssab_ToxicImbue, cssab_ToxicImbue__init_, cssab_Haste, cssab_Haste__init_, cssab_Levitation, cssab_Levitation__init_, cssab_Bless, cssab_Bless__init_, cssam_ArmoredBrute$ArmoredRage, cssam_ArmoredBrute$ArmoredRage__init_, cssahar_DeathMark, cssahar_DeathMark__init_,
+cssiwm_Sickle$HarvestBleedTracker, cssiwm_Sickle$HarvestBleedTracker__init_, cssab_ArcaneArmor, cssab_ArcaneArmor__init_, cssiwe_Grim$GrimTracker, cssiwe_Grim$GrimTracker__init_, cssiwe_Kinetic$KineticTracker, cssiwe_Kinetic$KineticTracker__init_, cssiwe_Kinetic$ConservedDamage, cssiwe_Kinetic$ConservedDamage__init_, cssiwe_Vorpal$VorpalTracker, cssiwe_Vorpal$VorpalTracker__init_, cssiag_Viscosity$DeferedDamage, cssiag_Viscosity$DeferedDamage__init_, cssam_DwarfKing$DKBarrior, cssam_DwarfKing$DKBarrior__init_,
+cssl_CavesBossLevel$PylonEnergy, cssl_CavesBossLevel$PylonEnergy__init_, cssab_WellFed, cssab_WellFed__init_, cssam_FungalSpinner, cssam_FungalSpinner__init_, csslb_FigureEightBuilder, csslb_FigureEightBuilder__init_0, csslb_LoopBuilder, csslb_LoopBuilder__init_, csslb_GridBuilder, csslb_GridBuilder__init_, csslrs_SewerBossEntranceRoom, csslrs_SewerBossEntranceRoom__init_, csslrs_SewerBossExitRoom, csslrs_SewerBossExitRoom__init_, csslrs_RatKingRoom, csslrs_RatKingRoom__init_, csslrs_DemonSpawnerRoom, csslrs_DemonSpawnerRoom__init_,
+csslrq_MineEntrance, csslrq_MineEntrance__init_, csslrq_MineGiantRoom, csslrq_MineGiantRoom__init_, csslrq_MineLargeRoom, csslrq_MineLargeRoom__init_, csslrq_MineSmallRoom, csslrq_MineSmallRoom__init_0, csslrq_MineSecretRoom, csslrq_MineSecretRoom__init_, csslrqv_VaultEntranceRoom, csslrqv_VaultEntranceRoom__init_, csslrqv_VaultTokensRoom, csslrqv_VaultTokensRoom__init_, csslrqv_VaultSimpleEnemyTreasureRoom, csslrqv_VaultSimpleEnemyTreasureRoom__init_, csslp_SewerPainter, csslp_SewerPainter__init_, csslp_PrisonPainter,
+csslp_PrisonPainter__init_, csslp_HallsPainter, csslp_HallsPainter__init_, csslp_MiningLevelPainter, csslp_MiningLevelPainter__init_, csss_SupporterScene, csss_SupporterScene__init_, csss_RankingsScene, csss_RankingsScene__init_, csss_JournalScene, csss_JournalScene__init_, csss_NewsScene, csss_NewsScene__init_, csss_ChangesScene, csss_ChangesScene__init_, csss_AboutScene, csss_AboutScene__init_, cssiwm_Scimitar$SwordDance, cssiwm_Scimitar$SwordDance__init_, cssah_Talent$WandPreservationCounter, cssah_Talent$WandPreservationCounter__init_,
+cbgggm_NodeAnimation, cbgggm_NodeAnimation__init_, cssah_Talent$PreciseAssaultTracker, cssah_Talent$PreciseAssaultTracker__init_, cssah_Talent$LiquidAgilACCTracker, cssah_Talent$LiquidAgilACCTracker__init_, cssab_SnipersMark, cssab_SnipersMark__init_, cssah_Talent$FollowupStrikeTracker, cssah_Talent$FollowupStrikeTracker__init_, cssah_Talent$DeadlyFollowupTracker, cssah_Talent$DeadlyFollowupTracker__init_, cssab_Foresight, cssab_Foresight__init_, cssahad_Feint$AfterImage$FeintConfusion, cssahad_Feint$AfterImage$FeintConfusion__init_,
+cssam_Monk$Focus, cssam_Monk$Focus__init_, cssep_ShaftParticle, cssep_ShaftParticle__init_, cssep_RainbowParticle, cssep_RainbowParticle__init_, cssep_CorrosionParticle, cssep_CorrosionParticle__init_, cssah_Talent$SearingLightCooldown, cssah_Talent$SearingLightCooldown__init_, csse_CheckedCell, csse_CheckedCell__init_, cssah_Talent$LiquidAgilEVATracker, cssah_Talent$LiquidAgilEVATracker__init_, cssw_WndJournal$GuideTab, cssw_WndJournal$GuideTab__init_, cssw_WndJournal$AlchemyTab, cssw_WndJournal$AlchemyTab__init_,
+cssw_WndJournal$CatalogTab, cssw_WndJournal$CatalogTab__init_, cssaha_Ratmogrify, cssaha_Ratmogrify__init_, cssep_BlastParticle, cssep_BlastParticle__init_, csse_MagicMissile$WardParticle, csse_MagicMissile$WardParticle__init_, cssir_RingOfWealth$TriesToDropTracker, cssir_RingOfWealth$TriesToDropTracker__init_, cssir_RingOfWealth$DropsToEquipTracker, cssir_RingOfWealth$DropsToEquipTracker__init_, cssab_WandEmpower, cssab_WandEmpower__init_, cssab_PhysicalEmpower, cssab_PhysicalEmpower__init_, cssah_Talent$SatiatedSpellsTracker,
+cssah_Talent$SatiatedSpellsTracker__init_, cssab_MonkEnergy$MonkAbility$Focus$FocusBuff, cssab_MonkEnergy$MonkAbility$Focus$FocusBuff__init_, cssia_TimekeepersHourglass$sandBag, cssia_TimekeepersHourglass$sandBag__init_, csse_Wound, csse_Wound__init_, cssep_PitfallParticle, cssep_PitfallParticle__init_, cssah_Talent$ProvokedAngerTracker, cssah_Talent$ProvokedAngerTracker__init_, cssiwm_RunicBlade$RunicSlashTracker, cssiwm_RunicBlade$RunicSlashTracker__init_, cssahs_Smite$SmiteTracker, cssahs_Smite$SmiteTracker__init_,
+cssahad_ElementalStrike$DirectedPowerTracker, cssahad_ElementalStrike$DirectedPowerTracker__init_, cssah_Talent$SpiritBladesTracker, cssah_Talent$SpiritBladesTracker__init_, cssah_Talent$StrikingWaveTracker, cssah_Talent$StrikingWaveTracker__init_, csss_FungalSpinnerSprite, csss_FungalSpinnerSprite__init_, cssab_ChampionEnemy$Blazing, cssab_ChampionEnemy$Blazing__init_, cssab_ChampionEnemy$Projecting, cssab_ChampionEnemy$Projecting__init_, cssab_ChampionEnemy$AntiMagic, cssab_ChampionEnemy$AntiMagic__init_,
+cssab_ChampionEnemy$Blessed, cssab_ChampionEnemy$Blessed__init_, cssab_ChampionEnemy$Growing, cssab_ChampionEnemy$Growing__init_, csslb_RegularBuilder, csslb_RegularBuilder__init_, csslb_Builder, csslb_Builder__init_, csslrse_EntranceRoom, csslrse_EntranceRoom__init_, csslrse_ExitRoom, csslrse_ExitRoom__init_, csslrs_LaboratoryRoom, csslrs_LaboratoryRoom__init_, csslrs_GooBossRoom, csslrs_GooBossRoom__init_, csslrs_DiamondGooRoom, csslrs_DiamondGooRoom__init_, csslrs_WalledGooRoom, csslrs_WalledGooRoom__init_,
+csslrs_ThinPillarsGooRoom, csslrs_ThinPillarsGooRoom__init_, csslrs_ThickPillarsGooRoom, csslrs_ThickPillarsGooRoom__init_, csslrq_BlacksmithRoom, csslrq_BlacksmithRoom__init_, csslrq_AmbitiousImpRoom, csslrq_AmbitiousImpRoom__init_, csslrqv_VaultRoom, csslrqv_VaultRoom__init_, csslrqv_VaultLongRoom, csslrqv_VaultLongRoom__init_, csslrqvt_VaultTreasureRoom, csslrqvt_VaultTreasureRoom__init_, cssl_PrisonBossLevel$ExitVisual, cssl_PrisonBossLevel$ExitVisual__init_, cssl_PrisonBossLevel$ExitVisualWalls, cssl_PrisonBossLevel$ExitVisualWalls__init_,
+cssab_ScrollEmpower, cssab_ScrollEmpower__init_, cssahs_RecallInscription$UsedItemTracker, cssahs_RecallInscription$UsedItemTracker__init_, cbggg_ParticleEmitter$RangedNumericValue, cbggg_ParticleEmitter$RangedNumericValue__init_0, cbggg_ParticleEmitter$IndependentScaledNumericValue, cbggg_ParticleEmitter$IndependentScaledNumericValue__init_0, cbggg_ParticleEmitter$ScaledNumericValue, cbggg_ParticleEmitter$ScaledNumericValue__init_0, cbggg_ParticleEmitter$GradientColorValue, cbggg_ParticleEmitter$GradientColorValue__init_,
+cbggg_ParticleEmitter$SpawnShapeValue, cbggg_ParticleEmitter$SpawnShapeValue__init_, cssah_Talent$AggressiveBarrierCooldown, cssah_Talent$AggressiveBarrierCooldown__init_, csss_AlchemyScene, csss_AlchemyScene__init_, cssipe_ElixirOfFeatherFall$FeatherBuff, cssipe_ElixirOfFeatherFall$FeatherBuff__init_, cssep_PurpleParticle, cssep_PurpleParticle__init_, cssj_Notes$CustomRecord, cssj_Notes$CustomRecord__init_0, cssu_CustomNoteButton, cssu_CustomNoteButton__init_, cssiwm_Quarterstaff$DefensiveStance, cssiwm_Quarterstaff$DefensiveStance__init_,
+cssab_Momentum, cssab_Momentum__init_, csslrse_WaterBridgeEntranceRoom, csslrse_WaterBridgeEntranceRoom__init_, csslrse_RegionDecoPatchEntranceRoom, csslrse_RegionDecoPatchEntranceRoom__init_, csslrse_RingEntranceRoom, csslrse_RingEntranceRoom__init_, csslrse_CircleBasinEntranceRoom, csslrse_CircleBasinEntranceRoom__init_, csslrse_RegionDecoLineEntranceRoom, csslrse_RegionDecoLineEntranceRoom__init_, csslrse_ChasmBridgeEntranceRoom, csslrse_ChasmBridgeEntranceRoom__init_, csslrse_PillarsEntranceRoom, csslrse_PillarsEntranceRoom__init_,
+csslrse_CellBlockEntranceRoom, csslrse_CellBlockEntranceRoom__init_, csslrse_CaveEntranceRoom, csslrse_CaveEntranceRoom__init_, csslrse_RegionDecoBridgeEntranceRoom, csslrse_RegionDecoBridgeEntranceRoom__init_, csslrse_CavesFissureEntranceRoom, csslrse_CavesFissureEntranceRoom__init_, csslrse_CircleWallEntranceRoom, csslrse_CircleWallEntranceRoom__init_, csslrse_HallwayEntranceRoom, csslrse_HallwayEntranceRoom__init_, csslrse_StatuesEntranceRoom, csslrse_StatuesEntranceRoom__init_, csslrse_LibraryHallEntranceRoom,
+csslrse_LibraryHallEntranceRoom__init_, csslrse_LibraryRingEntranceRoom, csslrse_LibraryRingEntranceRoom__init_, csslrse_RuinsEntranceRoom, csslrse_RuinsEntranceRoom__init_, csslrse_ChasmEntranceRoom, csslrse_ChasmEntranceRoom__init_, csslrse_RitualEntranceRoom, csslrse_RitualEntranceRoom__init_, csslrse_WaterBridgeExitRoom, csslrse_WaterBridgeExitRoom__init_, csslrse_RegionDecoPatchExitRoom, csslrse_RegionDecoPatchExitRoom__init_, csslrse_RingExitRoom, csslrse_RingExitRoom__init_, csslrse_CircleBasinExitRoom,
+csslrse_CircleBasinExitRoom__init_, csslrse_RegionDecoLineExitRoom, csslrse_RegionDecoLineExitRoom__init_, csslrse_ChasmBridgeExitRoom, csslrse_ChasmBridgeExitRoom__init_, csslrse_PillarsExitRoom, csslrse_PillarsExitRoom__init_, csslrse_CellBlockExitRoom, csslrse_CellBlockExitRoom__init_, csslrse_CaveExitRoom, csslrse_CaveExitRoom__init_, csslrse_RegionDecoBridgeExitRoom, csslrse_RegionDecoBridgeExitRoom__init_, csslrse_CavesFissureExitRoom, csslrse_CavesFissureExitRoom__init_, csslrse_CircleWallExitRoom, csslrse_CircleWallExitRoom__init_,
+csslrse_HallwayExitRoom, csslrse_HallwayExitRoom__init_, csslrse_StatuesExitRoom, csslrse_StatuesExitRoom__init_, csslrse_LibraryHallExitRoom, csslrse_LibraryHallExitRoom__init_, csslrse_LibraryRingExitRoom, csslrse_LibraryRingExitRoom__init_, csslrse_RuinsExitRoom, csslrse_RuinsExitRoom__init_, csslrse_ChasmExitRoom, csslrse_ChasmExitRoom__init_, csslrse_RitualExitRoom, csslrse_RitualExitRoom__init_, csslrqv_VaultRingRoom, csslrqv_VaultRingRoom__init_, csslrqv_VaultCrossRoom, csslrqv_VaultCrossRoom__init_,
+csslrqv_VaultQuadrantsRoom, csslrqv_VaultQuadrantsRoom__init_, csslrqv_VaultRingsRoom, csslrqv_VaultRingsRoom__init_, csslrqv_VaultEnemyCenterRoom, csslrqv_VaultEnemyCenterRoom__init_, csslrqv_VaultHallwayRoom, csslrqv_VaultHallwayRoom__init_, csslrqv_VaultLongRingsRoom, csslrqv_VaultLongRingsRoom__init_, csslrqv_VaultCircleRoom, csslrqv_VaultCircleRoom__init_, csslrqv_VaultAlternatingFireRoom, csslrqv_VaultAlternatingFireRoom__init_, csslrqv_VaultLasersRoom, csslrqv_VaultLasersRoom__init_, csslrqvt_VaultFlamePathRoom,
+csslrqvt_VaultFlamePathRoom__init_, csslrqvt_VaultLaserTreasureRoom, csslrqvt_VaultLaserTreasureRoom__init_, csslrqvt_VaultCircleScanTreasureRoom, csslrqvt_VaultCircleScanTreasureRoom__init_, csslrqvt_VaultSingleEnemyTreasureRoom, csslrqvt_VaultSingleEnemyTreasureRoom__init_, csslrqvt_VaultBookcaseTreasureRoom, csslrqvt_VaultBookcaseTreasureRoom__init_, csslrqvt_VaultFlamesTreasureRoom, csslrqvt_VaultFlamesTreasureRoom__init_, csslrqvt_VaultManyScansRoom, csslrqvt_VaultManyScansRoom__init_, csslrqvt_VaultMultipleEnemyTreasureRoom,
+csslrqvt_VaultMultipleEnemyTreasureRoom__init_, csslrqvt_VaultHardLaserTreasureRoom, csslrqvt_VaultHardLaserTreasureRoom__init_, cssl_PrisonBossLevel$FadingTraps, cssl_PrisonBossLevel$FadingTraps__init_, cbggg_ParticleEmitter$ParticleValue, cbggg_ParticleEmitter$ParticleValue__init_, cssep_EnergyParticle, cssep_EnergyParticle__init_, cssab_Stamina, cssab_Stamina__init_, csslrse_StatueLineEntranceRoom, csslrse_StatueLineEntranceRoom__init_, csslrse_StatueLineExitRoom, csslrse_StatueLineExitRoom__init_, cssiag_Flow$FlowTracker,
+cssiag_Flow$FlowTracker__init_, cssahaw_HeroicLeap, cssahaw_HeroicLeap__init_, cssahaw_Shockwave, cssahaw_Shockwave__init_, cssahaw_Endure, cssahaw_Endure__init_, cssaham_WildMagic, cssaham_WildMagic__init_, cssahah_SpectralBlades, cssahah_SpectralBlades__init_, cssahah_NaturesPower, cssahah_NaturesPower__init_, cssahad_Feint, cssahad_Feint__init_, cssahac_AscendedForm, cssahac_AscendedForm__init_, cssahac_Trinity, cssahac_Trinity__init_, cwu_PathFinder$Path, cwu_PathFinder$Path__init_, cssu_ScrollingGridPane,
+cssu_ScrollingGridPane__init_, cssia_CapeOfThorns, cssia_CapeOfThorns__init_, csse_MagicMissile, csse_MagicMissile__init_, cssl_SewerLevel$WaterParticle, cssl_SewerLevel$WaterParticle__init_, cssl_CityLevel$SmokeParticle, cssl_CityLevel$SmokeParticle__init_, cssl_CityLevel$GreenFlameParticle, cssl_CityLevel$GreenFlameParticle__init_, cssiwe_Blocking$BlockBuff, cssiwe_Blocking$BlockBuff__init_, cssl_HallsLevel$FireParticle, cssl_HallsLevel$FireParticle__init_, cssl_CavesLevel$Sparkle, cssl_CavesLevel$Sparkle__init_,
+cssab_MonkEnergy$MonkAbility, cssab_MonkEnergy$MonkAbility__init_, cssab_MonkEnergy$MonkAbility$Meditate, cssab_MonkEnergy$MonkAbility$Meditate__init_, cssahad_Feint$AfterImage, cssahad_Feint$AfterImage__init_, cssab_Invulnerability, cssab_Invulnerability__init_, cssab_MonkEnergy$MonkAbility$Focus, cssab_MonkEnergy$MonkAbility$Focus__init_, cssamn_MirrorImage$MirrorInvis, cssamn_MirrorImage$MirrorInvis__init_, cssab_Combo$ParryTracker, cssab_Combo$ParryTracker__init_, cssahad_ElementalStrike$ElementalStrikeFurrowCounter,
+cssahad_ElementalStrike$ElementalStrikeFurrowCounter__init_, cssahs_HallowedGround$HallowedFurrowTracker, cssahs_HallowedGround$HallowedFurrowTracker__init_, csslrs_WeakFloorRoom$HiddenWell, csslrs_WeakFloorRoom$HiddenWell__init_, csslrs_WeakFloorRoom$WellID, csslrs_WeakFloorRoom$WellID__init_, cssab_Foliage, cssab_Foliage__init_, cssp_BlandfruitBush$Seed, cssp_BlandfruitBush$Seed__init_0, csslrs_ToxicGasRoom$ToxicVent, csslrs_ToxicGasRoom$ToxicVent__init_, csslrs_ToxicGasRoom$ToxicGasSeed, csslrs_ToxicGasRoom$ToxicGasSeed__init_,
+cssiw_WandOfRegrowth$Seedpod$Seed, cssiw_WandOfRegrowth$Seedpod$Seed__init_0, cssiw_WandOfRegrowth$Dewcatcher$Seed, cssiw_WandOfRegrowth$Dewcatcher$Seed__init_0, cssab_Alchemy, cssab_Alchemy__init_, csstc_Carpet, csstc_Carpet__init_0, cssamn_ImpShopkeeper, cssamn_ImpShopkeeper__init_, cssab_Paralysis$ParalysisResist, cssab_Paralysis$ParalysisResist__init_, cssahac_AscendedForm$AscendBuff, cssahac_AscendedForm$AscendBuff__init_, cssaham_WildMagic$WildMagicTracker, cssaham_WildMagic$WildMagicTracker__init_, cssab_SwarmIntelTracker,
+cssab_SwarmIntelTracker__init_, cssis_StoneOfAggression$Aggression, cssis_StoneOfAggression$Aggression__init_, cssab_PrismaticGuard, cssab_PrismaticGuard__init_, cssam_DM300$FallingRockBuff, cssam_DM300$FallingRockBuff__init_, cssamqv_VaultBossElemental$FireWall, cssamqv_VaultBossElemental$FireWall__init_, cssamqv_VaultBossElemental$FrostVortex, cssamqv_VaultBossElemental$FrostVortex__init_, cssamqv_VaultBossElemental$LightningChase, cssamqv_VaultBossElemental$LightningChase__init_, cssiwm_Crossbow$ChargedShot,
+cssiwm_Crossbow$ChargedShot__init_, cssiwm_Flail$SpinAbilityTracker, cssiwm_Flail$SpinAbilityTracker__init_, cssab_Combo$RiposteTracker, cssab_Combo$RiposteTracker__init_, cssahah_NaturesPower$naturesPowerTracker, cssahah_NaturesPower$naturesPowerTracker__init_, csss_SurfaceScene, csss_SurfaceScene__init_, csss_TenguSprite$TenguShuriken, csss_TenguSprite$TenguShuriken__init_, cssiwc_Wayward$WaywardBuff, cssiwc_Wayward$WaywardBuff__init_, cssu_ScrollingListPane, cssu_ScrollingListPane__init_, csslrqv_VaultFinalRoom$MarkerTiles,
+csslrqv_VaultFinalRoom$MarkerTiles__init_, csslrqv_VaultFinalRoom$VaultTreasure, csslrqv_VaultFinalRoom$VaultTreasure__init_, csslrqv_VaultFinalRoom$FinalRoomDoor, csslrqv_VaultFinalRoom$FinalRoomDoor__init_, csslrqv_VaultFinalRoom$FinalRoomDoorOverhang, csslrqv_VaultFinalRoom$FinalRoomDoorOverhang__init_, cssep_SmokeParticle, cssep_SmokeParticle__init_, cssw_WndInfoTalent$TalentButtonCallback, cssw_WndInfoTalent$TalentButtonCallback__init_, csslrc_ConnectionRoom, csslrc_ConnectionRoom__init_, csse_Surprise,
+csse_Surprise__init_, cssab_MonkEnergy$MonkAbility$FlurryEmpowerTracker, cssab_MonkEnergy$MonkAbility$FlurryEmpowerTracker__init_, cssah_Talent$LingeringMagicTracker, cssah_Talent$LingeringMagicTracker__init_, cssah_Talent$SuckerPunchTracker, cssah_Talent$SuckerPunchTracker__init_, cssis_StoneOfIntuition$IntuitionUseTracker, cssis_StoneOfIntuition$IntuitionUseTracker__init_, cssiw_WandOfLightning$LightningCharge, cssiw_WandOfLightning$LightningCharge__init_, csse_MagicMissile$EarthParticle, csse_MagicMissile$EarthParticle__init_,
+cssib_Noisemaker$NoisemakerFuse, cssib_Noisemaker$NoisemakerFuse__init_, cssahs_HolyLance$HolyLanceVFX, cssahs_HolyLance$HolyLanceVFX__init_, csslrc_TunnelRoom, csslrc_TunnelRoom__init_, csslrc_BridgeRoom, csslrc_BridgeRoom__init_, csslrc_PerimeterRoom, csslrc_PerimeterRoom__init_, csslrc_WalkwayRoom, csslrc_WalkwayRoom__init_, csslrc_RingTunnelRoom, csslrc_RingTunnelRoom__init_, csslrc_RingBridgeRoom, csslrc_RingBridgeRoom__init_, cssit_ShardOfOblivion$WandUseTracker, cssit_ShardOfOblivion$WandUseTracker__init_,
+cssit_ShardOfOblivion$ThrownUseTracker, cssit_ShardOfOblivion$ThrownUseTracker__init_, cssab_MonkEnergy$MonkAbility$Flurry, cssab_MonkEnergy$MonkAbility$Flurry__init_, cssab_MonkEnergy$MonkAbility$Dash, cssab_MonkEnergy$MonkAbility$Dash__init_, cssab_MonkEnergy$MonkAbility$DragonKick, cssab_MonkEnergy$MonkAbility$DragonKick__init_, cbggge_AmbientCubemap, cbggge_AmbientCubemap__init_, cbggge_DirectionalLight, cbggge_DirectionalLight__init_, cbggge_PointLight, cbggge_PointLight__init_, cbggge_SpotLight, cbggge_SpotLight__init_,
+cbggge_BaseLight, cbggge_BaseLight__init_, cbgggs_BaseShader$LocalSetter, cbgggs_BaseShader$LocalSetter__init_, cbgggs_BaseShader$GlobalSetter, cbgggs_BaseShader$GlobalSetter__init_, cssw_WndDailies, cssw_WndDailies__init_, csslrq_RitualSiteRoom$Table, csslrq_RitualSiteRoom$Table__init_, csslrq_RitualSiteRoom$RitualMarker, csslrq_RitualSiteRoom$RitualMarker__init_, csslrq_BlacksmithRoom$QuestEntrance, csslrq_BlacksmithRoom$QuestEntrance__init_, csslrq_BlacksmithRoom$SmithyVisuals, csslrq_BlacksmithRoom$SmithyVisuals__init_,
+csslrq_BlacksmithRoom$FurnaceOverhang, csslrq_BlacksmithRoom$FurnaceOverhang__init_, csslrs_DemonSpawnerRoom$CustomFloor, csslrs_DemonSpawnerRoom$CustomFloor__init_, csslrq_MassGraveRoom$MassGraveDeco, csslrq_MassGraveRoom$MassGraveDeco__init_, csslrq_MassGraveRoom$StatueRaised, csslrq_MassGraveRoom$StatueRaised__init_, csslrs_RatKingRoom$RatKingRoomDeco, csslrs_RatKingRoom$RatKingRoomDeco__init_, csslrs_RatKingRoom$RatKingStatues, csslrs_RatKingRoom$RatKingStatues__init_, csslrs_RatKingRoom$StatueOverhang,
+csslrs_RatKingRoom$StatueOverhang__init_, cssij_AlchemyPage, cssij_AlchemyPage__init_, csslrq_AmbitiousImpRoom$QuestEntrance, csslrq_AmbitiousImpRoom$QuestEntrance__init_, csslrq_AmbitiousImpRoom$EntranceBarrier, csslrq_AmbitiousImpRoom$EntranceBarrier__init_, csslrq_AmbitiousImpRoom$WallBanners, csslrq_AmbitiousImpRoom$WallBanners__init_, csslrs_SewerBossExitRoom$SewerExit, csslrs_SewerBossExitRoom$SewerExit__init_, csslrs_SewerBossExitRoom$SewerExitOverhang, csslrs_SewerBossExitRoom$SewerExitOverhang__init_,
+cssamn_VaultTokenDoor, cssamn_VaultTokenDoor__init_, csslrqv_VaultTokensRoom$TokenDoorFloor, csslrqv_VaultTokensRoom$TokenDoorFloor__init_, cssamn_VaultMirror, cssamn_VaultMirror__init_, csslrqv_VaultEntranceRoom$QuestEntranceInternal, csslrqv_VaultEntranceRoom$QuestEntranceInternal__init_, cssam_FungalCore, cssam_FungalCore__init_, cssam_FungalSentry, cssam_FungalSentry__init_, csslrq_MineEntrance$QuestExit, csslrq_MineEntrance$QuestExit__init_, cssah_Talent$SeerShotCooldown, cssah_Talent$SeerShotCooldown__init_,
+cssiw_WandOfMagicMissile$MagicCharge, cssiw_WandOfMagicMissile$MagicCharge__init_, cssah_Talent$SwiftEquipCooldown, cssah_Talent$SwiftEquipCooldown__init_, cssiwm_Shuriken$ShurikenInstantTracker, cssiwm_Shuriken$ShurikenInstantTracker__init_, cssahs_GuidingLight$GuidingLightPriestCooldown, cssahs_GuidingLight$GuidingLightPriestCooldown__init_, cssahs_WallOfLight$LightWall, cssahs_WallOfLight$LightWall__init_, cssahs_GuidingLight$WasIlluminatedTracker, cssahs_GuidingLight$WasIlluminatedTracker__init_, cssahs_DivineIntervention$DivineShield,
+cssahs_DivineIntervention$DivineShield__init_, csslrc_MazeConnectionRoom, csslrc_MazeConnectionRoom__init_, cssah_Talent$EmpoweredStrikeTracker, cssah_Talent$EmpoweredStrikeTracker__init_, cssamqv_VaultBossElemental$FrostCone, cssamqv_VaultBossElemental$FrostCone__init_, cssamqv_VaultBossElemental$ShockResist, cssamqv_VaultBossElemental$ShockResist__init_, csse_MagicMissile$WhiteParticle, csse_MagicMissile$WhiteParticle__init_, csse_MagicMissile$SlowParticle, csse_MagicMissile$SlowParticle__init_, csse_MagicMissile$ForceParticle,
+csse_MagicMissile$ForceParticle__init_, csse_MagicMissile$ShamanParticle, csse_MagicMissile$ShamanParticle__init_, cssia_SkeletonKey$KeyWall, cssia_SkeletonKey$KeyWall__init_, cwnt_Delayer, cwnt_Delayer__init_0, cssit_ChaoticCenser$GasSpewer, cssit_ChaoticCenser$GasSpewer__init_, cssl_VaultLevel$VaultFlameTrap, cssl_VaultLevel$VaultFlameTrap__init_, csss_VaultTokenDoorSprite, csss_VaultTokenDoorSprite__init_, csss_VaultMirrorSprite, csss_VaultMirrorSprite__init_, csss_FungalCoreSprite, csss_FungalCoreSprite__init_,
+csss_FungalSentrySprite, csss_FungalSentrySprite__init_, csss_AmuletScene, csss_AmuletScene__init_, cssam_Tengu$BombAbility, cssam_Tengu$BombAbility__init_, cssam_Tengu$ShockerAbility, cssam_Tengu$ShockerAbility__init_, cssip_Potion$SeedToPotion, cssip_Potion$SeedToPotion__init_, cssp_Plant$Seed$PlaceHolder, cssp_Plant$Seed$PlaceHolder__init_, cssis_Scroll$ScrollToStone, cssis_Scroll$ScrollToStone__init_, cssif_StewedMeat$oneMeat, cssif_StewedMeat$oneMeat__init_, cssif_StewedMeat$twoMeat, cssif_StewedMeat$twoMeat__init_,
+cssif_StewedMeat$threeMeat, cssif_StewedMeat$threeMeat__init_, cssif_MeatPie$Recipe, cssif_MeatPie$Recipe__init_, cssif_MysteryMeat$PlaceHolder, cssif_MysteryMeat$PlaceHolder__init_, cssif_Blandfruit$CookFruit, cssif_Blandfruit$CookFruit__init_, cssipe_ExoticPotion$PotionToExotic, cssipe_ExoticPotion$PotionToExotic__init_, cssise_ExoticScroll$ScrollToExotic, cssise_ExoticScroll$ScrollToExotic__init_, cssib_Bomb$EnhanceBomb, cssib_Bomb$EnhanceBomb__init_, cssi_LiquidMetal$Recipe, cssi_LiquidMetal$Recipe__init_,
+cssiwm_MissileWeapon$PlaceHolder, cssiwm_MissileWeapon$PlaceHolder__init_, cssi_ArcaneResin$Recipe, cssi_ArcaneResin$Recipe__init_, cssiw_Wand$PlaceHolder, cssiw_Wand$PlaceHolder__init_, cssipb_UnstableBrew$Recipe, cssipb_UnstableBrew$Recipe__init_, cssip_Potion$PlaceHolder, cssip_Potion$PlaceHolder__init_, cssipb_CausticBrew$Recipe, cssipb_CausticBrew$Recipe__init_, cssipb_BlizzardBrew$Recipe, cssipb_BlizzardBrew$Recipe__init_, cssipb_ShockingBrew$Recipe, cssipb_ShockingBrew$Recipe__init_, cssipb_InfernalBrew$Recipe,
+cssipb_InfernalBrew$Recipe__init_, cssipb_AquaBrew$Recipe, cssipb_AquaBrew$Recipe__init_, cssipe_ElixirOfHoneyedHealing$Recipe, cssipe_ElixirOfHoneyedHealing$Recipe__init_, cssipe_ElixirOfAquaticRejuvenation$Recipe, cssipe_ElixirOfAquaticRejuvenation$Recipe__init_, cssipe_ElixirOfArcaneArmor$Recipe, cssipe_ElixirOfArcaneArmor$Recipe__init_, cssipe_ElixirOfIcyTouch$Recipe, cssipe_ElixirOfIcyTouch$Recipe__init_, cssipe_ElixirOfToxicEssence$Recipe, cssipe_ElixirOfToxicEssence$Recipe__init_, cssipe_ElixirOfDragonsBlood$Recipe,
+cssipe_ElixirOfDragonsBlood$Recipe__init_, cssipe_ElixirOfFeatherFall$Recipe, cssipe_ElixirOfFeatherFall$Recipe__init_, cssipe_ElixirOfMight$Recipe, cssipe_ElixirOfMight$Recipe__init_, cssis_UnstableSpell$Recipe, cssis_UnstableSpell$Recipe__init_, cssis_Scroll$PlaceHolder, cssis_Scroll$PlaceHolder__init_, cssis_Runestone$PlaceHolder, cssis_Runestone$PlaceHolder__init_, cssis_WildEnergy$Recipe, cssis_WildEnergy$Recipe__init_, cssis_TelekineticGrab$Recipe, cssis_TelekineticGrab$Recipe__init_, cssis_PhaseShift$Recipe,
+cssis_PhaseShift$Recipe__init_, cssis_Alchemize$Recipe, cssis_Alchemize$Recipe__init_, cssis_CurseInfusion$Recipe, cssis_CurseInfusion$Recipe__init_, cssis_MagicalInfusion$Recipe, cssis_MagicalInfusion$Recipe__init_, cssis_Recycle$Recipe, cssis_Recycle$Recipe__init_, cssis_ReclaimTrap$Recipe, cssis_ReclaimTrap$Recipe__init_, cssis_SummonElemental$Recipe, cssis_SummonElemental$Recipe__init_, cssis_BeaconOfReturning$Recipe, cssis_BeaconOfReturning$Recipe__init_, cssi_Recipe, cssi_Recipe__init_, cssit_TrinketCatalyst$Recipe,
+cssit_TrinketCatalyst$Recipe__init_, cssi_Recipe$SimpleRecipe, cssi_Recipe$SimpleRecipe__init_, cssit_Trinket$UpgradeTrinket, cssit_Trinket$UpgradeTrinket__init_, cssah_Talent$ImprovisedProjectileCooldown, cssah_Talent$ImprovisedProjectileCooldown__init_, cssw_WndSupportPrompt, cssw_WndSupportPrompt__init_, cssab_MonkEnergy$MonkAbility$FlurryCooldownTracker, cssab_MonkEnergy$MonkAbility$FlurryCooldownTracker__init_, cssamqv_VaultBossElemental$FrostResist, cssamqv_VaultBossElemental$FrostResist__init_, cssise_ScrollOfMetamorphosis$WndMetamorphReplace,
+cssise_ScrollOfMetamorphosis$WndMetamorphReplace__init_0, cssw_WndAndroidLocalBackupRestore, cssw_WndAndroidLocalBackupRestore__init_, cssamn_VaultMirror$MirrorSword, cssamn_VaultMirror$MirrorSword__init_, cssise_ScrollOfMetamorphosis$WndMetamorphChoose, cssise_ScrollOfMetamorphosis$WndMetamorphChoose__init_, cssab_SuperNovaTracker, cssab_SuperNovaTracker__init_, cssab_GravityChaosTracker, cssab_GravityChaosTracker__init_, csslrs_GooBossRoom$GooNest, csslrs_GooBossRoom$GooNest__init_, cbggga_DirectionalLightsAttribute,
+cbggga_DirectionalLightsAttribute__init_, cbggga_PointLightsAttribute, cbggga_PointLightsAttribute__init_, cbggga_SpotLightsAttribute, cbggga_SpotLightsAttribute__init_, cssahar_DeathMark$DoubleMarkTracker, cssahar_DeathMark$DoubleMarkTracker__init_, cssahaw_HeroicLeap$DoubleJumpTracker, cssahaw_HeroicLeap$DoubleJumpTracker__init_, cssif_Pasty$FishLeftover, cssif_Pasty$FishLeftover__init_, cssif_Berry$SeedCounter, cssif_Berry$SeedCounter__init_, cssis_SummonElemental$InvisAlly, cssis_SummonElemental$InvisAlly__init_,
+cssia_UnstableSpellbook$ExploitHandler, cssia_UnstableSpellbook$ExploitHandler__init_, cssipe_ElixirOfAquaticRejuvenation$AquaHealing, cssipe_ElixirOfAquaticRejuvenation$AquaHealing__init_, cssahs_HolyLance$LanceCooldown, cssahs_HolyLance$LanceCooldown__init_, cssiw_WandOfBlastWave$BWaveOnHitTracker, cssiw_WandOfBlastWave$BWaveOnHitTracker__init_, cssiwm_Sword$CleaveTracker, cssiwm_Sword$CleaveTracker__init_, cssiw_WandOfBlastWave$BlastWave, cssiw_WandOfBlastWave$BlastWave__init_, cssit_Trinket$PlaceHolder,
+cssit_Trinket$PlaceHolder__init_, cssah_Talent$VariedChargeTracker, cssah_Talent$VariedChargeTracker__init_, cssah_Talent$CounterAbilityTacker, cssah_Talent$CounterAbilityTacker__init_, cssah_Talent$CombinedEnergyAbilityTracker, cssah_Talent$CombinedEnergyAbilityTracker__init_, cssif_Blandfruit$Chunks, cssif_Blandfruit$Chunks__init_, cssise_ScrollOfEnchantment$WndConfirmCancel, cssise_ScrollOfEnchantment$WndConfirmCancel__init_, cssu_CustomNoteButton$WndItemtypeSelect, cssu_CustomNoteButton$WndItemtypeSelect__init_,
+cssaham_WarpBeacon$WarpBeaconTracker, cssaham_WarpBeacon$WarpBeaconTracker__init_, cssep_SpectralWallParticle, cssep_SpectralWallParticle__init_, cssam_Tengu$ShockerAbility$ShockerBlob, cssam_Tengu$ShockerAbility$ShockerBlob__init_, cssahad_Feint$AfterImage$AfterImageSprite, cssahad_Feint$AfterImage$AfterImageSprite__init_, cssab_SuperNovaTracker$NovaBombImmune, cssab_SuperNovaTracker$NovaBombImmune__init_, cssw_WndScoreBreakdown, cssw_WndScoreBreakdown__init_, cssahs_Sunray$SunRayUsedTracker, cssahs_Sunray$SunRayUsedTracker__init_,
+cssahs_Sunray$SunRayRecentlyBlindedTracker, cssahs_Sunray$SunRayRecentlyBlindedTracker__init_, cssahs_HallowedGround$HallowedTerrain, cssahs_HallowedGround$HallowedTerrain__init_, cssib_ArcaneBomb$ArcaneBombFuse, cssib_ArcaneBomb$ArcaneBombFuse__init_, cbgggm_NodePart$set$lambda$_4_0, cbgggm_NodePart$set$lambda$_4_0__init_, cbgggm_NodePart$set$lambda$_4_1, cbgggm_NodePart$set$lambda$_4_1__init_, cssahs_MindForm$targetSelector, cssahs_MindForm$targetSelector__init_, cssahad_ElementalStrike$ElementalStrikeLuckyTracker,
+cssahad_ElementalStrike$ElementalStrikeLuckyTracker__init_]);
 $rt_classAnnotationMetadata([ju_Comparator, [[jl_FunctionalInterface$$_impl_create]], cjj_ZStream, [[jl_Deprecated$$_impl_create]], jl_Double, [[oti_NoSideEffects$$_impl_create]], oti_Unmanaged, [[jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [4, 7]]], jl_Deprecated, [[jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [1, 2, 3, 4, 5, 6, 7]]], jla_Retention, [[jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [0]]], jla_Target, [[jla_Documented$$_impl_create], [jla_Retention$$_impl_create,
 1], [jla_Target$$_impl_create, [0]]], jla_Documented, [[jla_Documented$$_impl_create], [jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [0]]], jl_FunctionalInterface, [[jla_Documented$$_impl_create], [jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [7]]], oti_NoSideEffects, [[jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [4, 7, 1]]]]);
 let $rt_booleanArrayCls = $rt_arraycls($rt_booleancls),
@@ -1021468,19 +1021924,20 @@ $rt_stringPool(["Can\'t enter monitor from another thread synchronously", "sound
 + "alchemy screen now shows the item\'s description.\n\n_-_ Updated translations and translator credits.", "Fixed:\n_-_ Various visual errors\n_-_ Various rare crash bugs\n_-_ Various rare game freeze bugs\n_-_ Back button closing the game in hero select\n_-_ Issues with touch input on Android 11 when gestures are enabled\n_-_ Crystal mimics escaping when they are still visible\n_-_ Shadows buff being cancelled by enemies seen via mind vision\n_-_ Aqua blast occasionally not stunning\n_-_ Errors with turn spending when talisman is used\n_-_ Newborn elemental not dropping its quest item for overlevelled heroes\n_-_ Spinners "
 + "shooting webs though walls\n_-_ Elastic enchantment closing doors when used with spirit bow\n_-_ Shopkeepers buying items worth 0 gold\n_-_ Duplicate artifacts in rare cases", "_-_ Custom names not applying to Mage\'s staff\n_-_ Ring of might not reducing max HP when degraded\n_-_ Rare bugs involving ripper demon leaping\n_-_ Hero unable to cleanse fire with chill when immune to it, and vice-versa\n_-_ DM-201\'s attacking while stunned\n_-_ Tengu\'s abilities being reset by saving/loading\n_-_ Various cases where game win badges would not appear\n_-_ Force cubes trigger traps before being placed to the floor\n_-_ Beacon of returning rarely teleporting the player into walls\n_-_ Player being f"
 + "orced to swap equipped misc items when they shouldn\'t in some cases\n_-_ Enemies rarely not appearing paralyzed when they are\n_-_ Great crab sometimes dropping 3 meat instead of 2\n_-_ Cleave being reset when a kill corrupts the enemy\n_-_ Sleeping VFX persisting in cases where it shouldn\'t", "This is actually a bugfix, but I\'m listing it separately for clarity. In v0.8.2 the _wand of frost_ is listed as losing 6.67% damage per turn of chill, to a max of -50%. This is not what was implemented however, and the wand instead lost 3.33% per turn to a max of -30%. This has now been corrected and the wand performs as listed in the 0.8.2 changelog.",
-"percent", "flat", "vial_level", "init_ver", "daily_replay", "mobs_to_champion", "hero", "dropped%d", "limited_drops", "chapters", "quests", "generated_levels", "badges", "ISO-8859-1", "values cannot be empty.", "maxDepth", "maxAscent", "enemiesSlain", "foodEaten", "potionsCooked", "priranhas", "hazard_assists", "ankhsUsed", "item_types_discovered", "prog_score", "item_val", "tres_score", "flr_expl_", "expl_score", "boss_scores", "tot_boss", "quest_scores", "tot_quest", "win_mult", "chal_mult", "total_score",
-"upgradesUsed", "sneakAttacks", "thrownAssists", "spawnersAlive", "qualifiedForNoKilling", "qualifiedForBossRemainsBadge", "qualifiedForBossChallengeBadge", "qualifiedForRandomVictory", "amuletObtained", "escaped", "INFO_WINDOW", "AFFIX", "unknown_armor", "cursed_armor", "choose_title", "SUMMON", "DIRECT", "OUTFIT", "hello", "desc_no_quest", "desc_armor", "desc_strength", "talkedto", "firstsummon", "ghostID", "petals", "missing", "spell_casts", "flash_casts", "divine_intervention_cast", ".ogg", ".mp3", "INSTANCE",
-"Positive number pattern not found in ", "Expected \';\' at ", " in ", "Prefix contains special character at ", "Quote opened at ", " was not closed in ", "Pattern does not specify integer digits at ", "Group separator at the end of number at ", "Unexpected \'#\' at non-optional digit part at ", "Two group separators at ", "Group separator found at fractional part at ", "Unexpected second decimal separator at ", "Unexpected \'0\' at optional digit part at ", "Pattern does not specify exponent digits at ", "Unexpected char at exponent at ",
-"blast", "bestiary_classes", "bestiary_seen", "bestiary_encounters", "REGIONAL", "BOSSES", "UNIVERSAL", "RARE", "QUEST", "ALLY", "TRAP", "early_end", "replace_desc", "second_wep", "identify_ready_worn", "ANNOTATION_TYPE", "CONSTRUCTOR", "FIELD", "LOCAL_VARIABLE", "METHOD", "PACKAGE", "PARAMETER", "TYPE", "Text measured from the actor thread!", "font file ", " could not render ", " from string: ", "laser_dirs", "laser_dir_idx", "after_shot_cooldown", "cur_cooldown", "shots", "shots_fired", "CHASM_FLOOR", "WATER_FLOOR",
-"GRASS_FLOOR", "DARK_FLOOR", "LARGE_FLOOR", "TRAPS_FLOOR", "SECRETS_FLOOR", "SHOP", "ALCHEMY", "GARDEN", "DISTANT_WELL", "WELL_OF_HEALTH", "WELL_OF_AWARENESS", "SACRIFICIAL_FIRE", "STATUE", "LOST_PACK", "BEACON_LOCATION", "GHOST", "RAT_KING", "WANDMAKER", "TROLL", "IMP", "DEMON_SPAWNER", "one_minute_ago", "minutes_ago", "hours_ago", "months_ago", "days_ago", "copy_seed_desc", "copy_seed_copy", "copy_seed_cancel", "SourceOver", "The value is too big for long type", "The value is too big for long type: ", "[-\\s]",
-"codes must be 9 A-Z characters.", "seeds must be within the range [0, TOTAL_SEEDS)", "\\s", "Unknown Format: ", "Unknown Gdx2DPixmap Format: ", "Intensity", "LuminanceAlpha", "RGB565", "RGBA4444", "RGB888", "RGBA8888", "energycost", "directed_position_", "directed_follow_", "directed_attack_", "dialogue_ascension_", "dialogue_prison_", "dialogue_caves_", "dialogue_city_", "dialogue_sewers_", "dialogue_halls_", "seen_tengu_", "seen_dm300_", "seen_king_", "seen_goo_", "seen_yog_", "defeated_by_enemy_", "defeated_by_boss_",
-"player_killed_", "blessed_ankh_", "strength", "ICON: ", "ITEM: ", "%02d", "sprites/bat.png", "environment/wall_blocking.png", "environment/custom_tiles/carpet.png", "overrides_keys", "overrides_values", "3...", "2...", "1...", "bomb_pos", "colorsCount", "colors", "Cross Button", "Circle Button", "Square Button", "Triangle Button", "Left Bumper", "Left Trigger", "Right Bumper", "Right Trigger", "node", "interfaces/icons.png", "ENTER", "RANKINGS", "BADGES", "NEWS", "CHANGES", "PREFS", "SHPX", "JOURNAL", "EXIT",
-"DISPLAY", "DISPLAY_LAND", "DISPLAY_PORT", "DATA", "AUDIO", "LANGS", "KEYBOARD", "STATS", "CHALLENGE_GREY", "SCROLL_GREY", "LEFTARROW", "RIGHTARROW", "CALENDAR", "CHEVRON", "SHUFFLE", "TARGET", "INFO", "WARNING", "UNCHECKED", "CHECKED", "CLOSE", "PLUS", "REPEAT", "ARROW", "CHALLENGE_COLOR", "SCROLL_COLOR", "COPY", "PASTE", "BACKPACK_LRG", "TALENT", "MAGNIFY", "SNAKE", "BUFFS", "CATALOG", "STAIRS", "STAIRS_CHASM", "STAIRS_WATER", "STAIRS_GRASS", "STAIRS_DARK", "STAIRS_LARGE", "STAIRS_TRAPS", "STAIRS_SECRETS",
-"WELL_HEALTH", "WELL_AWARENESS", "SACRIFICE_ALTAR", "SKULL", "BUSY", "COMPASS", "SLEEP", "ALERT", "LOST", "INVESTIGATE", "DEPTH_CHASM", "DEPTH_WATER", "DEPTH_GRASS", "DEPTH_DARK", "DEPTH_LARGE", "DEPTH_TRAPS", "DEPTH_SECRETS", "CHAL_COUNT", "COIN_SML", "ENERGY_SML", "BACKPACK", "SEED_POUCH", "WAND_HOLSTER", "LIBGDX", "ALEKS", "WATA", "PUMPKINVOLT", "CELESTI", "LUMINE", "CUBE_CODE", "PURIGRO", "ARCNOR", "ALASTAIR", "sprites/dm300.png", "imp_warning_prepared", "imp_warning_unprepared", "container_empty", "item_select",
-"item_use", "item_cancel", "item_prompt", "sprites/shopkeeper.png", "environment/custom_tiles/prison_exit.png", "sprites/spinner.png", "sprites/swarm.png", "sprites/ghoul.png", "power of ten too big", "char_id", "spotLights", "data must be a ByteBuffer or FloatBuffer", "buffer not allocated with newUnsafeByteBuffer or already disposed", "original", "allied", "space cannot be null.", "spaceTop cannot be null.", "spaceLeft cannot be null.", "spaceBottom cannot be null.", "spaceRight cannot be null.", "space cannot be < 0: ",
-"top cannot be < 0: ", "left cannot be < 0: ", "bottom cannot be < 0: ", "right cannot be < 0: ", "spaceTop cannot be < 0: ", "spaceLeft cannot be < 0: ", "spaceBottom cannot be < 0: ", "spaceRight cannot be < 0: ", "boosted_tiers", "arena_positions", "Shattered Pixel Dungeon", "Developed by: _Evan Debenham_\nBased on Pixel Dungeon\'s open source", "ShatteredPixel.com", "https://ShatteredPixel.com", "Splash & Dungeon Art:", "Aleksandar Komitov", "alekskomitov.com", "https://www.alekskomitov.com/", "Composer:",
-"Lumine Haaristo", "youtube.com/@Lumine...", "https://www.youtube.com/@LumineThomasHaaristo", "Item Pixel Art:", "PumpkinVolt", "Sound Effects:", "Celesti", "celesti-whispers.itch.io", "https://celesti-whispers.itch.io/", "Additional Pixel Art:", "Alastair Braun", "Developed by: _Watabou_\nInspired by Brian Walker\'s Brogue", "watabou.itch.io", "https://watabou.itch.io/", "Music:", "Cube Code", "ShatteredPD is powered by _libGDX_!", "libgdx.com", "https://libgdx.com/", "Pixel Dungeon GDX:", "Edu García", "gamedev.place/@arcnor",
-"https://mastodon.gamedev.place/@arcnor", "Shattered GDX Help:", "Kevin MacMartin", "github.com/prurigro", "https://github.com/prurigro/", "ShatteredPD is community-translated via _Transifex_! Thank you so much to all of Shattered\'s volunteer translators!", "transifex.com/shattered-pixel/...", "https://explore.transifex.com/shattered-pixel/shattered-pixel-dungeon/", "Shattered Pixel Dungeon uses the following sound samples from _freesound.org_:\n\nCreative Commons Attribution License:\n_SFX ATTACK SWORD 001.wav_ by _JoelAudio_\n_Pack: Slingshots and Longbows_ by _saturdaysoundguy_\n_Cracking/Crunching, A.wav_ by _InspectorJ_\n_Extracting a sword.mp3_ by _Taira Komori_\n_Pack: Uni Sound Library_ by _timmy h123_\n\nCreative Commons Zero License:\n_Pack: Movie Foley: Swords_ by _Black Snow_\n_machine gun shot 2.flac_ by _qubodup_\n_m240h machine gun burst 4.flac_ by _qubodup_\n_Pack: O"
+"percent", "flat", "vial_level", "BENCHSTEP init.start", "BENCHSTEP init.labels+generator", "BENCHSTEP init.hero", "BENCHSTEP init.end", "BENCHSTEP newLevel.enter depth=", "BENCHSTEP newLevel.created", "BENCHSTEP switchLevel.enter pos=", "BENCHSTEP switchLevel.mapSize", "BENCHSTEP switchLevel.actorInit", "BENCHSTEP switchLevel.observed", "init_ver", "daily_replay", "mobs_to_champion", "hero", "dropped%d", "limited_drops", "chapters", "quests", "generated_levels", "badges", "BENCHSTEP saveGame.written", "BENCHSTEP saveLevel.written",
+"BENCHSTEP saveAll.enter alive=", "BENCHSTEP saveAll.game", "BENCHSTEP saveAll.level", "ISO-8859-1", "values cannot be empty.", "maxDepth", "maxAscent", "enemiesSlain", "foodEaten", "potionsCooked", "priranhas", "hazard_assists", "ankhsUsed", "item_types_discovered", "prog_score", "item_val", "tres_score", "flr_expl_", "expl_score", "boss_scores", "tot_boss", "quest_scores", "tot_quest", "win_mult", "chal_mult", "total_score", "upgradesUsed", "sneakAttacks", "thrownAssists", "spawnersAlive", "qualifiedForNoKilling",
+"qualifiedForBossRemainsBadge", "qualifiedForBossChallengeBadge", "qualifiedForRandomVictory", "amuletObtained", "escaped", "INFO_WINDOW", "AFFIX", "unknown_armor", "cursed_armor", "choose_title", "SUMMON", "DIRECT", "OUTFIT", "hello", "desc_no_quest", "desc_armor", "desc_strength", "talkedto", "firstsummon", "ghostID", "petals", "missing", "spell_casts", "flash_casts", "divine_intervention_cast", ".ogg", ".mp3", "INSTANCE", "Positive number pattern not found in ", "Expected \';\' at ", " in ", "Prefix contains special character at ",
+"Quote opened at ", " was not closed in ", "Pattern does not specify integer digits at ", "Group separator at the end of number at ", "Unexpected \'#\' at non-optional digit part at ", "Two group separators at ", "Group separator found at fractional part at ", "Unexpected second decimal separator at ", "Unexpected \'0\' at optional digit part at ", "Pattern does not specify exponent digits at ", "Unexpected char at exponent at ", "blast", "bestiary_classes", "bestiary_seen", "bestiary_encounters", "REGIONAL",
+"BOSSES", "UNIVERSAL", "RARE", "QUEST", "ALLY", "TRAP", "early_end", "replace_desc", "second_wep", "identify_ready_worn", "ANNOTATION_TYPE", "CONSTRUCTOR", "FIELD", "LOCAL_VARIABLE", "METHOD", "PACKAGE", "PARAMETER", "TYPE", "Text measured from the actor thread!", "font file ", " could not render ", " from string: ", "laser_dirs", "laser_dir_idx", "after_shot_cooldown", "cur_cooldown", "shots", "shots_fired", "CHASM_FLOOR", "WATER_FLOOR", "GRASS_FLOOR", "DARK_FLOOR", "LARGE_FLOOR", "TRAPS_FLOOR", "SECRETS_FLOOR",
+"SHOP", "ALCHEMY", "GARDEN", "DISTANT_WELL", "WELL_OF_HEALTH", "WELL_OF_AWARENESS", "SACRIFICIAL_FIRE", "STATUE", "LOST_PACK", "BEACON_LOCATION", "GHOST", "RAT_KING", "WANDMAKER", "TROLL", "IMP", "DEMON_SPAWNER", "one_minute_ago", "minutes_ago", "hours_ago", "months_ago", "days_ago", "copy_seed_desc", "copy_seed_copy", "copy_seed_cancel", "SourceOver", "The value is too big for long type", "The value is too big for long type: ", "[-\\s]", "codes must be 9 A-Z characters.", "seeds must be within the range [0, TOTAL_SEEDS)",
+"\\s", "Unknown Format: ", "Unknown Gdx2DPixmap Format: ", "Intensity", "LuminanceAlpha", "RGB565", "RGBA4444", "RGB888", "RGBA8888", "energycost", "directed_position_", "directed_follow_", "directed_attack_", "dialogue_ascension_", "dialogue_prison_", "dialogue_caves_", "dialogue_city_", "dialogue_sewers_", "dialogue_halls_", "seen_tengu_", "seen_dm300_", "seen_king_", "seen_goo_", "seen_yog_", "defeated_by_enemy_", "defeated_by_boss_", "player_killed_", "blessed_ankh_", "strength", "ICON: ", "ITEM: ", "%02d",
+"sprites/bat.png", "environment/wall_blocking.png", "environment/custom_tiles/carpet.png", "overrides_keys", "overrides_values", "3...", "2...", "1...", "bomb_pos", "colorsCount", "colors", "Cross Button", "Circle Button", "Square Button", "Triangle Button", "Left Bumper", "Left Trigger", "Right Bumper", "Right Trigger", "node", "interfaces/icons.png", "ENTER", "RANKINGS", "BADGES", "NEWS", "CHANGES", "PREFS", "SHPX", "JOURNAL", "EXIT", "DISPLAY", "DISPLAY_LAND", "DISPLAY_PORT", "DATA", "AUDIO", "LANGS", "KEYBOARD",
+"STATS", "CHALLENGE_GREY", "SCROLL_GREY", "LEFTARROW", "RIGHTARROW", "CALENDAR", "CHEVRON", "SHUFFLE", "TARGET", "INFO", "WARNING", "UNCHECKED", "CHECKED", "CLOSE", "PLUS", "REPEAT", "ARROW", "CHALLENGE_COLOR", "SCROLL_COLOR", "COPY", "PASTE", "BACKPACK_LRG", "TALENT", "MAGNIFY", "SNAKE", "BUFFS", "CATALOG", "STAIRS", "STAIRS_CHASM", "STAIRS_WATER", "STAIRS_GRASS", "STAIRS_DARK", "STAIRS_LARGE", "STAIRS_TRAPS", "STAIRS_SECRETS", "WELL_HEALTH", "WELL_AWARENESS", "SACRIFICE_ALTAR", "SKULL", "BUSY", "COMPASS",
+"SLEEP", "ALERT", "LOST", "INVESTIGATE", "DEPTH_CHASM", "DEPTH_WATER", "DEPTH_GRASS", "DEPTH_DARK", "DEPTH_LARGE", "DEPTH_TRAPS", "DEPTH_SECRETS", "CHAL_COUNT", "COIN_SML", "ENERGY_SML", "BACKPACK", "SEED_POUCH", "WAND_HOLSTER", "LIBGDX", "ALEKS", "WATA", "PUMPKINVOLT", "CELESTI", "LUMINE", "CUBE_CODE", "PURIGRO", "ARCNOR", "ALASTAIR", "sprites/dm300.png", "imp_warning_prepared", "imp_warning_unprepared", "container_empty", "item_select", "item_use", "item_cancel", "item_prompt", "sprites/shopkeeper.png", "environment/custom_tiles/prison_exit.png",
+"sprites/spinner.png", "sprites/swarm.png", "sprites/ghoul.png", "power of ten too big", "char_id", "spotLights", "data must be a ByteBuffer or FloatBuffer", "buffer not allocated with newUnsafeByteBuffer or already disposed", "original", "allied", "space cannot be null.", "spaceTop cannot be null.", "spaceLeft cannot be null.", "spaceBottom cannot be null.", "spaceRight cannot be null.", "space cannot be < 0: ", "top cannot be < 0: ", "left cannot be < 0: ", "bottom cannot be < 0: ", "right cannot be < 0: ",
+"spaceTop cannot be < 0: ", "spaceLeft cannot be < 0: ", "spaceBottom cannot be < 0: ", "spaceRight cannot be < 0: ", "boosted_tiers", "arena_positions", "Shattered Pixel Dungeon", "Developed by: _Evan Debenham_\nBased on Pixel Dungeon\'s open source", "ShatteredPixel.com", "https://ShatteredPixel.com", "Splash & Dungeon Art:", "Aleksandar Komitov", "alekskomitov.com", "https://www.alekskomitov.com/", "Composer:", "Lumine Haaristo", "youtube.com/@Lumine...", "https://www.youtube.com/@LumineThomasHaaristo", "Item Pixel Art:",
+"PumpkinVolt", "Sound Effects:", "Celesti", "celesti-whispers.itch.io", "https://celesti-whispers.itch.io/", "Additional Pixel Art:", "Alastair Braun", "Developed by: _Watabou_\nInspired by Brian Walker\'s Brogue", "watabou.itch.io", "https://watabou.itch.io/", "Music:", "Cube Code", "ShatteredPD is powered by _libGDX_!", "libgdx.com", "https://libgdx.com/", "Pixel Dungeon GDX:", "Edu García", "gamedev.place/@arcnor", "https://mastodon.gamedev.place/@arcnor", "Shattered GDX Help:", "Kevin MacMartin", "github.com/prurigro",
+"https://github.com/prurigro/", "ShatteredPD is community-translated via _Transifex_! Thank you so much to all of Shattered\'s volunteer translators!", "transifex.com/shattered-pixel/...", "https://explore.transifex.com/shattered-pixel/shattered-pixel-dungeon/", "Shattered Pixel Dungeon uses the following sound samples from _freesound.org_:\n\nCreative Commons Attribution License:\n_SFX ATTACK SWORD 001.wav_ by _JoelAudio_\n_Pack: Slingshots and Longbows_ by _saturdaysoundguy_\n_Cracking/Crunching, A.wav_ by _InspectorJ_\n_Extracting a sword.mp3_ by _Taira Komori_\n_Pack: Uni Sound Library_ by _timmy h123_\n\nCreative Commons Zero License:\n_Pack: Movie Foley: Swords_ by _Black Snow_\n_machine gun shot 2.flac_ by _qubodup_\n_m240h machine gun burst 4.flac_ by _qubodup_\n_Pack: O"
 + "nomatopoeia_ by _Adam N_\n_Pack: Watermelon_ by _lolamadeus_\n_metal chain_ by _Mediapaja2009_\n_Pack: Sword Clashes Pack_ by _JohnBuhr_\n_Pack: Metal Clangs and Pings_ by _wilhellboy_\n_Pack: Stabbing Stomachs & Crushing Skulls_ by _TheFilmLook_\n_Sheep bleating_ by _zachrau_\n_Lemon,Juicy,Squeeze,Fruit.wav_ by _Filipe Chagas_\n_Lemon,Squeeze,Squishy,Fruit.wav_ by _Filipe Chagas_", "freesound.org", "https://www.freesound.org", "partialDamage", "onstarving", "onhungry", "starving", "hungry", "desc_intro_starving",
 "desc_intro_hungry", "Actor must implement layout: ", "chainsused", "scorpion", "button cannot be null.", "buttons cannot be null.", "text cannot be null.", "diffuseTexture", "specularTexture", "bumpTexture", "normalTexture", "ambientTexture", "emissiveTexture", "reflectionTexture", "point", "line", "square", "ellipse", "bad_target", "sprites/rot_heart.png", "STEAL", "Illegal format flags: ", "IDENTIFY", "quest_intro_2", "Size ", " is negative", "Mark has been invalidated.", "tip_one", "tip_two", "tip_all",
 "tip_cancel", "tip_desc", "CI sequence: ", "ENEMY", "tele_fail", "placeholders", "placements", "disarm", "**", "AheadFSet", "summoning", "first_summon", "summoning_pos", "my_skeleton", "talk", "for_sale", "1x1:", "enduring", "damage_bonus", "hits_left", "TRANSMUTING", "running", "momentum", "resting", "running_desc", "momentum_desc", "resting_desc", "stacks", "freerun_turns", "freerun_CD", "already_full", "dismiss_title", "dismiss_body", "dismiss_confirm", "dismiss_cancel", "FIRE", "FROST", "SHOCK", "UNSTABLE",
@@ -1021622,7 +1022079,7 @@ $rt_stringPool(["Can\'t enter monitor from another thread synchronously", "sound
 "_-_ Visiting floor 21 before completing the imp quest no longer prevents his shop from spawning\n\n_-_ Floor 2 entry doors are now only hidden for new players\n\n_-_ Falling damage tweaked to be less random\n\n_-_ Resume indicator now appears in more cases", "UPGRADE", "METAMORPH_CHOOSE", "METAMORPH_REPLACE", "TOAST", "TOAST_TR", "TOAST_TR_HEAVY", "TOAST_WHITE", "WINDOW", "WINDOW_SILVER", "RED_BUTTON", "GREY_BUTTON", "GREY_BUTTON_TR", "TAG", "GEM", "TAB_SET", "TAB_SELECTED", "TAB_UNSELECTED", "BLANK", "choice",
 "already", "confused", "crown_clothes", "what_is_it", "crown_after", "not_sleeping", "desc_crown", "desc_birthday", "desc_winter", "spear_warn", "sapper_id", "Cannot register an uniform after initialization", "Already initialized", "no_copies", "copies", "NearestNeighbour", "BiLinear", "n must be positive", "Zero length BigInteger", "Radix out of range", "Negative bit address", "Negative exponent", "BigInteger divide by zero", "The specified font must contain at least one texture page.", "delete_warn", "generation",
 "II", "III", "IV", "VI", "VII", "VIII", "IX", "<Empty set>", "4.0.3-webbench", "WEBBENCH", "title cannot be null.", "This method may only be used if the dialog was constructed with a Skin.", "absorb_seed", "out_of_reach", "not_seen_lore", "unlock_tier2", "unlock_tier3", "unlock_tier4", "mousedown", "mouseup", "touchmove", "mousemove", "wheel", "touchstart", "touchcancel", "touchend", "keydown", "keypress", "blur", "keyup", "CSS1Compat", "Unable to allocate array size: ", "-2147483648", "start: ", "end < start",
-"end: ", "str cannot be null.", ", end: ", "burnIncrement", "next_dmg", "burnsup", "^", "custom_notes", "floor_header", "prompt_target", "handlers", "game_version", "records", "latest", "total", "latest_daily", "daily_history_dates", "daily_history_scores", "\\d+\\.\\d+\\.\\d+", "BENCHTRACE ", "javaException", "\n field ", "\n javaException=", ".atlas", "name cannot be null.", "resource cannot be null.", "type cannot be null.", "No ", " registered with name: ", "No TextureRegion or Texture registered with name: ",
+"end: ", "str cannot be null.", ", end: ", "burnIncrement", "next_dmg", "burnsup", "^", "custom_notes", "floor_header", "prompt_target", "handlers", "game_version", "records", "latest", "total", "latest_daily", "daily_history_dates", "daily_history_scores", "\\d+\\.\\d+\\.\\d+", "BENCHTRACE ", "$jsException", "\n field ", "\n $jsException=", ".atlas", "name cannot be null.", "resource cannot be null.", "type cannot be null.", "No ", " registered with name: ", "No TextureRegion or Texture registered with name: ",
 "No NinePatch, TextureRegion, or Texture registered with name: ", "pad", "No Drawable, NinePatch, TextureRegion, Texture, or Sprite registered with name: ", "Unable to copy, unknown drawable type: ", "-disabled", "getStyle", "setStyle", "grass", "fire", "progress_title", "progress_desc", "treasure_title", "treasure_desc_old", "win_multiplier", "challenge_multiplier", "treasure_desc", "explore_title", "explore_desc", "bosses_title", "bosses_desc", "quests_title", "old_score_desc", "quests_desc", "Can\'t invert a singular matrix",
 "no_more_points", "select_tier", "cast", "quick_cast", "hits", "]\n", "spawnpower", "LVL_1", "LVL_2", "LVL_3", "LVL_4", "alert_flawed", "alert_flawed_ghost", "alert_shattered", "alert_shattered_ghost", "alert_cracked", "alert_cracked_ghost", "alert_fixed", "alert_fixed_ghost", "alert_noflaw_ghost", "alert_noflaw", "alert_nocrack_ghost", "alert_nocrack", "desc_thrown", "desc_perfect", "desc_fine", "desc_cracked", "desc_flawed", "visual_dur", "thrown_wep", "sprites/wards.png", "java.runtime.name", "userAgent",
 "Windows", "OS X", "no OS", "pagehide", "resize", "%cFatal Error: ", "%cException ", "gdx.wasm.js", "howler.js", "WEB_SCRIPT_PATH", "WEB_ASSET_PATH", "both", "monk_abil_used", "wep_abil_used", "action", "sprites/vault_tokens_door.png", "fov", "wraith_ids", "OVERFLOW", "MALFORMED ", "UNMAPPABLE ", "UNDERFLOW", "v0.1.1", "_-_ Released August 15th, 2014\n_-_ 10 days after Shattered v0.1.0\n\nv0.1.1 was the first update that added new content! I added new ankh functionality and a new type of food based on suggestions and feedback from v0.1.0.\n\nThis update also included Shattered\'s first contentious change: I removed the automatic revival feature from the dew vial. This led to many accidental deaths for players who were used to the automatic revive from Pixel Dungeon. I kept receiving complaints about it years later!\n\nThese early "
@@ -1021662,31 +1022119,31 @@ cssj_Document_GUIDE_SEARCHING = $rt_s(662);
 cssj_Document_KING_ATTRITION = $rt_s(2232);
 cssj_Document_DOCUMENTS = $rt_s(2233);
 cssah_Talent_TALENT_TIER = $rt_s(3022);
-cssj_Bestiary_BESTIARY_CLASSES = $rt_s(6285);
-cssj_Bestiary_BESTIARY_SEEN = $rt_s(6286);
-cssj_Bestiary_BESTIARY_ENCOUNTERS = $rt_s(6287);
+cssj_Bestiary_BESTIARY_CLASSES = $rt_s(6300);
+cssj_Bestiary_BESTIARY_SEEN = $rt_s(6301);
+cssj_Bestiary_BESTIARY_ENCOUNTERS = $rt_s(6302);
 css_Rankings_RANKINGS_FILE = $rt_s(1065);
-css_Rankings_HERO = $rt_s(6206);
+css_Rankings_HERO = $rt_s(6216);
 css_Rankings_STATS = $rt_s(2479);
-css_Rankings_BADGES = $rt_s(6212);
-css_Rankings_HANDLERS = $rt_s(7060);
+css_Rankings_BADGES = $rt_s(6222);
+css_Rankings_HANDLERS = $rt_s(7075);
 css_Rankings_CHALLENGES = $rt_s(800);
-css_Rankings_GAME_VERSION = $rt_s(7061);
+css_Rankings_GAME_VERSION = $rt_s(7076);
 css_Rankings_SEED = $rt_s(2334);
 css_Rankings_CUSTOM_SEED = $rt_s(841);
 css_Rankings_DAILY = $rt_s(4406);
-css_Rankings_DAILY_REPLAY = $rt_s(6204);
-css_Rankings_RECORDS = $rt_s(7062);
-css_Rankings_LATEST = $rt_s(7063);
-css_Rankings_TOTAL = $rt_s(7064);
+css_Rankings_DAILY_REPLAY = $rt_s(6214);
+css_Rankings_RECORDS = $rt_s(7077);
+css_Rankings_LATEST = $rt_s(7078);
+css_Rankings_TOTAL = $rt_s(7079);
 css_Rankings_WON = $rt_s(6041);
-css_Rankings_LATEST_DAILY = $rt_s(7065);
-css_Rankings_DAILY_HISTORY_DATES = $rt_s(7066);
-css_Rankings_DAILY_HISTORY_SCORES = $rt_s(7067);
-cssj_Catalog_CATALOG_CLASSES = $rt_s(7411);
-cssj_Catalog_CATALOG_SEEN = $rt_s(7412);
-cssj_Catalog_CATALOG_USES = $rt_s(7413);
-cbgssu_Skin$1_parentFieldName = $rt_s(7540);
+css_Rankings_LATEST_DAILY = $rt_s(7080);
+css_Rankings_DAILY_HISTORY_DATES = $rt_s(7081);
+css_Rankings_DAILY_HISTORY_SCORES = $rt_s(7082);
+cssj_Catalog_CATALOG_CLASSES = $rt_s(7426);
+cssj_Catalog_CATALOG_SEEN = $rt_s(7427);
+cssj_Catalog_CATALOG_USES = $rt_s(7428);
+cbgssu_Skin$1_parentFieldName = $rt_s(7555);
 jl_String.prototype.toString = function() {
     return $rt_ustr(this);
 };
