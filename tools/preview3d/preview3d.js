@@ -379,7 +379,140 @@ async function main() {
   addEventListener('resize', resize);
   resize();
 
+
+  // ---------- Part 3b demo panel ----------
+  const ITEMS = { SWORD:112, SPEAR:106, WHIP:117, DAGGER:100, MAGES_STAFF:101, GREATSWORD:128, GREATAXE:131,
+                  POTION:352, RING:224, SCROLL:304 };
+  let demoGroup = null, demoMode = null, demoT = null;
+  const params = new URLSearchParams(location.search);
+  if (params.has('demo')) demoMode = params.get('demo');
+  if (params.has('t')) demoT = parseFloat(params.get('t'));
+  const itemsTexCache = new Map();
+  async function itemMesh(index, hTiles) {
+    // real icon art from items.png, aspect from the 16px cell
+    let base = itemsTexCache.get('base');
+    if (!base) { base = await loadTex('./assets/items.png'); base.magFilter = THREE.NearestFilter; base.minFilter = THREE.NearestFilter; base.colorSpace = THREE.SRGBColorSpace; itemsTexCache.set('base', base); }
+    const tex = base.clone(); tex.needsUpdate = true;
+    const col = index % 16, row = Math.floor(index / 16);
+    tex.repeat.set(1/16, 1/32); tex.offset.set(col/16, 1 - (row+1)/32);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(hTiles, hTiles),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, alphaTest: 0.05 }));
+    m.geometry.translate(0, hTiles/2, 0);
+    m.userData.billboard = true;
+    return m;
+  }
+  function sparkMesh(radius) {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'); g.fillStyle = '#ffe27a';
+    g.translate(32,32);
+    for (let i=0;i<8;i++){ g.rotate(Math.PI/4); g.beginPath(); g.moveTo(-3,0); g.lineTo(0,-30); g.lineTo(3,0); g.fill(); }
+    g.beginPath(); g.arc(0,0,9,0,7); g.fill();
+    const tex = new THREE.CanvasTexture(c);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(radius*2, radius*2),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+    m.geometry.translate(0, 0, 0); m.userData.billboard = true; m.userData.spark = true;
+    return m;
+  }
+  async function heroMesh(tx, ty) {
+    const tex = await loadTex('./assets/warrior.png');
+    tex.magFilter = THREE.NearestFilter; tex.minFilter = THREE.NearestFilter; tex.colorSpace = THREE.SRGBColorSpace;
+    tex.repeat.set(12/64, 15/64); tex.offset.set(0, 1 - 2*15/64);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(12/16*0.9, 15/16*0.9),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, alphaTest: 0.05 }));
+    m.geometry.translate(0, 15/16*0.45, 0); m.position.set(tx+.5, 0, ty+.5); m.userData.billboard = true;
+    return m;
+  }
+  async function showDemo(mode) {
+    demoMode = mode;
+    document.querySelectorAll('#demoButtons button').forEach(b => b.classList.toggle('active', b.dataset.demo === mode));
+    if (demoGroup) { scene.remove(demoGroup); demoGroup = null; }
+    if (!mode) { document.getElementById('demoLabel').textContent = ''; return; }
+    demoGroup = new THREE.Group(); scene.add(demoGroup);
+    const HX = 7, HY = 4; // hero tile in the demo arena (open floor mid-room)
+    if (mode === 'floor') {
+      const row = [ ['SWORD',1.05,.06], ['SPEAR',1.10,.06], ['MAGES_STAFF',1.05,.06], ['WHIP',1.05,.06],
+                    ['POTION',0.42,.03], ['SCROLL',0.40,.03], ['RING',0.36,.03] ];
+      for (let i=0;i<row.length;i++){ const [n,h,lift] = row[i];
+        const m = await itemMesh(ITEMS[n], h); m.position.set(HX-3+i+.5, lift, HY+.5); demoGroup.add(m); }
+      document.getElementById('demoLabel').textContent = 'floor items: sword/spear/staff/whip tall, potion/scroll/ring low';
+    } else if (mode === 'swing') {
+      const hero = await heroMesh(HX, HY); demoGroup.add(hero);
+      const blade = await itemMesh(ITEMS.SWORD, 0.95); blade.userData.held = true; demoGroup.add(blade);
+      const mob = await heroMesh(HX+1, HY); mob.material.color.set(0xbb6655); demoGroup.add(mob); demoGroup.userData.mob = mob;
+      const spark = sparkMesh(0.65); demoGroup.add(spark); demoGroup.userData.spark = spark;
+      document.getElementById('demoLabel').textContent = 'melee swing: sword in hand, east, spark on target';
+    } else if (mode === 'thrown') {
+      const hero = await heroMesh(HX, HY); demoGroup.add(hero);
+      const spear = await itemMesh(ITEMS.SPEAR, 1.05); demoGroup.add(spear); demoGroup.userData.thrown = spear;
+      const spark = sparkMesh(0.55); spark.position.set(HX+3+.5, 0.55, HY+.5); demoGroup.add(spark); demoGroup.userData.landSpark = spark;
+      document.getElementById('demoLabel').textContent = 'thrown spear: mid-flight hero → target (east), spinning';
+    } else if (mode === 'wand') {
+      const hero = await heroMesh(HX, HY+2); demoGroup.add(hero);
+      const staff = await itemMesh(ITEMS.MAGES_STAFF, 0.9); staff.position.set(HX+.5, 0.5, HY+2+.5); demoGroup.add(staff);
+      // beam north: long thin card on the ground plane, from hero toward -z (north)
+      const beam = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 3),
+        new THREE.MeshBasicMaterial({ color: 0x66ccff, transparent: true, opacity: 0.85, side: THREE.DoubleSide }));
+      beam.rotation.x = -Math.PI/2; beam.position.set(HX+.6, 0.55, HY+2+.5-1.5); demoGroup.add(beam);
+      const bolt = sparkMesh(0.35); bolt.position.set(HX+.6, 0.55, HY+.5); demoGroup.add(bolt); demoGroup.userData.bolt = bolt;
+      const burst = sparkMesh(0.7); burst.position.set(HX+.6, 0.55, HY+.5); demoGroup.add(burst); demoGroup.userData.burst = burst;
+      document.getElementById('demoLabel').textContent = 'wand bolt north: beam keeps world direction (draws north)';
+    } else if (mode === 'classes') {
+      const cases = [ ['DAGGER',0.9], ['SPEAR',1.05], ['WHIP',1.05], ['GREATAXE',1.0], ['MAGES_STAFF',0.9] ];
+      for (let i=0;i<cases.length;i++){ const hero = await heroMesh(HX-2+i*1.4, HY);
+        const held = await itemMesh(ITEMS[cases[i][0]], cases[i][1]); held.userData.held = true; held.userData.slot = i;
+        demoGroup.add(hero); demoGroup.add(held); }
+      document.getElementById('demoLabel').textContent = 'weapon classes: dagger · spear · whip · greataxe · wand (held, facing camera)';
+      demoGroup.userData.classes = true;
+    }
+    // focus camera on the demo area
+    const t = tiltDeg * Math.PI/180, dist = 8;
+    camera.position.set(HX+.5, dist*Math.sin(t), HY+.5 + dist*Math.cos(t)); camera.lookAt(HX+.5, 0.4, HY+.5);
+    controls.target.set(HX+.5, 0.4, HY+.5);
+  }
+  const demoDiv = document.getElementById('demoButtons');
+  if (demoDiv) for (const [mode,label] of [['floor','Floor items'],['swing','Weapon swing'],['thrown','Thrown weapon'],['wand','Wand bolt'],['classes','Weapon classes']]) {
+    const b = document.createElement('button'); b.textContent = label; b.dataset.demo = mode;
+    b.onclick = () => showDemo(mode === demoMode ? null : mode); demoDiv.appendChild(b);
+  }
+  function animateDemo(now) {
+    if (!demoGroup) return;
+    const t = demoT !== null ? demoT : (now/1400) % 1; // 1.4s loop, or frozen ?t=
+    const HX = 7, HY = 4;
+    demoGroup.traverse(o => { if (o.userData.billboard) {
+      const dx = o.position.x - camera.position.x, dz = o.position.z - camera.position.z;
+      o.rotation.y = Math.atan2(dx, dz); }});
+    const held = demoGroup.children.find(c => c.userData.held && c.userData.slot === undefined);
+    if (held && demoMode === 'swing') {
+      // real 15fps frames mapped to lean/reach: wind-up, swing, strike, back
+      const frames = [ [-18,.10,.50], [10,.28,.58], [32,.48,.62], [46,.62,.60] ];
+      const fi = Math.min(3, Math.floor(t*4)), f = frames[fi];
+      const dx = 1, dz = 0;
+      held.position.set(HX+.5 + dx*f[1]*.5 - dz*.22, f[2], HY+.5 + dz*f[1]*.5 + dx*.22);
+      held.rotation.y += f[0]*Math.PI/180 * 0.55;
+      const sp = demoGroup.userData.spark;
+      sp.position.set(HX+1+.5, .55, HY+.5); sp.visible = fi >= 2;
+      const mob = demoGroup.userData.mob; if (mob) mob.material.color.set(fi>=2 ? 0xffffff : 0xbb6655);
+    }
+    if (demoGroup.userData.thrown) {
+      const th = demoGroup.userData.thrown, p = t;
+      th.position.set(HX+.5 + 3*p, .55, HY+.5);
+      th.rotation.z = p * Math.PI * 4; // two full spins hero -> target
+      demoGroup.userData.landSpark.visible = p > 0.92;
+    }
+    if (demoGroup.userData.bolt) {
+      const hz = HY+2+.5 - 2.6*t;
+      demoGroup.userData.bolt.position.z = hz; demoGroup.userData.burst.position.z = HY+.5;
+      demoGroup.userData.burst.visible = t > 0.85;
+    }
+    if (demoGroup.userData.classes) {
+      demoGroup.children.forEach(c => { if (c.userData.held) {
+        const i = c.userData.slot, hx = HX-2+i*1.4;
+        c.position.set(hx+.5+.3, .55, HY+.5+.15); }});
+    }
+  }
+
   await showLevel(current);
+  if (demoMode) showDemo(demoMode);
 
   const flat = new THREE.Vector3();
   renderer.setAnimationLoop(() => {
@@ -387,6 +520,7 @@ async function main() {
       flat.set(m.position.x - camera.position.x, 0, m.position.z - camera.position.z);
       m.rotation.y = Math.atan2(flat.x, flat.z);
     }
+    animateDemo(performance.now());
     controls.update();
     renderer.render(scene, camera);
   });

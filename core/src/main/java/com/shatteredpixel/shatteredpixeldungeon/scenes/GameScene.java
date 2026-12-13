@@ -1437,7 +1437,7 @@ public class GameScene extends PixelScene {
 		float cz = (Dungeon.hero.pos / Dungeon.level.width() + 0.5f);
 		camera3D.follow(cx, cz);
 		camera3D.update();
-		renderer3D.draw(camera3D, effects, spells);
+		renderer3D.draw(camera3D, effects, spells, mobs, emitters);
 	}
 	
 	public static void resetMap() {

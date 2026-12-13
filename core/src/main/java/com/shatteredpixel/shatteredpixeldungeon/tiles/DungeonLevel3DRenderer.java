@@ -35,16 +35,44 @@ import com.badlogic.gdx.graphics.g3d.attributes.TextureAttribute;
 import com.badlogic.gdx.graphics.g3d.utils.MeshPartBuilder;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.math.Vector3;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Fireball;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.Food;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion;
+import com.shatteredpixel.shatteredpixeldungeon.items.rings.Ring;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Dagger;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Dirk;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Glaive;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Greataxe;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Greatsword;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Quarterstaff;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Spear;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.WarHammer;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Whip;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite;
 import com.watabou.gltextures.SmartTexture;
 import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.Camera3D;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.ModelBatch3D;
+import com.watabou.noosa.MovieClip;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
@@ -483,6 +511,52 @@ public class DungeonLevel3DRenderer {
 		Gdx.gl.glDisable(GL20.GL_DEPTH_TEST);
 	}
 
+	/**
+	 * {@code draw(cam, effects, spells)} variant that also stands up the
+	 * missiles. MissileSprites (thrown weapons, spirit arrows, boomerangs)
+	 * live in the mobs group in the 2D scene (user.sprite.parent), so the
+	 * mobs group is passed in and only its MissileSprite members are read.
+	 * The 2D path is unchanged; the three-arg draw keeps working for tests.
+	 */
+	public void draw(Camera3D cam3d, Group effects, Group spells, Group mobs) {
+		draw(cam3d, effects, spells, mobs, null);
+	}
+
+	public void draw(Camera3D cam3d, Group effects, Group spells, Group mobs, Group emitters) {
+		if (levelInstance == null || cam3d == null) return;
+
+		Gdx.gl.glEnable(GL20.GL_DEPTH_TEST);
+		Gdx.gl.glDepthMask(true);
+
+		ModelBatch3D.get().begin(cam3d.camera);
+		ModelBatch3D.get().render(levelInstance);
+		if (raisedInstance != null) ModelBatch3D.get().render(raisedInstance);
+
+		if (!Emitter.freezeEmitters) {
+			waterOfsPx -= 5f * Game.elapsed;
+			while (waterOfsPx > 32f) waterOfsPx -= 32f;
+			while (waterOfsPx < -32f) waterOfsPx += 32f;
+		}
+		float wframe = (float) Math.floor(Game.timeTotal * 12f) / 12f;
+		if (wframe != lastWaterFrame) {
+			lastWaterFrame = wframe;
+			buildWater(waterOfsPx);
+		}
+		if (waterInstance != null) ModelBatch3D.get().render(waterInstance);
+
+		Vector3 right = cam3d.rightVector();
+		drawCutouts(right);
+		drawEffects(effects, right);
+		drawEffects(spells, right);
+		if (emitters != null) drawEmitters(emitters, right);
+		drawMissiles(mobs, right);
+
+		ModelBatch3D.get().end();
+
+		Gdx.gl.glDepthMask(true);
+		Gdx.gl.glDisable(GL20.GL_DEPTH_TEST);
+	}
+
 	private static Field groupMembers;
 
 	@SuppressWarnings("unchecked")
@@ -523,6 +597,10 @@ public class DungeonLevel3DRenderer {
 	 * keep their frame and tint.
 	 */
 	private void collectEffects(Group group, Vector3 right, ArrayList<ModelInstance> out, int depth) {
+		collectEffects(group, right, out, depth, 1f);
+	}
+
+	private void collectEffects(Group group, Vector3 right, ArrayList<ModelInstance> out, int depth, float particleScaleMul) {
 		if (group == null || depth > 4 || !group.exists || !group.visible) return;
 		ArrayList<Gizmo> members = membersOf(group);
 		if (members == null) return;
@@ -533,9 +611,9 @@ public class DungeonLevel3DRenderer {
 		for (Gizmo g : snapshot) {
 			if (g == null || !g.exists || !g.visible) continue;
 			if (g instanceof PixelParticle) {
-				addParticleCard(out, (PixelParticle) g, right);
+				if (particleScaleMul == 1f) addParticleCard(out, (PixelParticle) g, right); else addParticleCardScaled(out, (PixelParticle) g, right, particleScaleMul);
 			} else if (g instanceof Group) {
-				collectEffects((Group) g, right, out, depth + 1);
+				collectEffects((Group) g, right, out, depth + 1, particleScaleMul);
 			} else if (g instanceof Image) {
 				addImageCard(out, (Image) g, right);
 			}
@@ -565,6 +643,15 @@ public class DungeonLevel3DRenderer {
 		if (img.texture == null) return;
 		RectF frame = img.frame();
 		if (frame == null) return;
+		//Part 3b, step 6: beams/lightning/chains keep their real length and
+		//world direction. They store direction in angle and length in
+		//scale.x, so build a card along that world direction, facing the
+		//camera only across its width (yaw = world dir, roll = camera tilt
+		//ignored: the width is short, the length stays in the ground plane).
+		if (img instanceof Beam || isDirectionalBeam(img)) {
+			addDirectionalCard(out, img, frame);
+			return;
+		}
 		float wTiles = img.width() / DungeonTilemap.SIZE;
 		float hTiles = img.height() / DungeonTilemap.SIZE;
 		if (wTiles <= 0.02f || hTiles <= 0.02f) return;
@@ -583,8 +670,450 @@ public class DungeonLevel3DRenderer {
 		out.add(inst);
 	}
 
+	private static boolean isDirectionalBeam(Image img) {
+		//Beam subclasses and the lightning/chain stripe images are long,
+		//thin and rotated; ordinary spell icons are not rotated.
+		if (Math.abs(img.angle) < 0.01f) return false;
+		float w = img.width(), h = img.height();
+		if (w <= 0 || h <= 0) return false;
+		return (w / Math.min(w, h)) > 2.5f && img.scale.x > 1.05f;
+	}
 
-	/** Flat cut-outs for actors and items, facing the camera, height-capped. */
+	private void addDirectionalCard(ArrayList<ModelInstance> out, Image img, RectF frame) {
+		//start point: image origin end (Beam sets origin at the left edge)
+		PointF origin2d = new PointF(img.x + img.origin.x, img.y + img.origin.y);
+		float lenTiles = Math.max(img.width(), 1f) / DungeonTilemap.SIZE;
+		float wTiles = Math.max(img.height(), 1f) / DungeonTilemap.SIZE;
+		if (lenTiles > 14f) lenTiles = 14f;
+		if (wTiles > 2f) wTiles = 2f;
+		Model model = billboardModel(img.texture, frame, lenTiles, wTiles, img.ra, img.ga, img.ba, img.aa);
+		if (model == null) return;
+		ModelInstance inst = new ModelInstance(model);
+		float ang = (float) Math.toRadians(img.angle); //2D screen angle, +y down
+		//world direction: east = +x, south = +z (2D +y is south on the ground)
+		float dx = (float) Math.cos(ang), dz = (float) Math.sin(ang);
+		float yaw = (float) Math.atan2(dx, dz);
+		//the card model spans y=0..h and x=-w/2..w/2; rotate it so its width
+		//runs along the beam and translate its base to the start point, at
+		//hand height, so a north beam draws north on the ground plane.
+		float sx = origin2d.x / DungeonTilemap.SIZE;
+		float sz = origin2d.y / DungeonTilemap.SIZE;
+		inst.transform.setToTranslation(new Vector3(sx, 0.55f, sz));
+		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
+		inst.transform.rotate(Vector3.Z, -90f); //lay the card along the beam
+		inst.transform.translate(lenTiles / 2f, 0f, 0f);
+		if (img.flipHorizontal) inst.transform.scale(-1f, 1f, 1f);
+		out.add(inst);
+	}
+
+	// ---- Part 3b, step 5: hit sparks face the camera at hit height ----
+	private void addParticleCardScaled(ArrayList<ModelInstance> out, PixelParticle p, Vector3 right, float scaleMul) {
+		if (p.texture == null) return;
+		RectF frame = p.frame();
+		if (frame == null) return;
+		float wTiles = Math.max(p.width(), 1f) / DungeonTilemap.SIZE * scaleMul;
+		float hTiles = Math.max(p.height(), 1f) / DungeonTilemap.SIZE * scaleMul;
+		if (wTiles <= 0.01f || hTiles <= 0.01f) return;
+		wTiles = Math.min(wTiles, 1.4f);
+		hTiles = Math.min(hTiles, 1.4f);
+		Model model = billboardModel(p.texture, frame, wTiles, hTiles, p.ra, p.ga, p.ba, p.aa);
+		if (model == null) return;
+		ModelInstance inst = new ModelInstance(model);
+		float yaw = (float) Math.atan2(right.x, right.z);
+		inst.transform.setToTranslation(new Vector3(p.x / DungeonTilemap.SIZE, 0.55f, p.y / DungeonTilemap.SIZE));
+		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
+		out.add(inst);
+	}
+
+	private float sparkScaleForEmitter(Object emitter) {
+		//Splash bursts land on a char; size them by the hero's held weapon
+		//when the burst is near the hero's attack target, else default.
+		try {
+			Field fx = emitter.getClass().getField("x");
+			float ex = fx.getFloat(emitter);
+			for (Char ch : Dungeon.level.mobs) {
+				if (ch == null || ch.sprite == null) continue;
+				PointF c = ch.sprite.center();
+				if (Math.abs(c.x - ex) < 20f) {
+					Item held = null;
+					if (ch == Dungeon.hero) held = heldItem(Dungeon.hero);
+					float r = hitSparkRadius(held);
+					return Math.max(0.6f, r / 0.65f);
+				}
+			}
+		} catch (Exception e) { }
+		return 1f;
+	}
+
+
+
+	/**
+	 * Part 3b, step 1: per-class height (h) and lift off the floor (lift) for
+	 * items lying on the ground, in tiles. A sword/spear/staff stands tall;
+	 * a potion/scroll/ring sits low; chests/tombs stay near actor height.
+	 * Keyed by item class, never by game state, so the 2D game is untouched.
+	 */
+	private static float[] itemHeightLift(Item item) {
+		if (item == null) return new float[]{0.45f, 0.03f};
+		//long weapons stand tall (2.0 reach owns the spear row, 3.0 the whip)
+		if (item instanceof Whip)            return new float[]{1.05f, 0.06f};
+		if (item instanceof Spear
+				|| item instanceof Glaive)    return new float[]{1.10f, 0.06f};
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ThrowingSpear
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.Trident
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.FishingSpear) return new float[]{1.05f, 0.05f};
+		if (item instanceof Greataxe)        return new float[]{1.05f, 0.05f};
+		if (item instanceof Greatsword)      return new float[]{1.10f, 0.06f};
+		if (item instanceof MeleeWeapon)     return new float[]{0.95f, 0.05f};
+		if (item instanceof MissileWeapon)   return new float[]{0.85f, 0.05f};
+		if (item instanceof MagesStaff
+				|| item instanceof Quarterstaff
+				|| item instanceof Wand)      return new float[]{1.05f, 0.06f};
+		if (item instanceof Armor)           return new float[]{0.85f, 0.05f};
+		if (item instanceof Potion)          return new float[]{0.42f, 0.03f};
+		if (item instanceof Scroll)          return new float[]{0.40f, 0.03f};
+		if (item instanceof Ring)            return new float[]{0.36f, 0.03f};
+		if (item instanceof Food)            return new float[]{0.45f, 0.03f};
+		return new float[]{0.55f, 0.03f};
+	}
+
+	/** Hit spark radius on the target, in tiles, by weapon size. */
+	private static float hitSparkRadius(Item held) {
+		if (held instanceof Dagger || held instanceof Dirk) return 0.45f;
+		if (held instanceof Greataxe)                       return 1.05f;
+		if (held instanceof Greatsword || held instanceof Spear
+				|| held instanceof Glaive)                   return 0.85f;
+		if (held instanceof MeleeWeapon)                    return 0.65f;
+		if (held instanceof MissileWeapon)                  return 0.55f;
+		if (held instanceof Wand)                           return 0.60f;
+		return 0.65f;
+	}
+
+	private void addHeapCutout(ArrayList<ModelInstance> out, Heap heap, Vector3 right) {
+		if (heap.sprite == null || heap.sprite.texture == null) return;
+		RectF frame = heap.sprite.frame();
+		if (frame == null) return;
+		Item item = null;
+		try { item = heap.peek(); } catch (Exception ignored) { }
+		switch (heap.type) {
+			case CHEST: case LOCKED_CHEST: case CRYSTAL_CHEST:
+				addItemCard(out, heap.sprite, heap.pos, right, 1.25f, 0.03f);
+				return;
+			case TOMB:
+				addItemCard(out, heap.sprite, heap.pos, right, 1.35f, 0.03f);
+				return;
+			case SKELETON: case REMAINS:
+				addItemCard(out, heap.sprite, heap.pos, right, 0.70f, 0.03f);
+				return;
+			default:
+				break;
+		}
+		float[] hl = itemHeightLift(item);
+		addItemCard(out, heap.sprite, heap.pos, right, hl[0], hl[1]);
+	}
+
+	private void addItemCard(ArrayList<ModelInstance> out, Image sprite, int pos, Vector3 right, float hTiles, float lift) {
+		if (sprite == null || sprite.texture == null) return;
+		RectF frame = sprite.frame();
+		if (frame == null) return;
+		float texW = sprite.texture.width, texH = sprite.texture.height;
+		if (texW <= 0 || texH <= 0) return;
+		float frameW = (frame.right - frame.left) * texW;
+		float frameH = (frame.bottom - frame.top) * texH;
+		if (frameW <= 0 || frameH <= 0) return;
+		//keep the icon's own aspect: height is the table value, width follows
+		float wTiles = hTiles * (frameW / frameH);
+		wTiles = Math.min(wTiles, 1.6f);
+		int tx = pos % Dungeon.level.width();
+		int ty = pos / Dungeon.level.width();
+		float cx = (tx + 0.5f) * TILE;
+		float cz = (ty + 0.5f) * TILE;
+		Model model = billboardModel(sprite, frame, wTiles, hTiles);
+		if (model == null) return;
+		ModelInstance inst = new ModelInstance(model);
+		float yaw = (float) Math.atan2(right.x, right.z);
+		inst.transform.setToTranslation(new Vector3(cx, lift, cz));
+		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
+		if (sprite.flipHorizontal) inst.transform.scale(-1f, 1f, 1f);
+		out.add(inst);
+	}
+
+	private void drawSparkCard(ArrayList<ModelInstance> out, float cx, float cy, float cz, float radius, Vector3 right) {
+		Model m = sparkModel(radius);
+		if (m == null) return;
+		ModelInstance inst = new ModelInstance(m);
+		float yaw = (float) Math.atan2(right.x, right.z);
+		inst.transform.setToTranslation(new Vector3(cx, cy, cz));
+		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
+		out.add(inst);
+	}
+
+	/**
+	 * Part 3b, steps 2+3: the held weapon, in front of the body, only while
+	 * the hero's attack or zap animation is playing (so it moves with the
+	 * attack and never floats). The card's yaw is the camera yaw plus the
+	 * attack direction in the world, so a stab south leans south and a
+	 * stab east leans east; the lean grows from rest to the strike and
+	 * comes back, following the real 15 fps frame timing. Frame is the
+	 * weapon item's own icon from items.png.
+	 */
+	private void addHeldWeapon(ArrayList<ModelInstance> out, Char hero, Vector3 right) {
+		if (hero.sprite == null || !(hero.sprite instanceof CharSprite)) return;
+		CharSprite cs = (CharSprite) hero.sprite;
+		Object anim = curAnimOf(cs);
+		if (anim == null) return;
+		String an = anim.getClass().getName() + ":" + anim.toString();
+		boolean attacking = isAttackOrZap(cs, anim);
+		if (!attacking) return;
+		//attack direction in world tiles (east +x, south +z)
+		int target = attackTargetPos(hero);
+		if (target < 0) return;
+		float[] prog = attackProgress(cs); //{progress 0..1, frameIdx}
+		float p = prog[0];
+		if (p < 0f || p >= 1f) return;
+		Item held = heldItem(hero);
+		if (held == null) return;
+		int image = held.image();
+		if (image < 0) return;
+		RectF frame = ItemSpriteSheet.film.get(image);
+		if (frame == null) return;
+		SmartTexture tex = TextureCache.get(Assets.Sprites.ITEMS);
+		if (tex == null) return;
+		float texW = tex.width, texH = tex.height;
+		if (texW <= 0 || texH <= 0) return;
+		float frameW = (frame.right - frame.left) * texW;
+		float frameH = (frame.bottom - frame.top) * texH;
+		if (frameH <= 0) return;
+		float hTiles = 0.85f;
+		if (held instanceof Wand) hTiles = 0.80f;
+		else if (held instanceof Spear || held instanceof Glaive) hTiles = 1.05f;
+		else if (held instanceof Greataxe || held instanceof Greatsword) hTiles = 1.00f;
+		else if (held instanceof MeleeWeapon) hTiles = 0.90f;
+		else if (held instanceof MissileWeapon) hTiles = 0.80f;
+		float wTiles = Math.min(hTiles * (frameW / frameH), 1.4f);
+		//swing/stab shape from the real frame index: frame 0 wind-up,
+		//1..2 swing across, 3 strike toward the target, then it eases back
+		float lean = 0f;      //extra yaw toward the target, degrees
+		float reach = 0f;     //push toward the target, tiles
+		float lift = 0.55f;   //hand height, tiles
+		int fi = (int) prog[1];
+		if (fi <= 0)      { lean = -18f; reach = 0.10f; lift = 0.50f; }
+		else if (fi == 1) { lean = 10f;  reach = 0.28f; lift = 0.58f; }
+		else if (fi == 2) { lean = 32f;  reach = 0.48f; lift = 0.62f; }
+		else              { lean = 46f;  reach = 0.62f; lift = 0.60f; }
+		if (held instanceof Whip) { reach *= 1.6f; lean = 24f; }
+		else if (held instanceof Spear || held instanceof Glaive) { reach *= 1.35f; lean = 12f; }
+		Model model = billboardModel(tex, frame, wTiles, hTiles, 1f, 1f, 1f, 1f);
+		if (model == null) return;
+		ModelInstance inst = new ModelInstance(model);
+		int hx = hero.pos % Dungeon.level.width();
+		hx = hero.pos % Dungeon.level.width();
+		int hy = hero.pos / Dungeon.level.width();
+		int tx = target % Dungeon.level.width();
+		int ty = target / Dungeon.level.width();
+		float dx = tx - hx, dz = ty - hy;
+		float dl = (float) Math.hypot(dx, dz);
+		if (dl < 0.01f) return;
+		dx /= dl; dz /= dl;
+		//in front of the body: half a tile toward the target, never at the
+		//tile centre, and offset to the side so the hero stays visible
+		float sideX = -dz, sideZ = dx;
+		float px = (hx + 0.5f) + dx * reach * 0.5f + sideX * 0.22f;
+		float pz = (hy + 0.5f) + dz * reach * 0.5f + sideZ * 0.22f;
+		float yaw = (float) Math.atan2(right.x, right.z);
+		float targetYaw = (float) Math.atan2(dx, dz);
+		float relYaw = targetYaw - yaw;
+		while (relYaw > Math.PI) relYaw -= (float) (2 * Math.PI);
+		while (relYaw < -Math.PI) relYaw += (float) (2 * Math.PI);
+		inst.transform.setToTranslation(new Vector3(px, lift, pz));
+		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
+		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees
+				* (relYaw * 0.55f + (float)Math.toRadians(lean)));
+		out.add(inst);
+		//hit spark at the strike end, sized by weapon (dagger small, greataxe big)
+		if (fi >= 2) {
+			float r = hitSparkRadius(held);
+			float sx = (tx + 0.5f) - dx * 0.15f;
+			float sz = (ty + 0.5f) - dz * 0.15f;
+			drawSparkCard(out, sx, 0.55f, sz, r, right);
+		}
+	}
+
+	//Part 3b, step 5: hit sparks are emitted by Splash on the target sprite;
+	//the particles already face the camera via addParticleCard, and are
+	//scaled here by the attacker's weapon (see addHeldWeapon spark card).
+	private Model sparkModel(float radius) {
+		String key = "spark:" + radius;
+		int id = key.hashCode();
+		Model cached = billboardCache.get(id);
+		if (cached != null) return cached;
+		SmartTexture st = TextureCache.get(Assets.Effects.EFFECTS);
+		Texture gt = gdxTexture(st);
+		if (gt == null) return null;
+		RectF fr = null;
+		try {
+			com.watabou.noosa.TextureFilm tf = new com.watabou.noosa.TextureFilm(st, 16, 16); // whole-sheet frame 0 (star) fallback full
+			fr = tf.get(0);
+		} catch (Exception ignored) { }
+		if (fr == null) fr = new RectF(0f, 0f, 1f, 1f);
+		Material mat = new Material(
+			TextureAttribute.createDiffuse(gt),
+			ColorAttribute.createDiffuse(new Color(1f, 0.9f, 0.4f, 1f)));
+		VertexAttributes attrs = new VertexAttributes(
+			VertexAttribute.Position(), VertexAttribute.Normal(), VertexAttribute.TexCoords(0));
+		ModelBuilder mb = new ModelBuilder();
+		mb.begin();
+		MeshPartBuilder part = mb.part("spark", GL20.GL_TRIANGLES, attrs, mat);
+		float hw = radius;
+		short i1 = part.vertex(-hw, -hw, 0f, 0f, 0f, 1f, fr.left, fr.bottom);
+		short i2 = part.vertex(hw, -hw, 0f, 0f, 0f, 1f, fr.right, fr.bottom);
+		short i3 = part.vertex(hw, hw, 0f, 0f, 0f, 1f, fr.right, fr.top);
+		short i4 = part.vertex(-hw, hw, 0f, 0f, 0f, 1f, fr.left, fr.top);
+		part.rect(i1, i2, i3, i4);
+		Model model = mb.end();
+		billboardCache.put(id, model);
+		return model;
+	}
+
+	// ---- reflection helpers (3D path only; 2D MovieClip fields are untouched) ----
+	private static Object curAnimOf(MovieClip mc) {
+		try { Field f = MovieClip.class.getDeclaredField("curAnim"); f.setAccessible(true); return f.get(mc); }
+		catch (Exception e) { return null; }
+	}
+	private static int curFrameOf(MovieClip mc) {
+		try { Field f = MovieClip.class.getDeclaredField("curFrame"); f.setAccessible(true); return f.getInt(mc); }
+		catch (Exception e) { return 0; }
+	}
+	private static float frameTimerOf(MovieClip mc) {
+		try { Field f = MovieClip.class.getDeclaredField("frameTimer"); f.setAccessible(true); return f.getFloat(mc); }
+		catch (Exception e) { return 0f; }
+	}
+	private static boolean finishedOf(MovieClip mc) {
+		try { Field f = MovieClip.class.getDeclaredField("finished"); f.setAccessible(true); return f.getBoolean(mc); }
+		catch (Exception e) { return false; }
+	}
+	private static boolean isAttackOrZap(CharSprite cs, Object anim) {
+		//CharSprite keeps its attack/zap Animation objects as protected fields
+		try {
+			Field fa = CharSprite.class.getDeclaredField("attack"); fa.setAccessible(true);
+			Field fz = CharSprite.class.getDeclaredField("zap"); fz.setAccessible(true);
+			Object a = fa.get(cs), z = fz.get(cs);
+			return anim != null && (anim == a || anim == z);
+		} catch (Exception e) { return false; }
+	}
+	private static float[] attackProgress(CharSprite cs) {
+		float delay = 1f / 15f;
+		try {
+			Object anim = curAnimOf(cs);
+			if (anim != null) {
+				Field fd = anim.getClass().getField("delay");
+				delay = fd.getFloat(anim);
+			}
+		} catch (Exception e) { }
+		int frames = 4;
+		try {
+			Object anim = curAnimOf(cs);
+			if (anim != null) {
+				Field ff = anim.getClass().getField("frames");
+				Object arr = ff.get(anim);
+				if (arr != null) frames = java.lang.reflect.Array.getLength(arr);
+			}
+		} catch (Exception e) { }
+		int fi = curFrameOf(cs);
+		float ft = frameTimerOf(cs);
+		float p = frames <= 0 ? 0f : (fi + Math.min(1f, ft / Math.max(delay, 1e-4f))) / frames;
+		return new float[]{p, fi};
+	}
+	private static Item heldItem(Char hero) {
+		try {
+			Field bf = hero.getClass().getField("belongings");
+			Object bel = bf.get(hero);
+			if (bel == null) return null;
+			Field wf = bel.getClass().getField("weapon");
+			Object w = wf.get(bel);
+			if (w instanceof Item) return (Item) w;
+			try { java.lang.reflect.Method m = bel.getClass().getMethod("attackingWeapon"); Object aw = m.invoke(bel); if (aw instanceof Item) return (Item) aw; } catch (Exception e2) { }
+		} catch (Exception e) { }
+		return null;
+	}
+	private static int attackTargetPos(Char hero) {
+		try {
+			java.lang.reflect.Method m = hero.getClass().getMethod("attackTarget");
+			Object t = m.invoke(hero);
+			if (t instanceof Char) return ((Char) t).pos;
+		} catch (Exception e) { }
+		//zap target is not stored on the hero; fall back to facing tile
+		try {
+			Field f = hero.sprite.getClass().getField("flipHorizontal");
+			boolean flip = f.getBoolean(hero.sprite);
+			int hx = hero.pos % Dungeon.level.width();
+			int hy = hero.pos / Dungeon.level.width();
+			int tx = hx + (flip ? -1 : 1);
+			if (tx < 0 || tx >= Dungeon.level.width()) return -1;
+			return tx + hy * Dungeon.level.width();
+		} catch (Exception e) { return -1; }
+	}
+
+	/**
+	 * Part 3b, step 4: thrown items and spirit arrows. MissileSprites are
+	 * ItemSprites moved by a PosTweener every frame; each live one becomes
+	 * a spinning camera-facing card at its tweened position (hand height
+	 * over the floor line), so it visibly flies hero to target and never
+	 * just appears there. Spin uses the sprite's own angle/angularSpeed.
+	 */
+	private void drawMissiles(Group mobs, Vector3 right) {
+		if (mobs == null) return;
+		ArrayList<Gizmo> members = membersOf(mobs);
+		if (members == null) return;
+		ArrayList<Gizmo> snapshot;
+		synchronized (members) { snapshot = new ArrayList<>(members); }
+		for (Gizmo g : snapshot) {
+			if (!(g instanceof MissileSprite)) continue;
+			MissileSprite ms = (MissileSprite) g;
+			if (!ms.exists || !ms.visible || ms.texture == null) continue;
+			RectF frame = ms.frame();
+			if (frame == null) continue;
+			float wTiles = ms.width() / DungeonTilemap.SIZE;
+		float hTiles = ms.height() / DungeonTilemap.SIZE;
+			if (wTiles <= 0.02f || hTiles <= 0.02f) continue;
+			Model model = billboardModel(ms.texture, frame, Math.min(wTiles, 1.2f), Math.min(hTiles, 1.2f),
+					ms.ra, ms.ga, ms.ba, ms.aa);
+			if (model == null) continue;
+			ModelInstance inst = new ModelInstance(model);
+			float wx = (ms.x + ms.width() / 2f) / DungeonTilemap.SIZE;
+			float wz = (ms.y + ms.height() / 2f) / DungeonTilemap.SIZE;
+			float yaw = (float) Math.atan2(right.x, right.z);
+			inst.transform.setToTranslation(new Vector3(wx, 0.55f, wz));
+			inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
+			inst.transform.rotate(Vector3.Z, ms.angle);
+			if (ms.flipHorizontal) inst.transform.scale(-1f, 1f, 1f);
+			ModelBatch3D.get().render(inst);
+		}
+	}
+
+	/**
+	 * Part 3b, step 6: wands and ranged effects keep their world length and
+	 * direction; the card faces the camera only across its width. Beams
+	 * (Beam/Effects images, lightning arcs, chains) store length in
+	 * scale.x and direction in angle, so a beam that goes north draws
+	 * north. MagicMissile emitters are particle cards along their path;
+	 * cone emitters fan out in the attack direction. Splash hit bursts
+	 * are re-centred at hit height on their target tile.
+	 */
+	private void drawEmitters(Group emitters, Vector3 right) {
+		if (emitters == null || Dungeon.level == null) return;
+		//Splash bursts land on chars; scale them by the hero's held weapon
+		//(dagger small, greataxe big) when the hero is attacking, else 1.
+		float mul = 1f;
+		try {
+			Item held = heldItem(Dungeon.hero);
+			if (held != null) mul = Math.max(0.7f, Math.min(1.6f, hitSparkRadius(held) / 0.65f));
+		} catch (Exception ignored) { }
+		ArrayList<ModelInstance> instances = new ArrayList<>();
+		collectEffects(emitters, right, instances, 0, mul);
+		for (ModelInstance inst : instances) ModelBatch3D.get().render(inst);
+	}
+
 	private void drawCutouts(Vector3 right) {
 		if (Dungeon.level == null) return;
 
@@ -596,6 +1125,8 @@ public class DungeonLevel3DRenderer {
 		//at the same strength as in 2D. No separate effect card is needed.
 		if (Dungeon.hero != null && Dungeon.hero.sprite != null) {
 			addCutout(instances, Dungeon.hero.sprite, Dungeon.hero.pos, right, true);
+			//held weapon in the hero hand, while the attack/zap motion plays
+			addHeldWeapon(instances, Dungeon.hero, right);
 		}
 		for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
 			if (mob.sprite == null) continue;
@@ -603,11 +1134,12 @@ public class DungeonLevel3DRenderer {
 			addCutout(instances, mob.sprite, mob.pos, right, true);
 		}
 
-		//heap items on the ground (small, flat cards near the floor)
+		//heap items on the ground, each with its own height/lift from the
+		//item-class table below (a sword stands tall, a ring sits low)
 		for (Heap heap : Dungeon.level.heaps.valueList()) {
 			if (heap.sprite == null) continue;
 			if (fogTint(heap.pos) <= 0f) continue;
-			addCutout(instances, heap.sprite, heap.pos, right, false);
+			addHeapCutout(instances, heap, right);
 		}
 
 		for (ModelInstance inst : instances) {
