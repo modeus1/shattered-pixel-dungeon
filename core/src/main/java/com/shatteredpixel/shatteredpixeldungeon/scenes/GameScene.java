@@ -1480,6 +1480,8 @@ public class GameScene extends PixelScene {
 	public static int screenToTile3D(int screenX, int screenY) {
 		if (scene == null || !scene.view3DActive || scene.renderer3D == null || scene.camera3D == null) return -1;
 		int cell = scene.renderer3D.screenToTile3D(scene.camera3D, screenX, screenY);
+		//BENCHTRACE (bench only): what the 3D pick made of a tap.
+		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP pick3d " + screenX + "," + screenY + " -> " + cell);
 		if (cell != -1) scene.renderer3D.setFocusTile(cell);
 		return cell;
 	}
@@ -1488,6 +1490,10 @@ public class GameScene extends PixelScene {
 	public void draw3D() {
 		if (!view3DActive || renderer3D == null || camera3D == null) return;
 		if (Dungeon.hero == null || Dungeon.level == null) return;
+		//Keep the 3D camera viewport in step with the game size. It is set
+		//once at create; on web the canvas can settle to a different size
+		//afterwards, which would skew both the picture and tap picking.
+		camera3D.resize(Game.width, Game.height);
 		//keep turn buttons at the screen corners (bottom, clear of the toolbar)
 		layoutTurnButtons();
 		float cx = (Dungeon.hero.pos % Dungeon.level.width() + 0.5f);

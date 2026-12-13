@@ -123,6 +123,9 @@ public class Game implements ApplicationListener {
 		if (width == 0 || height == 0){
 			return;
 		}
+		//BENCHTRACE (bench only): web canvas size churn would recreate the
+		//scene via resetScene below; log every resize call to prove/disprove.
+		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP resize " + width + "x" + height + " cur=" + Game.width + "x" + Game.height);
 
 		//If the EGL context was destroyed, we need to refresh some data stored on the GPU.
 		// This checks that by seeing if GLVersion has a new object reference
