@@ -60,6 +60,14 @@ gdxTeaVM {
         // 12 GB daemon heap (gradle.properties) is what CI uses. Local-box
         // settings were tried and failed (see git history on web-bench).
         outOfProcess = false
+        // Attempt A (find the blow-up): extras off. debugInformation and
+        // sourceMap were already the defaults that matter: keep both off.
+        // OptimizationLevel has no SIMPLE in this plugin (TeaVM 0.15.0:
+        // NONE, BALANCED, AGGRESSIVE); NONE is the least optimising level
+        // and stays. No debugInformationGenerated/sourceMapsGenerated
+        // properties exist in this version; the real switches are
+        // debugInformation (common config) and sourceMap (JS config).
         debugInformation = false
+        sourceMap = false
     }
 }
