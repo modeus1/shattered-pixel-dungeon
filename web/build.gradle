@@ -29,6 +29,18 @@ dependencies {
 // missing-class errors (attempt 3 cut, reverted here).
 configurations.all {
     exclude group: 'org.eclipse.jetty'
+    // gdx-freetype-teavm:1.2.0 pulls in the old-generation
+    // backend-teavm:1.2.0 jar. That jar registers its own
+    // TeaVMPlugin (TeaPlugin: an old TeaClassTransformer + exporter
+    // dependency) and its own ReflectionSupplier next to the
+    // backend-web 1.6.2 ones. Two emu transformers then race over
+    // every class: whichever runs last wins, and the old one's
+    // partial emulate/emu set leaves classes like
+    // com.badlogic.gdx.utils.reflect.Field stubbed, so direct calls
+    // fail with "was not found" (getName/getType/get/os/...).
+    // Exclude the old backend jar; the FreeType emu classes in
+    // gdx-freetype-teavm itself (emu/.../freetype/*) stay.
+    exclude group: 'com.github.xpenatan.gdx-teavm', module: 'backend-teavm'
 }
 
 gdxTeaVM {
