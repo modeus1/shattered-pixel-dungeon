@@ -75,56 +75,24 @@ public class NoosaScript extends Script {
 
 	public void drawElements( FloatBuffer vertices, ShortBuffer indices, int size ) {
 
-		if (!webglFallback()) {
-			((Buffer)vertices).position( 0 );
-			aXY.vertexPointer( 2, 4, vertices );
+		((Buffer)vertices).position( 0 );
+		aXY.vertexPointer( 2, 4, vertices );
 
-			((Buffer)vertices).position( 2 );
-			aUV.vertexPointer( 2, 4, vertices );
-		}
+		((Buffer)vertices).position( 2 );
+		aUV.vertexPointer( 2, 4, vertices );
 
 		Quad.releaseIndices();
 		Gdx.gl20.glDrawElements( Gdx.gl20.GL_TRIANGLES, size, Gdx.gl20.GL_UNSIGNED_SHORT, indices );
 		Quad.bindIndices();
 	}
 
-	// WebGL1 (TeaVM backend-web) has no vertex-array-object / client-array
-	// path: glVertexAttribPointer(Buffer) throws there. The fallback below
-	// uploads the interleaved quad data into a scratch VBO and points the
-	// attributes at it with byte offsets, which WebGL1 supports. Gated on
-	// ApplicationType so desktop/Android/iOS keep the exact same code path.
-	private boolean webglFallback() {
-		return Gdx.app != null && Gdx.app.getType() == com.badlogic.gdx.Application.ApplicationType.WebGL;
-	}
-
-	private void drawWithVBO( FloatBuffer vertices, int vertexCount ) {
-		if (scratchVBO == 0) {
-			scratchVBO = Gdx.gl.glGenBuffer();
-		}
-		FloatBuffer copy = com.watabou.glwrap.Quad.createSet( vertexCount / 4 );
-		((Buffer)vertices).position( 0 );
-		copy.put( vertices );
-		((Buffer)copy).position( 0 );
-		Gdx.gl.glBindBuffer( Gdx.gl.GL_ARRAY_BUFFER, scratchVBO );
-		Gdx.gl.glBufferData( Gdx.gl.GL_ARRAY_BUFFER, vertexCount * 4, copy, Gdx.gl.GL_DYNAMIC_DRAW );
-		aXY.vertexBuffer( 2, 4, 0 );
-		aUV.vertexBuffer( 2, 4, 2 );
-		Gdx.gl.glBindBuffer( Gdx.gl.GL_ARRAY_BUFFER, 0 );
-	}
-
-	private int scratchVBO = 0;
-
 	public void drawQuad( FloatBuffer vertices ) {
 
-		if (webglFallback()) {
-			drawWithVBO( vertices, 16 );
-		} else {
-			((Buffer)vertices).position( 0 );
-			aXY.vertexPointer( 2, 4, vertices );
+		((Buffer)vertices).position( 0 );
+		aXY.vertexPointer( 2, 4, vertices );
 
-			((Buffer)vertices).position( 2 );
-			aUV.vertexPointer( 2, 4, vertices );
-		}
+		((Buffer)vertices).position( 2 );
+		aUV.vertexPointer( 2, 4, vertices );
 		
 		Gdx.gl20.glDrawElements( Gdx.gl20.GL_TRIANGLES, Quad.SIZE, Gdx.gl20.GL_UNSIGNED_SHORT, 0 );
 	}
@@ -149,15 +117,11 @@ public class NoosaScript extends Script {
 			return;
 		}
 
-		if (webglFallback()) {
-			drawWithVBO( vertices, size * 16 );
-		} else {
-			((Buffer)vertices).position( 0 );
-			aXY.vertexPointer( 2, 4, vertices );
+		((Buffer)vertices).position( 0 );
+		aXY.vertexPointer( 2, 4, vertices );
 
-			((Buffer)vertices).position( 2 );
-			aUV.vertexPointer( 2, 4, vertices );
-		}
+		((Buffer)vertices).position( 2 );
+		aUV.vertexPointer( 2, 4, vertices );
 		
 		Gdx.gl20.glDrawElements( Gdx.gl20.GL_TRIANGLES, Quad.SIZE * size, Gdx.gl20.GL_UNSIGNED_SHORT, 0 );
 	}

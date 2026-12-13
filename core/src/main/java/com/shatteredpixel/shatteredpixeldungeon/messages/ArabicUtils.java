@@ -9,10 +9,7 @@ import java.util.regex.Pattern;
 //various functions needed to convert or adjust Arabic text for display
 public class ArabicUtils {
 
-	//explicit ranges, not \p{InArabic}: TeaVM's regex engine cannot compile
-	//Unicode-block classes (PatternSyntaxException). On desktop this matches
-	//the same Arabic (0600-06FF) and Presentation Forms-B (FB50-FDFF) blocks.
-	private static Matcher ARMatcher = Pattern.compile("[\\u0600-\\u06FF]|[\\uFB50-\\uFDFF]").matcher("");
+	private static Matcher ARMatcher = Pattern.compile("\\p{InArabic}|\\p{InARABIC_PRESENTATION_FORMS_B}").matcher("");
 
 	public static boolean containsARChars(String text){
 		return ARMatcher.reset(text).find();
@@ -123,9 +120,7 @@ public class ArabicUtils {
 				boolean arabicWord = false;
 				int j = i + 1;
 				while (j < input.length() && !splitOn(input.charAt(j))) {
-					//Arabic block 0x0600-0x06FF (TeaVM has no Character$UnicodeBlock)
-					char cj = input.charAt(j);
-					if (cj >= 0x0600 && cj <= 0x06FF) {
+					if (Character.UnicodeBlock.of(input.charAt(j)) == Character.UnicodeBlock.ARABIC) {
 						arabicWord = true;
 					}
 					j++;

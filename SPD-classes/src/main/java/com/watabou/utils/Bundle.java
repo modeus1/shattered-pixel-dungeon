@@ -21,9 +21,6 @@
 
 package com.watabou.utils;
 
-import com.badlogic.gdx.Application;
-import com.badlogic.gdx.Gdx;
-
 import com.watabou.noosa.Game;
 
 import org.json.JSONArray;
@@ -542,13 +539,6 @@ public class Bundle {
 	public static boolean write( Bundle bundle, OutputStream stream, boolean compressed ) {
 		try {
 			BufferedWriter writer;
-			//Web bench (TeaVM): the emulated java.util.zip.Deflater stalls with
-			//RuntimeException "Error: -5" (Z_BUF_ERROR) on real save data, and
-			//that is not an IOException so it would escape this handler and
-			//abort level creation. Saves are not used on the web bench, so
-			//write plain JSON there. Bundle.read already handles both forms
-			//(it sniffs for the gzip header). Desktop/Android/iOS unaffected.
-			if (Gdx.app.getType() == Application.ApplicationType.WebGL) compressed = false;
 			if (compressed) writer = new BufferedWriter( new OutputStreamWriter( new GZIPOutputStream(stream, GZIP_BUFFER ) ) );
 			else writer = new BufferedWriter( new OutputStreamWriter( stream ) );
 

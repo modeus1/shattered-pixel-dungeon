@@ -198,23 +198,18 @@ public class FileUtils {
 	
 	//only works for base path
 	public static void bundleToFile( String fileName, Bundle bundle ) throws IOException{
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP bundleToFile.enter "+fileName);
 		try {
 			FileHandle file = getFileHandle(fileName);
-			if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP bundleToFile.handle exists="+file.exists());
 
 			//write to a temp file, then move the files.
 			// This helps prevent save corruption if writing is interrupted
 			if (file.exists()){
 				FileHandle temp = getFileHandle(fileName + ".spdtmp");
 				bundleToStream(temp.write(false), bundle);
-				if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP bundleToFile.tempWritten");
 				file.delete();
 				temp.moveTo(file);
-				if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP bundleToFile.moved");
 			} else {
 				bundleToStream(file.write(false), bundle);
-				if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP bundleToFile.written");
 			}
 
 		} catch (GdxRuntimeException e){
@@ -225,9 +220,7 @@ public class FileUtils {
 	
 	private static void bundleToStream( OutputStream output, Bundle bundle ) throws IOException{
 		Bundle.write( bundle, output );
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP bundleToStream.bundleWritten");
 		output.close();
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP bundleToStream.closed");
 	}
 
 }

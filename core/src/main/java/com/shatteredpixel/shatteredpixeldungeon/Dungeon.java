@@ -83,7 +83,6 @@ import com.watabou.noosa.Game;
 import com.watabou.utils.BArray;
 import com.watabou.utils.Bundlable;
 import com.watabou.utils.Bundle;
-import com.watabou.utils.DeviceCompat;
 import com.watabou.utils.FileUtils;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
@@ -233,7 +232,6 @@ public class Dungeon {
 	
 	public static void init() {
 
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP init.start");
 		initialVersion = version = Game.versionCode;
 		challenges = SPDSettings.challenges();
 		mobsToChampion = 1;
@@ -251,10 +249,9 @@ public class Dungeon {
 			SpecialRoom.initForRun();
 			SecretRoom.initForRun();
 
-						Generator.fullReset();
+			Generator.fullReset();
 
-			if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP init.labels+generator");
-			Random.resetGenerators();
+		Random.resetGenerators();
 		
 		Statistics.reset();
 		Notes.reset();
@@ -283,12 +280,10 @@ public class Dungeon {
 
 		hero = new Hero();
 		hero.live();
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP init.hero");
 		
 		Badges.reset();
 		
 		GamesInProgress.selectedClass.initHero( hero );
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP init.end");
 	}
 
 	public static boolean isChallenged( int mask ) {
@@ -300,7 +295,7 @@ public class Dungeon {
 	}
 	
 	public static Level newLevel() {
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP newLevel.enter depth="+depth);
+		
 		Dungeon.level = null;
 		Actor.clear();
 		
@@ -401,7 +396,6 @@ public class Dungeon {
 		Statistics.qualifiedForBossRemainsBadge = false;
 		
 		level.create();
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP newLevel.created");
 		
 		if (branch == 0) Statistics.qualifiedForNoKilling = !bossLevel();
 		Statistics.qualifiedForBossChallengeBadge = false;
@@ -468,7 +462,6 @@ public class Dungeon {
 	}
 	
 	public static void switchLevel( final Level level, int pos ) {
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP switchLevel.enter pos="+pos);
 
 		//Position of -2 specifically means trying to place the hero the exit
 		if (pos == -2){
@@ -483,7 +476,6 @@ public class Dungeon {
 		}
 		
 		PathFinder.setMapSize(level.width(), level.height());
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP switchLevel.mapSize");
 		
 		Dungeon.level = level;
 		hero.pos = pos;
@@ -497,7 +489,6 @@ public class Dungeon {
 		Actor.init();
 
 		level.addRespawner();
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP switchLevel.actorInit");
 		
 		for(Mob m : level.mobs){
 			if (m.pos == hero.pos && !Char.hasProp(m, Char.Property.IMMOVABLE)){
@@ -517,7 +508,6 @@ public class Dungeon {
 		hero.curAction = hero.lastAction = null;
 
 		observe();
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP switchLevel.observed");
 		try {
 			saveAll();
 		} catch (IOException e) {
@@ -645,7 +635,6 @@ public class Dungeon {
 			bundle.put( CHALLENGES, challenges );
 			bundle.put( MOBS_TO_CHAMPION, mobsToChampion );
 			bundle.put( HERO, hero );
-			if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP saveGame.heroPut");
 			bundle.put( DEPTH, depth );
 			bundle.put( BRANCH, branch );
 
@@ -692,7 +681,6 @@ public class Dungeon {
 			Scroll.save( bundle );
 			Potion.save( bundle );
 			Ring.save( bundle );
-			if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP saveGame.bundleBuilt");
 
 			Actor.storeNextID( bundle );
 			
@@ -701,7 +689,6 @@ public class Dungeon {
 			bundle.put( BADGES, badges );
 			
 			FileUtils.bundleToFile( GamesInProgress.gameFile(save), bundle);
-			if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP saveGame.written");
 			
 		} catch (IOException e) {
 			GamesInProgress.setUnknown( save );
@@ -714,19 +701,15 @@ public class Dungeon {
 		bundle.put( LEVEL, level );
 		
 		FileUtils.bundleToFile(GamesInProgress.depthFile( save, depth, branch ), bundle);
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP saveLevel.written");
 	}
 	
 	public static void saveAll() throws IOException {
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP saveAll.enter alive="+(hero!=null&&hero.isAlive()));
 		if (hero != null && (hero.isAlive() || WndResurrect.instance != null)) {
 			
 			Actor.fixTime();
 			updateLevelExplored();
 			saveGame( GamesInProgress.curSlot );
-			if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP saveAll.game");
 			saveLevel( GamesInProgress.curSlot );
-			if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP saveAll.level");
 
 			GamesInProgress.set( GamesInProgress.curSlot );
 
