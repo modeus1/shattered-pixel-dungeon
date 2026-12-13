@@ -28,13 +28,20 @@ configurations.all {
 gdxTeaVM {
     assets.from(file("../core/src/main/assets"))
 
-    // Attempt B (find the blow-up): reflection scanning off. The big
-    // pattern list made TeaVM keep whole packages alive, which may be
-    // the memory blow-up. If the page then fails at start because a
-    // class is looked up by name, name only that class here, one by one.
-    reflectionEnabled = false
-    reflectionDefaults = false
+    // Attempt B result (run 49122437700): with all reflection off the
+    // build dies in 37 s, not OOM: TeaVM reports missing reflect APIs
+    // (Field.getBoolean/getFloat/getInt, reflect.Field.getType/getName/
+    // isTransient/isStatic/isSynthetic/isAccessible/setAccessible/get,
+    // FieldGen.<init>) because libGDX Json and the game's data code read
+    // fields by name through java.lang.reflect. So name only the classes
+    // the log shows; keep scanning off for everything else.
+    reflectionEnabled = true
     reflectionScan = false
+    reflection(
+        'com.badlogic.gdx.utils.reflect.**',
+        'java.lang.reflect.**',
+        'com.badlogic.gdx.utils.SharedLibraryLoader'
+    )
 
     webDefaults {
         mainClass = "com.shatteredpixel.shatteredpixeldungeon.webbench.WebBenchLauncher"
