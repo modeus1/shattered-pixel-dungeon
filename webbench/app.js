@@ -590233,126 +590233,6 @@ csslrq_MassGraveRoom$MassGraveDeco_desc = ($this, $tileX, $tileY) => {
 csslrq_MassGraveRoom$MassGraveDeco__clinit_ = () => {
     csslrq_MassGraveRoom$MassGraveDeco_render = $rt_createByteArrayFromData([0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1]);
 };
-function csse_TorchHalo() {
-    let a = this; cwn_Halo.call(a);
-    a.$target10 = null;
-    a.$phase3 = 0.0;
-}
-let csse_TorchHalo__init_ = ($this, $sprite) => {
-    let var$2, var$3, var$4, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();$sprite = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        var$2 = 20.0;
-        var$3 = 16768460;
-        var$4 = 0.20000000298023224;
-        $ptr = 1;
-    case 1:
-        cwn_Halo__init_0($this, var$2, var$3, var$4);
-        if ($rt_suspending()) {
-            break main;
-        }
-        $this.$phase3 = 0.0;
-        $this.$target10 = $sprite;
-        $this.$am = 0.0;
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $sprite, var$2, var$3, var$4, $ptr);
-},
-csse_TorchHalo__init_0 = var_0 => {
-    let var_1 = new csse_TorchHalo();
-    csse_TorchHalo__init_(var_1, var_0);
-    return var_1;
-},
-csse_TorchHalo_update = $this => {
-    let var$1, var$2, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $ptr = 1;
-    case 1:
-        cwn_Visual_update($this);
-        if ($rt_suspending()) {
-            break main;
-        }
-        if ($this.$phase3 < 0.0) {
-            var$1 = $this.$phase3;
-            cwn_Game_$callClinit();
-            var$1 = var$1 + cwn_Game_elapsed;
-            $this.$phase3 = var$1;
-            if (var$1 >= 0.0) {
-                $ptr = 2;
-                continue main;
-            }
-            $this.$scale8.$set10((2.0 + $this.$phase3) * $this.$radius1 / 128.0);
-            $this.$am =  -$this.$phase3 * $this.$brightness2;
-        } else if ($this.$phase3 < 1.0) {
-            var$2 = $this.$phase3;
-            cwn_Game_$callClinit();
-            var$1 = var$2 + 2.0 * cwn_Game_elapsed;
-            $this.$phase3 = var$1;
-            if (var$1 >= 1.0)
-                $this.$phase3 = 1.0;
-            $this.$scale8.$set10($this.$phase3 * $this.$radius1 / 128.0);
-            $this.$am = $this.$phase3 * $this.$brightness2;
-        }
-        $this.$point1($this.$target10.$x0 + $this.$target10.$width0() / 2.0, $this.$target10.$y0 + $this.$target10.$height0() / 2.0);
-        return;
-    case 2:
-        $this.$killAndErase();
-        if ($rt_suspending()) {
-            break main;
-        }
-        $this.$point1($this.$target10.$x0 + $this.$target10.$width0() / 2.0, $this.$target10.$y0 + $this.$target10.$height0() / 2.0);
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, var$1, var$2, $ptr);
-},
-csse_TorchHalo_draw = $this => {
-    let $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $ptr = 1;
-    case 1:
-        cwg_Blending_setLightMode();
-        if ($rt_suspending()) {
-            break main;
-        }
-        $ptr = 2;
-    case 2:
-        cwn_Image_draw($this);
-        if ($rt_suspending()) {
-            break main;
-        }
-        $ptr = 3;
-    case 3:
-        cwg_Blending_setNormalMode();
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $ptr);
-},
-csse_TorchHalo_putOut = $this => {
-    $this.$phase3 = (-1.0);
-};
 function cssia_HornOfPlenty$hornRecharge() {
     cssia_Artifact$ArtifactBuff.call(this);
     this.$this$04 = null;
@@ -590617,6 +590497,126 @@ cssia_HornOfPlenty$hornRecharge_gainCharge = ($this, $levelPortion) => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, $levelPortion, var$2, var$3, $chargeGain, var$5, var$6, $ptr);
+};
+function csse_TorchHalo() {
+    let a = this; cwn_Halo.call(a);
+    a.$target10 = null;
+    a.$phase3 = 0.0;
+}
+let csse_TorchHalo__init_ = ($this, $sprite) => {
+    let var$2, var$3, var$4, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();$sprite = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        var$2 = 20.0;
+        var$3 = 16768460;
+        var$4 = 0.20000000298023224;
+        $ptr = 1;
+    case 1:
+        cwn_Halo__init_0($this, var$2, var$3, var$4);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $this.$phase3 = 0.0;
+        $this.$target10 = $sprite;
+        $this.$am = 0.0;
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $sprite, var$2, var$3, var$4, $ptr);
+},
+csse_TorchHalo__init_0 = var_0 => {
+    let var_1 = new csse_TorchHalo();
+    csse_TorchHalo__init_(var_1, var_0);
+    return var_1;
+},
+csse_TorchHalo_update = $this => {
+    let var$1, var$2, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $ptr = 1;
+    case 1:
+        cwn_Visual_update($this);
+        if ($rt_suspending()) {
+            break main;
+        }
+        if ($this.$phase3 < 0.0) {
+            var$1 = $this.$phase3;
+            cwn_Game_$callClinit();
+            var$1 = var$1 + cwn_Game_elapsed;
+            $this.$phase3 = var$1;
+            if (var$1 >= 0.0) {
+                $ptr = 2;
+                continue main;
+            }
+            $this.$scale8.$set10((2.0 + $this.$phase3) * $this.$radius1 / 128.0);
+            $this.$am =  -$this.$phase3 * $this.$brightness2;
+        } else if ($this.$phase3 < 1.0) {
+            var$2 = $this.$phase3;
+            cwn_Game_$callClinit();
+            var$1 = var$2 + 2.0 * cwn_Game_elapsed;
+            $this.$phase3 = var$1;
+            if (var$1 >= 1.0)
+                $this.$phase3 = 1.0;
+            $this.$scale8.$set10($this.$phase3 * $this.$radius1 / 128.0);
+            $this.$am = $this.$phase3 * $this.$brightness2;
+        }
+        $this.$point1($this.$target10.$x0 + $this.$target10.$width0() / 2.0, $this.$target10.$y0 + $this.$target10.$height0() / 2.0);
+        return;
+    case 2:
+        $this.$killAndErase();
+        if ($rt_suspending()) {
+            break main;
+        }
+        $this.$point1($this.$target10.$x0 + $this.$target10.$width0() / 2.0, $this.$target10.$y0 + $this.$target10.$height0() / 2.0);
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, var$1, var$2, $ptr);
+},
+csse_TorchHalo_draw = $this => {
+    let $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $ptr = 1;
+    case 1:
+        cwg_Blending_setLightMode();
+        if ($rt_suspending()) {
+            break main;
+        }
+        $ptr = 2;
+    case 2:
+        cwn_Image_draw($this);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $ptr = 3;
+    case 3:
+        cwg_Blending_setNormalMode();
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $ptr);
+},
+csse_TorchHalo_putOut = $this => {
+    $this.$phase3 = (-1.0);
 };
 function cssu_OptionSlider$1() {
     let a = this; cwn_PointerArea.call(a);
@@ -866384,9 +866384,13 @@ csss_InterlevelScene$5_run = $this => {
                 throw $$e;
             }
         }
+        if (cwu_DeviceCompat_isDesktop()) {
+            $ptr = 9;
+            continue main;
+        }
         csss_InterlevelScene_error = $e;
         var$2 = csss_InterlevelScene_thread;
-        $ptr = 9;
+        $ptr = 10;
         continue main;
     case 1:
         a: {
@@ -866432,6 +866436,10 @@ csss_InterlevelScene$5_run = $this => {
                 $$je = $rt_wrapException($$e);
                 if ($$je instanceof jl_Exception) {
                     $e = $$je;
+                    if (cwu_DeviceCompat_isDesktop()) {
+                        $ptr = 9;
+                        continue main;
+                    }
                     csss_InterlevelScene_error = $e;
                     break a;
                 } else {
@@ -866440,7 +866448,7 @@ csss_InterlevelScene$5_run = $this => {
             }
         }
         var$2 = csss_InterlevelScene_thread;
-        $ptr = 9;
+        $ptr = 10;
         continue main;
     case 2:
         a: {
@@ -866454,6 +866462,10 @@ csss_InterlevelScene$5_run = $this => {
                 $$je = $rt_wrapException($$e);
                 if ($$je instanceof jl_Exception) {
                     $e = $$je;
+                    if (cwu_DeviceCompat_isDesktop()) {
+                        $ptr = 9;
+                        continue main;
+                    }
                     csss_InterlevelScene_error = $e;
                     break a;
                 } else {
@@ -866462,7 +866474,7 @@ csss_InterlevelScene$5_run = $this => {
             }
         }
         var$2 = csss_InterlevelScene_thread;
-        $ptr = 9;
+        $ptr = 10;
         continue main;
     case 3:
         a: {
@@ -866476,6 +866488,10 @@ csss_InterlevelScene$5_run = $this => {
                 $$je = $rt_wrapException($$e);
                 if ($$je instanceof jl_Exception) {
                     $e = $$je;
+                    if (cwu_DeviceCompat_isDesktop()) {
+                        $ptr = 9;
+                        continue main;
+                    }
                     csss_InterlevelScene_error = $e;
                     break a;
                 } else {
@@ -866484,7 +866500,7 @@ csss_InterlevelScene$5_run = $this => {
             }
         }
         var$2 = csss_InterlevelScene_thread;
-        $ptr = 9;
+        $ptr = 10;
         continue main;
     case 4:
         a: {
@@ -866498,6 +866514,10 @@ csss_InterlevelScene$5_run = $this => {
                 $$je = $rt_wrapException($$e);
                 if ($$je instanceof jl_Exception) {
                     $e = $$je;
+                    if (cwu_DeviceCompat_isDesktop()) {
+                        $ptr = 9;
+                        continue main;
+                    }
                     csss_InterlevelScene_error = $e;
                     break a;
                 } else {
@@ -866506,7 +866526,7 @@ csss_InterlevelScene$5_run = $this => {
             }
         }
         var$2 = csss_InterlevelScene_thread;
-        $ptr = 9;
+        $ptr = 10;
         continue main;
     case 5:
         a: {
@@ -866520,6 +866540,10 @@ csss_InterlevelScene$5_run = $this => {
                 $$je = $rt_wrapException($$e);
                 if ($$je instanceof jl_Exception) {
                     $e = $$je;
+                    if (cwu_DeviceCompat_isDesktop()) {
+                        $ptr = 9;
+                        continue main;
+                    }
                     csss_InterlevelScene_error = $e;
                     break a;
                 } else {
@@ -866528,7 +866552,7 @@ csss_InterlevelScene$5_run = $this => {
             }
         }
         var$2 = csss_InterlevelScene_thread;
-        $ptr = 9;
+        $ptr = 10;
         continue main;
     case 6:
         a: {
@@ -866542,6 +866566,10 @@ csss_InterlevelScene$5_run = $this => {
                 $$je = $rt_wrapException($$e);
                 if ($$je instanceof jl_Exception) {
                     $e = $$je;
+                    if (cwu_DeviceCompat_isDesktop()) {
+                        $ptr = 9;
+                        continue main;
+                    }
                     csss_InterlevelScene_error = $e;
                     break a;
                 } else {
@@ -866550,7 +866578,7 @@ csss_InterlevelScene$5_run = $this => {
             }
         }
         var$2 = csss_InterlevelScene_thread;
-        $ptr = 9;
+        $ptr = 10;
         continue main;
     case 7:
         a: {
@@ -866564,6 +866592,10 @@ csss_InterlevelScene$5_run = $this => {
                 $$je = $rt_wrapException($$e);
                 if ($$je instanceof jl_Exception) {
                     $e = $$je;
+                    if (cwu_DeviceCompat_isDesktop()) {
+                        $ptr = 9;
+                        continue main;
+                    }
                     csss_InterlevelScene_error = $e;
                     break a;
                 } else {
@@ -866572,7 +866604,7 @@ csss_InterlevelScene$5_run = $this => {
             }
         }
         var$2 = csss_InterlevelScene_thread;
-        $ptr = 9;
+        $ptr = 10;
         continue main;
     case 8:
         a: {
@@ -866586,6 +866618,10 @@ csss_InterlevelScene$5_run = $this => {
                 $$je = $rt_wrapException($$e);
                 if ($$je instanceof jl_Exception) {
                     $e = $$je;
+                    if (cwu_DeviceCompat_isDesktop()) {
+                        $ptr = 9;
+                        continue main;
+                    }
                     csss_InterlevelScene_error = $e;
                     break a;
                 } else {
@@ -866594,43 +866630,52 @@ csss_InterlevelScene$5_run = $this => {
             }
         }
         var$2 = csss_InterlevelScene_thread;
-        $ptr = 9;
+        $ptr = 10;
+        continue main;
     case 9:
+        cwn_Game_reportException($e);
+        if ($rt_suspending()) {
+            break main;
+        }
+        csss_InterlevelScene_error = $e;
+        var$2 = csss_InterlevelScene_thread;
+        $ptr = 10;
+    case 10:
         jl_Object_monitorEnter(var$2);
         if ($rt_suspending()) {
             break main;
         }
-        a: {
-            b: {
+        b: {
+            a: {
                 try {
                     var$3 = $this.$this$095.$phase2;
                     csss_InterlevelScene$Phase_$callClinit();
                     if (var$3 === csss_InterlevelScene$Phase_STATIC && csss_InterlevelScene_error === null)
-                        break b;
+                        break a;
                     jl_Object_monitorExit(var$2);
                 } catch ($$e) {
                     $$je = $rt_wrapException($$e);
                     var$3 = $$je;
-                    break a;
+                    break b;
 
                 }
                 return;
             }
             try {
                 var$3 = $this.$this$095;
-                $ptr = 10;
+                $ptr = 11;
                 continue main;
             } catch ($$e) {
                 $$je = $rt_wrapException($$e);
                 var$3 = $$je;
-                break a;
+                break b;
 
             }
         }
         jl_Object_monitorExit(var$2);
         $rt_throw(var$3);
-    case 10:
-        a: {
+    case 11:
+        b: {
             try {
                 csss_InterlevelScene_afterLoading(var$3);
                 if ($rt_suspending()) {
@@ -866640,7 +866685,7 @@ csss_InterlevelScene$5_run = $this => {
             } catch ($$e) {
                 $$je = $rt_wrapException($$e);
                 var$3 = $$je;
-                break a;
+                break b;
 
             }
             return;
@@ -999759,8 +999804,8 @@ cssis_PhaseShift$Recipe, "PhaseShift$Recipe", 64, cssi_Recipe$SimpleRecipe, [], 
 cbgu_LongMap$Values, "LongMap$Values", 102, cbgu_LongMap$MapIterator, [jl_Iterable, ju_Iterator], 1, [cbgu_LongMap,cbgu_LongMap,"Values"], 0, ["$_init_483", $rt_wrapFunction1(cbgu_LongMap$Values__init_0), "$hasNext", $rt_wrapFunction0(cbgu_LongMap$Values_hasNext), "$next", $rt_wrapFunction0(cbgu_LongMap$Values_next), "$iterator", $rt_wrapFunction0(cbgu_LongMap$Values_iterator), "$toArray0", $rt_wrapFunction0(cbgu_LongMap$Values_toArray), "$remove9", $rt_wrapFunction0(cbgu_LongMap$Values_remove), "$reset", $rt_wrapFunction0(cbgu_LongMap$Values_reset)],
 cssi_Stylus, "Stylus", 37, cssi_Item, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssi_Stylus__init_), "$actions", $rt_wrapFunction1(cssi_Stylus_actions), "$execute", $rt_wrapFunction2(cssi_Stylus_execute), "$isUpgradable", $rt_wrapFunction0(cssi_Stylus_isUpgradable), "$isIdentified", $rt_wrapFunction0(cssi_Stylus_isIdentified), "$value", $rt_wrapFunction0(cssi_Stylus_value)],
 csslrq_MassGraveRoom$MassGraveDeco, "MassGraveRoom$MassGraveDeco", 78, csst_CustomTilemap, [], 1, [csslrq_MassGraveRoom,csslrq_MassGraveRoom,"MassGraveDeco"], () => csslrq_MassGraveRoom$MassGraveDeco_$callClinit(), ["$_init_0", $rt_wrapFunction0(csslrq_MassGraveRoom$MassGraveDeco__init_), "$create1", $rt_wrapFunction0(csslrq_MassGraveRoom$MassGraveDeco_create), "$name1", $rt_wrapFunction2(csslrq_MassGraveRoom$MassGraveDeco_name), "$desc0", $rt_wrapFunction2(csslrq_MassGraveRoom$MassGraveDeco_desc)],
-csse_TorchHalo, "TorchHalo", 28, cwn_Halo, [], 1, [0,0,0], 0, ["$_init_39", $rt_wrapFunction1(csse_TorchHalo__init_), "$update0", $rt_wrapFunction0(csse_TorchHalo_update), "$draw", $rt_wrapFunction0(csse_TorchHalo_draw), "$putOut", $rt_wrapFunction0(csse_TorchHalo_putOut)],
 cssia_HornOfPlenty$hornRecharge, "HornOfPlenty$hornRecharge", 65, cssia_Artifact$ArtifactBuff, [], 1, [cssia_HornOfPlenty,cssia_HornOfPlenty,"hornRecharge"], 0, ["$_init_745", $rt_wrapFunction1(cssia_HornOfPlenty$hornRecharge__init_), "$gainCharge", $rt_wrapFunction1(cssia_HornOfPlenty$hornRecharge_gainCharge)],
+csse_TorchHalo, "TorchHalo", 28, cwn_Halo, [], 1, [0,0,0], 0, ["$_init_39", $rt_wrapFunction1(csse_TorchHalo__init_), "$update0", $rt_wrapFunction0(csse_TorchHalo_update), "$draw", $rt_wrapFunction0(csse_TorchHalo_draw), "$putOut", $rt_wrapFunction0(csse_TorchHalo_putOut)],
 cssu_OptionSlider$1, "OptionSlider$1", 31, cwn_PointerArea, [], 0, [cssu_OptionSlider,0,0], 0, ["$_init_437", function(var_1, var_2, var_3, var_4, var_5) { cssu_OptionSlider$1__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$onPointerDown0", $rt_wrapFunction1(cssu_OptionSlider$1_onPointerDown), "$onPointerUp0", $rt_wrapFunction1(cssu_OptionSlider$1_onPointerUp), "$onDrag", $rt_wrapFunction1(cssu_OptionSlider$1_onDrag)],
 oj_JSONObject$Null, "JSONObject$Null", 173, jl_Object, [], 16, [oj_JSONObject,oj_JSONObject,"Null"], 0, ["$equals", $rt_wrapFunction1(oj_JSONObject$Null_equals), "$toString", $rt_wrapFunction0(oj_JSONObject$Null_toString), "$_init_1098", $rt_wrapFunction1(oj_JSONObject$Null__init_0)],
 jur_LowHighSurrogateRangeSet, "LowHighSurrogateRangeSet", 143, jur_JointSet, [], 0, [0,0,0], 0, ["$_init_588", $rt_wrapFunction1(jur_LowHighSurrogateRangeSet__init_), "$setNext", $rt_wrapFunction1(jur_LowHighSurrogateRangeSet_setNext), "$matches", $rt_wrapFunction3(jur_LowHighSurrogateRangeSet_matches), "$getName", $rt_wrapFunction0(jur_LowHighSurrogateRangeSet_getName), "$first", $rt_wrapFunction1(jur_LowHighSurrogateRangeSet_first), "$hasConsumed", $rt_wrapFunction1(jur_LowHighSurrogateRangeSet_hasConsumed)],
@@ -1011362,10 +1011407,10 @@ $rt_reflection([
     csslrq_MassGraveRoom$MassGraveDeco, {
 
     }, 
-    csse_TorchHalo, {
+    cssia_HornOfPlenty$hornRecharge, {
 
     }, 
-    cssia_HornOfPlenty$hornRecharge, {
+    csse_TorchHalo, {
 
     }, 
     cssu_OptionSlider$1, {
@@ -1020114,7 +1020159,7 @@ cssw_WndSettings$WndArabicWarn__init_, csse_ShadowBox, csse_ShadowBox__init_, cw
 cgxgtbwu_Timer__init_, css_GamesInProgress$Info, css_GamesInProgress$Info__init_, csslf_LevelTransition, csslf_LevelTransition__init_1, cwu_Rect, cwu_Rect__init_1, cwn_MovieClip, cwn_MovieClip__init_0, cbgi_NativeInputConfiguration$_init_$lambda$_0_0, cbgi_NativeInputConfiguration$_init_$lambda$_0_0__init_, csssn_NewsService$NewsResultCallback, csssn_NewsService$NewsResultCallback__init_, csssu_UpdateService$UpdateResultCallback, csssu_UpdateService$UpdateResultCallback__init_, cbgu_I18NBundle, cbgu_I18NBundle__init_,
 ju_Formatter, ju_Formatter__init_, cssah_Hero, cssah_Hero__init_, cssa_Char, cssa_Char__init_, ju_LinkedHashSet, ju_LinkedHashSet__init_1, cssam_CrystalSpire$SpireSpike, cssam_CrystalSpire$SpireSpike__init_, cssam_GnollGeomancer$Boulder, cssam_GnollGeomancer$Boulder__init_, cssam_GnollGeomancer$GnollRockFall, cssam_GnollGeomancer$GnollRockFall__init_, csslt_GnollRockfallTrap, csslt_GnollRockfallTrap__init_, cssam_DwarfKing$KingDamager, cssam_DwarfKing$KingDamager__init_, cssam_DwarfKing$Summoning, cssam_DwarfKing$Summoning__init_,
 cssab_LifeLink, cssab_LifeLink__init_, csslf_Chasm, csslf_Chasm__init_, cssiw_WandOfBlastWave$Knockback, cssiw_WandOfBlastWave$Knockback__init_, cssi_Heap, cssi_Heap__init_, cssam_Necromancer$SummoningBlockDamage, cssam_Necromancer$SummoningBlockDamage__init_, cssia_DriedRose$GhostHero$NoRoseDamage, cssia_DriedRose$GhostHero$NoRoseDamage__init_, cwn_RenderedText, cwn_RenderedText__init_, jnci_AsciiCharset, jnci_AsciiCharset__init_, jnci_Iso8859Charset, jnci_Iso8859Charset__init_, ju_FormatterClosedException,
-ju_FormatterClosedException__init_, cssam_DelayedRockFall, cssam_DelayedRockFall__init_, cssab_FlavourBuff, cssab_FlavourBuff__init_, cssab_Buff, cssab_Buff__init_, csslt_RockfallTrap, csslt_RockfallTrap__init_, csslt_Trap, csslt_Trap__init_, cssi_EquipableItem, cssi_EquipableItem__init_, cssia_ClassArmor, cssia_ClassArmor__init_, cssw_WndSettings, cssw_WndSettings__init_, cssw_WndTabbed, cssw_WndTabbed__init_, csssu_UpdateService, csssu_UpdateService__init_, csssn_NewsService, csssn_NewsService__init_, cbgu_SerializationException,
+ju_FormatterClosedException__init_, cssam_DelayedRockFall, cssam_DelayedRockFall__init_, cssab_FlavourBuff, cssab_FlavourBuff__init_, cssab_Buff, cssab_Buff__init_, csslt_RockfallTrap, csslt_RockfallTrap__init_, csslt_Trap, csslt_Trap__init_, cssi_EquipableItem, cssi_EquipableItem__init_, cssia_ClassArmor, cssia_ClassArmor__init_, csssu_UpdateService, csssu_UpdateService__init_, csssn_NewsService, csssn_NewsService__init_, cssw_WndSettings, cssw_WndSettings__init_, cssw_WndTabbed, cssw_WndTabbed__init_, cbgu_SerializationException,
 cbgu_SerializationException__init_3, cssu_HealthBar, cssu_HealthBar__init_, cbgu_JsonValue$PrettyPrintSettings, cbgu_JsonValue$PrettyPrintSettings__init_, cssam_CrystalSpire, cssam_CrystalSpire__init_, cssam_Mob, cssam_Mob__init_, cssam_GnollGeomancer, cssam_GnollGeomancer__init_, cssam_DwarfKing, cssam_DwarfKing__init_, cssiw_WandOfBlastWave, cssiw_WandOfBlastWave__init_, cssiw_DamageWand, cssiw_DamageWand__init_, cssiw_Wand, cssiw_Wand__init_, cssam_Necromancer, cssam_Necromancer__init_, cssia_DriedRose$GhostHero,
 cssia_DriedRose$GhostHero__init_0, cssamn_DirectableAlly, cssamn_DirectableAlly__init_, cssamn_NPC, cssamn_NPC__init_, jl_NoSuchMethodException, jl_NoSuchMethodException__init_0, jl_NoSuchFieldException, jl_NoSuchFieldException__init_, cbgu_Sort, cbgu_Sort__init_, cbgu_Select, cbgu_Select__init_, cbggg_ParticleEmitter, cbggg_ParticleEmitter__init_0, ji_UnsupportedEncodingException, ji_UnsupportedEncodingException__init_0, jt_DecimalFormat, jt_DecimalFormat__init_0, jt_DecimalFormatSymbols, jt_DecimalFormatSymbols__init_0,
 cssl_Level, cssl_Level__init_, csse_Ripple, csse_Ripple__init_, jt_NumberFormat, jt_NumberFormat__init_, csss_HeroSelectScene, csss_HeroSelectScene__init_, csst_DungeonTerrainTilemap, csst_DungeonTerrainTilemap__init_, csst_GridTileMap, csst_GridTileMap__init_, csst_WallOcclusionTilemap, csst_WallOcclusionTilemap__init_, csss_HeroSprite, csss_HeroSprite__init_, csst_RaisedTerrainTilemap, csst_RaisedTerrainTilemap__init_, csst_DungeonWallsTilemap, csst_DungeonWallsTilemap__init_, csst_WallBlockingTilemap, csst_WallBlockingTilemap__init_,
@@ -1020178,44 +1020223,44 @@ cssamqv_VaultElemental, cssamqv_VaultElemental__init_, cssahs_Stasis, cssahs_Sta
 cssiwe_Elastic__init_, cssiwe_Lucky, cssiwe_Lucky__init_, cssiwe_Projecting, cssiwe_Projecting__init_, cssiwe_Unstable, cssiwe_Unstable__init_, cssiwe_Vorpal, cssiwe_Vorpal__init_, cssiwe_Corrupting, cssiwe_Corrupting__init_, cssiwe_Crystal, cssiwe_Crystal__init_, cssiwe_Vampiric, cssiwe_Vampiric__init_, cssiwc_Annoying, cssiwc_Annoying__init_, cssiwc_Displacing, cssiwc_Displacing__init_, cssiwc_Dazzling, cssiwc_Dazzling__init_, cssiwc_Explosive, cssiwc_Explosive__init_, cssiwc_Friendly, cssiwc_Friendly__init_,
 cssiwc_Polarized, cssiwc_Polarized__init_, cssiwc_Pressurized, cssiwc_Pressurized__init_, cssiwc_Sacrificial, cssiwc_Sacrificial__init_, cssiwc_Wayward, cssiwc_Wayward__init_, cssiwc_Wondrous, cssiwc_Wondrous__init_, cssiwmd_RotDart, cssiwmd_RotDart__init_, cssiwmd_HealingDart, cssiwmd_HealingDart__init_, cssiwmd_DisplacingDart, cssiwmd_DisplacingDart__init_, cssiwmd_ChillingDart, cssiwmd_ChillingDart__init_, cssiwmd_IncendiaryDart, cssiwmd_IncendiaryDart__init_, cssiwmd_PoisonDart, cssiwmd_PoisonDart__init_,
 cssiwmd_AdrenalineDart, cssiwmd_AdrenalineDart__init_, cssiwmd_BlindingDart, cssiwmd_BlindingDart__init_, cssiwmd_ParalyticDart, cssiwmd_ParalyticDart__init_, cssiwmd_CleansingDart, cssiwmd_CleansingDart__init_, cssiwmd_HolyDart, cssiwmd_HolyDart__init_, cssab_Blizzard, cssab_Blizzard__init_, cssab_ConfusionGas, cssab_ConfusionGas__init_, cssab_CorrosiveGas, cssab_CorrosiveGas__init_, cssab_Fire, cssab_Fire__init_, csslrs_MagicalFireRoom$EternalFire, csslrs_MagicalFireRoom$EternalFire__init_, cssab_Freezing,
-cssab_Freezing__init_, cssab_Inferno, cssab_Inferno__init_, cssab_ParalyticGas, cssab_ParalyticGas__init_, cssab_Regrowth, cssab_Regrowth__init_, cssab_SmokeScreen, cssab_SmokeScreen__init_, cssab_StenchGas, cssab_StenchGas__init_, cssab_StormCloud, cssab_StormCloud__init_, cssab_Web, cssab_Web__init_, cssam_Tengu$FireAbility$FireBlob, cssam_Tengu$FireAbility$FireBlob__init_, cssab_VaultFlameTraps, cssab_VaultFlameTraps__init_, juz_Deflater, juz_Deflater__init_0, cjj_Deflater, cjj_Deflater__init_0, cssab_Hunger,
-cssab_Hunger__init_, cssab_Healing, cssab_Healing__init_, cssi_Honeypot$ShatteredPot, cssi_Honeypot$ShatteredPot__init_, cssab_ChampionEnemy$Giant, cssab_ChampionEnemy$Giant__init_, csslrs_StandardRoom, csslrs_StandardRoom__init_, cssab_SacrificialFire, cssab_SacrificialFire__init_, cssab_SacrificialFire$Marked, cssab_SacrificialFire$Marked__init_, cssah_Talent$RejuvenatingStepsCooldown, cssah_Talent$RejuvenatingStepsCooldown__init_, cssah_Talent$RejuvenatingStepsFurrow, cssah_Talent$RejuvenatingStepsFurrow__init_,
-cssiwm_HeavyBoomerang$CircleBack, cssiwm_HeavyBoomerang$CircleBack__init_, cssab_PinCushion, cssab_PinCushion__init_, cssj_Notes$KeyRecord, cssj_Notes$KeyRecord__init_, cssam_MobSpawner, cssam_MobSpawner__init_, cssab_Blindness, cssab_Blindness__init_, cssab_Shadows, cssab_Shadows__init_, cssab_Degrade, cssab_Degrade__init_, cssab_Berserk, cssab_Berserk__init_, cssab_LostInventory, cssab_LostInventory__init_, cssab_Invisibility, cssab_Invisibility__init_, cssab_AdrenalineSurge, cssab_AdrenalineSurge__init_,
-cssab_ShieldBuff, cssab_ShieldBuff__init_, cssab_Regeneration, cssab_Regeneration__init_, cbggg_TextureAtlas$TextureAtlasData$Region, cbggg_TextureAtlas$TextureAtlasData$Region__init_0, cbggg_TextureAtlas$TextureAtlasData$Page, cbggg_TextureAtlas$TextureAtlasData$Page__init_0, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_0, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_0__init_, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_1, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_1__init_, cssam_Elemental$AllyNewBornElemental,
-cssam_Elemental$AllyNewBornElemental__init_, csss_RatSprite, csss_RatSprite__init_, csss_SnakeSprite, csss_SnakeSprite__init_, csss_GnollSprite, csss_GnollSprite__init_, csss_SwarmSprite, csss_SwarmSprite__init_, csss_CrabSprite, csss_CrabSprite__init_, csss_SlimeSprite, csss_SlimeSprite__init_, csss_SkeletonSprite, csss_SkeletonSprite__init_, csss_ThiefSprite, csss_ThiefSprite__init_, csss_DM100Sprite, csss_DM100Sprite__init_, csss_GuardSprite, csss_GuardSprite__init_, csss_NecromancerSprite, csss_NecromancerSprite__init_,
-csss_BatSprite, csss_BatSprite__init_, csss_BruteSprite, csss_BruteSprite__init_, csss_ShamanSprite$Red, csss_ShamanSprite$Red__init_, csss_ShamanSprite$Blue, csss_ShamanSprite$Blue__init_, csss_ShamanSprite$Purple, csss_ShamanSprite$Purple__init_, csss_SpinnerSprite, csss_SpinnerSprite__init_, csss_DM200Sprite, csss_DM200Sprite__init_, csss_GhoulSprite, csss_GhoulSprite__init_, csss_ElementalSprite$Fire, csss_ElementalSprite$Fire__init_, csss_ElementalSprite$Frost, csss_ElementalSprite$Frost__init_, csss_ElementalSprite$Shock,
-csss_ElementalSprite$Shock__init_, csss_WarlockSprite, csss_WarlockSprite__init_, csss_MonkSprite, csss_MonkSprite__init_, csss_GolemSprite, csss_GolemSprite__init_, csss_RipperSprite, csss_RipperSprite__init_, csss_SpawnerSprite, csss_SpawnerSprite__init_, csss_SuccubusSprite, csss_SuccubusSprite__init_, csss_EyeSprite, csss_EyeSprite__init_, cssam_Eye$DeathGaze, cssam_Eye$DeathGaze__init_0, csss_ScorpioSprite, csss_ScorpioSprite__init_, csss_GooSprite, csss_GooSprite__init_, csss_TenguSprite, csss_TenguSprite__init_,
-cssab_Roots, cssab_Roots__init_, csss_PylonSprite, csss_PylonSprite__init_, csss_DM300Sprite, csss_DM300Sprite__init_, cssab_Cripple, cssab_Cripple__init_, csss_KingSprite, csss_KingSprite__init_, csss_LarvaSprite, csss_LarvaSprite__init_, csss_FistSprite$Burning, csss_FistSprite$Burning__init_, csss_FistSprite$Soiled, csss_FistSprite$Soiled__init_, csss_FistSprite$Rotting, csss_FistSprite$Rotting__init_, csss_FistSprite$Rusted, csss_FistSprite$Rusted__init_, csss_FistSprite$Bright, csss_FistSprite$Bright__init_,
-csss_FistSprite$Dark, csss_FistSprite$Dark__init_, csss_YogSprite, csss_YogSprite__init_, csss_WraithSprite, csss_WraithSprite__init_, csss_PiranhaSprite, csss_PiranhaSprite__init_, csss_MimicSprite, csss_MimicSprite__init_, csss_MimicSprite$Golden, csss_MimicSprite$Golden__init_, csss_MimicSprite$Ebony, csss_MimicSprite$Ebony__init_, csss_StatueSprite, csss_StatueSprite__init_, csslt_GuardianTrap$GuardianSprite, csslt_GuardianTrap$GuardianSprite__init_, csss_SentrySprite$Red, csss_SentrySprite$Red__init_, csss_AlbinoSprite,
-csss_AlbinoSprite__init_, csss_GnollExileSprite, csss_GnollExileSprite__init_, csss_HermitCrabSprite, csss_HermitCrabSprite__init_, csss_CausticSlimeSprite, csss_CausticSlimeSprite__init_, csss_BanditSprite, csss_BanditSprite__init_, csss_SpectralNecromancerSprite, csss_SpectralNecromancerSprite__init_, csss_ShieldedSprite, csss_ShieldedSprite__init_, csss_DM201Sprite, csss_DM201Sprite__init_, csss_ElementalSprite$Chaos, csss_ElementalSprite$Chaos__init_, csss_SeniorSprite, csss_SeniorSprite__init_, csss_AcidicSprite,
-csss_AcidicSprite__init_, csss_TormentedSpiritSprite, csss_TormentedSpiritSprite__init_, csss_PhantomPiranhaSprite, csss_PhantomPiranhaSprite__init_, csss_MimicSprite$Crystal, csss_MimicSprite$Crystal__init_, csss_FetidRatSprite, csss_FetidRatSprite__init_, csss_GnollTricksterSprite, csss_GnollTricksterSprite__init_, csss_GreatCrabSprite, csss_GreatCrabSprite__init_, csss_ElementalSprite$NewbornFire, csss_ElementalSprite$NewbornFire__init_, csss_RotLasherSprite, csss_RotLasherSprite__init_, csss_RotHeartSprite,
-csss_RotHeartSprite__init_, csss_CrystalWispSprite, csss_CrystalWispSprite__init_, csss_CrystalWispSprite$Blue, csss_CrystalWispSprite$Blue__init_, csss_CrystalWispSprite$Green, csss_CrystalWispSprite$Green__init_, csss_CrystalWispSprite$Red, csss_CrystalWispSprite$Red__init_, csss_CrystalGuardianSprite, csss_CrystalGuardianSprite__init_, csss_CrystalGuardianSprite$Blue, csss_CrystalGuardianSprite$Blue__init_, csss_CrystalGuardianSprite$Green, csss_CrystalGuardianSprite$Green__init_, csss_CrystalGuardianSprite$Red,
-csss_CrystalGuardianSprite$Red__init_, csss_CrystalSpireSprite, csss_CrystalSpireSprite__init_, csss_CrystalSpireSprite$Blue, csss_CrystalSpireSprite$Blue__init_, csss_CrystalSpireSprite$Green, csss_CrystalSpireSprite$Green__init_, csss_CrystalSpireSprite$Red, csss_CrystalSpireSprite$Red__init_, csss_GnollGuardSprite, csss_GnollGuardSprite__init_, csss_GnollSapperSprite, csss_GnollSapperSprite__init_, csss_GnollGeomancerSprite, csss_GnollGeomancerSprite__init_, csss_SkeletonSprite$Vault, csss_SkeletonSprite$Vault__init_,
-csss_DM100Sprite$Vault, csss_DM100Sprite$Vault__init_, csss_ShamanSprite$Vault, csss_ShamanSprite$Vault__init_, csss_DM200Sprite$Vault, csss_DM200Sprite$Vault__init_, csss_SentrySprite$VaultScan, csss_SentrySprite$VaultScan__init_, csss_SentrySprite$VaultLaser, csss_SentrySprite$VaultLaser__init_, csss_VaultBossElementalSprite, csss_VaultBossElementalSprite__init_, csss_GhostSprite, csss_GhostSprite__init_, csss_RatKingSprite, csss_RatKingSprite__init_, csss_ShopkeeperSprite, csss_ShopkeeperSprite__init_, csss_WandmakerSprite,
-csss_WandmakerSprite__init_, csss_BlacksmithSprite, csss_BlacksmithSprite__init_, csss_ImpSprite, csss_ImpSprite__init_, csss_SheepSprite, csss_SheepSprite__init_, csss_BeeSprite, csss_BeeSprite__init_, csss_MirrorSprite, csss_MirrorSprite__init_, csss_PrismaticSprite, csss_PrismaticSprite__init_, csss_WardSprite, csss_WardSprite__init_, csss_EarthGuardianSprite, csss_EarthGuardianSprite__init_, cssahar_ShadowClone, cssahar_ShadowClone__init_, cssahar_ShadowClone$ShadowSprite, cssahar_ShadowClone$ShadowSprite__init_,
-cssahar_SmokeBomb, cssahar_SmokeBomb__init_, cssahar_SmokeBomb$NinjaLogSprite, cssahar_SmokeBomb$NinjaLogSprite__init_, cssahah_SpiritHawk, cssahah_SpiritHawk__init_, cssahah_SpiritHawk$HawkSprite, cssahah_SpiritHawk$HawkSprite__init_, cssahac_PowerOfMany$LightAllySprite, cssahac_PowerOfMany$LightAllySprite__init_, csss_LotusSprite, csss_LotusSprite__init_, cssab_Doom, cssab_Doom__init_, cssam_Necromancer$NecroSkeleton$NecroSkeletonSprite, cssam_Necromancer$NecroSkeleton$NecroSkeletonSprite__init_, cssahs_DivineSense,
-cssahs_DivineSense__init_, cssi_BrokenSeal$WarriorShield, cssi_BrokenSeal$WarriorShield__init_, cssam_Tengu$FireAbility, cssam_Tengu$FireAbility__init_, cssu_MenuPane$JournalButton, cssu_MenuPane$JournalButton__init_, cssu_MenuPane$MenuButton, cssu_MenuPane$MenuButton__init_, cssu_DangerIndicator, cssu_DangerIndicator__init_, cssu_Toolbar$PickedUpItem, cssu_Toolbar$PickedUpItem__init_, cssiwm_MissileWeapon$UpgradedSetTracker, cssiwm_MissileWeapon$UpgradedSetTracker__init_, csss_MobSprite, csss_MobSprite__init_,
-csse_FloatingText, csse_FloatingText__init_, cssab_AscensionChallenge$AscensionBuffBlocker, cssab_AscensionChallenge$AscensionBuffBlocker__init_, cssu_ItemSlot, cssu_ItemSlot__init_, cbggg_Model, cbggg_Model__init_, cbggg_Material, cbggg_Material__init_1, cbgggu_ModelBuilder, cbgggu_ModelBuilder__init_0, cbggg_ModelBatch, cbggg_ModelBatch__init_, jl_InterruptedException, jl_InterruptedException__init_0, cssep_SacrificialParticle, cssep_SacrificialParticle__init_, cwnp_PixelParticle$Shrinking, cwnp_PixelParticle$Shrinking__init_,
-cwnp_PixelParticle, cwnp_PixelParticle__init_, cwn_PseudoPixel, cwn_PseudoPixel__init_, cssab_LockedFloor, cssab_LockedFloor__init_, cssab_CounterBuff, cssab_CounterBuff__init_, csslt_Trap$HazardAssistTracker, csslt_Trap$HazardAssistTracker__init_, cssp_Swiftthistle$TimeBubble, cssp_Swiftthistle$TimeBubble__init_, csss_ShamanSprite, csss_ShamanSprite__init_, csss_ElementalSprite, csss_ElementalSprite__init_, csss_FistSprite, csss_FistSprite__init_, csss_SentrySprite, csss_SentrySprite__init_, cssep_BloodParticle,
-cssep_BloodParticle__init_, csslp_Painter, csslp_Painter__init_, cssaha_Ratmogrify$TransmogRat, cssaha_Ratmogrify$TransmogRat__init_, cbggg_Attributes, cbggg_Attributes__init_, csss_MissileSprite, csss_MissileSprite__init_, cssep_WindParticle, cssep_WindParticle__init_, cssep_FlowParticle, cssep_FlowParticle__init_, csss_DiscardedItemSprite, csss_DiscardedItemSprite__init_, cssah_Talent$WarriorFoodImmunity, cssah_Talent$WarriorFoodImmunity__init_, cssise_ScrollOfChallenge$ChallengeArena, cssise_ScrollOfChallenge$ChallengeArena__init_,
-cssahad_Challenge$DuelParticipant, cssahad_Challenge$DuelParticipant__init_, cssah_Talent$NatureBerriesDropped, cssah_Talent$NatureBerriesDropped__init_, cssab_WellWater, cssab_WellWater__init_, cssab_WaterOfHealth, cssab_WaterOfHealth__init_, cssab_WaterOfAwareness, cssab_WaterOfAwareness__init_, cssab_MagicImmune, cssab_MagicImmune__init_, cssahs_SpiritForm$SpiritFormBuff, cssahs_SpiritForm$SpiritFormBuff__init_, cssab_Weakness, cssab_Weakness__init_, cssab_Vulnerable, cssab_Vulnerable__init_, cssab_Drowsy,
-cssab_Drowsy__init_, cssab_Hex, cssab_Hex__init_, cssab_Daze, cssab_Daze__init_, cssab_MagicalSleep, cssab_MagicalSleep__init_, cssab_SoulMark, cssab_SoulMark__init_, cssib_HolyBomb$HolyDamage, cssib_HolyBomb$HolyDamage__init_, cssahs_GuidingLight, cssahs_GuidingLight__init_, cssahs_HolyWeapon, cssahs_HolyWeapon__init_, cssahs_Sunray, cssahs_Sunray__init_, cssahs_HolyLance, cssahs_HolyLance__init_, cssahs_Smite, cssahs_Smite__init_, cssahs_Judgement, cssahs_Judgement__init_, cssaham_ElementalBlast, cssaham_ElementalBlast__init_,
-cssiw_CursedWand, cssiw_CursedWand__init_, cssahad_ElementalStrike, cssahad_ElementalStrike__init_, cssaham_WarpBeacon, cssaham_WarpBeacon__init_, cssam_DM100$LightningBolt, cssam_DM100$LightningBolt__init_0, cssam_Shaman$EarthenBolt, cssam_Shaman$EarthenBolt__init_, cssam_CrystalWisp$LightBeam, cssam_CrystalWisp$LightBeam__init_, cssam_Warlock$DarkBolt, cssam_Warlock$DarkBolt__init_, cssam_YogFist$BrightFist$LightBeam, cssam_YogFist$BrightFist$LightBeam__init_, cssam_YogFist$DarkFist$DarkBolt, cssam_YogFist$DarkFist$DarkBolt__init_,
-cssahs_TargetedClericSpell, cssahs_TargetedClericSpell__init_, cssahs_HolyWard, cssahs_HolyWard__init_, cssahs_HolyIntuition, cssahs_HolyIntuition__init_, cssahs_InventoryClericSpell, cssahs_InventoryClericSpell__init_, cssahs_ShieldOfLight, cssahs_ShieldOfLight__init_, cssahs_RecallInscription, cssahs_RecallInscription__init_, cssahs_BlessSpell, cssahs_BlessSpell__init_, cssahs_Cleanse, cssahs_Cleanse__init_, cssahs_Radiance, cssahs_Radiance__init_, cssahs_LayOnHands, cssahs_LayOnHands__init_, cssahs_AuraOfProtection,
-cssahs_AuraOfProtection__init_, cssahs_WallOfLight, cssahs_WallOfLight__init_, cssahs_HallowedGround, cssahs_HallowedGround__init_, cssahs_MnemonicPrayer, cssahs_MnemonicPrayer__init_, cssahs_DivineIntervention, cssahs_DivineIntervention__init_, cssahs_Flash, cssahs_Flash__init_, cssahs_BodyForm, cssahs_BodyForm__init_, cssahs_MindForm, cssahs_MindForm__init_, cssahs_SpiritForm, cssahs_SpiritForm__init_, cssahs_BeamingRay, cssahs_BeamingRay__init_, cssahs_LifeLinkSpell, cssahs_LifeLinkSpell__init_, cbgggu_DefaultRenderableSorter,
-cbgggu_DefaultRenderableSorter__init_, cbgggu_DefaultShaderProvider, cbgggu_DefaultShaderProvider__init_, cssep_LeafParticle, cssep_LeafParticle__init_, cssab_Barkskin, cssab_Barkskin__init_, cbgggu_TextureDescriptor, cbgggu_TextureDescriptor__init_, cbgggu_BaseShaderProvider, cbgggu_BaseShaderProvider__init_, csslrs_SewerPipeRoom, csslrs_SewerPipeRoom__init_, csslrs_RingRoom, csslrs_RingRoom__init_, csslrs_WaterBridgeRoom, csslrs_WaterBridgeRoom__init_, csslrs_RegionDecoPatchRoom, csslrs_RegionDecoPatchRoom__init_,
-csslrs_CircleBasinRoom, csslrs_CircleBasinRoom__init_, csslrs_RegionDecoLineRoom, csslrs_RegionDecoLineRoom__init_, csslrs_SegmentedRoom, csslrs_SegmentedRoom__init_, csslrs_PillarsRoom, csslrs_PillarsRoom__init_, csslrs_ChasmBridgeRoom, csslrs_ChasmBridgeRoom__init_, csslrs_CellBlockRoom, csslrs_CellBlockRoom__init_, csslrs_CaveRoom, csslrs_CaveRoom__init_, csslrs_RegionDecoBridgeRoom, csslrs_RegionDecoBridgeRoom__init_, csslrs_CavesFissureRoom, csslrs_CavesFissureRoom__init_, csslrs_CirclePitRoom, csslrs_CirclePitRoom__init_,
-csslrs_CircleWallRoom, csslrs_CircleWallRoom__init_, csslrs_HallwayRoom, csslrs_HallwayRoom__init_, csslrs_LibraryHallRoom, csslrs_LibraryHallRoom__init_, csslrs_LibraryRingRoom, csslrs_LibraryRingRoom__init_, csslrs_StatuesRoom, csslrs_StatuesRoom__init_, csslrs_SegmentedLibraryRoom, csslrs_SegmentedLibraryRoom__init_, csslrs_RuinsRoom, csslrs_RuinsRoom__init_, csslrs_ChasmRoom, csslrs_ChasmRoom__init_, csslrs_SkullsRoom, csslrs_SkullsRoom__init_, csslrs_RitualRoom, csslrs_RitualRoom__init_, csslrs_PlantsRoom,
-csslrs_PlantsRoom__init_, csslrs_AquariumRoom, csslrs_AquariumRoom__init_, csslrs_PlatformRoom, csslrs_PlatformRoom__init_, csslrs_BurnedRoom, csslrs_BurnedRoom__init_, csslrs_FissureRoom, csslrs_FissureRoom__init_, csslrs_GrassyGraveRoom, csslrs_GrassyGraveRoom__init_, csslrs_StripedRoom, csslrs_StripedRoom__init_, csslrs_StudyRoom, csslrs_StudyRoom__init_, csslrs_SuspiciousChestRoom, csslrs_SuspiciousChestRoom__init_, csslrs_MinefieldRoom, csslrs_MinefieldRoom__init_, cssahs_AuraOfProtection$AuraBuff, cssahs_AuraOfProtection$AuraBuff__init_,
-cssahs_LifeLinkSpell$LifeLinkSpellBuff, cssahs_LifeLinkSpell$LifeLinkSpellBuff__init_, cbgggs_DefaultShader$Config, cbgggs_DefaultShader$Config__init_, csslrs_StandardBridgeRoom, csslrs_StandardBridgeRoom__init_, csslrs_PatchRoom, csslrs_PatchRoom__init_, csslrs_StatueLineRoom, csslrs_StatueLineRoom__init_, cbgggm_Node, cbgggm_Node__init_, cbgggm_NodePart, cbgggm_NodePart__init_, cssah_Talent$LethalMomentumTracker, cssah_Talent$LethalMomentumTracker__init_, cssah_Talent$LethalHasteCooldown, cssah_Talent$LethalHasteCooldown__init_,
-cssab_GreaterHaste, cssab_GreaterHaste__init_, cssab_Corruption, cssab_Corruption__init_, cssiwe_Crystal$CrystalRepair, cssiwe_Crystal$CrystalRepair__init_, cssia_LloydsBeacon, cssia_LloydsBeacon__init_, cssam_Brute$BruteRage, cssam_Brute$BruteRage__init_, cbgggs_BaseShader, cbgggs_BaseShader__init_, cssahad_Challenge$SpectatorFreeze, cssahad_Challenge$SpectatorFreeze__init_, cssahad_Challenge$EliminationMatchTracker, cssahad_Challenge$EliminationMatchTracker__init_, cssiw_WandOfLivingEarth$RockArmor, cssiw_WandOfLivingEarth$RockArmor__init_,
-cssp_Earthroot$Armor, cssp_Earthroot$Armor__init_, cssahs_ShieldOfLight$ShieldOfLightTracker, cssahs_ShieldOfLight$ShieldOfLightTracker__init_, cssahs_HolyWard$HolyArmBuff, cssahs_HolyWard$HolyArmBuff__init_, cssiwe_Corrupting$CorruptingTracker, cssiwe_Corrupting$CorruptingTracker__init_, cssib_Bomb$DoubleBomb, cssib_Bomb$DoubleBomb__init_, ju_Hashtable$4$iterator$lambda$_5_0, ju_Hashtable$4$iterator$lambda$_5_0__init_, cssia_DriedRose$Petal, cssia_DriedRose$Petal__init_, cssah_Talent$CachedRationsDropped, cssah_Talent$CachedRationsDropped__init_,
+cssab_Freezing__init_, cssab_Inferno, cssab_Inferno__init_, cssab_ParalyticGas, cssab_ParalyticGas__init_, cssab_Regrowth, cssab_Regrowth__init_, cssab_SmokeScreen, cssab_SmokeScreen__init_, cssab_StenchGas, cssab_StenchGas__init_, cssab_StormCloud, cssab_StormCloud__init_, cssab_Web, cssab_Web__init_, cssam_Tengu$FireAbility$FireBlob, cssam_Tengu$FireAbility$FireBlob__init_, cssab_VaultFlameTraps, cssab_VaultFlameTraps__init_, juz_Deflater, juz_Deflater__init_0, cjj_Deflater, cjj_Deflater__init_0, cssi_Honeypot$ShatteredPot,
+cssi_Honeypot$ShatteredPot__init_, cssab_Hunger, cssab_Hunger__init_, cssab_Healing, cssab_Healing__init_, cssab_ChampionEnemy$Giant, cssab_ChampionEnemy$Giant__init_, csslrs_StandardRoom, csslrs_StandardRoom__init_, cssab_SacrificialFire, cssab_SacrificialFire__init_, cssab_SacrificialFire$Marked, cssab_SacrificialFire$Marked__init_, cssah_Talent$RejuvenatingStepsCooldown, cssah_Talent$RejuvenatingStepsCooldown__init_, cssah_Talent$RejuvenatingStepsFurrow, cssah_Talent$RejuvenatingStepsFurrow__init_, cssiwm_HeavyBoomerang$CircleBack,
+cssiwm_HeavyBoomerang$CircleBack__init_, cssab_PinCushion, cssab_PinCushion__init_, cssj_Notes$KeyRecord, cssj_Notes$KeyRecord__init_, cssam_MobSpawner, cssam_MobSpawner__init_, cssab_Blindness, cssab_Blindness__init_, cssab_Shadows, cssab_Shadows__init_, cssab_Degrade, cssab_Degrade__init_, cssab_Berserk, cssab_Berserk__init_, cssab_LostInventory, cssab_LostInventory__init_, cssab_Invisibility, cssab_Invisibility__init_, cssab_AdrenalineSurge, cssab_AdrenalineSurge__init_, cssab_ShieldBuff, cssab_ShieldBuff__init_,
+cssab_Regeneration, cssab_Regeneration__init_, cbggg_TextureAtlas$TextureAtlasData$Region, cbggg_TextureAtlas$TextureAtlasData$Region__init_0, cbggg_TextureAtlas$TextureAtlasData$Page, cbggg_TextureAtlas$TextureAtlasData$Page__init_0, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_0, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_0__init_, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_1, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_1__init_, cssam_Elemental$AllyNewBornElemental, cssam_Elemental$AllyNewBornElemental__init_,
+csss_RatSprite, csss_RatSprite__init_, csss_SnakeSprite, csss_SnakeSprite__init_, csss_GnollSprite, csss_GnollSprite__init_, csss_SwarmSprite, csss_SwarmSprite__init_, csss_CrabSprite, csss_CrabSprite__init_, csss_SlimeSprite, csss_SlimeSprite__init_, csss_SkeletonSprite, csss_SkeletonSprite__init_, csss_ThiefSprite, csss_ThiefSprite__init_, csss_DM100Sprite, csss_DM100Sprite__init_, csss_GuardSprite, csss_GuardSprite__init_, csss_NecromancerSprite, csss_NecromancerSprite__init_, csss_BatSprite, csss_BatSprite__init_,
+csss_BruteSprite, csss_BruteSprite__init_, csss_ShamanSprite$Red, csss_ShamanSprite$Red__init_, csss_ShamanSprite$Blue, csss_ShamanSprite$Blue__init_, csss_ShamanSprite$Purple, csss_ShamanSprite$Purple__init_, csss_SpinnerSprite, csss_SpinnerSprite__init_, csss_DM200Sprite, csss_DM200Sprite__init_, csss_GhoulSprite, csss_GhoulSprite__init_, csss_ElementalSprite$Fire, csss_ElementalSprite$Fire__init_, csss_ElementalSprite$Frost, csss_ElementalSprite$Frost__init_, csss_ElementalSprite$Shock, csss_ElementalSprite$Shock__init_,
+csss_WarlockSprite, csss_WarlockSprite__init_, csss_MonkSprite, csss_MonkSprite__init_, csss_GolemSprite, csss_GolemSprite__init_, csss_RipperSprite, csss_RipperSprite__init_, csss_SpawnerSprite, csss_SpawnerSprite__init_, csss_SuccubusSprite, csss_SuccubusSprite__init_, csss_EyeSprite, csss_EyeSprite__init_, cssam_Eye$DeathGaze, cssam_Eye$DeathGaze__init_0, csss_ScorpioSprite, csss_ScorpioSprite__init_, csss_GooSprite, csss_GooSprite__init_, csss_TenguSprite, csss_TenguSprite__init_, cssab_Roots, cssab_Roots__init_,
+csss_PylonSprite, csss_PylonSprite__init_, csss_DM300Sprite, csss_DM300Sprite__init_, cssab_Cripple, cssab_Cripple__init_, csss_KingSprite, csss_KingSprite__init_, csss_LarvaSprite, csss_LarvaSprite__init_, csss_FistSprite$Burning, csss_FistSprite$Burning__init_, csss_FistSprite$Soiled, csss_FistSprite$Soiled__init_, csss_FistSprite$Rotting, csss_FistSprite$Rotting__init_, csss_FistSprite$Rusted, csss_FistSprite$Rusted__init_, csss_FistSprite$Bright, csss_FistSprite$Bright__init_, csss_FistSprite$Dark, csss_FistSprite$Dark__init_,
+csss_YogSprite, csss_YogSprite__init_, csss_WraithSprite, csss_WraithSprite__init_, csss_PiranhaSprite, csss_PiranhaSprite__init_, csss_MimicSprite, csss_MimicSprite__init_, csss_MimicSprite$Golden, csss_MimicSprite$Golden__init_, csss_MimicSprite$Ebony, csss_MimicSprite$Ebony__init_, csss_StatueSprite, csss_StatueSprite__init_, csslt_GuardianTrap$GuardianSprite, csslt_GuardianTrap$GuardianSprite__init_, csss_SentrySprite$Red, csss_SentrySprite$Red__init_, csss_AlbinoSprite, csss_AlbinoSprite__init_, csss_GnollExileSprite,
+csss_GnollExileSprite__init_, csss_HermitCrabSprite, csss_HermitCrabSprite__init_, csss_CausticSlimeSprite, csss_CausticSlimeSprite__init_, csss_BanditSprite, csss_BanditSprite__init_, csss_SpectralNecromancerSprite, csss_SpectralNecromancerSprite__init_, csss_ShieldedSprite, csss_ShieldedSprite__init_, csss_DM201Sprite, csss_DM201Sprite__init_, csss_ElementalSprite$Chaos, csss_ElementalSprite$Chaos__init_, csss_SeniorSprite, csss_SeniorSprite__init_, csss_AcidicSprite, csss_AcidicSprite__init_, csss_TormentedSpiritSprite,
+csss_TormentedSpiritSprite__init_, csss_PhantomPiranhaSprite, csss_PhantomPiranhaSprite__init_, csss_MimicSprite$Crystal, csss_MimicSprite$Crystal__init_, csss_FetidRatSprite, csss_FetidRatSprite__init_, csss_GnollTricksterSprite, csss_GnollTricksterSprite__init_, csss_GreatCrabSprite, csss_GreatCrabSprite__init_, csss_ElementalSprite$NewbornFire, csss_ElementalSprite$NewbornFire__init_, csss_RotLasherSprite, csss_RotLasherSprite__init_, csss_RotHeartSprite, csss_RotHeartSprite__init_, csss_CrystalWispSprite,
+csss_CrystalWispSprite__init_, csss_CrystalWispSprite$Blue, csss_CrystalWispSprite$Blue__init_, csss_CrystalWispSprite$Green, csss_CrystalWispSprite$Green__init_, csss_CrystalWispSprite$Red, csss_CrystalWispSprite$Red__init_, csss_CrystalGuardianSprite, csss_CrystalGuardianSprite__init_, csss_CrystalGuardianSprite$Blue, csss_CrystalGuardianSprite$Blue__init_, csss_CrystalGuardianSprite$Green, csss_CrystalGuardianSprite$Green__init_, csss_CrystalGuardianSprite$Red, csss_CrystalGuardianSprite$Red__init_, csss_CrystalSpireSprite,
+csss_CrystalSpireSprite__init_, csss_CrystalSpireSprite$Blue, csss_CrystalSpireSprite$Blue__init_, csss_CrystalSpireSprite$Green, csss_CrystalSpireSprite$Green__init_, csss_CrystalSpireSprite$Red, csss_CrystalSpireSprite$Red__init_, csss_GnollGuardSprite, csss_GnollGuardSprite__init_, csss_GnollSapperSprite, csss_GnollSapperSprite__init_, csss_GnollGeomancerSprite, csss_GnollGeomancerSprite__init_, csss_SkeletonSprite$Vault, csss_SkeletonSprite$Vault__init_, csss_DM100Sprite$Vault, csss_DM100Sprite$Vault__init_,
+csss_ShamanSprite$Vault, csss_ShamanSprite$Vault__init_, csss_DM200Sprite$Vault, csss_DM200Sprite$Vault__init_, csss_SentrySprite$VaultScan, csss_SentrySprite$VaultScan__init_, csss_SentrySprite$VaultLaser, csss_SentrySprite$VaultLaser__init_, csss_VaultBossElementalSprite, csss_VaultBossElementalSprite__init_, csss_GhostSprite, csss_GhostSprite__init_, csss_RatKingSprite, csss_RatKingSprite__init_, csss_ShopkeeperSprite, csss_ShopkeeperSprite__init_, csss_WandmakerSprite, csss_WandmakerSprite__init_, csss_BlacksmithSprite,
+csss_BlacksmithSprite__init_, csss_ImpSprite, csss_ImpSprite__init_, csss_SheepSprite, csss_SheepSprite__init_, csss_BeeSprite, csss_BeeSprite__init_, csss_MirrorSprite, csss_MirrorSprite__init_, csss_PrismaticSprite, csss_PrismaticSprite__init_, csss_WardSprite, csss_WardSprite__init_, csss_EarthGuardianSprite, csss_EarthGuardianSprite__init_, cssahar_ShadowClone, cssahar_ShadowClone__init_, cssahar_ShadowClone$ShadowSprite, cssahar_ShadowClone$ShadowSprite__init_, cssahar_SmokeBomb, cssahar_SmokeBomb__init_,
+cssahar_SmokeBomb$NinjaLogSprite, cssahar_SmokeBomb$NinjaLogSprite__init_, cssahah_SpiritHawk, cssahah_SpiritHawk__init_, cssahah_SpiritHawk$HawkSprite, cssahah_SpiritHawk$HawkSprite__init_, cssahac_PowerOfMany$LightAllySprite, cssahac_PowerOfMany$LightAllySprite__init_, csss_LotusSprite, csss_LotusSprite__init_, cssab_Doom, cssab_Doom__init_, cssam_Necromancer$NecroSkeleton$NecroSkeletonSprite, cssam_Necromancer$NecroSkeleton$NecroSkeletonSprite__init_, cssahs_DivineSense, cssahs_DivineSense__init_, cssi_BrokenSeal$WarriorShield,
+cssi_BrokenSeal$WarriorShield__init_, cssam_Tengu$FireAbility, cssam_Tengu$FireAbility__init_, cssu_MenuPane$JournalButton, cssu_MenuPane$JournalButton__init_, cssu_MenuPane$MenuButton, cssu_MenuPane$MenuButton__init_, cssu_DangerIndicator, cssu_DangerIndicator__init_, cssu_Toolbar$PickedUpItem, cssu_Toolbar$PickedUpItem__init_, cssiwm_MissileWeapon$UpgradedSetTracker, cssiwm_MissileWeapon$UpgradedSetTracker__init_, csss_MobSprite, csss_MobSprite__init_, csse_FloatingText, csse_FloatingText__init_, cssab_AscensionChallenge$AscensionBuffBlocker,
+cssab_AscensionChallenge$AscensionBuffBlocker__init_, cssu_ItemSlot, cssu_ItemSlot__init_, cbggg_Model, cbggg_Model__init_, cbggg_Material, cbggg_Material__init_1, cbgggu_ModelBuilder, cbgggu_ModelBuilder__init_0, cbggg_ModelBatch, cbggg_ModelBatch__init_, jl_InterruptedException, jl_InterruptedException__init_0, cssep_SacrificialParticle, cssep_SacrificialParticle__init_, cwnp_PixelParticle$Shrinking, cwnp_PixelParticle$Shrinking__init_, cwnp_PixelParticle, cwnp_PixelParticle__init_, cwn_PseudoPixel, cwn_PseudoPixel__init_,
+cssab_LockedFloor, cssab_LockedFloor__init_, cssab_CounterBuff, cssab_CounterBuff__init_, csslt_Trap$HazardAssistTracker, csslt_Trap$HazardAssistTracker__init_, cssp_Swiftthistle$TimeBubble, cssp_Swiftthistle$TimeBubble__init_, csss_ShamanSprite, csss_ShamanSprite__init_, csss_ElementalSprite, csss_ElementalSprite__init_, csss_FistSprite, csss_FistSprite__init_, csss_SentrySprite, csss_SentrySprite__init_, cssep_BloodParticle, cssep_BloodParticle__init_, csslp_Painter, csslp_Painter__init_, cssaha_Ratmogrify$TransmogRat,
+cssaha_Ratmogrify$TransmogRat__init_, cbggg_Attributes, cbggg_Attributes__init_, csss_MissileSprite, csss_MissileSprite__init_, cssep_WindParticle, cssep_WindParticle__init_, cssep_FlowParticle, cssep_FlowParticle__init_, csss_DiscardedItemSprite, csss_DiscardedItemSprite__init_, cssah_Talent$WarriorFoodImmunity, cssah_Talent$WarriorFoodImmunity__init_, cssise_ScrollOfChallenge$ChallengeArena, cssise_ScrollOfChallenge$ChallengeArena__init_, cssahad_Challenge$DuelParticipant, cssahad_Challenge$DuelParticipant__init_,
+cssah_Talent$NatureBerriesDropped, cssah_Talent$NatureBerriesDropped__init_, cssab_WellWater, cssab_WellWater__init_, cssab_WaterOfHealth, cssab_WaterOfHealth__init_, cssab_WaterOfAwareness, cssab_WaterOfAwareness__init_, cssab_MagicImmune, cssab_MagicImmune__init_, cssahs_SpiritForm$SpiritFormBuff, cssahs_SpiritForm$SpiritFormBuff__init_, cssab_Weakness, cssab_Weakness__init_, cssab_Vulnerable, cssab_Vulnerable__init_, cssab_Drowsy, cssab_Drowsy__init_, cssab_Hex, cssab_Hex__init_, cssab_Daze, cssab_Daze__init_,
+cssab_MagicalSleep, cssab_MagicalSleep__init_, cssab_SoulMark, cssab_SoulMark__init_, cssib_HolyBomb$HolyDamage, cssib_HolyBomb$HolyDamage__init_, cssahs_GuidingLight, cssahs_GuidingLight__init_, cssahs_HolyWeapon, cssahs_HolyWeapon__init_, cssahs_Sunray, cssahs_Sunray__init_, cssahs_HolyLance, cssahs_HolyLance__init_, cssahs_Smite, cssahs_Smite__init_, cssahs_Judgement, cssahs_Judgement__init_, cssaham_ElementalBlast, cssaham_ElementalBlast__init_, cssiw_CursedWand, cssiw_CursedWand__init_, cssahad_ElementalStrike,
+cssahad_ElementalStrike__init_, cssaham_WarpBeacon, cssaham_WarpBeacon__init_, cssam_DM100$LightningBolt, cssam_DM100$LightningBolt__init_0, cssam_Shaman$EarthenBolt, cssam_Shaman$EarthenBolt__init_, cssam_CrystalWisp$LightBeam, cssam_CrystalWisp$LightBeam__init_, cssam_Warlock$DarkBolt, cssam_Warlock$DarkBolt__init_, cssam_YogFist$BrightFist$LightBeam, cssam_YogFist$BrightFist$LightBeam__init_, cssam_YogFist$DarkFist$DarkBolt, cssam_YogFist$DarkFist$DarkBolt__init_, cssahs_TargetedClericSpell, cssahs_TargetedClericSpell__init_,
+cssahs_HolyWard, cssahs_HolyWard__init_, cssahs_HolyIntuition, cssahs_HolyIntuition__init_, cssahs_InventoryClericSpell, cssahs_InventoryClericSpell__init_, cssahs_ShieldOfLight, cssahs_ShieldOfLight__init_, cssahs_RecallInscription, cssahs_RecallInscription__init_, cssahs_BlessSpell, cssahs_BlessSpell__init_, cssahs_Cleanse, cssahs_Cleanse__init_, cssahs_Radiance, cssahs_Radiance__init_, cssahs_LayOnHands, cssahs_LayOnHands__init_, cssahs_AuraOfProtection, cssahs_AuraOfProtection__init_, cssahs_WallOfLight,
+cssahs_WallOfLight__init_, cssahs_HallowedGround, cssahs_HallowedGround__init_, cssahs_MnemonicPrayer, cssahs_MnemonicPrayer__init_, cssahs_DivineIntervention, cssahs_DivineIntervention__init_, cssahs_Flash, cssahs_Flash__init_, cssahs_BodyForm, cssahs_BodyForm__init_, cssahs_MindForm, cssahs_MindForm__init_, cssahs_SpiritForm, cssahs_SpiritForm__init_, cssahs_BeamingRay, cssahs_BeamingRay__init_, cssahs_LifeLinkSpell, cssahs_LifeLinkSpell__init_, cbgggu_DefaultRenderableSorter, cbgggu_DefaultRenderableSorter__init_,
+cbgggu_DefaultShaderProvider, cbgggu_DefaultShaderProvider__init_, cssep_LeafParticle, cssep_LeafParticle__init_, cssab_Barkskin, cssab_Barkskin__init_, cbgggu_TextureDescriptor, cbgggu_TextureDescriptor__init_, cbgggu_BaseShaderProvider, cbgggu_BaseShaderProvider__init_, csslrs_SewerPipeRoom, csslrs_SewerPipeRoom__init_, csslrs_RingRoom, csslrs_RingRoom__init_, csslrs_WaterBridgeRoom, csslrs_WaterBridgeRoom__init_, csslrs_RegionDecoPatchRoom, csslrs_RegionDecoPatchRoom__init_, csslrs_CircleBasinRoom, csslrs_CircleBasinRoom__init_,
+csslrs_RegionDecoLineRoom, csslrs_RegionDecoLineRoom__init_, csslrs_SegmentedRoom, csslrs_SegmentedRoom__init_, csslrs_PillarsRoom, csslrs_PillarsRoom__init_, csslrs_ChasmBridgeRoom, csslrs_ChasmBridgeRoom__init_, csslrs_CellBlockRoom, csslrs_CellBlockRoom__init_, csslrs_CaveRoom, csslrs_CaveRoom__init_, csslrs_RegionDecoBridgeRoom, csslrs_RegionDecoBridgeRoom__init_, csslrs_CavesFissureRoom, csslrs_CavesFissureRoom__init_, csslrs_CirclePitRoom, csslrs_CirclePitRoom__init_, csslrs_CircleWallRoom, csslrs_CircleWallRoom__init_,
+csslrs_HallwayRoom, csslrs_HallwayRoom__init_, csslrs_LibraryHallRoom, csslrs_LibraryHallRoom__init_, csslrs_LibraryRingRoom, csslrs_LibraryRingRoom__init_, csslrs_StatuesRoom, csslrs_StatuesRoom__init_, csslrs_SegmentedLibraryRoom, csslrs_SegmentedLibraryRoom__init_, csslrs_RuinsRoom, csslrs_RuinsRoom__init_, csslrs_ChasmRoom, csslrs_ChasmRoom__init_, csslrs_SkullsRoom, csslrs_SkullsRoom__init_, csslrs_RitualRoom, csslrs_RitualRoom__init_, csslrs_PlantsRoom, csslrs_PlantsRoom__init_, csslrs_AquariumRoom, csslrs_AquariumRoom__init_,
+csslrs_PlatformRoom, csslrs_PlatformRoom__init_, csslrs_BurnedRoom, csslrs_BurnedRoom__init_, csslrs_FissureRoom, csslrs_FissureRoom__init_, csslrs_GrassyGraveRoom, csslrs_GrassyGraveRoom__init_, csslrs_StripedRoom, csslrs_StripedRoom__init_, csslrs_StudyRoom, csslrs_StudyRoom__init_, csslrs_SuspiciousChestRoom, csslrs_SuspiciousChestRoom__init_, csslrs_MinefieldRoom, csslrs_MinefieldRoom__init_, cssahs_AuraOfProtection$AuraBuff, cssahs_AuraOfProtection$AuraBuff__init_, cssahs_LifeLinkSpell$LifeLinkSpellBuff,
+cssahs_LifeLinkSpell$LifeLinkSpellBuff__init_, cbgggs_DefaultShader$Config, cbgggs_DefaultShader$Config__init_, csslrs_StandardBridgeRoom, csslrs_StandardBridgeRoom__init_, csslrs_PatchRoom, csslrs_PatchRoom__init_, csslrs_StatueLineRoom, csslrs_StatueLineRoom__init_, cbgggm_Node, cbgggm_Node__init_, cbgggm_NodePart, cbgggm_NodePart__init_, cssah_Talent$LethalMomentumTracker, cssah_Talent$LethalMomentumTracker__init_, cssah_Talent$LethalHasteCooldown, cssah_Talent$LethalHasteCooldown__init_, cssab_GreaterHaste,
+cssab_GreaterHaste__init_, cssab_Corruption, cssab_Corruption__init_, cssia_LloydsBeacon, cssia_LloydsBeacon__init_, cssiwe_Crystal$CrystalRepair, cssiwe_Crystal$CrystalRepair__init_, cbgggs_BaseShader, cbgggs_BaseShader__init_, cssahad_Challenge$SpectatorFreeze, cssahad_Challenge$SpectatorFreeze__init_, cssahad_Challenge$EliminationMatchTracker, cssahad_Challenge$EliminationMatchTracker__init_, cssib_Bomb$DoubleBomb, cssib_Bomb$DoubleBomb__init_, cssiwe_Corrupting$CorruptingTracker, cssiwe_Corrupting$CorruptingTracker__init_,
+cssam_Brute$BruteRage, cssam_Brute$BruteRage__init_, cssiw_WandOfLivingEarth$RockArmor, cssiw_WandOfLivingEarth$RockArmor__init_, cssp_Earthroot$Armor, cssp_Earthroot$Armor__init_, cssahs_ShieldOfLight$ShieldOfLightTracker, cssahs_ShieldOfLight$ShieldOfLightTracker__init_, cssahs_HolyWard$HolyArmBuff, cssahs_HolyWard$HolyArmBuff__init_, ju_Hashtable$4$iterator$lambda$_5_0, ju_Hashtable$4$iterator$lambda$_5_0__init_, cssia_DriedRose$Petal, cssia_DriedRose$Petal__init_, cssah_Talent$CachedRationsDropped, cssah_Talent$CachedRationsDropped__init_,
 cssij_GuidePage, cssij_GuidePage__init_, csslp_CavesPainter, csslp_CavesPainter__init_, cssl_CavesBossLevel$CityEntrance, cssl_CavesBossLevel$CityEntrance__init_, cssl_CavesBossLevel$EntranceTerrain, cssl_CavesBossLevel$EntranceTerrain__init_, cssl_CavesBossLevel$EntranceOverhang, cssl_CavesBossLevel$EntranceOverhang__init_, cssl_CavesBossLevel$ArenaVisuals, cssl_CavesBossLevel$ArenaVisuals__init_, csslrs_ImpShopRoom, csslrs_ImpShopRoom__init_, csslp_CityPainter, csslp_CityPainter__init_, cssl_CityBossLevel$CustomGroundVisuals,
 cssl_CityBossLevel$CustomGroundVisuals__init_, cssl_CityBossLevel$CustomTerrainVisuals, cssl_CityBossLevel$CustomTerrainVisuals__init_, cssl_CityBossLevel$CustomWallVisuals, cssl_CityBossLevel$CustomWallVisuals__init_, cssl_HallsBossLevel$CenterPieceVisuals, cssl_HallsBossLevel$CenterPieceVisuals__init_, cssl_HallsBossLevel$CenterPieceWalls, cssl_HallsBossLevel$CenterPieceWalls__init_, cssl_LastLevel$CustomFloor, cssl_LastLevel$CustomFloor__init_, cssl_LastLevel$CenterPieceVisuals, cssl_LastLevel$CenterPieceVisuals__init_,
 cssl_LastLevel$CenterPieceWalls, cssl_LastLevel$CenterPieceWalls__init_, cssl_MiningLevel$BorderTopDarken, cssl_MiningLevel$BorderTopDarken__init_, cssl_MiningLevel$BorderWallsDarken, cssl_MiningLevel$BorderWallsDarken__init_, cssis_BeaconOfReturning$BeaconTracker, cssis_BeaconOfReturning$BeaconTracker__init_, cssahs_HolyWeapon$HolyWepBuff, cssahs_HolyWeapon$HolyWepBuff__init_, cssamqv_VaultBossElemental$PinCushionRemover, cssamqv_VaultBossElemental$PinCushionRemover__init_, cssis_ReclaimTrap$ReclaimedTrap,
 cssis_ReclaimTrap$ReclaimedTrap__init_, cssab_TimeStasis, cssab_TimeStasis__init_, cssipe_PotionOfCleansing$Cleanse, cssipe_PotionOfCleansing$Cleanse__init_, cssab_Combo, cssab_Combo__init_, cssiwm_Sai$ComboStrikeTracker, cssiwm_Sai$ComboStrikeTracker__init_, cssw_WndGame, cssw_WndGame__init_, cssipe_PotionOfDivineInspiration$DivineInspirationTracker, cssipe_PotionOfDivineInspiration$DivineInspirationTracker__init_, cssipe_ElixirOfMight$HTBoost, cssipe_ElixirOfMight$HTBoost__init_, cssahad_Challenge, cssahad_Challenge__init_,
-cssahs_BodyForm$BodyFormBuff, cssahs_BodyForm$BodyFormBuff__init_, cssu_KeyDisplay, cssu_KeyDisplay__init_, cssab_Preparation, cssab_Preparation__init_, cssiwm_RoundShield$GuardTracker, cssiwm_RoundShield$GuardTracker__init_, cssahar_DeathMark$DeathMarkTracker, cssahar_DeathMark$DeathMarkTracker__init_, cssep_ShadowParticle, cssep_ShadowParticle__init_, cssep_SnowParticle, cssep_SnowParticle__init_, cwn_Halo, cwn_Halo__init_, cssep_FlameParticle, cssep_FlameParticle__init_, cssep_ElmoParticle, cssep_ElmoParticle__init_,
-cssep_PoisonParticle, cssep_PoisonParticle__init_, cssep_SparkParticle, cssep_SparkParticle__init_, cssep_WebParticle, cssep_WebParticle__init_, css_Rankings$Record, css_Rankings$Record__init_, csslrs_ShopRoom, csslrs_ShopRoom__init_, cssij_RegionLorePage$Sewers, cssij_RegionLorePage$Sewers__init_, cssij_RegionLorePage$Prison, cssij_RegionLorePage$Prison__init_, cssij_RegionLorePage$Caves, cssij_RegionLorePage$Caves__init_, cssij_RegionLorePage$City, cssij_RegionLorePage$City__init_, cssij_RegionLorePage$Halls,
+cssahs_BodyForm$BodyFormBuff, cssahs_BodyForm$BodyFormBuff__init_, cssu_KeyDisplay, cssu_KeyDisplay__init_, cssab_Preparation, cssab_Preparation__init_, cssiwm_RoundShield$GuardTracker, cssiwm_RoundShield$GuardTracker__init_, cssep_SnowParticle, cssep_SnowParticle__init_, cssahar_DeathMark$DeathMarkTracker, cssahar_DeathMark$DeathMarkTracker__init_, cssep_ShadowParticle, cssep_ShadowParticle__init_, cssep_PoisonParticle, cssep_PoisonParticle__init_, cssep_ElmoParticle, cssep_ElmoParticle__init_, cssep_WebParticle,
+cssep_WebParticle__init_, cwn_Halo, cwn_Halo__init_, cssep_FlameParticle, cssep_FlameParticle__init_, cssep_SparkParticle, cssep_SparkParticle__init_, css_Rankings$Record, css_Rankings$Record__init_, csslrs_ShopRoom, csslrs_ShopRoom__init_, cssij_RegionLorePage$Sewers, cssij_RegionLorePage$Sewers__init_, cssij_RegionLorePage$Prison, cssij_RegionLorePage$Prison__init_, cssij_RegionLorePage$Caves, cssij_RegionLorePage$Caves__init_, cssij_RegionLorePage$City, cssij_RegionLorePage$City__init_, cssij_RegionLorePage$Halls,
 cssij_RegionLorePage$Halls__init_, cssam_Tengu$BombAbility$BombItem, cssam_Tengu$BombAbility$BombItem__init_, cssam_Tengu$ShockerAbility$ShockerItem, cssam_Tengu$ShockerAbility$ShockerItem__init_, csslp_RegularPainter, csslp_RegularPainter__init_, csslrqv_VaultFinalRoom, csslrqv_VaultFinalRoom__init_, cssw_WndJournal, cssw_WndJournal__init_, cssw_WndJournal$BadgesTab, cssw_WndJournal$BadgesTab__init_, cssib_Bomb$Fuse, cssib_Bomb$Fuse__init_, cssam_GnollGeomancer$RockArmor, cssam_GnollGeomancer$RockArmor__init_,
 cssep_ChallengeParticle, cssep_ChallengeParticle__init_, csslr_Room$Door, csslr_Room$Door__init_0, csslrs_EmptyRoom, csslrs_EmptyRoom__init_0, csss_GooSprite$GooParticle, csss_GooSprite$GooParticle__init_, cssep_EarthParticle, cssep_EarthParticle__init_, cssah_HeroAction, cssah_HeroAction__init_, cbgggu_MeshBuilder, cbgggu_MeshBuilder__init_, cbgggm_Animation, cbgggm_Animation__init_, cbggg_Renderable, cbggg_Renderable__init_, csse_MagicMissile$MagicParticle, csse_MagicMissile$MagicParticle__init_, cssiwc_Explosive$ExplosiveCurseBomb,
 cssiwc_Explosive$ExplosiveCurseBomb__init_, cssib_Bomb$ConjuredBomb, cssib_Bomb$ConjuredBomb__init_, csslrq_MassGraveRoom, csslrq_MassGraveRoom__init_, cssiq_CorpseDust$DustGhostSpawner, cssiq_CorpseDust$DustGhostSpawner__init_, csslrq_RotGardenRoom, csslrq_RotGardenRoom__init_, csslrq_RitualSiteRoom, csslrq_RitualSiteRoom__init_, cbgggu_MeshPartBuilder$VertexInfo, cbgggu_MeshPartBuilder$VertexInfo__init_0, cbgu_ShortArray, cbgu_ShortArray__init_, cbgm_Matrix3, cbgm_Matrix3__init_0, cbgmc_BoundingBox, cbgmc_BoundingBox__init_,
@@ -1020224,16 +1020269,16 @@ cssiw_CursedWand$RandomPlant, cssiw_CursedWand$RandomPlant__init_, cssiw_CursedW
 cssiw_CursedWand$SheepPolymorph, cssiw_CursedWand$SheepPolymorph__init_, cssiw_CursedWand$CurseEquipment, cssiw_CursedWand$CurseEquipment__init_, cssiw_CursedWand$InterFloorTeleport, cssiw_CursedWand$InterFloorTeleport__init_, cssiw_CursedWand$SummonMonsters, cssiw_CursedWand$SummonMonsters__init_, cssiw_CursedWand$FireBall, cssiw_CursedWand$FireBall__init_, cssiw_CursedWand$ConeOfColors, cssiw_CursedWand$ConeOfColors__init_, cssiw_CursedWand$MassInvuln, cssiw_CursedWand$MassInvuln__init_, cssiw_CursedWand$Petrify,
 cssiw_CursedWand$Petrify__init_, cssiw_CursedWand$ForestFire, cssiw_CursedWand$ForestFire__init_, cssiw_CursedWand$SpawnGoldenMimic, cssiw_CursedWand$SpawnGoldenMimic__init_, cssiw_CursedWand$AbortRetryFail, cssiw_CursedWand$AbortRetryFail__init_, cssiw_CursedWand$RandomTransmogrify, cssiw_CursedWand$RandomTransmogrify__init_, cssiw_CursedWand$HeroShapeShift, cssiw_CursedWand$HeroShapeShift__init_, cssiw_CursedWand$SuperNova, cssiw_CursedWand$SuperNova__init_, cssiw_CursedWand$SinkHole, cssiw_CursedWand$SinkHole__init_,
 cssiw_CursedWand$GravityChaos, cssiw_CursedWand$GravityChaos__init_, cbgggm_MeshPart, cbgggm_MeshPart__init_, cssiw_CursedWand$CursedEffect, cssiw_CursedWand$CursedEffect__init_, cssab_Barrier, cssab_Barrier__init_, cssia_TalismanOfForesight$CharDetectTracker, cssia_TalismanOfForesight$CharDetectTracker__init_, cssise_ScrollOfEnchantment$WndEnchantSelect, cssise_ScrollOfEnchantment$WndEnchantSelect__init_0, cssise_ScrollOfEnchantment$WndGlyphSelect, cssise_ScrollOfEnchantment$WndGlyphSelect__init_, cssise_ScrollOfSirensSong$Enthralled,
-cssise_ScrollOfSirensSong$Enthralled__init_, cssab_HoldFast, cssab_HoldFast__init_, cssah_Talent$PatientStrikeTracker, cssah_Talent$PatientStrikeTracker__init_, cssah_Talent$ProtectiveShadowsTracker, cssah_Talent$ProtectiveShadowsTracker__init_, cssit_ChaoticCenser$CenserGasTracker, cssit_ChaoticCenser$CenserGasTracker__init_, cssir_RingOfForce$BrawlersStance, cssir_RingOfForce$BrawlersStance__init_, cssab_ArtifactRecharge, cssab_ArtifactRecharge__init_, cssab_Recharging, cssab_Recharging__init_, cssab_Adrenaline,
+cssise_ScrollOfSirensSong$Enthralled__init_, cssab_HoldFast, cssab_HoldFast__init_, cssah_Talent$PatientStrikeTracker, cssah_Talent$PatientStrikeTracker__init_, cssit_ChaoticCenser$CenserGasTracker, cssit_ChaoticCenser$CenserGasTracker__init_, cssir_RingOfForce$BrawlersStance, cssir_RingOfForce$BrawlersStance__init_, cssab_ArtifactRecharge, cssab_ArtifactRecharge__init_, cssab_Recharging, cssab_Recharging__init_, cssah_Talent$ProtectiveShadowsTracker, cssah_Talent$ProtectiveShadowsTracker__init_, cssab_Adrenaline,
 cssab_Adrenaline__init_, cssia_MasterThievesArmband$StolenTracker, cssia_MasterThievesArmband$StolenTracker__init_, cssiwe_Lucky$LuckProc, cssiwe_Lucky$LuckProc__init_, cssab_MonkEnergy$MonkAbility$UnarmedAbilityTracker, cssab_MonkEnergy$MonkAbility$UnarmedAbilityTracker__init_, cssahs_GuidingLight$Illuminated, cssahs_GuidingLight$Illuminated__init_, cssah_Talent$BountyHunterTracker, cssah_Talent$BountyHunterTracker__init_, cssab_Fury, cssab_Fury__init_, cssahs_BeamingRay$BeamingRayBoost, cssahs_BeamingRay$BeamingRayBoost__init_,
 cssahaw_Endure$EndureTracker, cssahaw_Endure$EndureTracker__init_, cssab_MonkEnergy$MonkAbility$Meditate$MeditateResistance, cssab_MonkEnergy$MonkAbility$Meditate$MeditateResistance__init_, cssiag_Viscosity$ViscosityTracker, cssiag_Viscosity$ViscosityTracker__init_, cssab_FireImbue, cssab_FireImbue__init_, cssab_FrostImbue, cssab_FrostImbue__init_, cssah_Talent$CombinedLethalityAbilityTracker, cssah_Talent$CombinedLethalityAbilityTracker__init_, cssab_MonkEnergy, cssab_MonkEnergy__init_, cssu_CurrencyIndicator,
-cssu_CurrencyIndicator__init_, cssahar_DeathMark, cssahar_DeathMark__init_, cssab_EnhancedRings, cssab_EnhancedRings__init_, cssp_Sungrass$Health, cssp_Sungrass$Health__init_, cssab_ToxicImbue, cssab_ToxicImbue__init_, cssab_Haste, cssab_Haste__init_, cssab_Levitation, cssab_Levitation__init_, cssab_Bless, cssab_Bless__init_, cssl_CavesBossLevel$PylonEnergy, cssl_CavesBossLevel$PylonEnergy__init_, csslt_PitfallTrap$DelayedPit, csslt_PitfallTrap$DelayedPit__init_, cssam_ArmoredBrute$ArmoredRage, cssam_ArmoredBrute$ArmoredRage__init_,
-cssab_WellFed, cssab_WellFed__init_, cssiwm_Sickle$HarvestBleedTracker, cssiwm_Sickle$HarvestBleedTracker__init_, cssab_ArcaneArmor, cssab_ArcaneArmor__init_, cssiwe_Grim$GrimTracker, cssiwe_Grim$GrimTracker__init_, cssiwe_Kinetic$KineticTracker, cssiwe_Kinetic$KineticTracker__init_, cssiwe_Kinetic$ConservedDamage, cssiwe_Kinetic$ConservedDamage__init_, cssiwe_Vorpal$VorpalTracker, cssiwe_Vorpal$VorpalTracker__init_, cssiag_Viscosity$DeferedDamage, cssiag_Viscosity$DeferedDamage__init_, cssam_DwarfKing$DKBarrior,
+cssu_CurrencyIndicator__init_, cssahar_DeathMark, cssahar_DeathMark__init_, cssab_Haste, cssab_Haste__init_, cssab_EnhancedRings, cssab_EnhancedRings__init_, csslt_PitfallTrap$DelayedPit, csslt_PitfallTrap$DelayedPit__init_, cssl_CavesBossLevel$PylonEnergy, cssl_CavesBossLevel$PylonEnergy__init_, cssp_Sungrass$Health, cssp_Sungrass$Health__init_, cssab_ToxicImbue, cssab_ToxicImbue__init_, cssab_Levitation, cssab_Levitation__init_, cssab_Bless, cssab_Bless__init_, cssab_WellFed, cssab_WellFed__init_, cssam_ArmoredBrute$ArmoredRage,
+cssam_ArmoredBrute$ArmoredRage__init_, cssiwm_Sickle$HarvestBleedTracker, cssiwm_Sickle$HarvestBleedTracker__init_, cssab_ArcaneArmor, cssab_ArcaneArmor__init_, cssiwe_Grim$GrimTracker, cssiwe_Grim$GrimTracker__init_, cssiwe_Kinetic$KineticTracker, cssiwe_Kinetic$KineticTracker__init_, cssiwe_Kinetic$ConservedDamage, cssiwe_Kinetic$ConservedDamage__init_, cssiwe_Vorpal$VorpalTracker, cssiwe_Vorpal$VorpalTracker__init_, cssiag_Viscosity$DeferedDamage, cssiag_Viscosity$DeferedDamage__init_, cssam_DwarfKing$DKBarrior,
 cssam_DwarfKing$DKBarrior__init_, cssam_FungalSpinner, cssam_FungalSpinner__init_, csslb_FigureEightBuilder, csslb_FigureEightBuilder__init_0, csslb_LoopBuilder, csslb_LoopBuilder__init_, csslb_GridBuilder, csslb_GridBuilder__init_, csslrs_SewerBossEntranceRoom, csslrs_SewerBossEntranceRoom__init_, csslrs_SewerBossExitRoom, csslrs_SewerBossExitRoom__init_, csslrs_RatKingRoom, csslrs_RatKingRoom__init_, csslrs_DemonSpawnerRoom, csslrs_DemonSpawnerRoom__init_, csslrq_MineEntrance, csslrq_MineEntrance__init_, csslrq_MineGiantRoom,
 csslrq_MineGiantRoom__init_, csslrq_MineLargeRoom, csslrq_MineLargeRoom__init_, csslrq_MineSmallRoom, csslrq_MineSmallRoom__init_0, csslrq_MineSecretRoom, csslrq_MineSecretRoom__init_, csslrqv_VaultEntranceRoom, csslrqv_VaultEntranceRoom__init_, csslrqv_VaultTokensRoom, csslrqv_VaultTokensRoom__init_, csslrqv_VaultSimpleEnemyTreasureRoom, csslrqv_VaultSimpleEnemyTreasureRoom__init_, csslp_SewerPainter, csslp_SewerPainter__init_, csslp_PrisonPainter, csslp_PrisonPainter__init_, csslp_HallsPainter, csslp_HallsPainter__init_,
-csslp_MiningLevelPainter, csslp_MiningLevelPainter__init_, cssah_Talent$WandPreservationCounter, cssah_Talent$WandPreservationCounter__init_, csss_SupporterScene, csss_SupporterScene__init_, csss_RankingsScene, csss_RankingsScene__init_, csss_JournalScene, csss_JournalScene__init_, csss_NewsScene, csss_NewsScene__init_, csss_ChangesScene, csss_ChangesScene__init_, csss_AboutScene, csss_AboutScene__init_, cssiwm_Scimitar$SwordDance, cssiwm_Scimitar$SwordDance__init_, cbgggm_NodeAnimation, cbgggm_NodeAnimation__init_,
+csslp_MiningLevelPainter, csslp_MiningLevelPainter__init_, cssah_Talent$WandPreservationCounter, cssah_Talent$WandPreservationCounter__init_, cssiwm_Scimitar$SwordDance, cssiwm_Scimitar$SwordDance__init_, csss_SupporterScene, csss_SupporterScene__init_, csss_RankingsScene, csss_RankingsScene__init_, csss_JournalScene, csss_JournalScene__init_, csss_NewsScene, csss_NewsScene__init_, csss_ChangesScene, csss_ChangesScene__init_, csss_AboutScene, csss_AboutScene__init_, cbgggm_NodeAnimation, cbgggm_NodeAnimation__init_,
 cssah_Talent$PreciseAssaultTracker, cssah_Talent$PreciseAssaultTracker__init_, cssah_Talent$LiquidAgilACCTracker, cssah_Talent$LiquidAgilACCTracker__init_, cssab_SnipersMark, cssab_SnipersMark__init_, cssah_Talent$FollowupStrikeTracker, cssah_Talent$FollowupStrikeTracker__init_, cssah_Talent$DeadlyFollowupTracker, cssah_Talent$DeadlyFollowupTracker__init_, cssab_Foresight, cssab_Foresight__init_, cssahad_Feint$AfterImage$FeintConfusion, cssahad_Feint$AfterImage$FeintConfusion__init_, cssam_Monk$Focus, cssam_Monk$Focus__init_,
-cssep_ShaftParticle, cssep_ShaftParticle__init_, cssep_CorrosionParticle, cssep_CorrosionParticle__init_, cssep_RainbowParticle, cssep_RainbowParticle__init_, cssah_Talent$SearingLightCooldown, cssah_Talent$SearingLightCooldown__init_, csse_CheckedCell, csse_CheckedCell__init_, cssah_Talent$LiquidAgilEVATracker, cssah_Talent$LiquidAgilEVATracker__init_, cssw_WndJournal$GuideTab, cssw_WndJournal$GuideTab__init_, cssw_WndJournal$AlchemyTab, cssw_WndJournal$AlchemyTab__init_, cssw_WndJournal$CatalogTab, cssw_WndJournal$CatalogTab__init_,
+cssep_CorrosionParticle, cssep_CorrosionParticle__init_, cssep_ShaftParticle, cssep_ShaftParticle__init_, cssep_RainbowParticle, cssep_RainbowParticle__init_, cssah_Talent$SearingLightCooldown, cssah_Talent$SearingLightCooldown__init_, csse_CheckedCell, csse_CheckedCell__init_, cssah_Talent$LiquidAgilEVATracker, cssah_Talent$LiquidAgilEVATracker__init_, cssw_WndJournal$GuideTab, cssw_WndJournal$GuideTab__init_, cssw_WndJournal$AlchemyTab, cssw_WndJournal$AlchemyTab__init_, cssw_WndJournal$CatalogTab, cssw_WndJournal$CatalogTab__init_,
 cssaha_Ratmogrify, cssaha_Ratmogrify__init_, cssep_BlastParticle, cssep_BlastParticle__init_, csse_MagicMissile$WardParticle, csse_MagicMissile$WardParticle__init_, cssir_RingOfWealth$TriesToDropTracker, cssir_RingOfWealth$TriesToDropTracker__init_, cssir_RingOfWealth$DropsToEquipTracker, cssir_RingOfWealth$DropsToEquipTracker__init_, cssab_WandEmpower, cssab_WandEmpower__init_, cssab_PhysicalEmpower, cssab_PhysicalEmpower__init_, cssah_Talent$SatiatedSpellsTracker, cssah_Talent$SatiatedSpellsTracker__init_,
 cssab_MonkEnergy$MonkAbility$Focus$FocusBuff, cssab_MonkEnergy$MonkAbility$Focus$FocusBuff__init_, cssia_TimekeepersHourglass$sandBag, cssia_TimekeepersHourglass$sandBag__init_, csse_Wound, csse_Wound__init_, cssep_PitfallParticle, cssep_PitfallParticle__init_, cssah_Talent$ProvokedAngerTracker, cssah_Talent$ProvokedAngerTracker__init_, cssiwm_RunicBlade$RunicSlashTracker, cssiwm_RunicBlade$RunicSlashTracker__init_, cssahs_Smite$SmiteTracker, cssahs_Smite$SmiteTracker__init_, cssahad_ElementalStrike$DirectedPowerTracker,
 cssahad_ElementalStrike$DirectedPowerTracker__init_, cssah_Talent$SpiritBladesTracker, cssah_Talent$SpiritBladesTracker__init_, cssah_Talent$StrikingWaveTracker, cssah_Talent$StrikingWaveTracker__init_, csss_FungalSpinnerSprite, csss_FungalSpinnerSprite__init_, cssab_ChampionEnemy$Blazing, cssab_ChampionEnemy$Blazing__init_, cssab_ChampionEnemy$Projecting, cssab_ChampionEnemy$Projecting__init_, cssab_ChampionEnemy$AntiMagic, cssab_ChampionEnemy$AntiMagic__init_, cssab_ChampionEnemy$Blessed, cssab_ChampionEnemy$Blessed__init_,
@@ -1020249,8 +1020294,8 @@ csslrse_StatuesExitRoom__init_, csslrse_LibraryHallExitRoom, csslrse_LibraryHall
 csslrqv_VaultRingsRoom__init_, csslrqv_VaultEnemyCenterRoom, csslrqv_VaultEnemyCenterRoom__init_, csslrqv_VaultHallwayRoom, csslrqv_VaultHallwayRoom__init_, csslrqv_VaultLongRingsRoom, csslrqv_VaultLongRingsRoom__init_, csslrqv_VaultCircleRoom, csslrqv_VaultCircleRoom__init_, csslrqv_VaultAlternatingFireRoom, csslrqv_VaultAlternatingFireRoom__init_, csslrqv_VaultLasersRoom, csslrqv_VaultLasersRoom__init_, csslrqvt_VaultFlamePathRoom, csslrqvt_VaultFlamePathRoom__init_, csslrqvt_VaultLaserTreasureRoom, csslrqvt_VaultLaserTreasureRoom__init_,
 csslrqvt_VaultCircleScanTreasureRoom, csslrqvt_VaultCircleScanTreasureRoom__init_, csslrqvt_VaultSingleEnemyTreasureRoom, csslrqvt_VaultSingleEnemyTreasureRoom__init_, csslrqvt_VaultBookcaseTreasureRoom, csslrqvt_VaultBookcaseTreasureRoom__init_, csslrqvt_VaultFlamesTreasureRoom, csslrqvt_VaultFlamesTreasureRoom__init_, csslrqvt_VaultManyScansRoom, csslrqvt_VaultManyScansRoom__init_, csslrqvt_VaultMultipleEnemyTreasureRoom, csslrqvt_VaultMultipleEnemyTreasureRoom__init_, csslrqvt_VaultHardLaserTreasureRoom,
 csslrqvt_VaultHardLaserTreasureRoom__init_, cssl_PrisonBossLevel$FadingTraps, cssl_PrisonBossLevel$FadingTraps__init_, cbggg_ParticleEmitter$ParticleValue, cbggg_ParticleEmitter$ParticleValue__init_, cssep_EnergyParticle, cssep_EnergyParticle__init_, cssab_Stamina, cssab_Stamina__init_, csslrse_StatueLineEntranceRoom, csslrse_StatueLineEntranceRoom__init_, csslrse_StatueLineExitRoom, csslrse_StatueLineExitRoom__init_, cssiag_Flow$FlowTracker, cssiag_Flow$FlowTracker__init_, cssahaw_HeroicLeap, cssahaw_HeroicLeap__init_,
-cssahaw_Shockwave, cssahaw_Shockwave__init_, cssahaw_Endure, cssahaw_Endure__init_, cssaham_WildMagic, cssaham_WildMagic__init_, cssahah_SpectralBlades, cssahah_SpectralBlades__init_, cssahah_NaturesPower, cssahah_NaturesPower__init_, cssahad_Feint, cssahad_Feint__init_, cssahac_AscendedForm, cssahac_AscendedForm__init_, cssahac_Trinity, cssahac_Trinity__init_, cwu_PathFinder$Path, cwu_PathFinder$Path__init_, cssia_CapeOfThorns, cssia_CapeOfThorns__init_, cssu_ScrollingGridPane, cssu_ScrollingGridPane__init_,
-csse_MagicMissile, csse_MagicMissile__init_, cssl_SewerLevel$WaterParticle, cssl_SewerLevel$WaterParticle__init_, cssl_CityLevel$SmokeParticle, cssl_CityLevel$SmokeParticle__init_, cssl_CityLevel$GreenFlameParticle, cssl_CityLevel$GreenFlameParticle__init_, cssiwe_Blocking$BlockBuff, cssiwe_Blocking$BlockBuff__init_, cssl_HallsLevel$FireParticle, cssl_HallsLevel$FireParticle__init_, cssl_CavesLevel$Sparkle, cssl_CavesLevel$Sparkle__init_, cssab_MonkEnergy$MonkAbility, cssab_MonkEnergy$MonkAbility__init_, cssab_MonkEnergy$MonkAbility$Meditate,
+cssahaw_Shockwave, cssahaw_Shockwave__init_, cssahaw_Endure, cssahaw_Endure__init_, cssaham_WildMagic, cssaham_WildMagic__init_, cssahah_SpectralBlades, cssahah_SpectralBlades__init_, cssahah_NaturesPower, cssahah_NaturesPower__init_, cssahad_Feint, cssahad_Feint__init_, cssahac_AscendedForm, cssahac_AscendedForm__init_, cssahac_Trinity, cssahac_Trinity__init_, cwu_PathFinder$Path, cwu_PathFinder$Path__init_, cssu_ScrollingGridPane, cssu_ScrollingGridPane__init_, cssia_CapeOfThorns, cssia_CapeOfThorns__init_,
+csse_MagicMissile, csse_MagicMissile__init_, cssl_SewerLevel$WaterParticle, cssl_SewerLevel$WaterParticle__init_, cssl_CityLevel$SmokeParticle, cssl_CityLevel$SmokeParticle__init_, cssl_CityLevel$GreenFlameParticle, cssl_CityLevel$GreenFlameParticle__init_, cssiwe_Blocking$BlockBuff, cssiwe_Blocking$BlockBuff__init_, cssl_CavesLevel$Sparkle, cssl_CavesLevel$Sparkle__init_, cssl_HallsLevel$FireParticle, cssl_HallsLevel$FireParticle__init_, cssab_MonkEnergy$MonkAbility, cssab_MonkEnergy$MonkAbility__init_, cssab_MonkEnergy$MonkAbility$Meditate,
 cssab_MonkEnergy$MonkAbility$Meditate__init_, cssahad_Feint$AfterImage, cssahad_Feint$AfterImage__init_, cssab_Invulnerability, cssab_Invulnerability__init_, cssab_MonkEnergy$MonkAbility$Focus, cssab_MonkEnergy$MonkAbility$Focus__init_, cssamn_MirrorImage$MirrorInvis, cssamn_MirrorImage$MirrorInvis__init_, cssab_Combo$ParryTracker, cssab_Combo$ParryTracker__init_, cssahad_ElementalStrike$ElementalStrikeFurrowCounter, cssahad_ElementalStrike$ElementalStrikeFurrowCounter__init_, cssahs_HallowedGround$HallowedFurrowTracker,
 cssahs_HallowedGround$HallowedFurrowTracker__init_, csslrs_WeakFloorRoom$HiddenWell, csslrs_WeakFloorRoom$HiddenWell__init_, csslrs_WeakFloorRoom$WellID, csslrs_WeakFloorRoom$WellID__init_, cssab_Foliage, cssab_Foliage__init_, cssp_BlandfruitBush$Seed, cssp_BlandfruitBush$Seed__init_0, csslrs_ToxicGasRoom$ToxicVent, csslrs_ToxicGasRoom$ToxicVent__init_, csslrs_ToxicGasRoom$ToxicGasSeed, csslrs_ToxicGasRoom$ToxicGasSeed__init_, cssiw_WandOfRegrowth$Seedpod$Seed, cssiw_WandOfRegrowth$Seedpod$Seed__init_0, cssiw_WandOfRegrowth$Dewcatcher$Seed,
 cssiw_WandOfRegrowth$Dewcatcher$Seed__init_0, cssab_Alchemy, cssab_Alchemy__init_, csstc_Carpet, csstc_Carpet__init_0, cssamn_ImpShopkeeper, cssamn_ImpShopkeeper__init_, cssab_Paralysis$ParalysisResist, cssab_Paralysis$ParalysisResist__init_, cssahac_AscendedForm$AscendBuff, cssahac_AscendedForm$AscendBuff__init_, cssaham_WildMagic$WildMagicTracker, cssaham_WildMagic$WildMagicTracker__init_, cssab_SwarmIntelTracker, cssab_SwarmIntelTracker__init_, cssis_StoneOfAggression$Aggression, cssis_StoneOfAggression$Aggression__init_,
@@ -1020260,13 +1020305,13 @@ csslrqv_VaultFinalRoom$FinalRoomDoor, csslrqv_VaultFinalRoom$FinalRoomDoor__init
 cssah_Talent$LingeringMagicTracker, cssah_Talent$LingeringMagicTracker__init_, cssah_Talent$SuckerPunchTracker, cssah_Talent$SuckerPunchTracker__init_, cssis_StoneOfIntuition$IntuitionUseTracker, cssis_StoneOfIntuition$IntuitionUseTracker__init_, cssiw_WandOfLightning$LightningCharge, cssiw_WandOfLightning$LightningCharge__init_, csse_MagicMissile$EarthParticle, csse_MagicMissile$EarthParticle__init_, cssib_Noisemaker$NoisemakerFuse, cssib_Noisemaker$NoisemakerFuse__init_, cssahs_HolyLance$HolyLanceVFX, cssahs_HolyLance$HolyLanceVFX__init_,
 csslrc_TunnelRoom, csslrc_TunnelRoom__init_, csslrc_BridgeRoom, csslrc_BridgeRoom__init_, csslrc_PerimeterRoom, csslrc_PerimeterRoom__init_, csslrc_WalkwayRoom, csslrc_WalkwayRoom__init_, csslrc_RingTunnelRoom, csslrc_RingTunnelRoom__init_, csslrc_RingBridgeRoom, csslrc_RingBridgeRoom__init_, cssit_ShardOfOblivion$WandUseTracker, cssit_ShardOfOblivion$WandUseTracker__init_, cssit_ShardOfOblivion$ThrownUseTracker, cssit_ShardOfOblivion$ThrownUseTracker__init_, cssab_MonkEnergy$MonkAbility$Flurry, cssab_MonkEnergy$MonkAbility$Flurry__init_,
 cssab_MonkEnergy$MonkAbility$Dash, cssab_MonkEnergy$MonkAbility$Dash__init_, cssab_MonkEnergy$MonkAbility$DragonKick, cssab_MonkEnergy$MonkAbility$DragonKick__init_, cbggge_AmbientCubemap, cbggge_AmbientCubemap__init_, cbggge_DirectionalLight, cbggge_DirectionalLight__init_, cbggge_PointLight, cbggge_PointLight__init_, cbggge_SpotLight, cbggge_SpotLight__init_, cbggge_BaseLight, cbggge_BaseLight__init_, cbgggs_BaseShader$LocalSetter, cbgggs_BaseShader$LocalSetter__init_, cbgggs_BaseShader$GlobalSetter, cbgggs_BaseShader$GlobalSetter__init_,
-cssw_WndDailies, cssw_WndDailies__init_, csslrqv_VaultEntranceRoom$QuestEntranceInternal, csslrqv_VaultEntranceRoom$QuestEntranceInternal__init_, csslrq_AmbitiousImpRoom$WallBanners, csslrq_AmbitiousImpRoom$WallBanners__init_, csslrq_RitualSiteRoom$Table, csslrq_RitualSiteRoom$Table__init_, csslrq_RitualSiteRoom$RitualMarker, csslrq_RitualSiteRoom$RitualMarker__init_, csslrq_BlacksmithRoom$QuestEntrance, csslrq_BlacksmithRoom$QuestEntrance__init_, csslrq_BlacksmithRoom$SmithyVisuals, csslrq_BlacksmithRoom$SmithyVisuals__init_,
-csslrq_BlacksmithRoom$FurnaceOverhang, csslrq_BlacksmithRoom$FurnaceOverhang__init_, cssamn_VaultTokenDoor, cssamn_VaultTokenDoor__init_, csslrqv_VaultTokensRoom$TokenDoorFloor, csslrqv_VaultTokensRoom$TokenDoorFloor__init_, cssamn_VaultMirror, cssamn_VaultMirror__init_, csslrs_RatKingRoom$RatKingRoomDeco, csslrs_RatKingRoom$RatKingRoomDeco__init_, csslrs_RatKingRoom$RatKingStatues, csslrs_RatKingRoom$RatKingStatues__init_, csslrs_RatKingRoom$StatueOverhang, csslrs_RatKingRoom$StatueOverhang__init_, csslrs_DemonSpawnerRoom$CustomFloor,
-csslrs_DemonSpawnerRoom$CustomFloor__init_, cssij_AlchemyPage, cssij_AlchemyPage__init_, csslrq_AmbitiousImpRoom$QuestEntrance, csslrq_AmbitiousImpRoom$QuestEntrance__init_, csslrq_AmbitiousImpRoom$EntranceBarrier, csslrq_AmbitiousImpRoom$EntranceBarrier__init_, csslrq_MassGraveRoom$MassGraveDeco, csslrq_MassGraveRoom$MassGraveDeco__init_, csslrq_MassGraveRoom$StatueRaised, csslrq_MassGraveRoom$StatueRaised__init_, csslrs_SewerBossExitRoom$SewerExit, csslrs_SewerBossExitRoom$SewerExit__init_, csslrs_SewerBossExitRoom$SewerExitOverhang,
-csslrs_SewerBossExitRoom$SewerExitOverhang__init_, cssam_FungalCore, cssam_FungalCore__init_, cssam_FungalSentry, cssam_FungalSentry__init_, csslrq_MineEntrance$QuestExit, csslrq_MineEntrance$QuestExit__init_, cssah_Talent$SeerShotCooldown, cssah_Talent$SeerShotCooldown__init_, cssiw_WandOfMagicMissile$MagicCharge, cssiw_WandOfMagicMissile$MagicCharge__init_, cssah_Talent$SwiftEquipCooldown, cssah_Talent$SwiftEquipCooldown__init_, cssiwm_Shuriken$ShurikenInstantTracker, cssiwm_Shuriken$ShurikenInstantTracker__init_,
+cssw_WndDailies, cssw_WndDailies__init_, csslrq_BlacksmithRoom$QuestEntrance, csslrq_BlacksmithRoom$QuestEntrance__init_, csslrq_BlacksmithRoom$SmithyVisuals, csslrq_BlacksmithRoom$SmithyVisuals__init_, csslrq_BlacksmithRoom$FurnaceOverhang, csslrq_BlacksmithRoom$FurnaceOverhang__init_, csslrq_RitualSiteRoom$Table, csslrq_RitualSiteRoom$Table__init_, csslrq_RitualSiteRoom$RitualMarker, csslrq_RitualSiteRoom$RitualMarker__init_, csslrs_RatKingRoom$RatKingRoomDeco, csslrs_RatKingRoom$RatKingRoomDeco__init_, csslrs_RatKingRoom$RatKingStatues,
+csslrs_RatKingRoom$RatKingStatues__init_, csslrs_RatKingRoom$StatueOverhang, csslrs_RatKingRoom$StatueOverhang__init_, cssij_AlchemyPage, cssij_AlchemyPage__init_, csslrq_MassGraveRoom$MassGraveDeco, csslrq_MassGraveRoom$MassGraveDeco__init_, csslrq_MassGraveRoom$StatueRaised, csslrq_MassGraveRoom$StatueRaised__init_, csslrs_DemonSpawnerRoom$CustomFloor, csslrs_DemonSpawnerRoom$CustomFloor__init_, csslrq_AmbitiousImpRoom$QuestEntrance, csslrq_AmbitiousImpRoom$QuestEntrance__init_, csslrq_AmbitiousImpRoom$EntranceBarrier,
+csslrq_AmbitiousImpRoom$EntranceBarrier__init_, csslrq_AmbitiousImpRoom$WallBanners, csslrq_AmbitiousImpRoom$WallBanners__init_, cssamn_VaultTokenDoor, cssamn_VaultTokenDoor__init_, csslrqv_VaultTokensRoom$TokenDoorFloor, csslrqv_VaultTokensRoom$TokenDoorFloor__init_, cssamn_VaultMirror, cssamn_VaultMirror__init_, csslrs_SewerBossExitRoom$SewerExit, csslrs_SewerBossExitRoom$SewerExit__init_, csslrs_SewerBossExitRoom$SewerExitOverhang, csslrs_SewerBossExitRoom$SewerExitOverhang__init_, csslrqv_VaultEntranceRoom$QuestEntranceInternal,
+csslrqv_VaultEntranceRoom$QuestEntranceInternal__init_, cssam_FungalSentry, cssam_FungalSentry__init_, csslrq_MineEntrance$QuestExit, csslrq_MineEntrance$QuestExit__init_, cssam_FungalCore, cssam_FungalCore__init_, cssah_Talent$SeerShotCooldown, cssah_Talent$SeerShotCooldown__init_, cssiw_WandOfMagicMissile$MagicCharge, cssiw_WandOfMagicMissile$MagicCharge__init_, cssah_Talent$SwiftEquipCooldown, cssah_Talent$SwiftEquipCooldown__init_, cssiwm_Shuriken$ShurikenInstantTracker, cssiwm_Shuriken$ShurikenInstantTracker__init_,
 cssahs_GuidingLight$GuidingLightPriestCooldown, cssahs_GuidingLight$GuidingLightPriestCooldown__init_, cssahs_WallOfLight$LightWall, cssahs_WallOfLight$LightWall__init_, cssahs_GuidingLight$WasIlluminatedTracker, cssahs_GuidingLight$WasIlluminatedTracker__init_, cssahs_DivineIntervention$DivineShield, cssahs_DivineIntervention$DivineShield__init_, csslrc_MazeConnectionRoom, csslrc_MazeConnectionRoom__init_, cssah_Talent$EmpoweredStrikeTracker, cssah_Talent$EmpoweredStrikeTracker__init_, cssamqv_VaultBossElemental$FrostCone,
 cssamqv_VaultBossElemental$FrostCone__init_, cssamqv_VaultBossElemental$ShockResist, cssamqv_VaultBossElemental$ShockResist__init_, csse_MagicMissile$WhiteParticle, csse_MagicMissile$WhiteParticle__init_, csse_MagicMissile$SlowParticle, csse_MagicMissile$SlowParticle__init_, csse_MagicMissile$ForceParticle, csse_MagicMissile$ForceParticle__init_, csse_MagicMissile$ShamanParticle, csse_MagicMissile$ShamanParticle__init_, cssia_SkeletonKey$KeyWall, cssia_SkeletonKey$KeyWall__init_, cwnt_Delayer, cwnt_Delayer__init_0,
-cssit_ChaoticCenser$GasSpewer, cssit_ChaoticCenser$GasSpewer__init_, cssl_VaultLevel$VaultFlameTrap, cssl_VaultLevel$VaultFlameTrap__init_, csss_VaultTokenDoorSprite, csss_VaultTokenDoorSprite__init_, csss_VaultMirrorSprite, csss_VaultMirrorSprite__init_, csss_FungalCoreSprite, csss_FungalCoreSprite__init_, csss_FungalSentrySprite, csss_FungalSentrySprite__init_, csss_AmuletScene, csss_AmuletScene__init_, cssam_Tengu$BombAbility, cssam_Tengu$BombAbility__init_, cssam_Tengu$ShockerAbility, cssam_Tengu$ShockerAbility__init_,
+cssit_ChaoticCenser$GasSpewer, cssit_ChaoticCenser$GasSpewer__init_, csss_VaultTokenDoorSprite, csss_VaultTokenDoorSprite__init_, csss_VaultMirrorSprite, csss_VaultMirrorSprite__init_, cssl_VaultLevel$VaultFlameTrap, cssl_VaultLevel$VaultFlameTrap__init_, csss_FungalSentrySprite, csss_FungalSentrySprite__init_, csss_FungalCoreSprite, csss_FungalCoreSprite__init_, csss_AmuletScene, csss_AmuletScene__init_, cssam_Tengu$BombAbility, cssam_Tengu$BombAbility__init_, cssam_Tengu$ShockerAbility, cssam_Tengu$ShockerAbility__init_,
 cssip_Potion$SeedToPotion, cssip_Potion$SeedToPotion__init_, cssp_Plant$Seed$PlaceHolder, cssp_Plant$Seed$PlaceHolder__init_, cssis_Scroll$ScrollToStone, cssis_Scroll$ScrollToStone__init_, cssif_StewedMeat$oneMeat, cssif_StewedMeat$oneMeat__init_, cssif_StewedMeat$twoMeat, cssif_StewedMeat$twoMeat__init_, cssif_StewedMeat$threeMeat, cssif_StewedMeat$threeMeat__init_, cssif_MeatPie$Recipe, cssif_MeatPie$Recipe__init_, cssif_MysteryMeat$PlaceHolder, cssif_MysteryMeat$PlaceHolder__init_, cssif_Blandfruit$CookFruit,
 cssif_Blandfruit$CookFruit__init_, cssipe_ExoticPotion$PotionToExotic, cssipe_ExoticPotion$PotionToExotic__init_, cssise_ExoticScroll$ScrollToExotic, cssise_ExoticScroll$ScrollToExotic__init_, cssib_Bomb$EnhanceBomb, cssib_Bomb$EnhanceBomb__init_, cssi_LiquidMetal$Recipe, cssi_LiquidMetal$Recipe__init_, cssiwm_MissileWeapon$PlaceHolder, cssiwm_MissileWeapon$PlaceHolder__init_, cssi_ArcaneResin$Recipe, cssi_ArcaneResin$Recipe__init_, cssiw_Wand$PlaceHolder, cssiw_Wand$PlaceHolder__init_, cssipb_UnstableBrew$Recipe,
 cssipb_UnstableBrew$Recipe__init_, cssip_Potion$PlaceHolder, cssip_Potion$PlaceHolder__init_, cssipb_CausticBrew$Recipe, cssipb_CausticBrew$Recipe__init_, cssipb_BlizzardBrew$Recipe, cssipb_BlizzardBrew$Recipe__init_, cssipb_ShockingBrew$Recipe, cssipb_ShockingBrew$Recipe__init_, cssipb_InfernalBrew$Recipe, cssipb_InfernalBrew$Recipe__init_, cssipb_AquaBrew$Recipe, cssipb_AquaBrew$Recipe__init_, cssipe_ElixirOfHoneyedHealing$Recipe, cssipe_ElixirOfHoneyedHealing$Recipe__init_, cssipe_ElixirOfAquaticRejuvenation$Recipe,
