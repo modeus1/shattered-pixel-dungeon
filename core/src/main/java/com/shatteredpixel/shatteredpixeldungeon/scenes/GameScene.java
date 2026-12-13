@@ -232,7 +232,6 @@ public class GameScene extends PixelScene {
 
 	@Override
 	public void create() {
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP gameScene.create");
 		
 		if (Dungeon.hero == null || Dungeon.level == null){
 			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
@@ -407,8 +406,6 @@ public class GameScene extends PixelScene {
 		turnLeftBtn = new IconButton( Icons.get( Icons.LEFTARROW ) ) {
 			@Override
 			protected void onClick() {
-				//BENCHTRACE (bench only)
-				if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP turnLeft onClick");
 				if (scene != null && scene.camera3D != null) {
 					scene.camera3D.turnBy(-1);
 					SPDSettings.yaw3D(scene.camera3D.yawStep());
@@ -422,8 +419,6 @@ public class GameScene extends PixelScene {
 		turnRightBtn = new IconButton( Icons.get( Icons.RIGHTARROW ) ) {
 			@Override
 			protected void onClick() {
-				//BENCHTRACE (bench only)
-				if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP turnRight onClick");
 				if (scene != null && scene.camera3D != null) {
 					scene.camera3D.turnBy(1);
 					SPDSettings.yaw3D(scene.camera3D.yawStep());
@@ -816,7 +811,6 @@ public class GameScene extends PixelScene {
 
 		if (!invVisible) toggleInvPane();
 		fadeIn();
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP gameScene.create.done");
 
 		//re-show WndResurrect if needed
 		if (!Dungeon.hero.isAlive()){
@@ -1484,11 +1478,6 @@ public class GameScene extends PixelScene {
 	public static int screenToTile3D(int screenX, int screenY) {
 		if (scene == null || !scene.view3DActive || scene.renderer3D == null || scene.camera3D == null) return -1;
 		int cell = scene.renderer3D.screenToTile3D(scene.camera3D, screenX, screenY);
-		//BENCHTRACE (bench only): hero tile + ready/enabled state at pick time.
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP pick3d " + screenX + "," + screenY + " -> " + cell
-			+ " hero=" + (Dungeon.hero != null ? Dungeon.hero.pos + " ready=" + Dungeon.hero.ready + " action=" + Dungeon.hero.curAction : "none")
-			+ " selEnabled=" + (scene.cellSelector != null ? scene.cellSelector.enabled : "?")
-			+ " blocking=" + interfaceBlockingHero());
 		if (cell != -1) scene.renderer3D.setFocusTile(cell);
 		return cell;
 	}
