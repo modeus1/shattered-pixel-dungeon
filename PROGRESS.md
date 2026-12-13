@@ -9,7 +9,7 @@ Nothing here is committed yet; the owner checks at the end.
 export JAVA_HOME="$PWD/.jdk"; export PATH="$JAVA_HOME/bin:$PATH"; ./gradlew :core:compileJava :SPD-classes:compileJava
 ```
 
-Last result: BUILD SUCCESSFUL in 5s. No APK has been built (no Android
+Last result: BUILD SUCCESSFUL (2026-12-13, tileset tuning). No APK has been built (no Android
 SDK in this workspace), and the 3D view has not been run in the game.
 
 ## Part 0 — assets and setup: done
@@ -37,8 +37,15 @@ SDK in this workspace), and the 3D view has not been run in the game.
 - Direction rows: **checked, none exist** in any sprite sheet (full
   list in `tools/preview3d/README.md`). Sprites keep their current
   frame + horizontal flip. Open only if new art gains real rows.
-- Not done: per-depth tileset tuning beyond Sewers/Prison defaults,
-  45° camera steps, cut-away walls hiding rooms at low tilt.
+- Per-tileset tuning: done. `tilesets` in tiles3d.json mirror the depth
+  ranges the game uses (1–5 Sewers, 6–10 Prison, 11–15 Caves, 16–20 City,
+  21–25 Halls). Sewers/Prison layers are empty (base table unchanged).
+  Caves: taller uneven rock walls (jitter), lower glowing embers/lava,
+  boulders and crystals. City: flat square walls, tall statues (1.3),
+  flaming pedestals. Halls: tall cut-stone walls (1.3), deep low embers,
+  rubble deco. All five previewable with a depth picker; tap still goes
+  straight to the one picked tile, no aiming step.
+- Not done: 45° camera steps, cut-away walls hiding rooms at low tilt.
 
 ## Part 3 — flat effects and particles: done, not run
 

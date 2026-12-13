@@ -236,6 +236,15 @@ public class DungeonLevel3DRenderer {
 
 				float height = e.height;
 				if (height <= 0f) continue;
+				//rough rock only: caves walls/floors vary a little per tile so tops
+				//read uneven. Deterministic per (x,y,visual) so a rebuild at the
+				//same spot stacks the same way; 0 for every other tileset.
+				float jitter = DungeonTileTable3D.heightJitter();
+				if (jitter > 0f && (e.look == DungeonTileTable3D.Look.BLOCK || e.look == DungeonTileTable3D.Look.FLAT)) {
+					int seed = (x * 73856093) ^ (y * 19349663) ^ (visual * 83492791);
+					height += (((seed & 0xffff) / 32768f) - 1f) * jitter;
+					if (height < 0.05f) height = 0.05f;
+				}
 
 				addBlock(part, x, y, height, uv, tilesTex, visual, e.look, fogMul);
 			}

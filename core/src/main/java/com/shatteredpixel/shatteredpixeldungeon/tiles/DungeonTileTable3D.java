@@ -25,6 +25,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.JsonValue;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.watabou.utils.SparseArray;
 
 /**
@@ -66,6 +67,12 @@ public class DungeonTileTable3D {
 	public static final String JSON_PATH = "tiles3d.json";
 
 	private static final SparseArray<Entry> TABLE = new SparseArray<>();
+	//per-tileset override layers (tilesets.* in tiles3d.json), keyed by tile size x region;
+	//the active layer is the one whose depth range holds Dungeon.depth (see forVisual).
+	//Sewers/Prison carry an empty layer and so keep the base TABLE exactly as before.
+	private static final SparseArray<SparseArray<Entry>> TILESET_LAYERS = new SparseArray<>();
+	private static final SparseArray<String> TILESET_TEXTURES = new SparseArray<>();
+	private static final SparseArray<Float> TILESET_JITTER = new SparseArray<>();
 	private static Entry defaultFloor = new Entry(.25f, Look.FLAT);
 	private static Entry defaultWall = new Entry(1f, Look.BLOCK);
 	private static Entry defaultHole = new Entry(0f, Look.HOLE);
@@ -95,6 +102,32 @@ public class DungeonTileTable3D {
 				flatWallIndex = fb.getInt("flatWallIndex", flatWallIndex);
 				wallsInternalIndex = fb.getInt("wallsInternalIndex", wallsInternalIndex);
 			}
+			JsonValue sets = root.get("tilesets");
+			if (sets != null) {
+				for (JsonValue s : sets) {
+					String key = s.name;
+					JsonValue depth = s.get("depth");
+					if (key == null || depth == null || depth.size < 2) continue;
+					int lo = depth.getInt(0);
+					int hi = depth.getInt(1);
+					SparseArray<Entry> layer = new SparseArray<>();
+					JsonValue ts = s.get("tiles");
+					if (ts != null) {
+						for (JsonValue t : ts) {
+							layer.put(t.getInt("index"), new Entry(
+								t.getFloat("height", 0f),
+								Look.valueOf(t.getString("look", "FLAT"))));
+						}
+					}
+					//store per depth in range so forVisual never re-parses ranges
+					for (int d = lo; d <= hi; d++) {
+						TILESET_LAYERS.put(d, layer);
+						String tex = s.getString("texture", null);
+						if (tex != null) TILESET_TEXTURES.put(d, tex);
+						TILESET_JITTER.put(d, s.getFloat("heightJitter", 0f));
+					}
+				}
+			}
 		} catch (Exception e) {
 			//Never fail the game over a tuning file: keep the built-in
 			// defaults above and log once.
@@ -118,8 +151,19 @@ public class DungeonTileTable3D {
 	 * Unlisted visuals fall back by range so new tiles never crash the
 	 * renderer: low ids are floors, high ids are walls.
 	 */
+	/** Height/look for a tile visual id. How a tileset is chosen per depth: the
+	 *  level class for Dungeon.depth (SewerLevel/PrisonLevel/CavesLevel/
+	 *  CityLevel/HallsLevel) already picked the sheet via tilesTex(); the JSON
+	 *  mirrors that with tilesets.&lt;name&gt;.depth ranges, and the active layer for
+	 *  the current depth overrides the base table. Sewers/Prison layers are
+	 *  empty, so those five regions look exactly as before. */
 	public static Entry forVisual(int visual) {
 		ensureLoaded();
+		SparseArray<Entry> layer = TILESET_LAYERS.get(Dungeon.depth);
+		if (layer != null) {
+			Entry e = layer.get(visual);
+			if (e != null) return e;
+		}
 		Entry e = TABLE.get(visual);
 		if (e != null) return e;
 		if (visual < 0) return defaultHole;
@@ -127,6 +171,17 @@ public class DungeonTileTable3D {
 		if (visual >= wallsInternalIndex) return defaultWall;
 		if (visual >= flatWallIndex) return defaultWall;
 		return defaultFloor;
+	}
+
+	/** Rough-rock height jitter for the active tileset (0 unless tuned, caves). */
+	public static float heightJitter() {
+		ensureLoadedSafe();
+		Float j = TILESET_JITTER.get(Dungeon.depth);
+		return j != null ? j : 0f;
+	}
+
+	private static void ensureLoadedSafe() {
+		if (!loaded) ensureLoaded();
 	}
 
 	public static boolean isHole(int visual) {

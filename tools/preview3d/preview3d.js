@@ -11,14 +11,18 @@ const PRESETS = [
 ];
 let tiltDeg = 60;
 
-// --- two small rooms, same legend and same JSON table for both.
-// Legend: # wall, . floor, D door, ~ water, O chasm, g grass
-// indices follow DungeonTileSheet / tiles3d.json (0 FLOOR, 24 CHASM, 48 FLAT_WALL, 56 FLAT_DOOR, 32 WATER)
-// Only the tileset texture changes between levels; heights come from the JSON, so
-// no new numbers are added here.
+// --- five small rooms, one per region. How a tileset is chosen per depth:
+//    the game level class for Dungeon.depth picks the sheet (tilesTex());
+//    the JSON mirrors that with tilesets.<name>.depth ranges, and the active
+//    layer overrides the base table. The preview does the same below.
+// Legend: # wall, . floor, D door, ~ water, O chasm, g grass, S statue,
+//         R region deco, L embers/lava, P pedestal, E entrance stairs, X exit stairs
+// indices follow DungeonTileSheet / tiles3d.json (0 FLOOR, 3 EMBERS, 20 PEDESTAL,
+// 24 CHASM, 48 FLAT_WALL, 56 FLAT_DOOR, 32 WATER, 72 FLAT_STATUE, 74 REGION_DECO)
+// Only the tileset texture + JSON override layer change; no height numbers here.
 const LEVELS = {
   sewers: {
-    label: 'Sewers', tiles: './assets/tiles_sewers.png',
+    label: 'Sewers', depth: [1, 5], tiles: './assets/tiles_sewers.png',
     grid: [
       '################',
       '#....#....#....#',
@@ -33,7 +37,7 @@ const LEVELS = {
     hero: { x: 2, y: 2 }, mobs: [{ x: 8, y: 2 }, { x: 11, y: 6 }],
   },
   prison: {
-    label: 'Prison', tiles: './assets/tiles_prison.png',
+    label: 'Prison', depth: [6, 10], tiles: './assets/tiles_prison.png',
     grid: [
       '################',
       '#....#....#....#',
@@ -47,10 +51,56 @@ const LEVELS = {
     ],
     hero: { x: 2, y: 2 }, mobs: [{ x: 8, y: 2 }, { x: 11, y: 6 }],
   },
+  caves: {
+    label: 'Caves', depth: [11, 15], tiles: './assets/tiles_caves.png', water: './assets/water2.png',
+    grid: [
+      '################',
+      '#E...#....#..R.#',
+      '#....D.LL.D.~~~#',
+      '#....#....#....#',
+      '##D#######D##..#',
+      '#....#..S.#....#',
+      '#.OO.#.LL.#..P.#',
+      '#....#....#..X.#',
+      '################',
+    ],
+    hero: { x: 2, y: 2 }, mobs: [{ x: 8, y: 2 }, { x: 11, y: 6 }],
+  },
+  city: {
+    label: 'City', depth: [16, 20], tiles: './assets/tiles_city.png', water: './assets/water3.png',
+    grid: [
+      '################',
+      '#E...#....#..R.#',
+      '#....D....D.~~~#',
+      '#.S..#....#....#',
+      '##D#######D##..#',
+      '#....#....#....#',
+      '#.OO.#.S..D..P.#',
+      '#....#....#..X.#',
+      '################',
+    ],
+    hero: { x: 2, y: 2 }, mobs: [{ x: 8, y: 2 }, { x: 11, y: 6 }],
+  },
+  halls: {
+    label: 'Halls', depth: [21, 25], tiles: './assets/tiles_halls.png', water: './assets/water4.png',
+    grid: [
+      '################',
+      '#E...#....#..R.#',
+      '#....D.L..D.~~~#',
+      '#....#....#....#',
+      '##D#######D##..#',
+      '#.R..#..S.#....#',
+      '#....#.LL.#..P.#',
+      '#....#....#..X.#',
+      '################',
+    ],
+    hero: { x: 2, y: 2 }, mobs: [{ x: 8, y: 2 }, { x: 11, y: 6 }],
+  },
 };
 let current = 'sewers';
+let currentDepth = 1;
 
-const tileIndex = (ch) => ({ '#': 48, '.': 0, D: 56, '~': 32, O: 24, g: 2 }[ch] ?? 0);
+const tileIndex = (ch) => ({ '#': 48, '.': 0, D: 56, '~': 32, O: 24, g: 2, S: 72, R: 74, L: 3, P: 20, E: 16, X: 60 }[ch] ?? 0);
 
 async function loadJson() {
   const r = await fetch('./tiles3d.json');
@@ -91,7 +141,20 @@ async function main() {
   const data = await loadJson();
   const table = new Map(data.tiles.map(t => [t.index, t]));
   const fb = data.fallback || {};
+  const tilesetLayers = {};
+  for (const [name, ts] of Object.entries(data.tilesets || {})) {
+    tilesetLayers[name] = { depth: ts.depth || [1, 25], jitter: ts.heightJitter || 0,
+      map: new Map((ts.tiles || []).map(t => [t.index, t])) };
+  }
+  const jitterFor = (x, y, index, e) => {
+    const ts = tilesetLayers[current];
+    if (!ts || !ts.jitter || (e.look !== 'BLOCK' && e.look !== 'FLAT')) return e.height;
+    const seed = ((x * 73856093) ^ (y * 19349663) ^ (index * 83492791)) & 0xffff;
+    return Math.max(0.05, e.height + (((seed / 32768) - 1) * ts.jitter));
+  };
   const entryFor = (index) => {
+    const layer = tilesetLayers[current];
+    if (layer && layer.map.has(index)) return layer.map.get(index);
     if (table.has(index)) return table.get(index);
     if (index < 0) return fb.nullIndex || { height: 0, look: 'HOLE' };
     if (index >= (fb.wallsInternalIndex ?? 144)) return fb.defaultWall || { height: 1, look: 'BLOCK' };
@@ -149,7 +212,7 @@ async function main() {
       const rot = [uv[0], v[0], uv[2], v[0], uv[2], v[1], uv[0], v[1]];
       const inset = e.look === 'COLUMN' ? 0.22 : 0;
       const x0 = x + inset, x1 = x + 1 - inset, z0 = y + inset, z1 = y + 1 - inset;
-      const top = e.height;
+      const top = jitterFor(x, y, index, e);
       if (e.look === 'DOOR') {
         quad(positions, uvs, colors, idx, [[x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1]], rot, white);
         quad(positions, uvs, colors, idx, [[x0, top * .55, z1], [x1, top * .55, z1], [x1, top, z1], [x0, top, z1]], rot, sideCol(index));
@@ -246,7 +309,12 @@ async function main() {
     document.getElementById('fog').onchange = (e) => {
       levelGroup.children.forEach(c => { if (c.userData && c.userData.isFog) c.visible = e.target.checked; });
     };
-    msg.textContent = LEVELS[key].label + ' level drawn from tiles3d.json · drag to orbit, buttons set the tilt preset.';
+    const dep = LEVELS[key].depth || [1, 25];
+    if (!currentDepth || currentDepth < dep[0] || currentDepth > dep[1]) currentDepth = dep[0];
+    const dsel = document.getElementById('depth');
+    if (dsel) dsel.value = String(currentDepth);
+    msg.textContent = LEVELS[key].label + ' · depth ' + currentDepth + ' of ' + dep[0] + '–' + dep[1] + ' · drawn from tiles3d.json · drag to orbit, buttons set the tilt preset.';
+    document.title = 'Voxel Depths — 3D preview (' + LEVELS[key].label + ' depth ' + currentDepth + ')';
   }
 
   const levelDiv = document.getElementById('level');
@@ -264,6 +332,28 @@ async function main() {
       levelDiv.appendChild(b);
     }
   }
+
+  const depthSel = document.getElementById('depth');
+  if (depthSel) {
+    depthSel.onchange = () => { currentDepth = parseInt(depthSel.value, 10) || currentDepth; showLevel(current); };
+  }
+  // tap-to-pick, preview only: raycast to the floor grid and report the tile,
+  // exactly like the game resolves a tap to one cell (no aiming step added).
+  canvas.addEventListener('pointerdown', (ev) => {
+    const r = canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const ndc = new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, -(((ev.clientY - r.top) / r.height) * 2 - 1));
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(ndc, camera);
+    const o = ray.ray.origin, d = ray.ray.direction;
+    if (Math.abs(d.y) < 1e-6) return;
+    const t = -o.y / d.y; if (t < 0) return;
+    const tx = Math.floor(o.x + d.x * t), ty = Math.floor(o.z + d.z * t);
+    const def = LEVELS[current];
+    if (tx >= 0 && ty >= 0 && ty < def.grid.length && tx < def.grid[0].length) {
+      msg.textContent = 'tap picked tile (' + tx + ', ' + ty + ') “' + def.grid[ty][tx] + '” — in the game this goes straight to the same select(cell) path.';
+    }
+  });
 
   const tiltDiv = document.getElementById('tilt');
   for (const p of PRESETS) {

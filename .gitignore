@@ -24,3 +24,4 @@ local.properties
 
 # preview screenshots
 tools/preview3d/preview*.png
+tools/preview3d/shot*.png
