@@ -407,6 +407,8 @@ public class GameScene extends PixelScene {
 		turnLeftBtn = new IconButton( Icons.get( Icons.LEFTARROW ) ) {
 			@Override
 			protected void onClick() {
+				//BENCHTRACE (bench only)
+				if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP turnLeft onClick");
 				if (scene != null && scene.camera3D != null) {
 					scene.camera3D.turnBy(-1);
 					SPDSettings.yaw3D(scene.camera3D.yawStep());
@@ -420,6 +422,8 @@ public class GameScene extends PixelScene {
 		turnRightBtn = new IconButton( Icons.get( Icons.RIGHTARROW ) ) {
 			@Override
 			protected void onClick() {
+				//BENCHTRACE (bench only)
+				if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP turnRight onClick");
 				if (scene != null && scene.camera3D != null) {
 					scene.camera3D.turnBy(1);
 					SPDSettings.yaw3D(scene.camera3D.yawStep());
