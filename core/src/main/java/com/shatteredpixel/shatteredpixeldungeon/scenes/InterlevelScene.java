@@ -450,8 +450,20 @@ public class InterlevelScene extends PixelScene {
 							// cause is lost when update() rethrows it wrapped.
 							// The cause chain is walked too: TeaVM reports JS
 							// errors this way, so the text must name files.
+							// Backend-web Throwable.printStackTrace() only prints
+							// the message (Error: -5), so also dump the raw
+							// stack-trace elements, which name the failing call.
 							Throwable t = e;
 							while (t != null) {
+								StringBuilder sb = new StringBuilder();
+								sb.append("BENCHTRACE ").append(t.getClass().getName());
+								if (t.getMessage() != null) sb.append(": ").append(t.getMessage());
+								try {
+									for (StackTraceElement el : t.getStackTrace()) {
+										sb.append("\n at ").append(el.toString());
+									}
+								} catch (Throwable ignored) { }
+								System.err.println(sb.toString());
 								ShatteredPixelDungeon.reportException(t);
 								t = t.getCause();
 							}
