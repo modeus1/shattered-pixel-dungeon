@@ -12,6 +12,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.FileUtils;
 
 
 /** Bench-only launcher: real :core game on TeaVM, straight into a 3D run.
@@ -27,6 +28,13 @@ public class WebBenchLauncher {
 		// store needs the running app (Gdx.app.getPreferences): writing
 		// them here, before the WebApplication starts, threw NullPointer
 		// in GameSettings.get and the game never booted (black canvas).
+
+		// Every launcher sets FileUtils defaults (desktop/android/ios);
+		// without them defaultFileType stays null and the first
+		// getFileHandle(name) on the loader thread dies in
+		// Files.FileType.ordinal() (null switch) - levelgen fatal.
+		FileUtils.setDefaultFileProperties(
+			com.badlogic.gdx.Files.FileType.Internal, "");
 
 		WebApplicationConfiguration config = new WebApplicationConfiguration();
 		config.width = 0;   // fill the page canvas (example pattern)
