@@ -11,6 +11,9 @@
   #depth{margin-right:4px}
   #tilt button.active,#level button.active{background:#c92}
   #demo button.active{background:#c92}
+  #turn button.active{background:#c92}
+  #turn{padding:0 16px 6px}
+  #turn button{margin-right:4px}
   #demo{padding:0 16px 6px}
   #demo button{margin-right:4px}
   #view{width:100vw;height:calc(100vh - 96px);display:block;touch-action:none;cursor:grab}
@@ -29,6 +32,7 @@
   <label><input type="checkbox" id="fog"> fog demo</label>
   <span>drag to orbit · scroll to zoom</span>
 </header>
+<div id="turn"><strong>Part 4 turn:</strong> <span id="turnButtons"></span> <span id="turnLabel" style="color:#bbb"></span></div>
 <div id="demo"><strong>Part 3b demo:</strong> <span id="demoButtons"></span> <span id="demoLabel" style="color:#bbb"></span></div>
 <canvas id="view"></canvas>
 <div id="msg">loading tiles3d.json … heights come from the JSON, not from this page.</div>

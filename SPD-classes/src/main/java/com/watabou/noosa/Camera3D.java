@@ -47,7 +47,37 @@ public class Camera3D extends Gizmo {
 	public float tiltDegrees = 60f;
 
 	//rotation around the target. 0 = camera south of the target looking north.
+	//Part 4: the view turns in eight 45-degree steps. yawTargetDegrees is the
+	//step the player asked for; yawDegrees eases toward it every frame, so
+	//the turn is smooth while the game keeps running. yawDegrees is only
+	//read by the 3D renderer (drawing and tap picking); gameplay never
+	//reads either value, so a turn can never change what a tap means.
 	public float yawDegrees = 0f;
+	public float yawTargetDegrees = 0f;
+
+	/** Current turn step, 0..7 (0 = south side, each step +45 degrees). */
+	public int yawStep() {
+		int s = Math.round(yawTargetDegrees / 45f) % 8;
+		return s < 0 ? s + 8 : s;
+	}
+
+	/** Ask for the next/previous 45-degree step. Smooth, hero stays centred. */
+	public void turnBy(int dir) {
+		int s = yawStep() + Integer.signum(dir);
+		s = ((s % 8) + 8) % 8;
+		yawTargetDegrees = s * 45f;
+	}
+
+	/** Set the turn step directly (0..7); the camera eases there. */
+	public void setYawStep(int step) {
+		step = ((step % 8) + 8) % 8;
+		yawTargetDegrees = step * 45f;
+	}
+
+	/** Jump straight to the target step (used when the 3D view is switched on). */
+	public void snapYaw() {
+		yawDegrees = yawTargetDegrees;
+	}
 
 	//distance from the target, in tile units
 	public float distance = 16f;
@@ -94,6 +124,7 @@ public class Camera3D extends Gizmo {
 	public void snapToTarget() {
 		smoothX = targetX;
 		smoothZ = targetZ;
+		snapYaw();
 		snapped = true;
 		updateCamera();
 	}
@@ -109,12 +140,21 @@ public class Camera3D extends Gizmo {
 		float t = Math.min(1f, Game.elapsed * 6f);
 		smoothX += (targetX - smoothX) * t;
 		smoothZ += (targetZ - smoothZ) * t;
+		//ease the yaw to its step along the short way round (about 0.4 s
+		//for one 45-degree step); the hero stays centred throughout
+		float dyaw = ((yawTargetDegrees - yawDegrees) % 360f + 540f) % 360f - 180f;
+		yawDegrees += dyaw * Math.min(1f, Game.elapsed * 8f);
+		if (Math.abs(dyaw) < 0.05f) yawDegrees = yawTargetDegrees;
 		updateCamera();
 	}
 
 	private void updateCamera() {
 		float tilt = MathUtils.degreesToRadians * MathUtils.clamp(tiltDegrees, 0f, 90f);
 		float yaw = MathUtils.degreesToRadians * yawDegrees;
+		//flat overhead (tilt 90) keeps the default south view: a turn there
+		//would spin the map under the player's finger for no gain, and the
+		//2D screen-up must stay north for the tap rule to read naturally
+		if (tiltDegrees >= 89.9f) yaw = 0f;
 
 		float horiz = distance * (float) Math.cos(tilt);
 		float height = distance * (float) Math.sin(tilt);

@@ -62,6 +62,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Quarterstaff;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Spear;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.WarHammer;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Whip;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
@@ -124,6 +125,15 @@ public class DungeonLevel3DRenderer {
 	private Model waterModel;
 	private ModelInstance waterInstance;
 	private int lastFogHeroPos = -1;
+	//Part 4 cut-away: the last tile the player tapped (set from GameScene's
+	//pick), the camera yaw step the mesh was built for, and the attack
+	//target the mesh was built for. A wall that stands on the line from
+	//the camera to the hero, to the attacked mob, or to the tapped tile
+	//is built short (see isCutAway), so it stops hiding what is behind it.
+	//Everything else stays at full height, so a room still reads as a room.
+	private int focusTile = -1;
+	private int builtYawStep = -1;
+	private int builtAttackTarget = -2;
 	private float lastWaterFrame = -1f;
 	//water scroll position in pixels, moved exactly like GameScene.waterOfs:
 	//waterOfs -= 5 * Game.elapsed each update (skipped while emitters are frozen)
@@ -160,17 +170,89 @@ public class DungeonLevel3DRenderer {
 	// build
 	// ------------------------------------------------------------------
 
+	/**
+	 * Part 4: remember the tile a tap picked, so walls hiding it can be cut.
+	 * Called from the 3D pick only; it changes nothing about the pick.
+	 */
+	public void setFocusTile(int cell) {
+		focusTile = cell;
+	}
+
 	/** (Re)build the level mesh if the level/tileset changed. Safe to call every frame. */
 	public void rebuildIfNeeded(Tilemap ground, Tilemap walls, Tilemap raised) {
+		rebuildIfNeeded(ground, walls, raised, null);
+	}
+
+	/**
+	 * As above, plus the cut-away rebuild triggers: the mesh is rebuilt when
+	 * the turn step changes, when the attacked mob changes, when the tapped
+	 * tile changes, or when the hero moves (fog). The rebuild is a mesh
+	 * rebuild only; gameplay state is never touched.
+	 */
+	public void rebuildIfNeeded(Tilemap ground, Tilemap walls, Tilemap raised, Camera3D cam3d) {
 		String tex = Dungeon.level.tilesTex();
 		int w = Dungeon.level.width();
 		int h = Dungeon.level.height();
 		boolean fogChanged = Dungeon.hero != null && Dungeon.hero.pos != lastFogHeroPos;
-		if (levelModel != null && tex.equals(builtTexPath) && w == builtW && h == builtH && !fogChanged) {
+		int yawStep = cam3d != null ? cam3d.yawStep() : 0;
+		int atk = attackTargetPosQuiet();
+		boolean cutChanged = cam3d != null && (yawStep != builtYawStep
+				|| atk != builtAttackTarget || focusTile != builtFocusStep);
+		if (levelModel != null && tex.equals(builtTexPath) && w == builtW && h == builtH
+				&& !fogChanged && !cutChanged) {
 			return;
 		}
 		lastFogHeroPos = Dungeon.hero != null ? Dungeon.hero.pos : -1;
+		builtYawStep = yawStep;
+		builtAttackTarget = atk;
+		builtFocusStep = focusTile;
+		if (cam3d != null) cutCamPos = new Vector3(cam3d.camera.position.x, 0f, cam3d.camera.position.z);
 		build(ground, walls, raised, tex, w, h);
+	}
+
+	private int builtFocusStep = -999;
+	private Vector3 cutCamPos;
+
+	/** Attack target tile for cut-away bookkeeping; -1 when nobody is targeted. */
+	private int attackTargetPosQuiet() {
+		if (Dungeon.hero == null) return -1;
+		try {
+			java.lang.reflect.Method m = Dungeon.hero.getClass().getMethod("attackTarget");
+			Object t = m.invoke(Dungeon.hero);
+			if (t instanceof Char) return ((Char) t).pos;
+		} catch (Exception e) { }
+		return -1;
+	}
+
+	/**
+	 * Part 4 cut-away test: is tile (x,y) on the line from the camera to the
+	 * hero, to the attacked mob, or to the tapped tile? Uses a generous
+	 * corridor (points within 0.75 tile of the line) so a wall corner does
+	 * not poke through the view. Only tiles strictly between the camera and
+	 * the protected tile count; the protected tile itself is never cut.
+	 */
+	private boolean isCutAway(int x, int y) {
+		if (cutCamPos == null || Dungeon.level == null || Dungeon.hero == null) return false;
+		float cx = x + 0.5f, cz = y + 0.5f;
+		if (onCutLine(cx, cz, Dungeon.hero.pos)) return true;
+		int atk = attackTargetPosQuiet();
+		if (atk >= 0 && onCutLine(cx, cz, atk)) return true;
+		if (focusTile >= 0 && onCutLine(cx, cz, focusTile)) return true;
+		return false;
+	}
+
+	private boolean onCutLine(float cx, float cz, int targetPos) {
+		int w = Dungeon.level.width();
+		float tx = (targetPos % w) + 0.5f;
+		float tz = (targetPos / w) + 0.5f;
+		float dx = tx - cutCamPos.x, dz = tz - cutCamPos.z;
+		float len2 = dx * dx + dz * dz;
+		if (len2 < 0.01f) return false;
+		float t = ((cx - cutCamPos.x) * dx + (cz - cutCamPos.z) * dz) / len2;
+		if (t <= 0.02f || t >= 0.98f) return false; //not between camera and target
+		float px = cutCamPos.x + dx * t, pz = cutCamPos.z + dz * t;
+		float halo = 0.75f;
+		return (cx - px) * (cx - px) + (cz - pz) * (cz - pz) < halo * halo;
 	}
 
 	private void build(Tilemap ground, Tilemap walls, Tilemap raised, String tex, int w, int h) {
@@ -272,6 +354,16 @@ public class DungeonLevel3DRenderer {
 					int seed = (x * 73856093) ^ (y * 19349663) ^ (visual * 83492791);
 					height += (((seed & 0xffff) / 32768f) - 1f) * jitter;
 					if (height < 0.05f) height = 0.05f;
+				}
+
+				//Part 4 cut-away: a solid wall (BLOCK/COLUMN) between the camera
+				//and the hero, the attacked mob, or the tapped tile is built
+				//short (a 0.25 stub, like a floor), so what is behind it stays
+				//visible. Every other tile keeps its table height, so rooms
+				//still read as rooms with solid walls.
+				if (!isGround && (e.look == DungeonTileTable3D.Look.BLOCK
+						|| e.look == DungeonTileTable3D.Look.COLUMN) && isCutAway(x, y)) {
+					height = Math.min(height, 0.25f);
 				}
 
 				addBlock(part, x, y, height, uv, tilesTex, visual, e.look, fogMul);
@@ -862,17 +954,27 @@ public class DungeonLevel3DRenderer {
 		CharSprite cs = (CharSprite) hero.sprite;
 		Object anim = curAnimOf(cs);
 		if (anim == null) return;
-		String an = anim.getClass().getName() + ":" + anim.toString();
+		Item held = heldItem(hero);
+		if (held == null) return;
+		boolean isZap = isZapAnim(cs, anim);
 		boolean attacking = isAttackOrZap(cs, anim);
-		if (!attacking) return;
+		//Part 4 idle poses: a bow/wand/staff is held up while walking, so the
+		//player sees what is in hand; melee weapons show only in the swing,
+		//exactly as before. Idle uses the facing direction (sprite flip).
+		boolean bowLike = held instanceof SpiritBow;
+		boolean wandLike = held instanceof Wand
+				|| held instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff
+				|| held instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Quarterstaff;
+		if (!attacking) {
+			if (bowLike || wandLike) addHeldIdle(out, hero, held, right, bowLike);
+			return;
+		}
 		//attack direction in world tiles (east +x, south +z)
 		int target = attackTargetPos(hero);
 		if (target < 0) return;
 		float[] prog = attackProgress(cs); //{progress 0..1, frameIdx}
 		float p = prog[0];
 		if (p < 0f || p >= 1f) return;
-		Item held = heldItem(hero);
-		if (held == null) return;
 		int image = held.image();
 		if (image < 0) return;
 		RectF frame = ItemSpriteSheet.film.get(image);
@@ -890,12 +992,14 @@ public class DungeonLevel3DRenderer {
 		else if (held instanceof Greataxe || held instanceof Greatsword) hTiles = 1.00f;
 		else if (held instanceof MeleeWeapon) hTiles = 0.90f;
 		else if (held instanceof MissileWeapon) hTiles = 0.80f;
+		else if (held instanceof SpiritBow) hTiles = 0.95f;
 		float wTiles = Math.min(hTiles * (frameW / frameH), 1.4f);
 		//swing/stab shape from the real frame index: frame 0 wind-up,
 		//1..2 swing across, 3 strike toward the target, then it eases back
 		float lean = 0f;      //extra yaw toward the target, degrees
 		float reach = 0f;     //push toward the target, tiles
 		float lift = 0.55f;   //hand height, tiles
+		float tiltZ = 0f;     //roll of the card, degrees (bow/whip shapes)
 		int fi = (int) prog[1];
 		if (fi <= 0)      { lean = -18f; reach = 0.10f; lift = 0.50f; }
 		else if (fi == 1) { lean = 10f;  reach = 0.28f; lift = 0.58f; }
@@ -903,6 +1007,29 @@ public class DungeonLevel3DRenderer {
 		else              { lean = 46f;  reach = 0.62f; lift = 0.60f; }
 		if (held instanceof Whip) { reach *= 1.6f; lean = 24f; }
 		else if (held instanceof Spear || held instanceof Glaive) { reach *= 1.35f; lean = 12f; }
+		//Part 4 poses: each weapon keeps its own held shape.
+		boolean bowShot = held instanceof SpiritBow;
+		boolean wandShot = held instanceof Wand
+				|| held instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff
+				|| held instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Quarterstaff;
+		if (bowShot) {
+			//drawn back during the shot, released after: the card stays held
+			//up toward the target, pulls back (negative reach) through the
+			//draw frames, snaps forward on release, then settles
+			if (fi <= 0)      { reach = -0.05f; lift = 0.55f; tiltZ = 6f; }
+			else if (fi == 1) { reach = -0.22f; lift = 0.57f; tiltZ = 10f; }
+			else if (fi == 2) { reach = 0.30f;  lift = 0.60f; tiltZ = -4f; }
+			else              { reach = 0.14f;  lift = 0.58f; tiltZ = 0f; }
+			lean = 0f;
+		} else if (wandShot && isZap) {
+			//short forward jab when it zaps: stays near upright, punches
+			//toward the target on the strike frames, then comes back
+			if (fi <= 0)      { reach = 0.08f; lift = 0.55f; }
+			else if (fi == 1) { reach = 0.20f; lift = 0.60f; }
+			else if (fi == 2) { reach = 0.42f; lift = 0.64f; }
+			else              { reach = 0.18f; lift = 0.58f; }
+			lean = 4f;
+		}
 		Model model = billboardModel(tex, frame, wTiles, hTiles, 1f, 1f, 1f, 1f);
 		if (model == null) return;
 		ModelInstance inst = new ModelInstance(model);
@@ -929,13 +1056,89 @@ public class DungeonLevel3DRenderer {
 		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
 		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees
 				* (relYaw * 0.55f + (float)Math.toRadians(lean)));
+		if (tiltZ != 0f) inst.transform.rotate(Vector3.Z, tiltZ);
 		out.add(inst);
+		//Part 4 whip: the coiled icon alone reads as a slab. While it swings,
+		//a second copy of the same real art is stretched long toward the
+		//target, so the swing reads as a lash reaching out, not a block.
+		if (held instanceof Whip) {
+			float ext = 0.30f + p * 1.25f; //grows with the swing, up to ~1.5 tiles out
+			float lashH = 0.32f;
+			float lashW = Math.min(2.6f, hTiles * (frameW / frameH) * (0.5f + p));
+			Model lash = billboardModel(tex, frame, lashW, lashH, 1f, 1f, 1f, 1f);
+			if (lash != null) {
+				ModelInstance li = new ModelInstance(lash);
+				float lx = px + dx * ext, lz = pz + dz * ext;
+				li.transform.setToTranslation(new Vector3(lx, lift + 0.02f, lz));
+				li.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * (yaw + relYaw * 0.85f));
+				li.transform.rotate(Vector3.Z, 68f); //tip the lash forward toward the target
+				out.add(li);
+			}
+		}
 		//hit spark at the strike end, sized by weapon (dagger small, greataxe big)
-		if (fi >= 2) {
+		if (fi >= 2 && !bowShot && !wandShot) {
 			float r = hitSparkRadius(held);
 			float sx = (tx + 0.5f) - dx * 0.15f;
 			float sz = (ty + 0.5f) - dz * 0.15f;
 			drawSparkCard(out, sx, 0.55f, sz, r, right);
+		}
+	}
+
+	/** True when the current animation is the zap pose (not the attack pose). */
+	private static boolean isZapAnim(CharSprite cs, Object anim) {
+		try {
+			Field fz = CharSprite.class.getDeclaredField("zap"); fz.setAccessible(true);
+			return anim != null && anim == fz.get(cs);
+		} catch (Exception e) { return false; }
+	}
+
+	/**
+	 * Part 4 idle held pose: a bow, wand or staff is held up beside the hero
+	 * while walking, so the player can see what is in hand. Upright, in the
+	 * facing direction (sprite flip), offset to the side like the swing pose.
+	 * Melee weapons never idle (they show only in the swing, as before).
+	 */
+	private void addHeldIdle(ArrayList<ModelInstance> out, Char hero, Item held, Vector3 right, boolean bowLike) {
+		int image = held.image();
+		if (image < 0) return;
+		RectF frame = ItemSpriteSheet.film.get(image);
+		if (frame == null) return;
+		SmartTexture tex = TextureCache.get(Assets.Sprites.ITEMS);
+		if (tex == null) return;
+		float texW = tex.width, texH = tex.height;
+		if (texW <= 0 || texH <= 0) return;
+		float frameW = (frame.right - frame.left) * texW;
+		float frameH = (frame.bottom - frame.top) * texH;
+		if (frameH <= 0) return;
+		float hTiles = bowLike ? 0.95f : 0.95f;
+		float wTiles = Math.min(hTiles * (frameW / frameH), 1.2f);
+		Model model = billboardModel(tex, frame, wTiles, hTiles, 1f, 1f, 1f, 1f);
+		if (model == null) return;
+		int hx = hero.pos % Dungeon.level.width();
+		int hy = hero.pos / Dungeon.level.width();
+		boolean flip = false;
+		try { flip = hero.sprite.flipHorizontal; } catch (Exception ignored) { }
+		float fx = flip ? -1f : 1f;
+		float px = (hx + 0.5f) + fx * 0.28f;
+		float pz = (hy + 0.5f) + 0.10f;
+		ModelInstance inst = new ModelInstance(model);
+		float yaw = (float) Math.atan2(right.x, right.z);
+		inst.transform.setToTranslation(new Vector3(px, 0.45f, pz));
+		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
+		if (flip) inst.transform.scale(-1f, 1f, 1f);
+		out.add(inst);
+		if (held instanceof Whip) {
+			//idle whip hangs as a short lash beside the hand, never a slab
+			float lashH = 0.28f;
+			float lashW = Math.min(1.8f, hTiles * (frameW / frameH) * 1.4f);
+			Model lash = billboardModel(tex, frame, lashW, lashH, 1f, 1f, 1f, 1f);
+			if (lash != null) {
+				ModelInstance li = new ModelInstance(lash);
+				li.transform.setToTranslation(new Vector3(px + fx * 0.35f, 0.40f, pz));
+				li.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
+				li.transform.rotate(Vector3.Z, flip ? -55f : 55f);
+				out.add(li);
+			}
 		}
 	}
 

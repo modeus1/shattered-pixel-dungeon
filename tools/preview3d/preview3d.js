@@ -96,9 +96,35 @@ const LEVELS = {
     ],
     hero: { x: 2, y: 2 }, mobs: [{ x: 8, y: 2 }, { x: 11, y: 6 }],
   },
+  cutaway: {
+    label: 'Cut-away (wall before hero)',
+    depth: [1, 5], tiles: './assets/tiles_sewers.png',
+    grid: [
+      '################',
+      '#....#....#....#',
+      '#....D....D.~~.#',
+      '#....#....#....#',
+      '##D##########..#',
+      '#....#....#....#',
+      '#.gg.#.OO.#..D.#',
+      '#....#....#....#',
+      '################',
+    ],
+    hero: { x: 8, y: 1 }, mobs: [{ x: 2, y: 2 }, { x: 11, y: 6 }],
+  },
 };
 let current = 'sewers';
+if (new URLSearchParams(location.search).get('level') === 'cutaway') current = 'cutaway';
 let currentDepth = 1;
+// Part 4: camera turn in eight 45-degree steps, hero centred.
+// ?yaw=0..7 picks the step (for screenshots); ?cut=before|after picks the
+// cut-away state for the wall-before-hero level. The turn changes only
+// the camera position, exactly like Camera3D in the game.
+const params0 = new URLSearchParams(location.search);
+let yawStep = params0.has('yaw') ? (parseInt(params0.get('yaw'), 10) || 0) : 0;
+yawStep = ((yawStep % 8) + 8) % 8;
+let cutMode = params0.get('cut') || 'after';
+let cutWalls = new Set(); // tile keys on the camera->hero line (recomputed per build)
 
 const tileIndex = (ch) => ({ '#': 48, '.': 0, D: 56, '~': 32, O: 24, g: 2, S: 72, R: 74, L: 3, P: 20, E: 16, X: 60 }[ch] ?? 0);
 
@@ -195,6 +221,24 @@ async function main() {
     const rawTiles = await loadRaw(def.tiles);
 
     const group = new THREE.Group();
+    group.userData.heroPos = { x: HERO.x, y: HERO.y };
+    // Part 4 cut-away (mirrors DungeonLevel3DRenderer.isCutAway): walls on
+    // the line camera->hero, in front of the hero, are built short in the
+    // 'after' state and full height in the 'before' state.
+    cutWalls = new Set();
+    {
+      const yawR = THREE.MathUtils.degToRad(yawStep * 45), tR = THREE.MathUtils.degToRad(tiltDeg);
+      const camX = HERO.x + 0.5 + 16 * Math.cos(tR) * Math.sin(yawR);
+      const camZ = HERO.y + 0.5 + 16 * Math.cos(tR) * Math.cos(yawR);
+      const tx = HERO.x + 0.5, tz = HERO.y + 0.5;
+      const dx = tx - camX, dz = tz - camZ, len2 = dx * dx + dz * dz;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const tt = len2 < 0.01 ? -1 : (((x + 0.5 - camX) * dx + (y + 0.5 - camZ) * dz) / len2);
+        if (tt <= 0.02 || tt >= 0.98) continue;
+        const px = camX + dx * tt, pz = camZ + dz * tt;
+        if ((x + 0.5 - px) ** 2 + (y + 0.5 - pz) ** 2 < 0.75 * 0.75) cutWalls.add(x + ',' + y);
+      }
+    }
     const positions = [], uvs = [], colors = [], idx = [];
     const white = new THREE.Color(1, 1, 1);
     const cache = new Map();
@@ -212,7 +256,10 @@ async function main() {
       const rot = [uv[0], v[0], uv[2], v[0], uv[2], v[1], uv[0], v[1]];
       const inset = e.look === 'COLUMN' ? 0.22 : 0;
       const x0 = x + inset, x1 = x + 1 - inset, z0 = y + inset, z1 = y + 1 - inset;
-      const top = jitterFor(x, y, index, e);
+      let top = jitterFor(x, y, index, e);
+      // cut-away: solid walls on the camera->hero line become 0.25 stubs
+      if (cutMode === 'after' && e.look !== 'DOOR' && cutWalls.has(x + ',' + y)
+          && (tileIndex(grid[y][x]) >= 48)) top = Math.min(top, 0.25);
       if (e.look === 'DOOR') {
         quad(positions, uvs, colors, idx, [[x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1]], rot, white);
         quad(positions, uvs, colors, idx, [[x0, top * .55, z1], [x1, top * .55, z1], [x1, top, z1], [x0, top, z1]], rot, sideCol(index));
@@ -283,10 +330,13 @@ async function main() {
   }
 
   function placeCamera(W, H) {
-    const cx = W / 2, cz = H / 2;
+    // hero-centred, like the game: turn steps swing the camera round the hero
+    const heroTile = levelGroup && levelGroup.userData.heroPos ? levelGroup.userData.heroPos : { x: W / 2 - 0.5, y: H / 2 - 0.5 };
+    const cx = heroTile.x + 0.5, cz = heroTile.y + 0.5;
     const t = THREE.MathUtils.degToRad(tiltDeg);
     const dist = 16;
-    camera.position.set(cx, dist * Math.sin(t), cz + dist * Math.cos(t));
+    const yaw = THREE.MathUtils.degToRad(yawStep * 45);
+    camera.position.set(cx + dist * Math.cos(t) * Math.sin(yaw), dist * Math.sin(t), cz + dist * Math.cos(t) * Math.cos(yaw));
     if (tiltDeg >= 89.9) camera.up.set(0, 0, -1); else camera.up.set(0, 1, 0);
     camera.lookAt(cx, 0, cz);
     controls.target.set(cx, 0, cz);
@@ -510,6 +560,22 @@ async function main() {
         c.position.set(hx+.5+.3, .55, HY+.5+.15); }});
     }
   }
+
+  // Part 4 turn buttons: eight steps, like the game's small arrow buttons.
+  const turnDiv = document.getElementById('turnButtons');
+  if (turnDiv) {
+    for (let i = 0; i < 8; i++) {
+      const b = document.createElement('button');
+      b.textContent = (i * 45) + '°';
+      b.dataset.yaw = String(i);
+      if (i === yawStep) b.classList.add('active');
+      b.onclick = () => { yawStep = i; showLevel(current); };
+      turnDiv.appendChild(b);
+    }
+    const lab = document.getElementById('turnLabel');
+    if (lab) lab.textContent = 'step ' + yawStep + ' · ' + (yawStep * 45) + '° · hero centred, tap picking unchanged';
+  }
+  if (params0.get('cut')) document.getElementById('turnLabel').textContent += ' · cut-away: ' + cutMode;
 
   await showLevel(current);
   if (demoMode) showDemo(demoMode);

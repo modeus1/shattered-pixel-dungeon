@@ -58,6 +58,7 @@ public class SPDSettings extends GameSettings {
 	public static final String KEY_SCREEN_SHAKE = "screen_shake";
 	public static final String KEY_VIEW_3D      = "view_3d";
 	public static final String KEY_TILT_3D      = "tilt_3d";
+	public static final String KEY_YAW_3D       = "yaw_3d";
 	
 	public static void fullscreen( boolean value ) {
 		put( KEY_FULLSCREEN, value );
@@ -137,6 +138,16 @@ public class SPDSettings extends GameSettings {
 
 	public static int tilt3D(){
 		return getInt( KEY_TILT_3D, 3, 0, 5 );
+	}
+
+	//Part 4: 3D camera turn step, 0..7 (each step is 45 degrees). Picture only:
+	//gameplay never reads it, and tap picking uses whatever the camera shows.
+	public static void yaw3D( int value ){
+		put( KEY_YAW_3D, value );
+	}
+
+	public static int yaw3D(){
+		return getInt( KEY_YAW_3D, 0, 0, 7 );
 	}
 	
 	//Interface

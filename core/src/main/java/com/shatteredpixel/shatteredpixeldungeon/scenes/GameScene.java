@@ -98,6 +98,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.Banner;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BossHealthBar;
 import com.shatteredpixel.shatteredpixeldungeon.ui.CharHealthIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.GameLog;
+import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.InventoryPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.LootIndicator;
@@ -176,6 +177,10 @@ public class GameScene extends PixelScene {
 	//created lazily, only used when SPDSettings.view3D() is on.
 	private DungeonLevel3DRenderer renderer3D;
 	private boolean view3DActive = false;
+	//Part 4: two small turn buttons beside the 3D view (one-hand use).
+	//They exist only while the 3D view is on; the 2D game never sees them.
+	private IconButton turnLeftBtn;
+	private IconButton turnRightBtn;
 
 	private MenuPane menu;
 	private StatusPane status;
@@ -391,7 +396,36 @@ public class GameScene extends PixelScene {
 		camera3D = new Camera3D();
 		camera3D.resize(Game.width, Game.height);
 		camera3D.setTiltPreset(SPDSettings.tilt3D());
+		camera3D.setYawStep(SPDSettings.yaw3D());
+		camera3D.snapYaw();
 		renderer3D = new DungeonLevel3DRenderer();
+		//turn buttons: small, bottom corners of the screen area, 3D view only.
+		//A tap turns the picture by one 45-degree step; it never touches
+		//CellSelector, so a tap on the level still picks its tile as before.
+		turnLeftBtn = new IconButton( Icons.get( Icons.LEFTARROW ) ) {
+			@Override
+			protected void onClick() {
+				if (scene != null && scene.camera3D != null) {
+					scene.camera3D.turnBy(-1);
+					SPDSettings.yaw3D(scene.camera3D.yawStep());
+				}
+			}
+		};
+		turnLeftBtn.setSize( 40, 40 );
+		turnLeftBtn.visible = false;
+		add( turnLeftBtn );
+		turnRightBtn = new IconButton( Icons.get( Icons.RIGHTARROW ) ) {
+			@Override
+			protected void onClick() {
+				if (scene != null && scene.camera3D != null) {
+					scene.camera3D.turnBy(1);
+					SPDSettings.yaw3D(scene.camera3D.yawStep());
+				}
+			}
+		};
+		turnRightBtn.setSize( 40, 40 );
+		turnRightBtn.visible = false;
+		add( turnRightBtn );
 		applyView3D(SPDSettings.view3D());
 
 		int uiSize = SPDSettings.interfaceSize();
@@ -1401,8 +1435,12 @@ public class GameScene extends PixelScene {
 		if (fog != null) ((Gizmo) fog).visible = !on;
 		//particles/emitters driven by 2D groups are hidden with them;
 		//HUD, menus, log, toolbar, status and windows all stay in 2D on top.
+		//Part 4: turn buttons show only in the 3D view, bottom corners.
+		if (turnLeftBtn != null) turnLeftBtn.visible = on;
+		if (turnRightBtn != null) turnRightBtn.visible = on;
 		if (camera3D != null && on) {
 			camera3D.setTiltPreset(SPDSettings.tilt3D());
+			camera3D.setYawStep(SPDSettings.yaw3D());
 			if (hero != null) {
 				float cx = (Dungeon.hero.pos % Dungeon.level.width() + 0.5f);
 				float cz = (Dungeon.hero.pos / Dungeon.level.width() + 0.5f);
@@ -1422,22 +1460,39 @@ public class GameScene extends PixelScene {
 		return scene != null && scene.view3DActive;
 	}
 
-	/** Screen tap -> tile in 3D, or -1 if the 3D view is off / tap missed the level. */
+	/** Screen tap -> tile in 3D, or -1 if the 3D view is off / tap missed the level.
+	 *  Also remembers the picked tile so the cut-away can clear walls that
+	 *  hide it (Part 4). The pick itself is unchanged: one tap, one tile. */
 	public static int screenToTile3D(int screenX, int screenY) {
 		if (scene == null || !scene.view3DActive || scene.renderer3D == null || scene.camera3D == null) return -1;
-		return scene.renderer3D.screenToTile3D(scene.camera3D, screenX, screenY);
+		int cell = scene.renderer3D.screenToTile3D(scene.camera3D, screenX, screenY);
+		if (cell != -1) scene.renderer3D.setFocusTile(cell);
+		return cell;
 	}
 
 	@Override
 	public void draw3D() {
 		if (!view3DActive || renderer3D == null || camera3D == null) return;
 		if (Dungeon.hero == null || Dungeon.level == null) return;
-		renderer3D.rebuildIfNeeded(tiles, walls, raisedTerrain);
+		//keep turn buttons at the screen corners (bottom, clear of the toolbar)
+		layoutTurnButtons();
 		float cx = (Dungeon.hero.pos % Dungeon.level.width() + 0.5f);
 		float cz = (Dungeon.hero.pos / Dungeon.level.width() + 0.5f);
 		camera3D.follow(cx, cz);
 		camera3D.update();
+		renderer3D.rebuildIfNeeded(tiles, walls, raisedTerrain, camera3D);
 		renderer3D.draw(camera3D, effects, spells, mobs, emitters);
+	}
+
+	/** Part 4: place the two turn buttons, bottom-left and bottom-right.
+	 *  They sit in the UI camera area, clear of the tile field, so a tap
+	 *  on the level still goes to CellSelector exactly as in 2D. */
+	private void layoutTurnButtons() {
+		if (turnLeftBtn == null || turnRightBtn == null || uiCamera == null) return;
+		float bw = 40f, bh = 40f;
+		float y = uiCamera.height - bh - 8f;
+		turnLeftBtn.setPos( 8f, y );
+		turnRightBtn.setPos( uiCamera.width - bw - 8f, y );
 	}
 	
 	public static void resetMap() {

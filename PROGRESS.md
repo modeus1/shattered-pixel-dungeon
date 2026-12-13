@@ -76,3 +76,9 @@ SDK in this workspace), and the 3D view has not been run in the game.
 - Thrown weapons: MissileSprites from mobs group drawn mid-flight with spin, landing spark at end only.
 - Beams/lightning/chains: directional cards keep world length/direction (north draws north).
 - Preview demo panel (floor/swing/thrown/wand/classes) + headless screenshots shot-swing/thrown/bolt/floor.png.
+
+## Part 4 — turnable camera, cut-away walls, held looks (this commit)
+- Camera turn: yaw in 8 steps of 45 degrees (Camera3D.yawTargetDegrees eased in update, shortest way round; hero stays centred; distance 16 and tilt presets unchanged; flat overhead keeps the south view). Input: two small arrow buttons at the screen bottom corners, 3D view only; step saved in SPDSettings (yaw_3d). Game keeps running while it turns; tap picking reads the turned camera, so aimed tile is unchanged in kind — one tap, one tile, no aim/confirm step.
+- Cut-away walls (DungeonLevel3DRenderer): a BLOCK/COLUMN wall on the camera->hero line, camera->attacked-mob line, or camera->last-tapped-tile line is built as a 0.25 stub; all other walls stay full height. Mesh rebuilds on turn-step, attack-target, tapped-tile, or hero-move change. Fog rule unchanged (unseen skipped, seen dimmed 40%).
+- Held looks: bow (SpiritBow) is held up idle and during the shot pulls back (negative reach, slight roll) then releases forward, no melee lean; wand/staff (Wand, MagesStaff, Quarterstaff) held upright idle, short forward jab on zap frames; whip gets a second stretched copy of its real icon reaching toward the target during the swing (long lash, not a slab), plus a short hanging lash in idle. Real items.png art throughout.
+- Preview mirrored: turn buttons + ?yaw=0..7, hero-centred camera, ?level=cutaway&cut=before|after. Screenshots: shot-turn0..7.png, shot-cutaway-before/after.png (gitignored).
