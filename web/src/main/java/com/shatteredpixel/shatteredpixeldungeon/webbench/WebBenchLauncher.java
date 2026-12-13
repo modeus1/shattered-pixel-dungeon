@@ -32,7 +32,7 @@ public class WebBenchLauncher {
 		config.width = 0;   // fill the page canvas (example pattern)
 		config.height = 0;
 		config.showDownloadLogs = true;
-		config.useGL30 = true;
+		config.useGL30 = false;
 
 		new WebApplication(new ShatteredPixelDungeon(new WebPlatformSupport()) {
 			@Override
