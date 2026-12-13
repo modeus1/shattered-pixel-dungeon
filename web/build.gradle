@@ -22,12 +22,16 @@ dependencies {
     compileOnly "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
 }
 
-// gdx-jnigen-loader must stay: com.badlogic.gdx.utils.SharedLibraryLoader
-// lives there and TeaVM needs it on the classpath even though the bench
+// gdx-jnigen-loader must stay: com.badlogic.gdx.utils.Os/Architecture
+// live there and TeaVM needs them on the classpath even though the bench
 // never loads native code. Do NOT exclude gdx-controllers: SPD-classes'
 // Game/ControllerHandler name com.badlogic.gdx.controllers.Controllers and
 // ControllerListener, so excluding the core jar breaks JS generation with
 // missing-class errors (attempt 3 cut, reverted here).
+// DeviceCompat no longer reads SharedLibraryLoader.os (the emu stub has
+// no os field; a web shadow class did not win on TeaVM's classpath,
+// runner 49136934577). It uses Gdx.app.getType() instead, which answers
+// the same on desktop/Android/iOS and reports desktop-class on web.
 configurations.all {
     exclude group: 'org.eclipse.jetty'
     // gdx-freetype-teavm:1.2.0 pulls in the old-generation
