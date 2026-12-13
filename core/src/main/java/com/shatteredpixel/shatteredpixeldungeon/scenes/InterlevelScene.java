@@ -451,18 +451,33 @@ public class InterlevelScene extends PixelScene {
 							// The cause chain is walked too: TeaVM reports JS
 							// errors this way, so the text must name files.
 							// Backend-web Throwable.printStackTrace() only prints
-							// the message (Error: -5), so also dump the raw
-							// stack-trace elements, which name the failing call.
+							// the message (Error: -5), and TeaVM Throwable
+							// getStackTrace() is empty (fillInStackTrace is a
+							// no-op). Also dump the native JS error TeaVM
+							// attaches as javaException: its JS stack names the
+							// failing call. Reflection only, guarded; desktop
+							// has no such field.
 							Throwable t = e;
 							while (t != null) {
 								StringBuilder sb = new StringBuilder();
 								sb.append("BENCHTRACE ").append(t.getClass().getName());
 								if (t.getMessage() != null) sb.append(": ").append(t.getMessage());
 								try {
-									for (StackTraceElement el : t.getStackTrace()) {
-										sb.append("\n at ").append(el.toString());
-									}
-								} catch (Throwable ignored) { }
+									java.lang.reflect.Field f = t.getClass().getField("javaException");
+									Object je = f.get(t);
+									if (je != null) sb.append("\n javaException=").append(je.toString());
+								} catch (Throwable ignored) {
+									try {
+										Class<?> c = t.getClass();
+										while (c != null && sb.length() < 8000) {
+											for (java.lang.reflect.Field ff : c.getDeclaredFields()) {
+												sb.append("\n field ").append(ff.getName()).append("=");
+												try { ff.setAccessible(true); Object v = ff.get(t); sb.append(v == null ? "null" : v.toString()); } catch (Throwable ignored2) { sb.append("?"); }
+											}
+											c = c.getSuperclass();
+										}
+									} catch (Throwable ignored3) { }
+								}
 								System.err.println(sb.toString());
 								ShatteredPixelDungeon.reportException(t);
 								t = t.getCause();
