@@ -49,9 +49,34 @@ public class ModelBatch3D {
 		}
 	}
 
-	/** Restore GL state the 3D pass changes, back to what the 2D pass expects. */
+	/** Restore GL state the 3D pass changes, back to what the 2D pass expects.
+	 *  WebGL bench: ModelBatch also toggles attribute enables (and on
+	 *  WebGL2 contexts VAO state), so re-enabling the 2D attributes is
+	 *  not enough — the depth func and depth mask and cull face left by
+	 *  the 3D pass must be fully restored, and the 2D pass relies on
+	 *  scissor disabled outside cameras and blending symmetric. Gated
+	 *  on WebGL for the extra restores; desktop path unchanged. */
 	public static void resetState() {
 		Gdx.gl.glDisable(GL20.GL_DEPTH_TEST);
 		Gdx.gl.glDisable(GL20.GL_CULL_FACE);
+		boolean webgl = Gdx.app != null
+				&& Gdx.app.getType() == com.badlogic.gdx.Application.ApplicationType.WebGL;
+		if (webgl) {
+			//depth func / mask / vao leftovers from ModelBatch
+			Gdx.gl.glDepthMask(true);
+			Gdx.gl.glDepthFunc(GL20.GL_LESS);
+			Gdx.gl.glDisable(GL20.GL_DEPTH_TEST);
+			Gdx.gl.glDisable(GL20.GL_CULL_FACE);
+			//2D cameras toggle scissor themselves; start clean
+			Gdx.gl.glDisable(GL20.GL_SCISSOR_TEST);
+			//attributes 0..3 may have been left enabled pointing at
+			//ModelBatch data; NoosaScript.use() re-enables aXY/aUV (0,1)
+			//on WebGL, and 2/3 are unused by 2D. Disable 2 and 3 here.
+			Gdx.gl.glDisableVertexAttribArray(2);
+			Gdx.gl.glDisableVertexAttribArray(3);
+			if (Gdx.gl30 != null) {
+				Gdx.gl30.glBindVertexArray(0);
+			}
+		}
 	}
 }

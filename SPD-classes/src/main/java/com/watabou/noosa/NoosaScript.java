@@ -114,7 +114,18 @@ public class NoosaScript extends Script {
 
 	private int scratchVBO = 0;
 
+	//WebGL bench: the libGDX 3D ModelBatch pass unbinds the element array
+	//buffer and leaves it unbound. The 2D draw paths other than
+	//drawElements() assume Quad.bindIndices() from construction is still
+	//in effect, so every WebGL draw rebinds it. Gated on WebGL only.
+	private void rebindIndicesForWebGL() {
+		if (webglFallback()) {
+			Quad.bindIndices();
+		}
+	}
+
 	public void drawQuad( FloatBuffer vertices ) {
+		rebindIndicesForWebGL();
 
 		if (webglFallback()) {
 			drawWithVBO( vertices, 16 );
@@ -130,6 +141,7 @@ public class NoosaScript extends Script {
 	}
 
 	public void drawQuad( Vertexbuffer buffer ) {
+		rebindIndicesForWebGL();
 
 		buffer.updateGLData();
 
@@ -144,6 +156,7 @@ public class NoosaScript extends Script {
 	}
 	
 	public void drawQuadSet( FloatBuffer vertices, int size ) {
+		rebindIndicesForWebGL();
 		
 		if (size == 0) {
 			return;
@@ -163,6 +176,7 @@ public class NoosaScript extends Script {
 	}
 
 	public void drawQuadSet( Vertexbuffer buffer, int length, int offset ){
+		rebindIndicesForWebGL();
 
 		if (length == 0) {
 			return;

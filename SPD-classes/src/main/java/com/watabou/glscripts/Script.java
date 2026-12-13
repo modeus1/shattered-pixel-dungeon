@@ -21,6 +21,7 @@
 
 package com.watabou.glscripts;
 
+import com.badlogic.gdx.Gdx;
 import com.watabou.glwrap.Program;
 import com.watabou.glwrap.Shader;
 import com.watabou.utils.Reflection;
@@ -38,7 +39,14 @@ public class Script extends Program {
 	@SuppressWarnings("unchecked")
 	public synchronized static<T extends Script> T use( Class<T> c ) {
 
-		if (c != curScriptClass) {
+		//WebGL bench: libGDX code (the additive 3D ModelBatch pass) changes
+		//the current program without telling this cache. Trusting the class
+		//cache then sends 2D uniforms to the wrong program (uniform type /
+		//size mismatch errors, invisible draws). On WebGL always rebind.
+		//Desktop/Android/iOS keep the cached path unchanged.
+		boolean webgl = Gdx.app != null
+				&& Gdx.app.getType() == com.badlogic.gdx.Application.ApplicationType.WebGL;
+		if (c != curScriptClass || webgl) {
 			
 			Script script = all.get( c );
 			if (script == null) {
