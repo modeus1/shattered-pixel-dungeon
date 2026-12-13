@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voxel Depths — 3D preview</title>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#111;color:#eee}
+  header{padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:16px;margin:0}
+  #tilt button,#level button{margin-right:4px}
+  button,select{min-height:40px;padding:6px 10px;font-size:16px}
+  input[type=checkbox]{width:22px;height:22px;vertical-align:middle}
+  #depth{font-size:16px}
+  #tilt button.active,#level button.active{background:#c92}
+  #demo button.active{background:#c92}
+  #turn button.active{background:#c92}
+  #turn{padding:0 16px 6px}
+  #turn button{margin-right:4px}
+  #demo{padding:0 16px 6px}
+  #demo button{margin-right:4px}
+  #view{width:100vw;height:52vh;display:block;touch-action:none;cursor:grab}
+  #msg{padding:0 16px 10px;color:#bbb;font-size:13px}
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}
+</script>
+</head>
+<body>
+<header>
+  <h1>Voxel Depths — 3D preview</h1>
+  <div id="level"></div>
+  <label>depth <select id="depth"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option></select></label>
+  <div id="tilt"></div>
+  <label><input type="checkbox" id="fog"> fog demo</label>
+  <span>drag to orbit · scroll to zoom</span>
+</header>
+<div id="turn"><strong>Part 4 turn:</strong> <span id="turnButtons"></span> <span id="turnLabel" style="color:#bbb"></span></div>
+<div id="demo"><strong>Part 3b demo:</strong> <span id="demoButtons"></span> <span id="demoLabel" style="color:#bbb"></span></div>
+<canvas id="view"></canvas>
+<div id="frameStats" style="padding:0 16px 4px;color:#9c9;font-size:13px"></div>
+<div id="msg">loading tiles3d.json … heights come from the JSON, not from this page.</div>
+<script type="module" src="./preview3d.js"></script>
+<div id="hudmock" style="display:none;position:fixed;inset:0;pointer-events:none;font-family:system-ui,sans-serif">
+  <div style="position:absolute;top:0;left:0;right:0;height:44px;background:rgba(20,20,20,.92);color:#eee;display:flex;align-items:center;gap:10px;padding:0 10px;box-sizing:border-box">
+    <div style="width:28px;height:28px;border-radius:50%;background:#7a5;border:2px solid #fff"></div>
+    <div><div style="height:6px;width:120px;background:#a33"></div><div style="height:6px;width:90px;background:#3a3;margin-top:3px"></div></div>
+    <div style="margin-left:auto;color:#bbb;font-size:12px">status bar (HP / buffs) — stays on top in 3D</div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:52px;background:rgba(20,20,20,.92);color:#eee;display:flex;align-items:center;gap:6px;padding:0 8px;box-sizing:border-box">
+    <div style="width:44px;height:36px;background:#444;border:1px solid #888;text-align:center;line-height:36px;font-size:11px">bag</div>
+    <div style="width:44px;height:36px;background:#444;border:1px solid #888;text-align:center;line-height:36px;font-size:11px">wait</div>
+    <div style="width:44px;height:36px;background:#444;border:1px solid #888;text-align:center;line-height:36px;font-size:11px">quick</div>
+    <div style="margin-left:auto;color:#bbb;font-size:12px">toolbar + quickslot — stay on top in 3D</div>
+  </div>
+  <div style="position:absolute;left:8px;bottom:60px;width:40px;height:40px;background:#c92;color:#111;text-align:center;line-height:40px;font-weight:bold;border-radius:6px">◀</div>
+  <div style="position:absolute;right:8px;bottom:60px;width:40px;height:40px;background:#c92;color:#111;text-align:center;line-height:40px;font-weight:bold;border-radius:6px">▶</div>
+  <div style="position:absolute;left:56px;bottom:64px;color:#fc9;font-size:12px;text-shadow:0 1px 2px #000">turn arrows sit ABOVE the toolbar, clear of every button</div>
+</div>
+<script>if(new URLSearchParams(location.search).get('hud')==='1')document.getElementById('hudmock').style.display='block';</script>
+</body>
+</html>
