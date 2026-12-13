@@ -443,12 +443,18 @@ public class InterlevelScene extends PixelScene {
 								break;
 						}
 						
-									} catch (Exception e) {
-					
+														} catch (Exception e) {
+						
 						if (DeviceCompat.isDesktop()) {
 							// TeaVM bench diagnostic (web only relevant): the raw
 							// cause is lost when update() rethrows it wrapped.
-							ShatteredPixelDungeon.reportException(e);
+							// The cause chain is walked too: TeaVM reports JS
+							// errors this way, so the text must name files.
+							Throwable t = e;
+							while (t != null) {
+								ShatteredPixelDungeon.reportException(t);
+								t = t.getCause();
+							}
 						}
 						error = e;
 						
