@@ -92,6 +92,22 @@ gdxTeaVM {
         'java.lang.reflect.Constructor',
         'java.lang.reflect.Field',
         'java.lang.reflect.Method',
+        // The game's own reflective field reads must be named too:
+        // TeaReflectionSupplier exposes a field/method only when the
+        // class name contains a listed name (canHaveReflection), and
+        // with them absent, DungeonTilemapDataAccessor silently got
+        // null (empty level mesh) and Animation/curAnim reads silently
+        // failed (hero card alpha 0). access is per-field the class
+        // reads: Tilemap.data; Group.members; CharSprite.curAnim;
+        // MovieClip.curFrame/frameTimer/finished; CharSprite
+        // attackAnim/zapAnim; Belongings.weapon. CharSprite needs the
+        // $ suffix so ClassReflection does not also declare the
+        // nested frame classes reflectable (build cost).
+        'com.watabou.noosa.Tilemap',
+        'com.watabou.noosa.Group',
+        'com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite$',
+        'com.watabou.noosa.MovieClip',
+        'com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings',
         'com.badlogic.gdx.utils.reflect.**',
         'java.lang.reflect.**'
     )

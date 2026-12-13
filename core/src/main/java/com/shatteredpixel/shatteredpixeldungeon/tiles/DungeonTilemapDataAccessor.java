@@ -41,6 +41,10 @@ public class DungeonTilemapDataAccessor {
 				dataField = Tilemap.class.getDeclaredField("data");
 				dataField.setAccessible(true);
 			} catch (Exception e) {
+				//Log once: a null here means an empty 3D level mesh, which
+				//otherwise fails silently (black screen). On TeaVM this
+				//field must be in the web reflection config (web/build.gradle).
+				System.err.println("DungeonTilemapDataAccessor: Tilemap.data not reflectable: " + e);
 				dataField = null;
 			}
 		}
