@@ -33,8 +33,15 @@ public class WebBenchLauncher {
 		// without them defaultFileType stays null and the first
 		// getFileHandle(name) on the loader thread dies in
 		// Files.FileType.ordinal() (null switch) - levelgen fatal.
+		// Local (IndexedDB), not Internal: on backend-web Internal
+		// handles are read-only (WebFileHandle throws "Cannot write
+		// to an internal file"), and the game writes its save bundles
+		// (game1/game.dat, depth1.dat) through these defaults.
+		// Local reads fall back to classpath assets, so asset reads
+		// (messages, fonts, images) still resolve. This matches the
+		// Android/iOS launchers, which also use Local.
 		FileUtils.setDefaultFileProperties(
-			com.badlogic.gdx.Files.FileType.Internal, "");
+			com.badlogic.gdx.Files.FileType.Local, "");
 
 		WebApplicationConfiguration config = new WebApplicationConfiguration();
 		config.width = 0;   // fill the page canvas (example pattern)
