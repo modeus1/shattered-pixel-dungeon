@@ -40,11 +40,14 @@ import com.badlogic.gdx.math.Vector3;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Fireball;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Food;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion;
@@ -245,14 +248,8 @@ public class DungeonLevel3DRenderer {
 	private int attackTargetPosQuiet() {
 		if (Dungeon.hero == null) return -1;
 		try {
-			if (!attackTargetMethodTried) {
-				attackTargetMethodTried = true;
-				try { attackTargetMethod = Dungeon.hero.getClass().getMethod("attackTarget"); }
-				catch (Exception e) { attackTargetMethod = null; }
-			}
-			if (attackTargetMethod == null) return -1;
-			Object t = attackTargetMethod.invoke(Dungeon.hero);
-			if (t instanceof Char) return ((Char) t).pos;
+			Char t = Dungeon.hero.attackTarget();
+			if (t != null) return t.pos;
 		} catch (Exception e) { }
 		return -1;
 	}
@@ -861,8 +858,7 @@ public class DungeonLevel3DRenderer {
 		//Splash bursts land on a char; size them by the hero's held weapon
 		//when the burst is near the hero's attack target, else default.
 		try {
-			Field fx = emitter.getClass().getField("x");
-			float ex = fx.getFloat(emitter);
+			float ex = ((Emitter) emitter).x;
 			for (Char ch : Dungeon.level.mobs) {
 				if (ch == null || ch.sprite == null) continue;
 				PointF c = ch.sprite.center();
@@ -1240,17 +1236,17 @@ public class DungeonLevel3DRenderer {
 	}
 	private static int curFrameOf(MovieClip mc) {
 		initReflection();
-		try { return curFrameField != null ? curFrameField.getInt(mc) : 0; }
+		try { Object v = curFrameField != null ? curFrameField.get(mc) : null; return v instanceof Number ? ((Number) v).intValue() : 0; }
 		catch (Exception e) { return 0; }
 	}
 	private static float frameTimerOf(MovieClip mc) {
 		initReflection();
-		try { return frameTimerField != null ? frameTimerField.getFloat(mc) : 0f; }
+		try { Object v = frameTimerField != null ? frameTimerField.get(mc) : null; return v instanceof Number ? ((Number) v).floatValue() : 0f; }
 		catch (Exception e) { return 0f; }
 	}
 	private static boolean finishedOf(MovieClip mc) {
 		initReflection();
-		try { return finishedField != null && finishedField.getBoolean(mc); }
+		try { Object v = finishedField != null ? finishedField.get(mc) : null; return v instanceof Boolean && (Boolean) v; }
 		catch (Exception e) { return false; }
 	}
 	private static boolean isAttackOrZap(CharSprite cs, Object anim) {
@@ -1265,18 +1261,16 @@ public class DungeonLevel3DRenderer {
 		float delay = 1f / 15f;
 		try {
 			Object anim = curAnimOf(cs);
-			if (anim != null) {
-				Field fd = anim.getClass().getField("delay");
-				delay = fd.getFloat(anim);
+			if (anim instanceof MovieClip.Animation) {
+				delay = ((MovieClip.Animation) anim).delay;
 			}
 		} catch (Exception e) { }
 		int frames = 4;
 		try {
 			Object anim = curAnimOf(cs);
-			if (anim != null) {
-				Field ff = anim.getClass().getField("frames");
-				Object arr = ff.get(anim);
-				if (arr != null) frames = java.lang.reflect.Array.getLength(arr);
+			if (anim instanceof MovieClip.Animation) {
+				RectF[] fa = ((MovieClip.Animation) anim).frames;
+				if (fa != null) frames = fa.length;
 			}
 		} catch (Exception e) { }
 		int fi = curFrameOf(cs);
@@ -1285,41 +1279,30 @@ public class DungeonLevel3DRenderer {
 		progressScratch[0] = p; progressScratch[1] = fi; return progressScratch; //Part 5: reused, caller reads at once
 	}
 	private static Item heldItem(Char hero) {
-		//Part 5: fields/method resolved once per hero class (the hero class
-		//never changes in a run), instead of getField on every frame.
+		//direct field/method access: Hero.belongings and Belongings.weapon /
+		//attackingWeapon are public. No reflection on this path, so TeaVM
+		//needs no typed-getter stubs for the 3D renderer.
 		try {
-			int cid = System.identityHashCode(hero.getClass());
-			if (!belongsWeaponTried || cid != attackTargetHeroClassId) {
-				belongsWeaponTried = true;
-				attackTargetHeroClassId = cid;
-				try { belongingsField = hero.getClass().getField("belongings"); } catch (Exception e) { belongingsField = null; }
-				weaponField = null; attackingWeaponMethod = null;
-				if (belongingsField != null) {
-					try { Object bel0 = belongingsField.get(hero); if (bel0 != null) { weaponField = bel0.getClass().getField("weapon"); } } catch (Exception e) { }
-					try { Object bel0b = belongingsField.get(hero); if (bel0b != null) attackingWeaponMethod = bel0b.getClass().getMethod("attackingWeapon"); } catch (Exception e) { attackingWeaponMethod = null; }
-				}
-				try { attackTargetHeroMethod = hero.getClass().getMethod("attackTarget"); attackTargetHeroTried = true; } catch (Exception e) { attackTargetHeroMethod = null; attackTargetHeroTried = true; }
-			}
-			if (belongingsField == null) return null;
-			Object bel = belongingsField.get(hero);
+			if (!(hero instanceof Hero)) return null;
+			Belongings bel = ((Hero) hero).belongings;
 			if (bel == null) return null;
-			if (weaponField != null) { Object w = weaponField.get(bel); if (w instanceof Item) return (Item) w; }
-			if (attackingWeaponMethod != null) { Object aw = attackingWeaponMethod.invoke(bel); if (aw instanceof Item) return (Item) aw; }
+			KindOfWeapon w = bel.weapon;
+			if (w != null) return w;
+			KindOfWeapon aw = bel.attackingWeapon();
+			return aw instanceof Item ? (Item) aw : null;
 		} catch (Exception e) { }
 		return null;
 	}
 	private static int attackTargetPos(Char hero) {
 		try {
-			//reuse the method cached by heldItem (same hero class); resolve if needed
-			if (!attackTargetHeroTried) { try { attackTargetHeroMethod = hero.getClass().getMethod("attackTarget"); } catch (Exception e) { attackTargetHeroMethod = null; } attackTargetHeroTried = true; attackTargetHeroClassId = System.identityHashCode(hero.getClass()); }
-			if (attackTargetHeroMethod == null) throw new NoSuchMethodException();
-			Object t = attackTargetHeroMethod.invoke(hero);
-			if (t instanceof Char) return ((Char) t).pos;
+			if (hero instanceof Hero) {
+				Char t = ((Hero) hero).attackTarget();
+				if (t != null) return t.pos;
+			}
 		} catch (Exception e) { }
 		//zap target is not stored on the hero; fall back to facing tile
 		try {
-			Field f = hero.sprite.getClass().getField("flipHorizontal");
-			boolean flip = f.getBoolean(hero.sprite);
+			boolean flip = hero.sprite.flipHorizontal;
 			int hx = hero.pos % Dungeon.level.width();
 			int hy = hero.pos / Dungeon.level.width();
 			int tx = hx + (flip ? -1 : 1);

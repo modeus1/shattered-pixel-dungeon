@@ -120,7 +120,9 @@ public class ArabicUtils {
 				boolean arabicWord = false;
 				int j = i + 1;
 				while (j < input.length() && !splitOn(input.charAt(j))) {
-					if (Character.UnicodeBlock.of(input.charAt(j)) == Character.UnicodeBlock.ARABIC) {
+					//Arabic block 0x0600-0x06FF (TeaVM has no Character$UnicodeBlock)
+					char cj = input.charAt(j);
+					if (cj >= 0x0600 && cj <= 0x06FF) {
 						arabicWord = true;
 					}
 					j++;

@@ -11,14 +11,15 @@ repositories {
 dependencies {
     implementation project(':core')
     implementation "com.badlogicgames.gdx:gdx:$gdxVersion"
-    // FreeType restored (route 1): the Attempt C cut broke the build at
-    // JS generation with missing BufferUtils.isUnsafeByteBuffer and
-    // RandomAccessFile.getChannel, reached from WebPlatformSupport.
-    // setupFontGenerators via FreeTypeFontGenerator. The TeaVM jar
-    // supplies the browser implementation. Keep the other memory
-    // fixes (A extras off, B narrowed reflection, D cache) as they are.
-    implementation "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
-    implementation "com.github.xpenatan.gdx-teavm:gdx-freetype-teavm:1.2.0"
+    // Route 2 (bitmap fonts): web never constructs FreeTypeFontGenerator
+    // (see WebPlatformSupport), so gdx-freetype is compileOnly only and
+    // gdx-freetype-teavm is gone. Its FreeType emu needed the old-backend
+    // TypedArrays class and the old backend jar broke emu substitution.
+    // SPD-classes names FreeTypeFontGenerator in PlatformSupport, hence
+    // compileOnly here; the owner 0c3f1b4 config proved TeaVM tolerates
+    // the unreachable base-class references that way. implementation in
+    // SPD-classes is not exposed on this runtime classpath.
+    compileOnly "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
 }
 
 // gdx-jnigen-loader must stay: com.badlogic.gdx.utils.SharedLibraryLoader
