@@ -21,12 +21,14 @@ dependencies {
     implementation "com.github.xpenatan.gdx-teavm:gdx-freetype-teavm:1.2.0"
 }
 
-// Attempt 3 cut: drop jars the bench never reaches so TeaVM analyzes less.
-// gdx-controllers-core comes from SPD-classes. gdx-jnigen-loader must stay:
-// com.badlogic.gdx.utils.SharedLibraryLoader lives there and TeaVM needs it
-// on the classpath even though the bench never loads native code.
+// gdx-jnigen-loader must stay: com.badlogic.gdx.utils.SharedLibraryLoader
+// lives there and TeaVM needs it on the classpath even though the bench
+// never loads native code. Do NOT exclude gdx-controllers: SPD-classes'
+// Game/ControllerHandler name com.badlogic.gdx.controllers.Controllers and
+// ControllerListener, so excluding the core jar breaks JS generation with
+// missing-class errors (attempt 3 cut, reverted here).
 configurations.all {
-    exclude group: 'com.badlogicgames.gdx-controllers'
+    exclude group: 'org.eclipse.jetty'
 }
 
 gdxTeaVM {
