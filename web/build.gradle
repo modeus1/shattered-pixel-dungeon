@@ -1,0 +1,53 @@
+plugins {
+    id 'com.github.xpenatan.gdx-teavm' version '1.6.2'
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://central.sonatype.com/repository/maven-snapshots/' }
+    maven { url 'https://teavm.org/maven/repository/' }
+}
+
+dependencies {
+    implementation project(':core')
+    implementation "com.badlogicgames.gdx:gdx:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
+    implementation "com.github.xpenatan.gdx-teavm:gdx-freetype-teavm:1.2.0"
+}
+
+gdxTeaVM {
+    assets.from(file("../core/src/main/assets"))
+
+    // The game reads sprite/attack fields with reflection (3D held-weapon path)
+    // and libGDX Json/Skin read fields by name. TeaVM drops those unless the
+    // classes are named here. Bench-only: this list lives in web/ only.
+    reflectionEnabled = true
+    reflectionDefaults = true
+    reflectionScan = true
+    reflection(
+        'com.shatteredpixel.shatteredpixeldungeon.**',
+        'com.watabou.**',
+        'com.badlogic.gdx.utils.**',
+        'com.badlogic.gdx.graphics.**',
+        'org.json.**'
+    )
+
+    webDefaults {
+        mainClass = "com.shatteredpixel.shatteredpixeldungeon.webbench.WebBenchLauncher"
+        htmlTitle = "Voxel Depths - web bench"
+        htmlWidth = 960
+        htmlHeight = 640
+        obfuscated = false
+    }
+
+    js {
+        // This bench is a desktop spike, not a shipped build. Run TeaVM code
+        // generation in its own process with a larger heap. One earlier build
+        // ran out of memory in the Gradle daemon heap (2 GiB).
+        optimization = org.teavm.gradle.api.OptimizationLevel.NONE
+        fastGlobalAnalysis = true
+        outOfProcess = true
+        processMemory = 6144
+        debugInformation = false
+    }
+}

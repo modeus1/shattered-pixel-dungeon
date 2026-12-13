@@ -1,0 +1,60 @@
+package com.shatteredpixel.shatteredpixeldungeon.webbench;
+
+import com.github.xpenatan.gdx.teavm.backends.web.WebApplication;
+import com.github.xpenatan.gdx.teavm.backends.web.WebApplicationConfiguration;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
+import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
+import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene;
+import com.watabou.noosa.Game;
+import com.watabou.noosa.audio.Music;
+import com.watabou.noosa.audio.Sample;
+
+
+/** Bench-only launcher: real :core game on TeaVM, straight into a 3D run.
+ *  One level (Sewers via a normal new run), 3D view on. No changes to shared code. */
+public class WebBenchLauncher {
+
+	public static void main(String[] args) {
+		Game.version = "4.0.3-webbench";
+		Game.versionCode = 932;
+
+		// Bench defaults: 3D on so the look under test is what loads.
+		SPDSettings.view3D(true);
+		SPDSettings.tilt3D(3);
+		SPDSettings.yaw3D(0);
+		SPDSettings.music(false);
+		SPDSettings.soundFx(false);
+
+		WebApplicationConfiguration config = new WebApplicationConfiguration();
+		config.width = 0;   // fill the page canvas (example pattern)
+		config.height = 0;
+		config.showDownloadLogs = true;
+		config.useGL30 = true;
+
+		new WebApplication(new ShatteredPixelDungeon(new WebPlatformSupport()) {
+			@Override
+			public void create() {
+				super.create();
+				// Silence the audio engine paths that need native/web-audio plumbing.
+				try { Music.INSTANCE.enable(false); } catch (Throwable t) { }
+				try { Sample.INSTANCE.enable(false); } catch (Throwable t) { }
+				startBenchRun();
+			}
+		}, config);
+	}
+
+	/** Same calls HeroSelectScene's start button makes: pick a class, init seed, descend. */
+	private static void startBenchRun() {
+		GamesInProgress.selectedClass = HeroClass.WARRIOR;
+		GamesInProgress.curSlot = 1;
+		Dungeon.hero = null;
+		Dungeon.daily = Dungeon.dailyReplay = false;
+		Dungeon.initSeed();
+		InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
+		Game.switchScene(InterlevelScene.class);
+	}
+}

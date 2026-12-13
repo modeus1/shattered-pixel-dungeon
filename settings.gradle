@@ -6,6 +6,7 @@ include ':core'
 include ':android'
 include ':ios'
 include ':desktop'
+include ':web' //web-bench spike only (TeaVM); not shipped
 
 //service modules
 include ':services'
