@@ -9349,10 +9349,10 @@ cssa_Actor_process = () => {
                 $acting = cssa_Actor_current;
                 if ($acting instanceof cssa_Char) {
                     var$3 = $acting;
-                    if (var$3.$sprite0 !== null) {
+                    if (var$3.$sprite0 !== null && !cwu_DeviceCompat_isWebGL()) {
                         try {
                             var$6 = var$3.$sprite0;
-                            $ptr = 3;
+                            $ptr = 4;
                             continue main;
                         } catch ($$e) {
                             $$je = $rt_wrapException($$e);
@@ -9366,15 +9366,19 @@ cssa_Actor_process = () => {
                 }
                 $interrupted = !$interrupted && !jl_Thread_interrupted() ? 0 : 1;
                 if (!$interrupted) {
-                    $ptr = 7;
+                    $ptr = 6;
                     continue main;
                 }
                 $doNext = 0;
                 cssa_Actor_current = null;
             }
             if (!$doNext) {
+                if (cwu_DeviceCompat_isWebGL()) {
+                    cssa_Actor_current = null;
+                    return;
+                }
                 var$3 = jl_Thread_currentThread();
-                $ptr = 2;
+                $ptr = 3;
                 continue main;
             }
             if (!cssa_Actor_keepActorThreadAlive)
@@ -9388,8 +9392,7 @@ cssa_Actor_process = () => {
         }
         try {
             var$6 = cssa_Actor_all.$iterator();
-            $ptr = 4;
-            continue main;
+            $ptr = 2;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
             var$6 = $$je;
@@ -9398,6 +9401,83 @@ cssa_Actor_process = () => {
 
         }
     case 2:
+        a: {
+            try {
+                $tmp = var$6.$hasNext();
+                if ($rt_suspending()) {
+                    break main;
+                }
+                var$7 = $tmp;
+                if (var$7) {
+                    $ptr = 5;
+                    continue main;
+                }
+                jl_Object_monitorExit(var$3);
+                break a;
+            } catch ($$e) {
+                $$je = $rt_wrapException($$e);
+                var$6 = $$je;
+                jl_Object_monitorExit(var$3);
+                $rt_throw(var$6);
+
+            }
+        }
+        while (true) {
+            if (cssa_Actor_current === null)
+                $doNext = 0;
+            else {
+                cssa_Actor_now0 = cssa_Actor_current.$time;
+                $acting = cssa_Actor_current;
+                if ($acting instanceof cssa_Char) {
+                    var$3 = $acting;
+                    if (var$3.$sprite0 !== null && !cwu_DeviceCompat_isWebGL()) {
+                        try {
+                            var$6 = var$3.$sprite0;
+                            $ptr = 4;
+                            continue main;
+                        } catch ($$e) {
+                            $$je = $rt_wrapException($$e);
+                            if ($$je instanceof jl_InterruptedException) {
+                            } else {
+                                throw $$e;
+                            }
+                        }
+                        $interrupted = 1;
+                    }
+                }
+                $interrupted = !$interrupted && !jl_Thread_interrupted() ? 0 : 1;
+                if (!$interrupted) {
+                    $ptr = 6;
+                    continue main;
+                }
+                $doNext = 0;
+                cssa_Actor_current = null;
+            }
+            if (!$doNext) {
+                if (cwu_DeviceCompat_isWebGL()) {
+                    cssa_Actor_current = null;
+                    return;
+                }
+                var$3 = jl_Thread_currentThread();
+                $ptr = 3;
+                continue main;
+            }
+            if (!cssa_Actor_keepActorThreadAlive)
+                break;
+            cssa_Actor_current = null;
+            if ($interrupted)
+                continue;
+            if (cwn_Game_switchingScene())
+                continue;
+            else {
+                $earliest = 3.4028234663852886E38;
+                var$3 = $rt_cls(cssa_Actor);
+                $ptr = 1;
+                continue main;
+            }
+        }
+        return;
+    case 3:
         jl_Object_monitorEnter(var$3);
         if ($rt_suspending()) {
             break main;
@@ -9450,10 +9530,10 @@ cssa_Actor_process = () => {
                 $acting = cssa_Actor_current;
                 if ($acting instanceof cssa_Char) {
                     var$3 = $acting;
-                    if (var$3.$sprite0 !== null) {
+                    if (var$3.$sprite0 !== null && !cwu_DeviceCompat_isWebGL()) {
                         try {
                             var$6 = var$3.$sprite0;
-                            $ptr = 3;
+                            $ptr = 4;
                             continue main;
                         } catch ($$e) {
                             $$je = $rt_wrapException($$e);
@@ -9467,19 +9547,23 @@ cssa_Actor_process = () => {
                 }
                 $interrupted = !$interrupted && !jl_Thread_interrupted() ? 0 : 1;
                 if (!$interrupted) {
-                    $ptr = 7;
+                    $ptr = 6;
                     continue main;
                 }
                 $doNext = 0;
                 cssa_Actor_current = null;
             }
             if (!$doNext) {
+                if (cwu_DeviceCompat_isWebGL()) {
+                    cssa_Actor_current = null;
+                    return;
+                }
                 var$3 = jl_Thread_currentThread();
                 continue main;
             }
         }
         return;
-    case 3:
+    case 4:
         a: {
             try {
                 jl_Object_monitorEnter(var$6);
@@ -9492,7 +9576,7 @@ cssa_Actor_process = () => {
                         break a;
                     }
                     var$3 = var$3.$sprite0;
-                    $ptr = 6;
+                    $ptr = 7;
                     continue main;
                 } catch ($$e) {
                     $$je = $rt_wrapException($$e);
@@ -9514,15 +9598,19 @@ cssa_Actor_process = () => {
         c: while (true) {
             $interrupted = !$interrupted && !jl_Thread_interrupted() ? 0 : 1;
             if (!$interrupted) {
-                $ptr = 7;
+                $ptr = 6;
                 continue main;
             }
             $doNext = 0;
             cssa_Actor_current = null;
             while (true) {
                 if (!$doNext) {
+                    if (cwu_DeviceCompat_isWebGL()) {
+                        cssa_Actor_current = null;
+                        return;
+                    }
                     var$3 = jl_Thread_currentThread();
-                    $ptr = 2;
+                    $ptr = 3;
                     continue main;
                 }
                 if (!cssa_Actor_keepActorThreadAlive)
@@ -9545,6 +9633,8 @@ cssa_Actor_process = () => {
             var$3 = $acting;
             if (var$3.$sprite0 === null)
                 continue;
+            if (cwu_DeviceCompat_isWebGL())
+                continue;
             try {
                 var$6 = var$3.$sprite0;
                 continue main;
@@ -9556,79 +9646,6 @@ cssa_Actor_process = () => {
                 }
             }
             $interrupted = 1;
-        }
-        return;
-    case 4:
-        a: {
-            try {
-                $tmp = var$6.$hasNext();
-                if ($rt_suspending()) {
-                    break main;
-                }
-                var$7 = $tmp;
-                if (var$7) {
-                    $ptr = 5;
-                    continue main;
-                }
-                jl_Object_monitorExit(var$3);
-                break a;
-            } catch ($$e) {
-                $$je = $rt_wrapException($$e);
-                var$6 = $$je;
-                jl_Object_monitorExit(var$3);
-                $rt_throw(var$6);
-
-            }
-        }
-        while (true) {
-            if (cssa_Actor_current === null)
-                $doNext = 0;
-            else {
-                cssa_Actor_now0 = cssa_Actor_current.$time;
-                $acting = cssa_Actor_current;
-                if ($acting instanceof cssa_Char) {
-                    var$3 = $acting;
-                    if (var$3.$sprite0 !== null) {
-                        try {
-                            var$6 = var$3.$sprite0;
-                            $ptr = 3;
-                            continue main;
-                        } catch ($$e) {
-                            $$je = $rt_wrapException($$e);
-                            if ($$je instanceof jl_InterruptedException) {
-                            } else {
-                                throw $$e;
-                            }
-                        }
-                        $interrupted = 1;
-                    }
-                }
-                $interrupted = !$interrupted && !jl_Thread_interrupted() ? 0 : 1;
-                if (!$interrupted) {
-                    $ptr = 7;
-                    continue main;
-                }
-                $doNext = 0;
-                cssa_Actor_current = null;
-            }
-            if (!$doNext) {
-                var$3 = jl_Thread_currentThread();
-                $ptr = 2;
-                continue main;
-            }
-            if (!cssa_Actor_keepActorThreadAlive)
-                break;
-            cssa_Actor_current = null;
-            if ($interrupted)
-                continue;
-            if (cwn_Game_switchingScene())
-                continue;
-            else {
-                $earliest = 3.4028234663852886E38;
-                var$3 = $rt_cls(cssa_Actor);
-                $ptr = 1;
-                continue main;
-            }
         }
         return;
     case 5:
@@ -9649,7 +9666,7 @@ cssa_Actor_process = () => {
                 $earliest = $actor.$time;
                 cssa_Actor_current = $actor;
             }
-            $ptr = 4;
+            $ptr = 2;
             continue main;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -9659,16 +9676,83 @@ cssa_Actor_process = () => {
 
         }
     case 6:
+        $tmp = $acting.$act();
+        if ($rt_suspending()) {
+            break main;
+        }
+        $doNext = $tmp;
+        if ($doNext) {
+            css_Dungeon_$callClinit();
+            if (css_Dungeon_hero !== null) {
+                var$3 = css_Dungeon_hero;
+                $ptr = 8;
+                continue main;
+            }
+            $doNext = 0;
+            cssa_Actor_current = null;
+        }
+        d: while (true) {
+            while (true) {
+                if (!$doNext) {
+                    if (cwu_DeviceCompat_isWebGL()) {
+                        cssa_Actor_current = null;
+                        return;
+                    }
+                    var$3 = jl_Thread_currentThread();
+                    $ptr = 3;
+                    continue main;
+                }
+                if (!cssa_Actor_keepActorThreadAlive)
+                    break d;
+                cssa_Actor_current = null;
+                if (!$interrupted && !cwn_Game_switchingScene()) {
+                    $earliest = 3.4028234663852886E38;
+                    var$3 = $rt_cls(cssa_Actor);
+                    $ptr = 1;
+                    continue main;
+                }
+                if (cssa_Actor_current !== null)
+                    break;
+                $doNext = 0;
+            }
+            cssa_Actor_now0 = cssa_Actor_current.$time;
+            $acting = cssa_Actor_current;
+            if ($acting instanceof cssa_Char) {
+                var$3 = $acting;
+                if (var$3.$sprite0 !== null && !cwu_DeviceCompat_isWebGL()) {
+                    try {
+                        var$6 = var$3.$sprite0;
+                        $ptr = 4;
+                        continue main;
+                    } catch ($$e) {
+                        $$je = $rt_wrapException($$e);
+                        if ($$je instanceof jl_InterruptedException) {
+                        } else {
+                            throw $$e;
+                        }
+                    }
+                    $interrupted = 1;
+                }
+            }
+            $interrupted = !$interrupted && !jl_Thread_interrupted() ? 0 : 1;
+            if (!$interrupted) {
+                continue main;
+            }
+            $doNext = 0;
+            cssa_Actor_current = null;
+        }
+        return;
+    case 7:
         a: {
             try {
-                d: {
+                e: {
                     try {
                         jl_Object_wait(var$3);
                         if ($rt_suspending()) {
                             break main;
                         }
                         jl_Object_monitorExit(var$6);
-                        break d;
+                        break e;
                     } catch ($$e) {
                         $$je = $rt_wrapException($$e);
                         var$3 = $$je;
@@ -9691,15 +9775,19 @@ cssa_Actor_process = () => {
         c: while (true) {
             $interrupted = !$interrupted && !jl_Thread_interrupted() ? 0 : 1;
             if (!$interrupted) {
-                $ptr = 7;
+                $ptr = 6;
                 continue main;
             }
             $doNext = 0;
             cssa_Actor_current = null;
             while (true) {
                 if (!$doNext) {
+                    if (cwu_DeviceCompat_isWebGL()) {
+                        cssa_Actor_current = null;
+                        return;
+                    }
                     var$3 = jl_Thread_currentThread();
-                    $ptr = 2;
+                    $ptr = 3;
                     continue main;
                 }
                 if (!cssa_Actor_keepActorThreadAlive)
@@ -9722,9 +9810,11 @@ cssa_Actor_process = () => {
             var$3 = $acting;
             if (var$3.$sprite0 === null)
                 continue;
+            if (cwu_DeviceCompat_isWebGL())
+                continue;
             try {
                 var$6 = var$3.$sprite0;
-                $ptr = 3;
+                $ptr = 4;
                 continue main;
             } catch ($$e) {
                 $$je = $rt_wrapException($$e);
@@ -9734,69 +9824,6 @@ cssa_Actor_process = () => {
                 }
             }
             $interrupted = 1;
-        }
-        return;
-    case 7:
-        $tmp = $acting.$act();
-        if ($rt_suspending()) {
-            break main;
-        }
-        $doNext = $tmp;
-        if ($doNext) {
-            css_Dungeon_$callClinit();
-            if (css_Dungeon_hero !== null) {
-                var$3 = css_Dungeon_hero;
-                $ptr = 8;
-                continue main;
-            }
-            $doNext = 0;
-            cssa_Actor_current = null;
-        }
-        e: while (true) {
-            while (true) {
-                if (!$doNext) {
-                    var$3 = jl_Thread_currentThread();
-                    $ptr = 2;
-                    continue main;
-                }
-                if (!cssa_Actor_keepActorThreadAlive)
-                    break e;
-                cssa_Actor_current = null;
-                if (!$interrupted && !cwn_Game_switchingScene()) {
-                    $earliest = 3.4028234663852886E38;
-                    var$3 = $rt_cls(cssa_Actor);
-                    $ptr = 1;
-                    continue main;
-                }
-                if (cssa_Actor_current !== null)
-                    break;
-                $doNext = 0;
-            }
-            cssa_Actor_now0 = cssa_Actor_current.$time;
-            $acting = cssa_Actor_current;
-            if ($acting instanceof cssa_Char) {
-                var$3 = $acting;
-                if (var$3.$sprite0 !== null) {
-                    try {
-                        var$6 = var$3.$sprite0;
-                        $ptr = 3;
-                        continue main;
-                    } catch ($$e) {
-                        $$je = $rt_wrapException($$e);
-                        if ($$je instanceof jl_InterruptedException) {
-                        } else {
-                            throw $$e;
-                        }
-                    }
-                    $interrupted = 1;
-                }
-            }
-            $interrupted = !$interrupted && !jl_Thread_interrupted() ? 0 : 1;
-            if (!$interrupted) {
-                continue main;
-            }
-            $doNext = 0;
-            cssa_Actor_current = null;
         }
         return;
     case 8:
@@ -9812,8 +9839,12 @@ cssa_Actor_process = () => {
         f: while (true) {
             while (true) {
                 if (!$doNext) {
+                    if (cwu_DeviceCompat_isWebGL()) {
+                        cssa_Actor_current = null;
+                        return;
+                    }
                     var$3 = jl_Thread_currentThread();
-                    $ptr = 2;
+                    $ptr = 3;
                     continue main;
                 }
                 if (!cssa_Actor_keepActorThreadAlive)
@@ -9833,10 +9864,10 @@ cssa_Actor_process = () => {
             $acting = cssa_Actor_current;
             if ($acting instanceof cssa_Char) {
                 var$3 = $acting;
-                if (var$3.$sprite0 !== null) {
+                if (var$3.$sprite0 !== null && !cwu_DeviceCompat_isWebGL()) {
                     try {
                         var$6 = var$3.$sprite0;
-                        $ptr = 3;
+                        $ptr = 4;
                         continue main;
                     } catch ($$e) {
                         $$je = $rt_wrapException($$e);
@@ -9850,7 +9881,7 @@ cssa_Actor_process = () => {
             }
             $interrupted = !$interrupted && !jl_Thread_interrupted() ? 0 : 1;
             if (!$interrupted) {
-                $ptr = 7;
+                $ptr = 6;
                 continue main;
             }
             $doNext = 0;
@@ -9860,18 +9891,18 @@ cssa_Actor_process = () => {
     case 9:
         a: {
             try {
-                d: {
+                e: {
                     try {
                         jl_Object_wait(var$6);
                         if ($rt_suspending()) {
                             break main;
                         }
-                        break d;
+                        break e;
                     } catch ($$e) {
                         $$je = $rt_wrapException($$e);
                         if ($$je instanceof jl_InterruptedException) {
                             $interrupted = 1;
-                            break d;
+                            break e;
                         } else {
                             throw $$e;
                         }
@@ -9902,10 +9933,10 @@ cssa_Actor_process = () => {
                 $acting = cssa_Actor_current;
                 if ($acting instanceof cssa_Char) {
                     var$3 = $acting;
-                    if (var$3.$sprite0 !== null) {
+                    if (var$3.$sprite0 !== null && !cwu_DeviceCompat_isWebGL()) {
                         try {
                             var$6 = var$3.$sprite0;
-                            $ptr = 3;
+                            $ptr = 4;
                             continue main;
                         } catch ($$e) {
                             $$je = $rt_wrapException($$e);
@@ -9919,15 +9950,19 @@ cssa_Actor_process = () => {
                 }
                 $interrupted = !$interrupted && !jl_Thread_interrupted() ? 0 : 1;
                 if (!$interrupted) {
-                    $ptr = 7;
+                    $ptr = 6;
                     continue main;
                 }
                 $doNext = 0;
                 cssa_Actor_current = null;
             }
             if (!$doNext) {
+                if (cwu_DeviceCompat_isWebGL()) {
+                    cssa_Actor_current = null;
+                    return;
+                }
                 var$3 = jl_Thread_currentThread();
-                $ptr = 2;
+                $ptr = 3;
                 continue main;
             }
         }
@@ -75625,23 +75660,6 @@ cssamn_Blacksmith$2_call = $this => {
     }}
     $rt_nativeThread().push($this, var$1, var$2, var$3, $ptr);
 };
-function cssl_CityBossLevel$2$1() {
-    jl_Object.call(this);
-    this.$this$1131 = null;
-}
-let cssl_CityBossLevel$2$1__init_ = ($this, $this$1) => {
-    $this.$this$1131 = $this$1;
-    jl_Object__init_($this);
-},
-cssl_CityBossLevel$2$1__init_0 = var_0 => {
-    let var_1 = new cssl_CityBossLevel$2$1();
-    cssl_CityBossLevel$2$1__init_(var_1, var_0);
-    return var_1;
-},
-cssl_CityBossLevel$2$1_call = $this => {
-    cwna_Music_$callClinit();
-    cwna_Music_end(cwna_Music_INSTANCE);
-};
 function cssw_WndTradeItem$4() {
     let a = this; cssu_RedButton.call(a);
     a.$val$heap0 = null;
@@ -75881,6 +75899,23 @@ cssw_WndBlacksmith$1_onClick = $this => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, var$1, var$2, var$3, var$4, var$5, var$6, var$7, var$8, var$9, var$10, var$11, var$12, $ptr);
+};
+function cssl_CityBossLevel$2$1() {
+    jl_Object.call(this);
+    this.$this$1131 = null;
+}
+let cssl_CityBossLevel$2$1__init_ = ($this, $this$1) => {
+    $this.$this$1131 = $this$1;
+    jl_Object__init_($this);
+},
+cssl_CityBossLevel$2$1__init_0 = var_0 => {
+    let var_1 = new cssl_CityBossLevel$2$1();
+    cssl_CityBossLevel$2$1__init_(var_1, var_0);
+    return var_1;
+},
+cssl_CityBossLevel$2$1_call = $this => {
+    cwna_Music_$callClinit();
+    cwna_Music_end(cwna_Music_INSTANCE);
 };
 function csst_TerrainFeaturesTilemap() {
     let a = this; csst_DungeonTilemap.call(a);
@@ -77386,6 +77421,52 @@ cssw_WndSettings$UITab_layout = $this => {
     }}
     $rt_nativeThread().push($this, var$1, var$2, var$3, var$4, var$5, var$6, $ptr);
 };
+function cssamn_Blacksmith$1() {
+    let a = this; jl_Object.call(a);
+    a.$val$msg1Final = null;
+    a.$val$msg2Final = null;
+    a.$this$0236 = null;
+}
+let cssamn_Blacksmith$1__init_0 = ($this, $this$0, var$2, var$3) => {
+    $this.$this$0236 = $this$0;
+    $this.$val$msg1Final = var$2;
+    $this.$val$msg2Final = var$3;
+    jl_Object__init_($this);
+},
+cssamn_Blacksmith$1__init_ = (var_0, var_1, var_2) => {
+    let var_3 = new cssamn_Blacksmith$1();
+    cssamn_Blacksmith$1__init_0(var_3, var_0, var_1, var_2);
+    return var_3;
+},
+cssamn_Blacksmith$1_call = $this => {
+    let var$1, var$2, var$3, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        var$1 = new cssamn_Blacksmith$1$1;
+        var$2 = $this.$this$0236;
+        var$3 = $this.$val$msg1Final;
+        $ptr = 1;
+    case 1:
+        cssamn_Blacksmith$1$1__init_(var$1, $this, var$2, var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $ptr = 2;
+    case 2:
+        csss_GameScene_show(var$1);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, var$1, var$2, var$3, $ptr);
+};
 function cssw_WndTradeItem$3() {
     let a = this; cssu_RedButton.call(a);
     a.$val$item19 = null;
@@ -77448,52 +77529,6 @@ cssw_WndTradeItem$3_onClick = $this => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, var$1, var$2, $ptr);
-};
-function cssamn_Blacksmith$1() {
-    let a = this; jl_Object.call(a);
-    a.$val$msg1Final = null;
-    a.$val$msg2Final = null;
-    a.$this$0236 = null;
-}
-let cssamn_Blacksmith$1__init_0 = ($this, $this$0, var$2, var$3) => {
-    $this.$this$0236 = $this$0;
-    $this.$val$msg1Final = var$2;
-    $this.$val$msg2Final = var$3;
-    jl_Object__init_($this);
-},
-cssamn_Blacksmith$1__init_ = (var_0, var_1, var_2) => {
-    let var_3 = new cssamn_Blacksmith$1();
-    cssamn_Blacksmith$1__init_0(var_3, var_0, var_1, var_2);
-    return var_3;
-},
-cssamn_Blacksmith$1_call = $this => {
-    let var$1, var$2, var$3, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        var$1 = new cssamn_Blacksmith$1$1;
-        var$2 = $this.$this$0236;
-        var$3 = $this.$val$msg1Final;
-        $ptr = 1;
-    case 1:
-        cssamn_Blacksmith$1$1__init_(var$1, $this, var$2, var$3);
-        if ($rt_suspending()) {
-            break main;
-        }
-        $ptr = 2;
-    case 2:
-        csss_GameScene_show(var$1);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, var$1, var$2, var$3, $ptr);
 },
 cssiw_Weapon$Enchantment = $rt_classWithoutFields(),
 cssiw_Weapon$Enchantment_common = null,
@@ -164372,41 +164407,6 @@ cssamn_Ghost$1_call = $this => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, var$1, var$2, var$3, $ptr);
-},
-cssep_FlameParticle$1 = $rt_classWithoutFields(cwnp_Emitter$Factory),
-cssep_FlameParticle$1__init_ = $this => {
-    cwnp_Emitter$Factory__init_($this);
-},
-cssep_FlameParticle$1__init_0 = () => {
-    let var_0 = new cssep_FlameParticle$1();
-    cssep_FlameParticle$1__init_(var_0);
-    return var_0;
-},
-cssep_FlameParticle$1_emit = ($this, $emitter, $index, $x, $y) => {
-    let var$5, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$5 = $thread.pop();$y = $thread.pop();$x = $thread.pop();$index = $thread.pop();$emitter = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        var$5 = $rt_cls(cssep_FlameParticle);
-        $ptr = 1;
-    case 1:
-        $tmp = $emitter.$recycle(var$5);
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$5 = $tmp;
-        var$5.$reset3($x, $y);
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $emitter, $index, $x, $y, var$5, $ptr);
-},
-cssep_FlameParticle$1_lightMode = $this => {
-    return 1;
 };
 function cssamn_Ghost$3() {
     let a = this; jl_Object.call(a);
@@ -164451,6 +164451,41 @@ cssamn_Ghost$3_call = $this => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, var$1, var$2, var$3, $ptr);
+},
+cssep_FlameParticle$1 = $rt_classWithoutFields(cwnp_Emitter$Factory),
+cssep_FlameParticle$1__init_ = $this => {
+    cwnp_Emitter$Factory__init_($this);
+},
+cssep_FlameParticle$1__init_0 = () => {
+    let var_0 = new cssep_FlameParticle$1();
+    cssep_FlameParticle$1__init_(var_0);
+    return var_0;
+},
+cssep_FlameParticle$1_emit = ($this, $emitter, $index, $x, $y) => {
+    let var$5, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$5 = $thread.pop();$y = $thread.pop();$x = $thread.pop();$index = $thread.pop();$emitter = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        var$5 = $rt_cls(cssep_FlameParticle);
+        $ptr = 1;
+    case 1:
+        $tmp = $emitter.$recycle(var$5);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$5 = $tmp;
+        var$5.$reset3($x, $y);
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $emitter, $index, $x, $y, var$5, $ptr);
+},
+cssep_FlameParticle$1_lightMode = $this => {
+    return 1;
 },
 cssuc_v0_2_X_Changes = $rt_classWithoutFields(),
 cssuc_v0_2_X_Changes_addAllChanges = $changeInfos => {
@@ -174186,6 +174221,12 @@ cwu_DeviceCompat_isDesktop = () => {
         var$3 = 1;
     }
     return var$3;
+},
+cwu_DeviceCompat_isWebGL = () => {
+    let var$1;
+    var$1 = cbg_Gdx_app.$getType1();
+    cbg_Application$ApplicationType_$callClinit();
+    return var$1 !== cbg_Application$ApplicationType_WebGL ? 0 : 1;
 },
 cwu_DeviceCompat_hasHardKeyboard = () => {
     let var$1;
@@ -280701,72 +280742,6 @@ otrfm_InMemoryVirtualFileSystem_getUserDir = $this => {
 otrfm_InMemoryVirtualFileSystem_isWindows = $this => {
     return 0;
 };
-function cssw_WndHeroInfo$ArmorAbilityInfoTab$1() {
-    let a = this; cssu_IconButton.call(a);
-    a.$val$cls = null;
-    a.$val$abilities = null;
-    a.$val$finalI3 = 0;
-    a.$this$0674 = null;
-}
-let cssw_WndHeroInfo$ArmorAbilityInfoTab$1__init_ = ($this, $this$0, $icon, var$3, var$4, var$5) => {
-    let $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$5 = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();$icon = $thread.pop();$this$0 = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $this.$this$0674 = $this$0;
-        $this.$val$cls = var$3;
-        $this.$val$abilities = var$4;
-        $this.$val$finalI3 = var$5;
-        $ptr = 1;
-    case 1:
-        cssu_IconButton__init_($this, $icon);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $this$0, $icon, var$3, var$4, var$5, $ptr);
-},
-cssw_WndHeroInfo$ArmorAbilityInfoTab$1__init_0 = (var_0, var_1, var_2, var_3, var_4) => {
-    let var_5 = new cssw_WndHeroInfo$ArmorAbilityInfoTab$1();
-    cssw_WndHeroInfo$ArmorAbilityInfoTab$1__init_(var_5, var_0, var_1, var_2, var_3, var_4);
-    return var_5;
-},
-cssw_WndHeroInfo$ArmorAbilityInfoTab$1_onClick = $this => {
-    let var$1, var$2, var$3, var$4, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        var$1 = cwn_Game_scene();
-        var$2 = new cssw_WndInfoArmorAbility;
-        var$3 = $this.$val$cls;
-        var$4 = $this.$val$abilities.data[$this.$val$finalI3];
-        $ptr = 1;
-    case 1:
-        cssw_WndInfoArmorAbility__init_(var$2, var$3, var$4);
-        if ($rt_suspending()) {
-            break main;
-        }
-        $ptr = 2;
-    case 2:
-        var$1.$addToFront(var$2);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, var$1, var$2, var$3, var$4, $ptr);
-};
 function cssl_CavesLevel$1() {
     let a = this; jl_Object.call(a);
     a.$val$pick = null;
@@ -280924,6 +280899,72 @@ cssl_CavesLevel$1_call = $this => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, var$1, var$2, var$3, var$4, var$5, var$6, var$7, var$8, var$9, var$10, $ptr);
+};
+function cssw_WndHeroInfo$ArmorAbilityInfoTab$1() {
+    let a = this; cssu_IconButton.call(a);
+    a.$val$cls = null;
+    a.$val$abilities = null;
+    a.$val$finalI3 = 0;
+    a.$this$0674 = null;
+}
+let cssw_WndHeroInfo$ArmorAbilityInfoTab$1__init_ = ($this, $this$0, $icon, var$3, var$4, var$5) => {
+    let $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$5 = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();$icon = $thread.pop();$this$0 = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $this.$this$0674 = $this$0;
+        $this.$val$cls = var$3;
+        $this.$val$abilities = var$4;
+        $this.$val$finalI3 = var$5;
+        $ptr = 1;
+    case 1:
+        cssu_IconButton__init_($this, $icon);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $this$0, $icon, var$3, var$4, var$5, $ptr);
+},
+cssw_WndHeroInfo$ArmorAbilityInfoTab$1__init_0 = (var_0, var_1, var_2, var_3, var_4) => {
+    let var_5 = new cssw_WndHeroInfo$ArmorAbilityInfoTab$1();
+    cssw_WndHeroInfo$ArmorAbilityInfoTab$1__init_(var_5, var_0, var_1, var_2, var_3, var_4);
+    return var_5;
+},
+cssw_WndHeroInfo$ArmorAbilityInfoTab$1_onClick = $this => {
+    let var$1, var$2, var$3, var$4, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        var$1 = cwn_Game_scene();
+        var$2 = new cssw_WndInfoArmorAbility;
+        var$3 = $this.$val$cls;
+        var$4 = $this.$val$abilities.data[$this.$val$finalI3];
+        $ptr = 1;
+    case 1:
+        cssw_WndInfoArmorAbility__init_(var$2, var$3, var$4);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $ptr = 2;
+    case 2:
+        var$1.$addToFront(var$2);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, var$1, var$2, var$3, var$4, $ptr);
 };
 function cssw_WndAndroidLocalBackupRestore$3$1() {
     let a = this; cssw_WndHardNotification.call(a);
@@ -288730,6 +288771,16 @@ csslrq_MineGiantRoom_paint = ($this, $level) => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, $level, var$2, $p, $m, $i, $r, var$7, $doors, var$9, var$10, $n, $d, $center, $centerArea, $g, $cell, $dist, var$18, $val, $ptr);
+},
+cssah_HeroAction$OpenChest = $rt_classWithoutFields(cssah_HeroAction),
+cssah_HeroAction$OpenChest__init_0 = ($this, $dst) => {
+    cssah_HeroAction__init_($this);
+    $this.$dst1 = $dst;
+},
+cssah_HeroAction$OpenChest__init_ = var_0 => {
+    let var_1 = new cssah_HeroAction$OpenChest();
+    cssah_HeroAction$OpenChest__init_0(var_1, var_0);
+    return var_1;
 };
 function cbggga_ColorAttribute() {
     cbggg_Attribute.call(this);
@@ -288814,16 +288865,6 @@ cbggga_ColorAttribute__clinit_ = () => {
     cbggga_ColorAttribute_AmbientLight = cbggg_Attribute_register($rt_s(2077));
     cbggga_ColorAttribute_Fog = cbggg_Attribute_register($rt_s(2078));
     cbggga_ColorAttribute_Mask = Long_or(Long_or(Long_or(Long_or(Long_or(Long_or(cbggga_ColorAttribute_Ambient, cbggga_ColorAttribute_Diffuse), cbggga_ColorAttribute_Specular), cbggga_ColorAttribute_Emissive), cbggga_ColorAttribute_Reflection), cbggga_ColorAttribute_AmbientLight), cbggga_ColorAttribute_Fog);
-},
-cssah_HeroAction$OpenChest = $rt_classWithoutFields(cssah_HeroAction),
-cssah_HeroAction$OpenChest__init_0 = ($this, $dst) => {
-    cssah_HeroAction__init_($this);
-    $this.$dst1 = $dst;
-},
-cssah_HeroAction$OpenChest__init_ = var_0 => {
-    let var_1 = new cssah_HeroAction$OpenChest();
-    cssah_HeroAction$OpenChest__init_0(var_1, var_0);
-    return var_1;
 };
 function jur_CharClass$13() {
     let a = this; jur_AbstractCharClass.call(a);
@@ -297740,6 +297781,71 @@ csslrs_CrystalPathRoom$1_compare0 = ($this, var$1, var$2) => {
     }}
     $rt_nativeThread().push($this, var$1, var$2, var$3, $ptr);
 };
+function cssl_HallsBossLevel$2$1() {
+    cssw_WndOptions.call(this);
+    this.$this$149 = null;
+}
+let cssl_HallsBossLevel$2$1__init_ = ($this, $this$1, $icon, $title, $message, $options) => {
+    let $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();$options = $thread.pop();$message = $thread.pop();$title = $thread.pop();$icon = $thread.pop();$this$1 = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $this.$this$149 = $this$1;
+        $ptr = 1;
+    case 1:
+        cssw_WndOptions__init_($this, $icon, $title, $message, $options);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $this$1, $icon, $title, $message, $options, $ptr);
+},
+cssl_HallsBossLevel$2$1__init_0 = (var_0, var_1, var_2, var_3, var_4) => {
+    let var_5 = new cssl_HallsBossLevel$2$1();
+    cssl_HallsBossLevel$2$1__init_(var_5, var_0, var_1, var_2, var_3, var_4);
+    return var_5;
+},
+cssl_HallsBossLevel$2$1_onSelect = ($this, $index) => {
+    let var$2, var$3, var$4, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();$index = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        if ($index)
+            return;
+        var$2 = $this.$this$149.$val$hero35;
+        var$3 = $rt_cls(cssab_AscensionChallenge);
+        $ptr = 1;
+    case 1:
+        cssab_Buff_affect(var$2, var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        css_Statistics_$callClinit();
+        css_Statistics_highestAscent = 25;
+        var$3 = $this.$this$149.$this$0480;
+        var$2 = $this.$this$149.$val$hero35;
+        var$4 = $this.$this$149.$val$transition1;
+        $ptr = 2;
+    case 2:
+        cssl_HallsBossLevel_access$001(var$3, var$2, var$4);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $index, var$2, var$3, var$4, $ptr);
+};
 function csslrs_CrystalPathRoom$2() {
     jl_Object.call(this);
     this.$this$0646 = null;
@@ -297853,71 +297959,6 @@ csslrs_CrystalPathRoom$2_compare = ($this, var$1, var$2) => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, var$1, var$2, var$3, $ptr);
-};
-function cssl_HallsBossLevel$2$1() {
-    cssw_WndOptions.call(this);
-    this.$this$149 = null;
-}
-let cssl_HallsBossLevel$2$1__init_ = ($this, $this$1, $icon, $title, $message, $options) => {
-    let $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();$options = $thread.pop();$message = $thread.pop();$title = $thread.pop();$icon = $thread.pop();$this$1 = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $this.$this$149 = $this$1;
-        $ptr = 1;
-    case 1:
-        cssw_WndOptions__init_($this, $icon, $title, $message, $options);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $this$1, $icon, $title, $message, $options, $ptr);
-},
-cssl_HallsBossLevel$2$1__init_0 = (var_0, var_1, var_2, var_3, var_4) => {
-    let var_5 = new cssl_HallsBossLevel$2$1();
-    cssl_HallsBossLevel$2$1__init_(var_5, var_0, var_1, var_2, var_3, var_4);
-    return var_5;
-},
-cssl_HallsBossLevel$2$1_onSelect = ($this, $index) => {
-    let var$2, var$3, var$4, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();$index = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        if ($index)
-            return;
-        var$2 = $this.$this$149.$val$hero35;
-        var$3 = $rt_cls(cssab_AscensionChallenge);
-        $ptr = 1;
-    case 1:
-        cssab_Buff_affect(var$2, var$3);
-        if ($rt_suspending()) {
-            break main;
-        }
-        css_Statistics_$callClinit();
-        css_Statistics_highestAscent = 25;
-        var$3 = $this.$this$149.$this$0480;
-        var$2 = $this.$this$149.$val$hero35;
-        var$4 = $this.$this$149.$val$transition1;
-        $ptr = 2;
-    case 2:
-        cssl_HallsBossLevel_access$001(var$3, var$2, var$4);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $index, var$2, var$3, var$4, $ptr);
 },
 csslt_PoisonDartTrap = $rt_classWithoutFields(csslt_Trap),
 csslt_PoisonDartTrap__init_ = $this => {
@@ -305389,6 +305430,71 @@ csss_HeroSelectScene$GameOptions$WndRandomize$1_checked = ($this, $value) => {
     }}
     $rt_nativeThread().push($this, $value, $ptr);
 };
+function cssw_WndBlacksmith$WndSmith$1() {
+    let a = this; cssu_ItemButton.call(a);
+    a.$val$troll2 = null;
+    a.$val$hero43 = null;
+    a.$this$0420 = null;
+}
+let cssw_WndBlacksmith$WndSmith$1__init_ = ($this, $this$0, var$2, var$3) => {
+    let $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();$this$0 = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $this.$this$0420 = $this$0;
+        $this.$val$troll2 = var$2;
+        $this.$val$hero43 = var$3;
+        $ptr = 1;
+    case 1:
+        cssu_ItemButton__init_($this);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $this$0, var$2, var$3, $ptr);
+},
+cssw_WndBlacksmith$WndSmith$1__init_0 = (var_0, var_1, var_2) => {
+    let var_3 = new cssw_WndBlacksmith$WndSmith$1();
+    cssw_WndBlacksmith$WndSmith$1__init_(var_3, var_0, var_1, var_2);
+    return var_3;
+},
+cssw_WndBlacksmith$WndSmith$1_onClick = $this => {
+    let var$1, var$2, var$3, var$4, var$5, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$5 = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        var$1 = new cssw_WndBlacksmith$WndSmith$RewardWindow;
+        var$2 = $this.$this$0420;
+        var$3 = $this.$val$troll2;
+        var$4 = $this.$val$hero43;
+        var$5 = $this.$item0();
+        $ptr = 1;
+    case 1:
+        cssw_WndBlacksmith$WndSmith$RewardWindow__init_(var$1, var$2, var$3, var$4, var$5);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $ptr = 2;
+    case 2:
+        csss_GameScene_show(var$1);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, var$1, var$2, var$3, var$4, var$5, $ptr);
+};
 function csss_HeroSelectScene$GameOptions$WndRandomize$5() {
     let a = this; cssu_RedButton.call(a);
     a.$val$this$13 = null;
@@ -305594,71 +305700,6 @@ csss_HeroSelectScene$GameOptions$WndRandomize$5_onClick = $this => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, var$1, $randomCls, var$3, $chals, $chalMasks, $i, var$7, $mask, $ptr);
-};
-function cssw_WndBlacksmith$WndSmith$1() {
-    let a = this; cssu_ItemButton.call(a);
-    a.$val$troll2 = null;
-    a.$val$hero43 = null;
-    a.$this$0420 = null;
-}
-let cssw_WndBlacksmith$WndSmith$1__init_ = ($this, $this$0, var$2, var$3) => {
-    let $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();$this$0 = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $this.$this$0420 = $this$0;
-        $this.$val$troll2 = var$2;
-        $this.$val$hero43 = var$3;
-        $ptr = 1;
-    case 1:
-        cssu_ItemButton__init_($this);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $this$0, var$2, var$3, $ptr);
-},
-cssw_WndBlacksmith$WndSmith$1__init_0 = (var_0, var_1, var_2) => {
-    let var_3 = new cssw_WndBlacksmith$WndSmith$1();
-    cssw_WndBlacksmith$WndSmith$1__init_(var_3, var_0, var_1, var_2);
-    return var_3;
-},
-cssw_WndBlacksmith$WndSmith$1_onClick = $this => {
-    let var$1, var$2, var$3, var$4, var$5, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$5 = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        var$1 = new cssw_WndBlacksmith$WndSmith$RewardWindow;
-        var$2 = $this.$this$0420;
-        var$3 = $this.$val$troll2;
-        var$4 = $this.$val$hero43;
-        var$5 = $this.$item0();
-        $ptr = 1;
-    case 1:
-        cssw_WndBlacksmith$WndSmith$RewardWindow__init_(var$1, var$2, var$3, var$4, var$5);
-        if ($rt_suspending()) {
-            break main;
-        }
-        $ptr = 2;
-    case 2:
-        csss_GameScene_show(var$1);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, var$1, var$2, var$3, var$4, var$5, $ptr);
 },
 cssamn_VaultTokenDoor = $rt_classWithoutFields(cssamn_NPC),
 cssamn_VaultTokenDoor__init_ = $this => {
@@ -331902,59 +331943,6 @@ cssiw_WandOfPrismaticLight_staffFx = ($this, $particle) => {
     $particle.$setSize2(1.0, 2.0);
     $particle.$radiateXY(0.5);
 },
-cssij_RegionLorePage$Sewers = $rt_classWithoutFields(cssij_DocumentPage),
-cssij_RegionLorePage$Sewers__init_ = $this => {
-    let $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $ptr = 1;
-    case 1:
-        cssij_DocumentPage__init_($this);
-        if ($rt_suspending()) {
-            break main;
-        }
-        $ptr = 2;
-    case 2:
-        csss_ItemSpriteSheet_$callClinit();
-        if ($rt_suspending()) {
-            break main;
-        }
-        $this.$image5 = csss_ItemSpriteSheet_SEWER_PAGE;
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $ptr);
-},
-cssij_RegionLorePage$Sewers__init_0 = () => {
-    let var_0 = new cssij_RegionLorePage$Sewers();
-    cssij_RegionLorePage$Sewers__init_(var_0);
-    return var_0;
-},
-cssij_RegionLorePage$Sewers_document = $this => {
-    let $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $ptr = 1;
-    case 1:
-        cssj_Document_$callClinit();
-        if ($rt_suspending()) {
-            break main;
-        }
-        return cssj_Document_SEWERS_GUARD;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $ptr);
-},
 cssl_CavesBossLevel$PylonEnergy = $rt_classWithoutFields(cssab_Blob),
 cssl_CavesBossLevel$PylonEnergy_energySourceSprite = null,
 cssl_CavesBossLevel$PylonEnergy_DIRECTED_SPARKS = null,
@@ -332222,6 +332210,59 @@ cssl_CavesBossLevel$PylonEnergy_use = ($this, $emitter) => {
 cssl_CavesBossLevel$PylonEnergy__clinit_ = () => {
     cssl_CavesBossLevel$PylonEnergy_energySourceSprite = null;
     cssl_CavesBossLevel$PylonEnergy_DIRECTED_SPARKS = cssl_CavesBossLevel$PylonEnergy$1__init_0();
+},
+cssij_RegionLorePage$Sewers = $rt_classWithoutFields(cssij_DocumentPage),
+cssij_RegionLorePage$Sewers__init_ = $this => {
+    let $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $ptr = 1;
+    case 1:
+        cssij_DocumentPage__init_($this);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $ptr = 2;
+    case 2:
+        csss_ItemSpriteSheet_$callClinit();
+        if ($rt_suspending()) {
+            break main;
+        }
+        $this.$image5 = csss_ItemSpriteSheet_SEWER_PAGE;
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $ptr);
+},
+cssij_RegionLorePage$Sewers__init_0 = () => {
+    let var_0 = new cssij_RegionLorePage$Sewers();
+    cssij_RegionLorePage$Sewers__init_(var_0);
+    return var_0;
+},
+cssij_RegionLorePage$Sewers_document = $this => {
+    let $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $ptr = 1;
+    case 1:
+        cssj_Document_$callClinit();
+        if ($rt_suspending()) {
+            break main;
+        }
+        return cssj_Document_SEWERS_GUARD;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $ptr);
 };
 function ju_AbstractMap$Values() {
     ju_AbstractCollection.call(this);
@@ -589337,54 +589378,126 @@ cssab_GravityChaosTracker_tintIcon = ($this, $icon) => {
         $icon.$hardlight(0.0, 1.0, 0.0);
 },
 cssab_GravityChaosTracker_act = $this => {
-    let var$1, var$2, $blockedremoved, var$4, var$5, $ch, var$7, $path, var$9, var$10, var$11, var$12, var$13, $$je, $ptr, $tmp;
+    let $blockedremoved, var$2, var$3, var$4, var$5, $ch, $path, var$8, var$9, var$10, var$11, var$12, var$13, $$je, $ptr, $tmp;
     $ptr = 0;
     if ($rt_resuming()) {
         let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$13 = $thread.pop();var$12 = $thread.pop();var$11 = $thread.pop();var$10 = $thread.pop();var$9 = $thread.pop();$path = $thread.pop();var$7 = $thread.pop();$ch = $thread.pop();var$5 = $thread.pop();var$4 = $thread.pop();$blockedremoved = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
+        $ptr = $thread.pop();var$13 = $thread.pop();var$12 = $thread.pop();var$11 = $thread.pop();var$10 = $thread.pop();var$9 = $thread.pop();var$8 = $thread.pop();$path = $thread.pop();$ch = $thread.pop();var$5 = $thread.pop();var$4 = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();$blockedremoved = $thread.pop();$this = $thread.pop();
     }
     main: while (true) { switch ($ptr) {
     case 0:
-        $ptr = 1;
+        if (!cwu_DeviceCompat_isWebGL()) {
+            $ptr = 1;
+            continue main;
+        }
+        if (!$this.$blocked.$isEmpty()) {
+            $blockedremoved = 0;
+            var$2 = $this.$blocked;
+            var$3 = $rt_createArray(cssa_Char, 0);
+            $ptr = 3;
+            continue main;
+        }
+        cwu_PathFinder_$callClinit();
+        $this.$idx2 = cwu_Random_Int(cwu_PathFinder_NEIGHBOURS8.data.length);
+        $ptr = 2;
+        continue main;
     case 1:
         $tmp = cssa_Actor_chars();
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $tmp;
-        var$1 = var$1.$iterator();
-        $ptr = 2;
+        var$2 = $tmp;
+        var$2 = var$2.$iterator();
+        $ptr = 4;
+        continue main;
     case 2:
-        $tmp = var$1.$hasNext();
+        $tmp = cssa_Actor_chars();
         if ($rt_suspending()) {
             break main;
         }
         var$2 = $tmp;
-        if (var$2) {
-            $ptr = 3;
+        var$2 = var$2.$iterator();
+        $ptr = 5;
+        continue main;
+    case 3:
+        $tmp = var$2.$toArray(var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$3 = $tmp;
+        var$3 = var$3.data;
+        var$4 = var$3.length;
+        var$5 = 0;
+        if (var$5 >= var$4) {
+            if ($blockedremoved && !$this.$blocked.$isEmpty())
+                return 1;
+            var$2 = $this.$blocked;
+            $ptr = 12;
+            continue main;
+        }
+        $ch = var$3[var$5];
+        $path = new cssm_Ballistica;
+        var$8 = $ch.$pos6;
+        var$9 = $ch.$pos6;
+        cwu_PathFinder_$callClinit();
+        var$10 = var$9 + cwu_PathFinder_NEIGHBOURS8.data[$this.$idx2] | 0;
+        var$9 = 6;
+        $ptr = 10;
+        continue main;
+    case 4:
+        $tmp = var$2.$hasNext();
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$4 = $tmp;
+        if (var$4) {
+            $ptr = 6;
             continue main;
         }
         if (!$this.$blocked.$isEmpty()) {
             $blockedremoved = 0;
-            var$1 = $this.$blocked;
-            var$4 = $rt_createArray(cssa_Char, 0);
-            $ptr = 5;
+            var$2 = $this.$blocked;
+            var$3 = $rt_createArray(cssa_Char, 0);
+            $ptr = 3;
             continue main;
         }
         cwu_PathFinder_$callClinit();
         $this.$idx2 = cwu_Random_Int(cwu_PathFinder_NEIGHBOURS8.data.length);
-        $ptr = 4;
+        $ptr = 2;
         continue main;
-    case 3:
-        $tmp = var$1.$next();
+    case 5:
+        $tmp = var$2.$hasNext();
         if ($rt_suspending()) {
             break main;
         }
-        var$5 = $tmp;
-        $ch = var$5;
+        var$4 = $tmp;
+        if (var$4) {
+            $ptr = 7;
+            continue main;
+        }
+        if (!$this.$blocked.$isEmpty())
+            return 1;
+        $this.$left30 = $this.$left30 - 1 | 0;
+        if ($this.$left30 > 0) {
+            var$11 = cwu_Random_IntRange(1, 3);
+            $ptr = 14;
+            continue main;
+        }
+        var$2 = $rt_cls(cssiw_CursedWand);
+        var$12 = $rt_s(5273);
+        var$3 = $rt_createArray(jl_Object, 0);
+        $ptr = 15;
+        continue main;
+    case 6:
+        $tmp = var$2.$next();
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$12 = $tmp;
+        $ch = var$12;
         try {
-            var$5 = $ch.$sprite0;
-            $ptr = 6;
+            var$12 = $ch.$sprite0;
+            $ptr = 11;
             continue main;
         } catch ($$e) {
             $$je = $rt_wrapException($$e);
@@ -589393,62 +589506,92 @@ cssab_GravityChaosTracker_act = $this => {
                 throw $$e;
             }
         }
-        $ptr = 2;
+        $ptr = 4;
         continue main;
-    case 4:
-        $tmp = cssa_Actor_chars();
+    case 7:
+        $tmp = var$2.$next();
         if ($rt_suspending()) {
             break main;
         }
-        var$1 = $tmp;
-        var$1 = var$1.$iterator();
-        $ptr = 7;
-        continue main;
-    case 5:
-        $tmp = var$1.$toArray(var$4);
+        var$12 = $tmp;
+        $ch = var$12;
+        $ptr = 8;
+    case 8:
+        cssa_Char$Property_$callClinit();
         if ($rt_suspending()) {
             break main;
         }
-        var$4 = $tmp;
-        var$4 = var$4.data;
-        var$2 = var$4.length;
-        var$7 = 0;
-        if (var$7 >= var$2) {
-            if ($blockedremoved && !$this.$blocked.$isEmpty())
-                return 1;
-            var$1 = $this.$blocked;
+        var$12 = cssa_Char$Property_IMMOVABLE;
+        $ptr = 9;
+    case 9:
+        a: {
+            $tmp = cssa_Char_hasProp($ch, var$12);
+            if ($rt_suspending()) {
+                break main;
+            }
+            var$4 = $tmp;
+            if (!var$4) {
+                if (!$this.$positiveOnly)
+                    break a;
+                var$12 = $ch.$alignment;
+                cssa_Char$Alignment_$callClinit();
+                if (var$12 !== cssa_Char$Alignment_ALLY)
+                    break a;
+            }
+            $ptr = 5;
+            continue main;
+        }
+        if ($ch instanceof cssam_Mob) {
+            var$12 = $ch;
+            if (var$12.$state0 === var$12.$SLEEPING)
+                var$12.$state0 = var$12.$WANDERING;
+        }
+        $path = new cssm_Ballistica;
+        var$4 = $ch.$pos6;
+        var$5 = $ch.$pos6 + cwu_PathFinder_NEIGHBOURS8.data[$this.$idx2] | 0;
+        var$10 = 6;
+        $ptr = 28;
+        continue main;
+    case 10:
+        cssm_Ballistica__init_($path, var$8, var$10, var$9);
+        if ($rt_suspending()) {
+            break main;
+        }
+        if ($path.$dist.$intValue() == 1) {
+            var$10 = $path.$collisionPos.$intValue();
             $ptr = 13;
             continue main;
         }
-        $ch = var$4[var$7];
-        $path = new cssm_Ballistica;
-        var$9 = $ch.$pos6;
-        var$10 = $ch.$pos6;
-        cwu_PathFinder_$callClinit();
-        var$10 = var$10 + cwu_PathFinder_NEIGHBOURS8.data[$this.$idx2] | 0;
-        var$11 = 6;
-        $ptr = 11;
+        if ($ch instanceof cssah_Hero) {
+            var$2 = $ch;
+            $ptr = 26;
+            continue main;
+        }
+        var$10 = 3;
+        var$9 = 0;
+        var$8 = 0;
+        $ptr = 24;
         continue main;
-    case 6:
+    case 11:
         a: {
             try {
-                jl_Object_monitorEnter(var$5);
+                jl_Object_monitorEnter(var$12);
                 if ($rt_suspending()) {
                     break main;
                 }
                 try {
                     if (!$ch.$sprite0.$isMoving) {
-                        jl_Object_monitorExit(var$5);
+                        jl_Object_monitorExit(var$12);
                         break a;
                     }
-                    var$12 = $ch.$sprite0;
-                    $ptr = 12;
+                    var$13 = $ch.$sprite0;
+                    $ptr = 27;
                     continue main;
                 } catch ($$e) {
                     $$je = $rt_wrapException($$e);
-                    var$12 = $$je;
-                    jl_Object_monitorExit(var$5);
-                    $rt_throw(var$12);
+                    var$13 = $$je;
+                    jl_Object_monitorExit(var$12);
+                    $rt_throw(var$13);
 
                 }
             } catch ($$e) {
@@ -589460,111 +589603,185 @@ cssab_GravityChaosTracker_act = $this => {
                 }
             }
         }
-        $ptr = 2;
+        $ptr = 4;
         continue main;
-    case 7:
-        $tmp = var$1.$hasNext();
+    case 12:
+        var$2.$clear();
+        if ($rt_suspending()) {
+            break main;
+        }
+        $this.$left30 = $this.$left30 - 1 | 0;
+        if ($this.$left30 > 0) {
+            var$11 = cwu_Random_IntRange(1, 3);
+            $ptr = 19;
+            continue main;
+        }
+        var$2 = $rt_cls(cssiw_CursedWand);
+        var$12 = $rt_s(5273);
+        var$3 = $rt_createArray(jl_Object, 0);
+        $ptr = 20;
+        continue main;
+    case 13:
+        $tmp = cssa_Actor_findChar(var$10);
         if ($rt_suspending()) {
             break main;
         }
         var$2 = $tmp;
-        if (var$2) {
-            $ptr = 8;
-            continue main;
-        }
-        if (!$this.$blocked.$isEmpty())
-            return 1;
-        $this.$left30 = $this.$left30 - 1 | 0;
-        if ($this.$left30 > 0) {
-            var$13 = cwu_Random_IntRange(1, 3);
-            $ptr = 15;
-            continue main;
-        }
-        var$1 = $rt_cls(cssiw_CursedWand);
-        var$5 = $rt_s(5273);
-        var$4 = $rt_createArray(jl_Object, 0);
-        $ptr = 16;
-        continue main;
-    case 8:
-        $tmp = var$1.$next();
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$5 = $tmp;
-        $ch = var$5;
-        $ptr = 9;
-    case 9:
-        cssa_Char$Property_$callClinit();
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$5 = cssa_Char$Property_IMMOVABLE;
-        $ptr = 10;
-    case 10:
-        a: {
-            $tmp = cssa_Char_hasProp($ch, var$5);
-            if ($rt_suspending()) {
-                break main;
+        if (var$2 === null) {
+            if ($ch instanceof cssah_Hero) {
+                var$2 = $ch;
+                $ptr = 26;
+                continue main;
             }
-            var$2 = $tmp;
-            if (!var$2) {
-                if (!$this.$positiveOnly)
-                    break a;
-                var$5 = $ch.$alignment;
-                cssa_Char$Alignment_$callClinit();
-                if (var$5 !== cssa_Char$Alignment_ALLY)
-                    break a;
-            }
-            $ptr = 7;
+            var$10 = 3;
+            var$9 = 0;
+            var$8 = 0;
+            $ptr = 24;
             continue main;
         }
-        if ($ch instanceof cssam_Mob) {
-            var$5 = $ch;
-            if (var$5.$state0 === var$5.$SLEEPING)
-                var$5.$state0 = var$5.$WANDERING;
+        var$5 = var$5 + 1 | 0;
+        if (var$5 >= var$4) {
+            if ($blockedremoved && !$this.$blocked.$isEmpty())
+                return 1;
+            var$2 = $this.$blocked;
+            $ptr = 12;
+            continue main;
         }
+        $ch = var$3[var$5];
         $path = new cssm_Ballistica;
-        var$2 = $ch.$pos6;
-        var$9 = $ch.$pos6 + cwu_PathFinder_NEIGHBOURS8.data[$this.$idx2] | 0;
-        var$7 = 6;
-        $ptr = 28;
+        var$8 = $ch.$pos6;
+        var$9 = $ch.$pos6;
+        cwu_PathFinder_$callClinit();
+        var$10 = var$9 + cwu_PathFinder_NEIGHBOURS8.data[$this.$idx2] | 0;
+        var$9 = 6;
+        $ptr = 10;
         continue main;
-    case 11:
-        cssm_Ballistica__init_($path, var$9, var$10, var$11);
+    case 14:
+        $this.$spend(var$11);
         if ($rt_suspending()) {
             break main;
         }
-        if ($path.$dist.$intValue() == 1) {
-            var$9 = $path.$collisionPos.$intValue();
-            $ptr = 14;
-            continue main;
+        return 1;
+    case 15:
+        $tmp = cssm_Messages_get0(var$2, var$12, var$3);
+        if ($rt_suspending()) {
+            break main;
         }
-        if ($ch instanceof cssah_Hero) {
-            var$1 = $ch;
-            $ptr = 27;
-            continue main;
+        var$2 = $tmp;
+        var$3 = $rt_createArray(jl_Object, 0);
+        $ptr = 16;
+    case 16:
+        cssu_GLog_w(var$2, var$3);
+        if ($rt_suspending()) {
+            break main;
         }
-        var$9 = 3;
-        var$10 = 0;
-        var$11 = 0;
+        cwna_Sample_$callClinit();
+        var$2 = cwna_Sample_INSTANCE;
+        var$12 = $rt_s(2436);
+        $ptr = 17;
+    case 17:
+        cwna_Sample_play(var$2, var$12);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $ptr = 18;
+    case 18:
+        $this.$detach0();
+        if ($rt_suspending()) {
+            break main;
+        }
+        return 1;
+    case 19:
+        $this.$spend(var$11);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return 1;
+    case 20:
+        $tmp = cssm_Messages_get0(var$2, var$12, var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$2 = $tmp;
+        var$3 = $rt_createArray(jl_Object, 0);
+        $ptr = 21;
+    case 21:
+        cssu_GLog_w(var$2, var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        cwna_Sample_$callClinit();
+        var$2 = cwna_Sample_INSTANCE;
+        var$12 = $rt_s(2436);
+        $ptr = 22;
+    case 22:
+        cwna_Sample_play(var$2, var$12);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $ptr = 23;
+    case 23:
+        $this.$detach0();
+        if ($rt_suspending()) {
+            break main;
+        }
+        return 1;
+    case 24:
+        cssiw_WandOfBlastWave_throwChar($ch, $path, var$10, var$9, var$8, $this);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$2 = $this.$blocked;
         $ptr = 25;
+    case 25:
+        var$2.$remove0($ch);
+        if ($rt_suspending()) {
+            break main;
+        }
+        $blockedremoved = 1;
+        var$5 = var$5 + 1 | 0;
+        if (var$5 >= var$4) {
+            if ($blockedremoved && !$this.$blocked.$isEmpty())
+                return 1;
+            var$2 = $this.$blocked;
+            $ptr = 12;
+            continue main;
+        }
+        $ch = var$3[var$5];
+        $path = new cssm_Ballistica;
+        var$8 = $ch.$pos6;
+        var$9 = $ch.$pos6;
+        cwu_PathFinder_$callClinit();
+        var$10 = var$9 + cwu_PathFinder_NEIGHBOURS8.data[$this.$idx2] | 0;
+        var$9 = 6;
+        $ptr = 10;
         continue main;
-    case 12:
+    case 26:
+        var$2.$interrupt();
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$10 = 3;
+        var$9 = 0;
+        var$8 = 0;
+        $ptr = 24;
+        continue main;
+    case 27:
         a: {
             try {
                 b: {
                     try {
-                        jl_Object_wait(var$12);
+                        jl_Object_wait(var$13);
                         if ($rt_suspending()) {
                             break main;
                         }
-                        jl_Object_monitorExit(var$5);
+                        jl_Object_monitorExit(var$12);
                         break b;
                     } catch ($$e) {
                         $$je = $rt_wrapException($$e);
-                        var$12 = $$je;
-                        jl_Object_monitorExit(var$5);
-                        $rt_throw(var$12);
+                        var$13 = $$je;
+                        jl_Object_monitorExit(var$12);
+                        $rt_throw(var$13);
 
                     }
                 }
@@ -589578,236 +589795,75 @@ cssab_GravityChaosTracker_act = $this => {
                 }
             }
         }
-        $ptr = 2;
-        continue main;
-    case 13:
-        var$1.$clear();
-        if ($rt_suspending()) {
-            break main;
-        }
-        $this.$left30 = $this.$left30 - 1 | 0;
-        if ($this.$left30 > 0) {
-            var$13 = cwu_Random_IntRange(1, 3);
-            $ptr = 20;
-            continue main;
-        }
-        var$1 = $rt_cls(cssiw_CursedWand);
-        var$5 = $rt_s(5273);
-        var$4 = $rt_createArray(jl_Object, 0);
-        $ptr = 21;
-        continue main;
-    case 14:
-        $tmp = cssa_Actor_findChar(var$9);
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$1 = $tmp;
-        if (var$1 === null) {
-            if ($ch instanceof cssah_Hero) {
-                var$1 = $ch;
-                $ptr = 27;
-                continue main;
-            }
-            var$9 = 3;
-            var$10 = 0;
-            var$11 = 0;
-            $ptr = 25;
-            continue main;
-        }
-        var$7 = var$7 + 1 | 0;
-        if (var$7 >= var$2) {
-            if ($blockedremoved && !$this.$blocked.$isEmpty())
-                return 1;
-            var$1 = $this.$blocked;
-            $ptr = 13;
-            continue main;
-        }
-        $ch = var$4[var$7];
-        $path = new cssm_Ballistica;
-        var$9 = $ch.$pos6;
-        var$10 = $ch.$pos6;
-        cwu_PathFinder_$callClinit();
-        var$10 = var$10 + cwu_PathFinder_NEIGHBOURS8.data[$this.$idx2] | 0;
-        var$11 = 6;
-        $ptr = 11;
-        continue main;
-    case 15:
-        $this.$spend(var$13);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return 1;
-    case 16:
-        $tmp = cssm_Messages_get0(var$1, var$5, var$4);
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$1 = $tmp;
-        var$4 = $rt_createArray(jl_Object, 0);
-        $ptr = 17;
-    case 17:
-        cssu_GLog_w(var$1, var$4);
-        if ($rt_suspending()) {
-            break main;
-        }
-        cwna_Sample_$callClinit();
-        var$1 = cwna_Sample_INSTANCE;
-        var$5 = $rt_s(2436);
-        $ptr = 18;
-    case 18:
-        cwna_Sample_play(var$1, var$5);
-        if ($rt_suspending()) {
-            break main;
-        }
-        $ptr = 19;
-    case 19:
-        $this.$detach0();
-        if ($rt_suspending()) {
-            break main;
-        }
-        return 1;
-    case 20:
-        $this.$spend(var$13);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return 1;
-    case 21:
-        $tmp = cssm_Messages_get0(var$1, var$5, var$4);
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$1 = $tmp;
-        var$4 = $rt_createArray(jl_Object, 0);
-        $ptr = 22;
-    case 22:
-        cssu_GLog_w(var$1, var$4);
-        if ($rt_suspending()) {
-            break main;
-        }
-        cwna_Sample_$callClinit();
-        var$1 = cwna_Sample_INSTANCE;
-        var$5 = $rt_s(2436);
-        $ptr = 23;
-    case 23:
-        cwna_Sample_play(var$1, var$5);
-        if ($rt_suspending()) {
-            break main;
-        }
-        $ptr = 24;
-    case 24:
-        $this.$detach0();
-        if ($rt_suspending()) {
-            break main;
-        }
-        return 1;
-    case 25:
-        cssiw_WandOfBlastWave_throwChar($ch, $path, var$9, var$10, var$11, $this);
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$1 = $this.$blocked;
-        $ptr = 26;
-    case 26:
-        var$1.$remove0($ch);
-        if ($rt_suspending()) {
-            break main;
-        }
-        $blockedremoved = 1;
-        var$7 = var$7 + 1 | 0;
-        if (var$7 >= var$2) {
-            if ($blockedremoved && !$this.$blocked.$isEmpty())
-                return 1;
-            var$1 = $this.$blocked;
-            $ptr = 13;
-            continue main;
-        }
-        $ch = var$4[var$7];
-        $path = new cssm_Ballistica;
-        var$9 = $ch.$pos6;
-        var$10 = $ch.$pos6;
-        cwu_PathFinder_$callClinit();
-        var$10 = var$10 + cwu_PathFinder_NEIGHBOURS8.data[$this.$idx2] | 0;
-        var$11 = 6;
-        $ptr = 11;
-        continue main;
-    case 27:
-        var$1.$interrupt();
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$9 = 3;
-        var$10 = 0;
-        var$11 = 0;
-        $ptr = 25;
+        $ptr = 4;
         continue main;
     case 28:
-        cssm_Ballistica__init_($path, var$2, var$9, var$7);
+        cssm_Ballistica__init_($path, var$4, var$5, var$10);
         if ($rt_suspending()) {
             break main;
         }
         if ($path.$dist.$intValue() == 1) {
-            var$2 = $path.$collisionPos.$intValue();
+            var$4 = $path.$collisionPos.$intValue();
             $ptr = 29;
             continue main;
         }
         if ($ch instanceof cssah_Hero) {
-            var$5 = $ch;
+            var$12 = $ch;
             $ptr = 31;
             continue main;
         }
-        var$2 = 3;
-        var$9 = 0;
-        var$7 = 0;
+        var$4 = 3;
+        var$5 = 0;
+        var$10 = 0;
         $ptr = 30;
         continue main;
     case 29:
-        $tmp = cssa_Actor_findChar(var$2);
+        $tmp = cssa_Actor_findChar(var$4);
         if ($rt_suspending()) {
             break main;
         }
-        var$5 = $tmp;
-        if (var$5 !== null) {
-            var$5 = $this.$blocked;
+        var$12 = $tmp;
+        if (var$12 !== null) {
+            var$12 = $this.$blocked;
             $ptr = 32;
             continue main;
         }
         if ($ch instanceof cssah_Hero) {
-            var$5 = $ch;
+            var$12 = $ch;
             $ptr = 31;
             continue main;
         }
-        var$2 = 3;
-        var$9 = 0;
-        var$7 = 0;
+        var$4 = 3;
+        var$5 = 0;
+        var$10 = 0;
         $ptr = 30;
     case 30:
-        cssiw_WandOfBlastWave_throwChar($ch, $path, var$2, var$9, var$7, $this);
+        cssiw_WandOfBlastWave_throwChar($ch, $path, var$4, var$5, var$10, $this);
         if ($rt_suspending()) {
             break main;
         }
-        $ptr = 7;
+        $ptr = 5;
         continue main;
     case 31:
-        var$5.$interrupt();
+        var$12.$interrupt();
         if ($rt_suspending()) {
             break main;
         }
-        var$2 = 3;
-        var$9 = 0;
-        var$7 = 0;
+        var$4 = 3;
+        var$5 = 0;
+        var$10 = 0;
         $ptr = 30;
         continue main;
     case 32:
-        var$5.$add($ch);
+        var$12.$add($ch);
         if ($rt_suspending()) {
             break main;
         }
-        $ptr = 7;
+        $ptr = 5;
         continue main;
     default: $rt_invalidPointer();
     }}
-    $rt_nativeThread().push($this, var$1, var$2, $blockedremoved, var$4, var$5, $ch, var$7, $path, var$9, var$10, var$11, var$12, var$13, $ptr);
+    $rt_nativeThread().push($this, $blockedremoved, var$2, var$3, var$4, var$5, $ch, $path, var$8, var$9, var$10, var$11, var$12, var$13, $ptr);
 },
 cssab_GravityChaosTracker_desc = $this => {
     let var$1, var$2, $desc, var$4, var$5, var$6, $ptr, $tmp;
@@ -599180,43 +599236,6 @@ cssl_CavesBossLevel$2_call = $this => {
     cwna_Music_$callClinit();
     cwna_Music_fadeOut(cwna_Music_INSTANCE, 5.0, cssl_CavesBossLevel$2$1__init_0($this));
 };
-function cssl_CavesBossLevel$1() {
-    jl_Object.call(this);
-    this.$this$0684 = null;
-}
-let cssl_CavesBossLevel$1__init_ = ($this, $this$0) => {
-    $this.$this$0684 = $this$0;
-    jl_Object__init_($this);
-},
-cssl_CavesBossLevel$1__init_0 = var_0 => {
-    let var_1 = new cssl_CavesBossLevel$1();
-    cssl_CavesBossLevel$1__init_(var_1, var_0);
-    return var_1;
-},
-cssl_CavesBossLevel$1_call = $this => {
-    let var$1, var$2, var$3, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        cwna_Music_$callClinit();
-        var$1 = cwna_Music_INSTANCE;
-        var$2 = $rt_s(5372);
-        var$3 = 1;
-        $ptr = 1;
-    case 1:
-        cwna_Music_play(var$1, var$2, var$3);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, var$1, var$2, var$3, $ptr);
-};
 function cssiw_CursedWand$1() {
     let a = this; jl_Object.call(a);
     a.$val$effect = null;
@@ -599271,6 +599290,43 @@ cssiw_CursedWand$1_call = $this => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, var$1, var$2, var$3, var$4, var$5, $ptr);
+};
+function cssl_CavesBossLevel$1() {
+    jl_Object.call(this);
+    this.$this$0684 = null;
+}
+let cssl_CavesBossLevel$1__init_ = ($this, $this$0) => {
+    $this.$this$0684 = $this$0;
+    jl_Object__init_($this);
+},
+cssl_CavesBossLevel$1__init_0 = var_0 => {
+    let var_1 = new cssl_CavesBossLevel$1();
+    cssl_CavesBossLevel$1__init_(var_1, var_0);
+    return var_1;
+},
+cssl_CavesBossLevel$1_call = $this => {
+    let var$1, var$2, var$3, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        cwna_Music_$callClinit();
+        var$1 = cwna_Music_INSTANCE;
+        var$2 = $rt_s(5372);
+        var$3 = 1;
+        $ptr = 1;
+    case 1:
+        cwna_Music_play(var$1, var$2, var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, var$1, var$2, var$3, $ptr);
 };
 function cssam_GnollTrickster$Wandering() {
     cssam_Mob$Wandering.call(this);
@@ -610971,96 +611027,6 @@ cbggg_Material_equals = ($this, $other) => {
 },
 cbggg_Material__clinit_ = () => {
     cbggg_Material_counter = 0;
-};
-function cssw_WndMonkAbilities$1() {
-    let a = this; cssu_RedButton.call(a);
-    a.$val$abil = null;
-    a.$this$0215 = null;
-}
-let cssw_WndMonkAbilities$1__init_ = ($this, $this$0, $label, $size, var$4) => {
-    let $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$4 = $thread.pop();$size = $thread.pop();$label = $thread.pop();$this$0 = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $this.$this$0215 = $this$0;
-        $this.$val$abil = var$4;
-        $ptr = 1;
-    case 1:
-        cssu_RedButton__init_0($this, $label, $size);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $this$0, $label, $size, var$4, $ptr);
-},
-cssw_WndMonkAbilities$1__init_0 = (var_0, var_1, var_2, var_3) => {
-    let var_4 = new cssw_WndMonkAbilities$1();
-    cssw_WndMonkAbilities$1__init_(var_4, var_0, var_1, var_2, var_3);
-    return var_4;
-},
-cssw_WndMonkAbilities$1_onClick = $this => {
-    let var$1, var$2, var$3, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $ptr = 1;
-    case 1:
-        cssu_Button_onClick($this);
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$1 = $this.$this$0215;
-        $ptr = 2;
-    case 2:
-        var$1.$hide();
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$1 = $this.$val$abil;
-        $ptr = 3;
-    case 3:
-        $tmp = var$1.$targetingPrompt();
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$1 = $tmp;
-        if (var$1 === null) {
-            var$2 = $this.$val$abil;
-            css_Dungeon_$callClinit();
-            var$1 = css_Dungeon_hero;
-            var$3 = null;
-            $ptr = 4;
-            continue main;
-        }
-        $this.$this$0215.$abilityBeingUsed = $this.$val$abil;
-        var$1 = $this.$this$0215.$listener10;
-        $ptr = 5;
-        continue main;
-    case 4:
-        var$2.$doAbility(var$1, var$3);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    case 5:
-        csss_GameScene_selectCell(var$1);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, var$1, var$2, var$3, $ptr);
 },
 cssab_MonkEnergy$MonkAbility$Dash = $rt_classWithoutFields(cssab_MonkEnergy$MonkAbility),
 cssab_MonkEnergy$MonkAbility$Dash__init_ = $this => {
@@ -611308,6 +611274,96 @@ cssab_MonkEnergy$MonkAbility$Dash_doAbility = ($this, $hero, $target) => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, $hero, $target, $range, var$4, var$5, var$6, var$7, var$8, var$9, $dash, var$11, var$12, $ptr);
+};
+function cssw_WndMonkAbilities$1() {
+    let a = this; cssu_RedButton.call(a);
+    a.$val$abil = null;
+    a.$this$0215 = null;
+}
+let cssw_WndMonkAbilities$1__init_ = ($this, $this$0, $label, $size, var$4) => {
+    let $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$4 = $thread.pop();$size = $thread.pop();$label = $thread.pop();$this$0 = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $this.$this$0215 = $this$0;
+        $this.$val$abil = var$4;
+        $ptr = 1;
+    case 1:
+        cssu_RedButton__init_0($this, $label, $size);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $this$0, $label, $size, var$4, $ptr);
+},
+cssw_WndMonkAbilities$1__init_0 = (var_0, var_1, var_2, var_3) => {
+    let var_4 = new cssw_WndMonkAbilities$1();
+    cssw_WndMonkAbilities$1__init_(var_4, var_0, var_1, var_2, var_3);
+    return var_4;
+},
+cssw_WndMonkAbilities$1_onClick = $this => {
+    let var$1, var$2, var$3, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $ptr = 1;
+    case 1:
+        cssu_Button_onClick($this);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$1 = $this.$this$0215;
+        $ptr = 2;
+    case 2:
+        var$1.$hide();
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$1 = $this.$val$abil;
+        $ptr = 3;
+    case 3:
+        $tmp = var$1.$targetingPrompt();
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$1 = $tmp;
+        if (var$1 === null) {
+            var$2 = $this.$val$abil;
+            css_Dungeon_$callClinit();
+            var$1 = css_Dungeon_hero;
+            var$3 = null;
+            $ptr = 4;
+            continue main;
+        }
+        $this.$this$0215.$abilityBeingUsed = $this.$val$abil;
+        var$1 = $this.$this$0215.$listener10;
+        $ptr = 5;
+        continue main;
+    case 4:
+        var$2.$doAbility(var$1, var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    case 5:
+        csss_GameScene_selectCell(var$1);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, var$1, var$2, var$3, $ptr);
 };
 function cwg_Shader() {
     jl_Object.call(this);
@@ -650944,7 +651000,7 @@ csss_InterlevelScene_create = $this => {
                 break main;
             }
             var$3 = $tmp;
-            if (!var$3) {
+            if (!var$3 && !cwu_DeviceCompat_isWebGL()) {
                 if (css_Dungeon_hero === null)
                     break l;
                 css_Statistics_$callClinit();
@@ -664054,6 +664110,8 @@ csss_GameScene_waitForActorThread = ($this, $msToWait, $interrupt) => {
     }
     main: while (true) { switch ($ptr) {
     case 0:
+        if (cwu_DeviceCompat_isWebGL())
+            return cssa_Actor_processing() ? 0 : 1;
         csss_GameScene_$callClinit();
         if (csss_GameScene_actorThread !== null && csss_GameScene_actorThread.$isAlive()) {
             var$3 = csss_GameScene_actorThread;
@@ -664379,7 +664437,7 @@ csss_GameScene_update = $this => {
                 $this.$tagAction = $this.$action0.$visible1;
                 $this.$tagResume = $this.$resume0.$visible1;
                 if ($tagAppearing) {
-                    $ptr = 12;
+                    $ptr = 13;
                     continue main;
                 }
                 csss_GameScene_tagDisappeared = 1;
@@ -664398,12 +664456,19 @@ csss_GameScene_update = $this => {
                 }
                 var$4 = $tmp;
                 if (var$4) {
+                    if (cwu_DeviceCompat_isWebGL()) {
+                        if (!($this.$notifyDelay <= 0.0))
+                            break c;
+                        $this.$notifyDelay = $this.$notifyDelay + 0.01666666753590107;
+                        $ptr = 7;
+                        continue main;
+                    }
                     if (csss_GameScene_actorThread !== null && csss_GameScene_actorThread.$isAlive()) {
                         if (!($this.$notifyDelay <= 0.0))
                             break c;
                         $this.$notifyDelay = $this.$notifyDelay + 0.01666666753590107;
                         var$1 = csss_GameScene_actorThread;
-                        $ptr = 7;
+                        $ptr = 9;
                         continue main;
                     }
                     csss_GameScene_actorThread = csss_GameScene$4__init_0($this);
@@ -664429,16 +664494,16 @@ csss_GameScene_update = $this => {
                 continue main;
             }
             if (!($this.$tagAttack == $this.$attack4.$active0 && $this.$tagLoot == $this.$loot0.$visible1 && $this.$tagAction == $this.$action0.$visible1 && $this.$tagResume == $this.$resume0.$visible1)) {
-                b: {
-                    d: {
+                d: {
+                    e: {
                         if (!($this.$attack4.$active0 && !$this.$tagAttack) && !($this.$loot0.$visible1 && !$this.$tagLoot) && !($this.$action0.$visible1 && !$this.$tagAction)) {
                             if (!$this.$resume0.$visible1)
-                                break d;
+                                break e;
                             if ($this.$tagResume)
-                                break d;
+                                break e;
                         }
                         $tagAppearing = 1;
-                        break b;
+                        break d;
                     }
                     $tagAppearing = 0;
                 }
@@ -664447,7 +664512,7 @@ csss_GameScene_update = $this => {
                 $this.$tagAction = $this.$action0.$visible1;
                 $this.$tagResume = $this.$resume0.$visible1;
                 if ($tagAppearing) {
-                    $ptr = 12;
+                    $ptr = 13;
                     continue main;
                 }
                 csss_GameScene_tagDisappeared = 1;
@@ -664483,16 +664548,16 @@ csss_GameScene_update = $this => {
                 continue main;
             }
             if (!($this.$tagAttack == $this.$attack4.$active0 && $this.$tagLoot == $this.$loot0.$visible1 && $this.$tagAction == $this.$action0.$visible1 && $this.$tagResume == $this.$resume0.$visible1)) {
-                e: {
-                    f: {
+                f: {
+                    g: {
                         if (!($this.$attack4.$active0 && !$this.$tagAttack) && !($this.$loot0.$visible1 && !$this.$tagLoot) && !($this.$action0.$visible1 && !$this.$tagAction)) {
                             if (!$this.$resume0.$visible1)
-                                break f;
+                                break g;
                             if ($this.$tagResume)
-                                break f;
+                                break g;
                         }
                         $tagAppearing = 1;
-                        break e;
+                        break f;
                     }
                     $tagAppearing = 0;
                 }
@@ -664501,7 +664566,7 @@ csss_GameScene_update = $this => {
                 $this.$tagAction = $this.$action0.$visible1;
                 $this.$tagResume = $this.$resume0.$visible1;
                 if ($tagAppearing) {
-                    $ptr = 12;
+                    $ptr = 13;
                     continue main;
                 }
                 csss_GameScene_tagDisappeared = 1;
@@ -664513,22 +664578,9 @@ csss_GameScene_update = $this => {
             $ptr = 8;
             continue main;
         case 7:
-            jl_Object_monitorEnter(var$1);
+            cssa_Actor_process();
             if ($rt_suspending()) {
                 break main;
-            }
-            c: {
-                try {
-                    jl_Object_notify(csss_GameScene_actorThread);
-                    jl_Object_monitorExit(var$1);
-                    break c;
-                } catch ($$e) {
-                    $$je = $rt_wrapException($$e);
-                    var$5 = $$je;
-
-                }
-                jl_Object_monitorExit(var$1);
-                $rt_throw(var$5);
             }
             if (css_Dungeon_hero.$ready1 && !css_Dungeon_hero.$paralysed) {
                 var$1 = $this.$log0;
@@ -664562,7 +664614,7 @@ csss_GameScene_update = $this => {
                 $this.$tagAction = $this.$action0.$visible1;
                 $this.$tagResume = $this.$resume0.$visible1;
                 if ($tagAppearing) {
-                    $ptr = 12;
+                    $ptr = 13;
                     continue main;
                 }
                 csss_GameScene_tagDisappeared = 1;
@@ -664579,33 +664631,95 @@ csss_GameScene_update = $this => {
             }
             var$4 = $tmp;
             if (var$4) {
-                $ptr = 10;
+                $ptr = 11;
                 continue main;
             }
             var$1 = $this.$toDestroy;
-            $ptr = 9;
+            $ptr = 10;
+            continue main;
         case 9:
+            jl_Object_monitorEnter(var$1);
+            if ($rt_suspending()) {
+                break main;
+            }
+            c: {
+                try {
+                    jl_Object_notify(csss_GameScene_actorThread);
+                    jl_Object_monitorExit(var$1);
+                    break c;
+                } catch ($$e) {
+                    $$je = $rt_wrapException($$e);
+                    var$5 = $$je;
+
+                }
+                jl_Object_monitorExit(var$1);
+                $rt_throw(var$5);
+            }
+            if (css_Dungeon_hero.$ready1 && !css_Dungeon_hero.$paralysed) {
+                var$1 = $this.$log0;
+                $ptr = 6;
+                continue main;
+            }
+            if (csss_GameScene_updateTags) {
+                $this.$tagAttack = $this.$attack4.$active0;
+                $this.$tagLoot = $this.$loot0.$visible1;
+                $this.$tagAction = $this.$action0.$visible1;
+                $this.$tagResume = $this.$resume0.$visible1;
+                $ptr = 5;
+                continue main;
+            }
+            if (!($this.$tagAttack == $this.$attack4.$active0 && $this.$tagLoot == $this.$loot0.$visible1 && $this.$tagAction == $this.$action0.$visible1 && $this.$tagResume == $this.$resume0.$visible1)) {
+                h: {
+                    i: {
+                        if (!($this.$attack4.$active0 && !$this.$tagAttack) && !($this.$loot0.$visible1 && !$this.$tagLoot) && !($this.$action0.$visible1 && !$this.$tagAction)) {
+                            if (!$this.$resume0.$visible1)
+                                break i;
+                            if ($this.$tagResume)
+                                break i;
+                        }
+                        $tagAppearing = 1;
+                        break h;
+                    }
+                    $tagAppearing = 0;
+                }
+                $this.$tagAttack = $this.$attack4.$active0;
+                $this.$tagLoot = $this.$loot0.$visible1;
+                $this.$tagAction = $this.$action0.$visible1;
+                $this.$tagResume = $this.$resume0.$visible1;
+                if ($tagAppearing) {
+                    $ptr = 13;
+                    continue main;
+                }
+                csss_GameScene_tagDisappeared = 1;
+            }
+            csss_GameScene_cellSelector.$enable(css_Dungeon_hero.$ready1);
+            if ($this.$toDestroy.$isEmpty())
+                return;
+            var$1 = $this.$toDestroy.$iterator();
+            $ptr = 8;
+            continue main;
+        case 10:
             var$1.$clear();
             if ($rt_suspending()) {
                 break main;
             }
             return;
-        case 10:
+        case 11:
             $tmp = var$1.$next();
             if ($rt_suspending()) {
                 break main;
             }
             var$5 = $tmp;
             $g = var$5;
-            $ptr = 11;
-        case 11:
+            $ptr = 12;
+        case 12:
             $g.$destroy();
             if ($rt_suspending()) {
                 break main;
             }
             $ptr = 8;
             continue main;
-        case 12:
+        case 13:
             csss_GameScene_layoutTags();
             if ($rt_suspending()) {
                 break main;
@@ -668926,15 +669040,6 @@ csss_GameScene__clinit_ = () => {
     csss_GameScene_lastOffset = null;
     csss_GameScene_defaultCellListener = csss_GameScene$12__init_0();
 },
-cssia_TalismanOfForesight$CharDetectTracker = $rt_classWithoutFields(cssab_Buff),
-cssia_TalismanOfForesight$CharDetectTracker__init_ = $this => {
-    cssab_Buff__init_($this);
-},
-cssia_TalismanOfForesight$CharDetectTracker__init_0 = () => {
-    let var_0 = new cssia_TalismanOfForesight$CharDetectTracker();
-    cssia_TalismanOfForesight$CharDetectTracker__init_(var_0);
-    return var_0;
-},
 cssab_Bless = $rt_classWithoutFields(cssab_FlavourBuff),
 cssab_Bless__init_ = $this => {
     cssab_FlavourBuff__init_($this);
@@ -668952,6 +669057,15 @@ cssab_Bless_icon = $this => {
 },
 cssab_Bless_iconFadePercent = $this => {
     return jl_Math_max(0.0, (30.0 - $this.$visualcooldown()) / 30.0);
+},
+cssia_TalismanOfForesight$CharDetectTracker = $rt_classWithoutFields(cssab_Buff),
+cssia_TalismanOfForesight$CharDetectTracker__init_ = $this => {
+    cssab_Buff__init_($this);
+},
+cssia_TalismanOfForesight$CharDetectTracker__init_0 = () => {
+    let var_0 = new cssia_TalismanOfForesight$CharDetectTracker();
+    cssia_TalismanOfForesight$CharDetectTracker__init_(var_0);
+    return var_0;
 };
 function cssw_WndGameInProgress$2() {
     let a = this; cssu_RedButton.call(a);
@@ -855128,87 +855242,6 @@ cssw_WndJournal$2_hoverText = $this => {
     }}
     $rt_nativeThread().push($this, var$1, var$2, var$3, $ptr);
 };
-function cssw_WndJournal$1() {
-    cssw_WndTabbed$IconTab.call(this);
-    this.$this$0242 = null;
-}
-let cssw_WndJournal$1__init_ = ($this, $this$0, $icon) => {
-    let $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();$icon = $thread.pop();$this$0 = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $this.$this$0242 = $this$0;
-        $ptr = 1;
-    case 1:
-        cssw_WndTabbed$IconTab__init_($this, $this$0, $icon);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $this$0, $icon, $ptr);
-},
-cssw_WndJournal$1__init_0 = (var_0, var_1) => {
-    let var_2 = new cssw_WndJournal$1();
-    cssw_WndJournal$1__init_(var_2, var_0, var_1);
-    return var_2;
-},
-cssw_WndJournal$1_select = ($this, $value) => {
-    let var$2, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$2 = $thread.pop();$value = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $ptr = 1;
-    case 1:
-        cssw_WndTabbed$IconTab_select($this, $value);
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$2 = $this.$this$0242.$notesTab;
-        $this.$this$0242.$notesTab.$visible1 = $value;
-        var$2.$active0 = $value;
-        if ($value) {
-            cssw_WndJournal_$callClinit();
-            cssw_WndJournal_last_index = 0;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $value, var$2, $ptr);
-},
-cssw_WndJournal$1_hoverText = $this => {
-    let var$1, var$2, var$3, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        var$1 = $this.$this$0242.$notesTab;
-        var$2 = $rt_s(571);
-        var$3 = $rt_createArray(jl_Object, 0);
-        $ptr = 1;
-    case 1:
-        $tmp = cssm_Messages_get(var$1, var$2, var$3);
-        if ($rt_suspending()) {
-            break main;
-        }
-        var$2 = $tmp;
-        return var$2;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, var$1, var$2, var$3, $ptr);
-};
 function cssu_TalentsPane() {
     let a = this; cssu_ScrollPane.call(a);
     a.$panes = null;
@@ -855817,6 +855850,87 @@ cssu_TalentsPane_layout = $this => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, $i, var$2, var$3, $bottom, var$5, var$6, var$7, var$8, $top, var$10, $ptr);
+};
+function cssw_WndJournal$1() {
+    cssw_WndTabbed$IconTab.call(this);
+    this.$this$0242 = null;
+}
+let cssw_WndJournal$1__init_ = ($this, $this$0, $icon) => {
+    let $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();$icon = $thread.pop();$this$0 = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $this.$this$0242 = $this$0;
+        $ptr = 1;
+    case 1:
+        cssw_WndTabbed$IconTab__init_($this, $this$0, $icon);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $this$0, $icon, $ptr);
+},
+cssw_WndJournal$1__init_0 = (var_0, var_1) => {
+    let var_2 = new cssw_WndJournal$1();
+    cssw_WndJournal$1__init_(var_2, var_0, var_1);
+    return var_2;
+},
+cssw_WndJournal$1_select = ($this, $value) => {
+    let var$2, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$2 = $thread.pop();$value = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $ptr = 1;
+    case 1:
+        cssw_WndTabbed$IconTab_select($this, $value);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$2 = $this.$this$0242.$notesTab;
+        $this.$this$0242.$notesTab.$visible1 = $value;
+        var$2.$active0 = $value;
+        if ($value) {
+            cssw_WndJournal_$callClinit();
+            cssw_WndJournal_last_index = 0;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $value, var$2, $ptr);
+},
+cssw_WndJournal$1_hoverText = $this => {
+    let var$1, var$2, var$3, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$3 = $thread.pop();var$2 = $thread.pop();var$1 = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        var$1 = $this.$this$0242.$notesTab;
+        var$2 = $rt_s(571);
+        var$3 = $rt_createArray(jl_Object, 0);
+        $ptr = 1;
+    case 1:
+        $tmp = cssm_Messages_get(var$1, var$2, var$3);
+        if ($rt_suspending()) {
+            break main;
+        }
+        var$2 = $tmp;
+        return var$2;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, var$1, var$2, var$3, $ptr);
 },
 cssia_MageArmor = $rt_classWithoutFields(cssia_ClassArmor),
 cssia_MageArmor__init_ = $this => {
@@ -932554,6 +932668,21 @@ css_Chrome_get = $type => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($type, $Asset, var$3, var$4, var$5, var$6, var$7, var$8, var$9, var$10, var$11, $ptr);
+},
+css_Badges$1 = $rt_classWithoutFields(),
+css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass = null,
+css_Badges$1_$callClinit = () => {
+    css_Badges$1_$callClinit = $rt_eraseClinit(css_Badges$1);
+    css_Badges$1__clinit_();
+},
+css_Badges$1__clinit_ = () => {
+    css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass = $rt_createIntArray((cssah_HeroClass_values()).data.length);
+    css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass.data[jl_Enum_ordinal(cssah_HeroClass_WARRIOR)] = 1;
+    css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass.data[jl_Enum_ordinal(cssah_HeroClass_MAGE)] = 2;
+    css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass.data[jl_Enum_ordinal(cssah_HeroClass_ROGUE)] = 3;
+    css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass.data[jl_Enum_ordinal(cssah_HeroClass_HUNTRESS)] = 4;
+    css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass.data[jl_Enum_ordinal(cssah_HeroClass_DUELIST)] = 5;
+    css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass.data[jl_Enum_ordinal(cssah_HeroClass_CLERIC)] = 6;
 };
 function cssiw_WandOfBlastWave$1() {
     let a = this; jl_Object.call(a);
@@ -932805,21 +932934,6 @@ cssiw_WandOfBlastWave$1_call = $this => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, var$1, var$2, $oldPos, var$4, var$5, var$6, $ptr);
-},
-css_Badges$1 = $rt_classWithoutFields(),
-css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass = null,
-css_Badges$1_$callClinit = () => {
-    css_Badges$1_$callClinit = $rt_eraseClinit(css_Badges$1);
-    css_Badges$1__clinit_();
-},
-css_Badges$1__clinit_ = () => {
-    css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass = $rt_createIntArray((cssah_HeroClass_values()).data.length);
-    css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass.data[jl_Enum_ordinal(cssah_HeroClass_WARRIOR)] = 1;
-    css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass.data[jl_Enum_ordinal(cssah_HeroClass_MAGE)] = 2;
-    css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass.data[jl_Enum_ordinal(cssah_HeroClass_ROGUE)] = 3;
-    css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass.data[jl_Enum_ordinal(cssah_HeroClass_HUNTRESS)] = 4;
-    css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass.data[jl_Enum_ordinal(cssah_HeroClass_DUELIST)] = 5;
-    css_Badges$1_$SwitchMap$com$shatteredpixel$shatteredpixeldungeon$actors$hero$HeroClass.data[jl_Enum_ordinal(cssah_HeroClass_CLERIC)] = 6;
 };
 function ju_AbstractMap$KeySet$1() {
     let a = this; jl_Object.call(a);
@@ -941219,55 +941333,6 @@ cssahs_GuidingLight_desc = $this => {
 },
 cssahs_GuidingLight__clinit_ = () => {
     cssahs_GuidingLight_INSTANCE = cssahs_GuidingLight__init_0();
-},
-csslrse_LibraryHallEntranceRoom = $rt_classWithoutFields(csslrs_LibraryHallRoom),
-csslrse_LibraryHallEntranceRoom__init_ = $this => {
-    csslrs_LibraryHallRoom__init_($this);
-},
-csslrse_LibraryHallEntranceRoom__init_0 = () => {
-    let var_0 = new csslrse_LibraryHallEntranceRoom();
-    csslrse_LibraryHallEntranceRoom__init_(var_0);
-    return var_0;
-},
-csslrse_LibraryHallEntranceRoom_isEntrance = $this => {
-    return 1;
-},
-csslrse_LibraryHallEntranceRoom_paint = ($this, $level) => {
-    let $p, $entrance, var$4, var$5, $ptr, $tmp;
-    $ptr = 0;
-    if ($rt_resuming()) {
-        let $thread = $rt_nativeThread();
-        $ptr = $thread.pop();var$5 = $thread.pop();var$4 = $thread.pop();$entrance = $thread.pop();$p = $thread.pop();$level = $thread.pop();$this = $thread.pop();
-    }
-    main: while (true) { switch ($ptr) {
-    case 0:
-        $ptr = 1;
-    case 1:
-        csslrs_LibraryHallRoom_paint($this, $level);
-        if ($rt_suspending()) {
-            break main;
-        }
-        while (true) {
-            $p = $this.$random(2);
-            if ($level.$map0.data[$level.$pointToCell($p)] == 33)
-                break;
-        }
-        $entrance = $level.$pointToCell($p);
-        csslp_Painter_set($level, $entrance, 7);
-        var$4 = $level.$transitions;
-        var$5 = new csslf_LevelTransition;
-        csslf_LevelTransition$Type_$callClinit();
-        csslf_LevelTransition__init_(var$5, $level, $entrance, csslf_LevelTransition$Type_REGULAR_ENTRANCE);
-        $ptr = 2;
-    case 2:
-        var$4.$add(var$5);
-        if ($rt_suspending()) {
-            break main;
-        }
-        return;
-    default: $rt_invalidPointer();
-    }}
-    $rt_nativeThread().push($this, $level, $p, $entrance, var$4, var$5, $ptr);
 };
 function cssiw_SpiritBow$SpiritArrow() {
     let a = this; cssiwm_MissileWeapon.call(a);
@@ -941808,6 +941873,55 @@ cssiw_SpiritBow$SpiritArrow_access$100 = () => {
     cssi_Item_$callClinit();
     return cssi_Item_curUser;
 },
+csslrse_LibraryHallEntranceRoom = $rt_classWithoutFields(csslrs_LibraryHallRoom),
+csslrse_LibraryHallEntranceRoom__init_ = $this => {
+    csslrs_LibraryHallRoom__init_($this);
+},
+csslrse_LibraryHallEntranceRoom__init_0 = () => {
+    let var_0 = new csslrse_LibraryHallEntranceRoom();
+    csslrse_LibraryHallEntranceRoom__init_(var_0);
+    return var_0;
+},
+csslrse_LibraryHallEntranceRoom_isEntrance = $this => {
+    return 1;
+},
+csslrse_LibraryHallEntranceRoom_paint = ($this, $level) => {
+    let $p, $entrance, var$4, var$5, $ptr, $tmp;
+    $ptr = 0;
+    if ($rt_resuming()) {
+        let $thread = $rt_nativeThread();
+        $ptr = $thread.pop();var$5 = $thread.pop();var$4 = $thread.pop();$entrance = $thread.pop();$p = $thread.pop();$level = $thread.pop();$this = $thread.pop();
+    }
+    main: while (true) { switch ($ptr) {
+    case 0:
+        $ptr = 1;
+    case 1:
+        csslrs_LibraryHallRoom_paint($this, $level);
+        if ($rt_suspending()) {
+            break main;
+        }
+        while (true) {
+            $p = $this.$random(2);
+            if ($level.$map0.data[$level.$pointToCell($p)] == 33)
+                break;
+        }
+        $entrance = $level.$pointToCell($p);
+        csslp_Painter_set($level, $entrance, 7);
+        var$4 = $level.$transitions;
+        var$5 = new csslf_LevelTransition;
+        csslf_LevelTransition$Type_$callClinit();
+        csslf_LevelTransition__init_(var$5, $level, $entrance, csslf_LevelTransition$Type_REGULAR_ENTRANCE);
+        $ptr = 2;
+    case 2:
+        var$4.$add(var$5);
+        if ($rt_suspending()) {
+            break main;
+        }
+        return;
+    default: $rt_invalidPointer();
+    }}
+    $rt_nativeThread().push($this, $level, $p, $entrance, var$4, var$5, $ptr);
+},
 cgxgtbwf_HEXCoder = $rt_classWithoutFields(),
 cgxgtbwf_HEXCoder_HEX_CHARS = null,
 cgxgtbwf_HEXCoder_HEX_BYTES = null,
@@ -942099,8 +942213,8 @@ cssl_PrisonBossLevel$State_$VALUES = null,
 cssl_PrisonBossLevel$State_$callClinit = () => {
     cssl_PrisonBossLevel$State_$callClinit = $rt_eraseClinit(cssl_PrisonBossLevel$State);
     cssl_PrisonBossLevel$State__clinit_();
-},
-cssl_PrisonBossLevel$State__init_0 = ($this, var$1, var$2) => {
+};
+let cssl_PrisonBossLevel$State__init_0 = ($this, var$1, var$2) => {
     cssl_PrisonBossLevel$State_$callClinit();
     jl_Enum__init_($this, var$1, var$2);
 },
@@ -957286,6 +957400,32 @@ cssamn_Blacksmith$Quest_rewardsAvailable = () => {
 },
 cssamn_Blacksmith$Quest__clinit_ = () => {
     cssamn_Blacksmith$Quest_type = 0;
+},
+cssiw_WandOfLightning$LightningCharge = $rt_classWithoutFields(cssab_FlavourBuff),
+cssiw_WandOfLightning$LightningCharge_DURATION = 0.0,
+cssiw_WandOfLightning$LightningCharge_$callClinit = () => {
+    cssiw_WandOfLightning$LightningCharge_$callClinit = $rt_eraseClinit(cssiw_WandOfLightning$LightningCharge);
+    cssiw_WandOfLightning$LightningCharge__clinit_();
+},
+cssiw_WandOfLightning$LightningCharge__init_ = $this => {
+    cssiw_WandOfLightning$LightningCharge_$callClinit();
+    cssab_FlavourBuff__init_($this);
+    cssab_Buff$buffType_$callClinit();
+    $this.$type1 = cssab_Buff$buffType_POSITIVE;
+},
+cssiw_WandOfLightning$LightningCharge__init_0 = () => {
+    let var_0 = new cssiw_WandOfLightning$LightningCharge();
+    cssiw_WandOfLightning$LightningCharge__init_(var_0);
+    return var_0;
+},
+cssiw_WandOfLightning$LightningCharge_icon = $this => {
+    return 55;
+},
+cssiw_WandOfLightning$LightningCharge_tintIcon = ($this, $icon) => {
+    $icon.$hardlight(1.0, 1.0, 0.0);
+};
+let cssiw_WandOfLightning$LightningCharge__clinit_ = () => {
+    cssiw_WandOfLightning$LightningCharge_DURATION = 10.0;
 };
 function cssu_ScrollPane$PointerController() {
     let a = this; cwn_ScrollArea.call(a);
@@ -957464,32 +957604,6 @@ cssu_ScrollPane$PointerController_scroll = ($this, $current) => {
     default: $rt_invalidPointer();
     }}
     $rt_nativeThread().push($this, $current, $c, var$3, var$4, var$5, var$6, $ptr);
-},
-cssiw_WandOfLightning$LightningCharge = $rt_classWithoutFields(cssab_FlavourBuff),
-cssiw_WandOfLightning$LightningCharge_DURATION = 0.0,
-cssiw_WandOfLightning$LightningCharge_$callClinit = () => {
-    cssiw_WandOfLightning$LightningCharge_$callClinit = $rt_eraseClinit(cssiw_WandOfLightning$LightningCharge);
-    cssiw_WandOfLightning$LightningCharge__clinit_();
-},
-cssiw_WandOfLightning$LightningCharge__init_ = $this => {
-    cssiw_WandOfLightning$LightningCharge_$callClinit();
-    cssab_FlavourBuff__init_($this);
-    cssab_Buff$buffType_$callClinit();
-    $this.$type1 = cssab_Buff$buffType_POSITIVE;
-},
-cssiw_WandOfLightning$LightningCharge__init_0 = () => {
-    let var_0 = new cssiw_WandOfLightning$LightningCharge();
-    cssiw_WandOfLightning$LightningCharge__init_(var_0);
-    return var_0;
-},
-cssiw_WandOfLightning$LightningCharge_icon = $this => {
-    return 55;
-},
-cssiw_WandOfLightning$LightningCharge_tintIcon = ($this, $icon) => {
-    $icon.$hardlight(1.0, 1.0, 0.0);
-},
-cssiw_WandOfLightning$LightningCharge__clinit_ = () => {
-    cssiw_WandOfLightning$LightningCharge_DURATION = 10.0;
 },
 cssib_PotionBandolier = $rt_classWithoutFields(cssib_Bag),
 cssib_PotionBandolier__init_ = $this => {
@@ -998708,9 +998822,9 @@ cssw_WndTradeItem$1, "WndTradeItem$1", 8, cssu_RedButton, [], 0, [cssw_WndTradeI
 cbgggs_BaseShader$Setter, "BaseShader$Setter", 119, jl_Object, [], 1537, [cbgggs_BaseShader,cbgggs_BaseShader,"Setter"], 0, 0,
 cbgggs_BaseShader$LocalSetter, "BaseShader$LocalSetter", 119, jl_Object, [cbgggs_BaseShader$Setter], 1025, [cbgggs_BaseShader,cbgggs_BaseShader,"LocalSetter"], 0, ["$_init_0", $rt_wrapFunctionVararg(cbgggs_BaseShader$LocalSetter__init_), "$isGlobal", $rt_wrapFunction2(cbgggs_BaseShader$LocalSetter_isGlobal)],
 cssamn_Blacksmith$2, "Blacksmith$2", 14, jl_Object, [cwu_Callback], 0, [cssamn_Blacksmith,0,0], 0, ["$_init_617", $rt_wrapFunction1(cssamn_Blacksmith$2__init_), "$call", $rt_wrapFunction0(cssamn_Blacksmith$2_call)],
-cssl_CityBossLevel$2$1, "CityBossLevel$2$1", 66, jl_Object, [cwu_Callback], 0, [cssl_CityBossLevel$2,0,0], 0, ["$_init_616", $rt_wrapFunction1(cssl_CityBossLevel$2$1__init_), "$call", $rt_wrapFunction0(cssl_CityBossLevel$2$1_call)],
 cssw_WndTradeItem$4, "WndTradeItem$4", 8, cssu_RedButton, [], 0, [cssw_WndTradeItem,0,0], 0, ["$_init_722", $rt_wrapFunction3(cssw_WndTradeItem$4__init_), "$onClick", $rt_wrapFunction0(cssw_WndTradeItem$4_onClick)],
 cssw_WndBlacksmith$1, "WndBlacksmith$1", 8, cssu_RedButton, [], 0, [cssw_WndBlacksmith,0,0], 0, ["$_init_710", function(var_1, var_2, var_3, var_4, var_5) { cssw_WndBlacksmith$1__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$onClick", $rt_wrapFunction0(cssw_WndBlacksmith$1_onClick)],
+cssl_CityBossLevel$2$1, "CityBossLevel$2$1", 66, jl_Object, [cwu_Callback], 0, [cssl_CityBossLevel$2,0,0], 0, ["$_init_616", $rt_wrapFunction1(cssl_CityBossLevel$2$1__init_), "$call", $rt_wrapFunction0(cssl_CityBossLevel$2$1_call)],
 csst_TerrainFeaturesTilemap, "TerrainFeaturesTilemap", 10, csst_DungeonTilemap, [], 1, [0,0,0], 0, ["$_init_118", $rt_wrapFunction2(csst_TerrainFeaturesTilemap__init_), "$getTileVisual", $rt_wrapFunction3(csst_TerrainFeaturesTilemap_getTileVisual), "$growPlant", $rt_wrapFunction1(csst_TerrainFeaturesTilemap_growPlant)],
 cssamn_Blacksmith$3, "Blacksmith$3", 14, jl_Object, [cwu_Callback], 0, [cssamn_Blacksmith,0,0], 0, ["$_init_619", $rt_wrapFunction2(cssamn_Blacksmith$3__init_), "$call", $rt_wrapFunction0(cssamn_Blacksmith$3_call)],
 cssw_WndTradeItem$5, "WndTradeItem$5", 8, cssu_RedButton, [], 0, [cssw_WndTradeItem,0,0], 0, ["$_init_723", function(var_1, var_2, var_3, var_4, var_5, var_6, var_7) { cssw_WndTradeItem$5__init_(this, var_1, var_2, var_3, var_4, var_5, var_6, var_7); }, "$onClick", $rt_wrapFunction0(cssw_WndTradeItem$5_onClick)],
@@ -998719,8 +998833,8 @@ jla_Annotation, "Annotation", 151, jl_Object, [], 9729, [0,0,0], 0, 0,
 jla_Documented, "Documented", 151, jl_Object, [jla_Annotation], 9729, [0,0,0], 0, 0,
 cssw_WndTradeItem$2, "WndTradeItem$2", 8, cssu_RedButton, [], 0, [cssw_WndTradeItem,0,0], 0, ["$_init_721", $rt_wrapFunction4(cssw_WndTradeItem$2__init_), "$onClick", $rt_wrapFunction0(cssw_WndTradeItem$2_onClick)],
 cssw_WndSettings$UITab, "WndSettings$UITab", 8, cwnu_Component, [], 0, [cssw_WndSettings,cssw_WndSettings,"UITab"], 0, ["$createChildren", $rt_wrapFunction0(cssw_WndSettings$UITab_createChildren), "$layout", $rt_wrapFunction0(cssw_WndSettings$UITab_layout)],
-cssw_WndTradeItem$3, "WndTradeItem$3", 8, cssu_RedButton, [], 0, [cssw_WndTradeItem,0,0], 0, ["$_init_721", $rt_wrapFunction4(cssw_WndTradeItem$3__init_), "$onClick", $rt_wrapFunction0(cssw_WndTradeItem$3_onClick)],
 cssamn_Blacksmith$1, "Blacksmith$1", 14, jl_Object, [cwu_Callback], 0, [cssamn_Blacksmith,0,0], 0, ["$_init_618", $rt_wrapFunction3(cssamn_Blacksmith$1__init_0), "$call", $rt_wrapFunction0(cssamn_Blacksmith$1_call)],
+cssw_WndTradeItem$3, "WndTradeItem$3", 8, cssu_RedButton, [], 0, [cssw_WndTradeItem,0,0], 0, ["$_init_721", $rt_wrapFunction4(cssw_WndTradeItem$3__init_), "$onClick", $rt_wrapFunction0(cssw_WndTradeItem$3_onClick)],
 cssiw_Weapon$Enchantment, "Weapon$Enchantment", 48, jl_Object, [cwu_Bundlable], 1025, [cssiw_Weapon,cssiw_Weapon,"Enchantment"], () => cssiw_Weapon$Enchantment_$callClinit(), ["$_init_0", $rt_wrapFunctionVararg(cssiw_Weapon$Enchantment__init_), "$procChanceMultiplier", $rt_wrapFunction1(cssiw_Weapon$Enchantment_procChanceMultiplier), "$name", $rt_wrapFunction0(cssiw_Weapon$Enchantment_name), "$name0", $rt_wrapFunction1(cssiw_Weapon$Enchantment_name0), "$desc", $rt_wrapFunction0(cssiw_Weapon$Enchantment_desc),
 "$curse", $rt_wrapFunction0(cssiw_Weapon$Enchantment_curse), "$restoreFromBundle", $rt_wrapFunction1(cssiw_Weapon$Enchantment_restoreFromBundle), "$storeInBundle", $rt_wrapFunction1(cssiw_Weapon$Enchantment_storeInBundle)],
 cssiwc_Displacing, "Displacing", 49, cssiw_Weapon$Enchantment, [], 1, [0,0,0], () => cssiwc_Displacing_$callClinit(), ["$_init_0", $rt_wrapFunction0(cssiwc_Displacing__init_), "$proc3", $rt_wrapFunction4(cssiwc_Displacing_proc), "$curse", $rt_wrapFunction0(cssiwc_Displacing_curse), "$glowing", $rt_wrapFunction0(cssiwc_Displacing_glowing)],
@@ -999169,8 +999283,8 @@ cssep_PoisonParticle$1, "PoisonParticle$1", 29, cwnp_Emitter$Factory, [], 0, [cs
 cssamn_Ghost$2, "Ghost$2", 14, jl_Object, [cwu_Callback], 0, [cssamn_Ghost,0,0], 0, ["$_init_789", $rt_wrapFunction1(cssamn_Ghost$2__init_), "$call", $rt_wrapFunction0(cssamn_Ghost$2_call)],
 cssp_Blindweed$Seed, "Blindweed$Seed", 33, cssp_Plant$Seed, [], 1, [cssp_Blindweed,cssp_Blindweed,"Seed"], 0, ["$_init_0", $rt_wrapFunction0(cssp_Blindweed$Seed__init_)],
 cssamn_Ghost$1, "Ghost$1", 14, jl_Object, [cwu_Callback], 0, [cssamn_Ghost,0,0], 0, ["$_init_789", $rt_wrapFunction1(cssamn_Ghost$1__init_), "$call", $rt_wrapFunction0(cssamn_Ghost$1_call)],
-cssep_FlameParticle$1, "FlameParticle$1", 29, cwnp_Emitter$Factory, [], 0, [cssep_FlameParticle,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssep_FlameParticle$1__init_), "$emit0", $rt_wrapFunction4(cssep_FlameParticle$1_emit), "$lightMode", $rt_wrapFunction0(cssep_FlameParticle$1_lightMode)],
 cssamn_Ghost$3, "Ghost$3", 14, jl_Object, [cwu_Callback], 0, [cssamn_Ghost,0,0], 0, ["$_init_790", $rt_wrapFunction2(cssamn_Ghost$3__init_), "$call", $rt_wrapFunction0(cssamn_Ghost$3_call)],
+cssep_FlameParticle$1, "FlameParticle$1", 29, cwnp_Emitter$Factory, [], 0, [cssep_FlameParticle,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssep_FlameParticle$1__init_), "$emit0", $rt_wrapFunction4(cssep_FlameParticle$1_emit), "$lightMode", $rt_wrapFunction0(cssep_FlameParticle$1_lightMode)],
 cssuc_v0_2_X_Changes, 0, jl_Object, [], 1, 0, 0, 0,
 jur_CompositeRangeSet, "CompositeRangeSet", 143, jur_JointSet, [], 0, [0,0,0], 0, ["$_init_691", $rt_wrapFunction2(jur_CompositeRangeSet__init_0), "$matches", $rt_wrapFunction3(jur_CompositeRangeSet_matches), "$setNext", $rt_wrapFunction1(jur_CompositeRangeSet_setNext), "$getName", $rt_wrapFunction0(jur_CompositeRangeSet_getName), "$hasConsumed", $rt_wrapFunction1(jur_CompositeRangeSet_hasConsumed), "$first", $rt_wrapFunction1(jur_CompositeRangeSet_first)],
 cssib_Bomb, "Bomb", 41, cssi_Item, [], 1, [0,0,0], () => cssib_Bomb_$callClinit(), ["$_init_0", $rt_wrapFunction0(cssib_Bomb__init_), "$isSimilar", $rt_wrapFunction1(cssib_Bomb_isSimilar), "$explodesDestructively", $rt_wrapFunction0(cssib_Bomb_explodesDestructively), "$explosionRange", $rt_wrapFunction0(cssib_Bomb_explosionRange), "$actions", $rt_wrapFunction1(cssib_Bomb_actions), "$execute", $rt_wrapFunction2(cssib_Bomb_execute), "$createFuse", $rt_wrapFunction0(cssib_Bomb_createFuse), "$onThrow", $rt_wrapFunction1(cssib_Bomb_onThrow),
@@ -999853,8 +999967,8 @@ jn_FloatBufferImpl, "FloatBufferImpl", 144, jn_FloatBuffer, [], 1024, [0,0,0], 0
 ju_Hashtable$5$iterator$lambda$_4_0, "Hashtable$5$iterator$lambda$_4_0", 140, jl_Object, [ju_MapEntry$Type], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(ju_Hashtable$5$iterator$lambda$_4_0__init_), "$get61", $rt_wrapFunction1(ju_Hashtable$5$iterator$lambda$_4_0_get)],
 otrf_VirtualFileSystem, "VirtualFileSystem", 169, jl_Object, [], 1537, [0,0,0], 0, 0,
 otrfm_InMemoryVirtualFileSystem, "InMemoryVirtualFileSystem", 170, jl_Object, [otrf_VirtualFileSystem], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(otrfm_InMemoryVirtualFileSystem__init_), "$getFile", $rt_wrapFunction1(otrfm_InMemoryVirtualFileSystem_getFile), "$getUserDir", $rt_wrapFunction0(otrfm_InMemoryVirtualFileSystem_getUserDir), "$isWindows", $rt_wrapFunction0(otrfm_InMemoryVirtualFileSystem_isWindows)],
-cssw_WndHeroInfo$ArmorAbilityInfoTab$1, "WndHeroInfo$ArmorAbilityInfoTab$1", 8, cssu_IconButton, [], 0, [cssw_WndHeroInfo$ArmorAbilityInfoTab,0,0], 0, ["$_init_800", function(var_1, var_2, var_3, var_4, var_5) { cssw_WndHeroInfo$ArmorAbilityInfoTab$1__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$onClick", $rt_wrapFunction0(cssw_WndHeroInfo$ArmorAbilityInfoTab$1_onClick)],
 cssl_CavesLevel$1, "CavesLevel$1", 66, jl_Object, [cwu_Callback], 0, [cssl_CavesLevel,0,0], 0, ["$_init_136", $rt_wrapFunction4(cssl_CavesLevel$1__init_), "$call", $rt_wrapFunction0(cssl_CavesLevel$1_call)],
+cssw_WndHeroInfo$ArmorAbilityInfoTab$1, "WndHeroInfo$ArmorAbilityInfoTab$1", 8, cssu_IconButton, [], 0, [cssw_WndHeroInfo$ArmorAbilityInfoTab,0,0], 0, ["$_init_800", function(var_1, var_2, var_3, var_4, var_5) { cssw_WndHeroInfo$ArmorAbilityInfoTab$1__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$onClick", $rt_wrapFunction0(cssw_WndHeroInfo$ArmorAbilityInfoTab$1_onClick)],
 cssw_WndAndroidLocalBackupRestore$3$1, "WndAndroidLocalBackupRestore$3$1", 8, cssw_WndHardNotification, [], 0, [cssw_WndAndroidLocalBackupRestore$3,0,0], 0, ["$_init_515", function(var_1, var_2, var_3, var_4, var_5, var_6, var_7) { cssw_WndAndroidLocalBackupRestore$3$1__init_(this, var_1, var_2, var_3, var_4, var_5, var_6, var_7); }, "$buttonPressed", $rt_wrapFunction0(cssw_WndAndroidLocalBackupRestore$3$1_buttonPressed), "$onBackPressed", $rt_wrapFunction0(cssw_WndAndroidLocalBackupRestore$3$1_onBackPressed)],
 otjb_TimerHandler, 0, jl_Object, [otj_JSObject], 1537, 0, 0, 0,
 cgxgtbwa_AssetDownloadImpl$loadBinary$lambda$_3_0, "AssetDownloadImpl$loadBinary$lambda$_3_0", 91, jl_Object, [otjb_TimerHandler], 1, [0,0,0], 0, ["$_init_813", $rt_wrapFunction4(cgxgtbwa_AssetDownloadImpl$loadBinary$lambda$_3_0__init_), "$onTimer", $rt_wrapFunction0(cgxgtbwa_AssetDownloadImpl$loadBinary$lambda$_3_0_onTimer)],
@@ -999904,9 +1000018,9 @@ cssiwc_Polarized, "Polarized", 49, cssiw_Weapon$Enchantment, [], 1, [0,0,0], () 
 jur_CharClass$18, "CharClass$18", 143, jur_AbstractCharClass, [], 0, [jur_CharClass,0,0], 0, ["$_init_255", $rt_wrapFunction2(jur_CharClass$18__init_), "$contains5", $rt_wrapFunction1(jur_CharClass$18_contains), "$toString", $rt_wrapFunction0(jur_CharClass$18_toString)],
 otji_JSClassObjectToExpose, 0, jl_Object, [jla_Annotation], 9729, 0, 0, 0,
 csslrq_MineGiantRoom, "MineGiantRoom", 78, csslrs_CaveRoom, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(csslrq_MineGiantRoom__init_), "$sizeCatProbs", $rt_wrapFunction0(csslrq_MineGiantRoom_sizeCatProbs), "$fill9", $rt_wrapFunction0(csslrq_MineGiantRoom_fill), "$mobSpawnWeight", $rt_wrapFunction0(csslrq_MineGiantRoom_mobSpawnWeight), "$paint", $rt_wrapFunction1(csslrq_MineGiantRoom_paint)],
+cssah_HeroAction$OpenChest, "HeroAction$OpenChest", 18, cssah_HeroAction, [], 1, [cssah_HeroAction,cssah_HeroAction,"OpenChest"], 0, ["$_init_18", $rt_wrapFunction1(cssah_HeroAction$OpenChest__init_0)],
 cbggga_ColorAttribute, "ColorAttribute", 121, cbggg_Attribute, [], 1, [0,0,0], () => cbggga_ColorAttribute_$callClinit(), ["$_init_300", $rt_wrapFunction1(cbggga_ColorAttribute__init_), "$_init_419", $rt_wrapFunction2(cbggga_ColorAttribute__init_0), "$_init_420", $rt_wrapFunction1(cbggga_ColorAttribute__init_1), "$copy7", $rt_wrapFunction0(cbggga_ColorAttribute_copy), "$hashCode", $rt_wrapFunction0(cbggga_ColorAttribute_hashCode), "$compareTo7", $rt_wrapFunction1(cbggga_ColorAttribute_compareTo0), "$compareTo4",
 $rt_wrapFunction1(cbggga_ColorAttribute_compareTo)],
-cssah_HeroAction$OpenChest, "HeroAction$OpenChest", 18, cssah_HeroAction, [], 1, [cssah_HeroAction,cssah_HeroAction,"OpenChest"], 0, ["$_init_18", $rt_wrapFunction1(cssah_HeroAction$OpenChest__init_0)],
 jur_CharClass$13, "CharClass$13", 143, jur_AbstractCharClass, [], 0, [jur_CharClass,0,0], 0, ["$_init_252", $rt_wrapFunction2(jur_CharClass$13__init_), "$contains5", $rt_wrapFunction1(jur_CharClass$13_contains)],
 cssis_WildEnergy, "WildEnergy", 64, cssis_TargetedSpell, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssis_WildEnergy__init_), "$fx0", $rt_wrapFunction2(cssis_WildEnergy_fx), "$affectTarget0", $rt_wrapFunction2(cssis_WildEnergy_affectTarget), "$value", $rt_wrapFunction0(cssis_WildEnergy_value), "$energyVal", $rt_wrapFunction0(cssis_WildEnergy_energyVal)],
 jur_CharClass$12, "CharClass$12", 143, jur_AbstractCharClass, [], 0, [jur_CharClass,0,0], 0, ["$_init_252", $rt_wrapFunction2(jur_CharClass$12__init_), "$contains5", $rt_wrapFunction1(jur_CharClass$12_contains)],
@@ -999981,8 +1000095,8 @@ $rt_wrapFunction0(cbgu_JsonValue_isNumber), "$isDouble", $rt_wrapFunction0(cbgu_
 css_Bones, 0, jl_Object, [], 1, 0, () => css_Bones_$callClinit(), 0,
 cbgggm_Animation, "Animation", 122, jl_Object, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cbgggm_Animation__init_)],
 csslrs_CrystalPathRoom$1, "CrystalPathRoom$1", 71, jl_Object, [ju_Comparator], 0, [csslrs_CrystalPathRoom,0,0], 0, ["$_init_1018", $rt_wrapFunction1(csslrs_CrystalPathRoom$1__init_), "$compare4", $rt_wrapFunction2(csslrs_CrystalPathRoom$1_compare), "$compare", $rt_wrapFunction2(csslrs_CrystalPathRoom$1_compare0)],
-csslrs_CrystalPathRoom$2, "CrystalPathRoom$2", 71, jl_Object, [ju_Comparator], 0, [csslrs_CrystalPathRoom,0,0], 0, ["$_init_1018", $rt_wrapFunction1(csslrs_CrystalPathRoom$2__init_), "$compare4", $rt_wrapFunction2(csslrs_CrystalPathRoom$2_compare0), "$compare", $rt_wrapFunction2(csslrs_CrystalPathRoom$2_compare)],
 cssl_HallsBossLevel$2$1, "HallsBossLevel$2$1", 66, cssw_WndOptions, [], 0, [cssl_HallsBossLevel$2,0,0], 0, ["$_init_465", function(var_1, var_2, var_3, var_4, var_5) { cssl_HallsBossLevel$2$1__init_(this, var_1, var_2, var_3, var_4, var_5); }, "$onSelect", $rt_wrapFunction1(cssl_HallsBossLevel$2$1_onSelect)],
+csslrs_CrystalPathRoom$2, "CrystalPathRoom$2", 71, jl_Object, [ju_Comparator], 0, [csslrs_CrystalPathRoom,0,0], 0, ["$_init_1018", $rt_wrapFunction1(csslrs_CrystalPathRoom$2__init_), "$compare4", $rt_wrapFunction2(csslrs_CrystalPathRoom$2_compare0), "$compare", $rt_wrapFunction2(csslrs_CrystalPathRoom$2_compare)],
 csslt_PoisonDartTrap, "PoisonDartTrap", 68, csslt_Trap, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(csslt_PoisonDartTrap__init_), "$poisonAmount", $rt_wrapFunction0(csslt_PoisonDartTrap_poisonAmount), "$canTarget", $rt_wrapFunction1(csslt_PoisonDartTrap_canTarget), "$activate", $rt_wrapFunction0(csslt_PoisonDartTrap_activate)],
 csslt_TenguDartTrap, "TenguDartTrap", 68, csslt_PoisonDartTrap, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(csslt_TenguDartTrap__init_), "$poisonAmount", $rt_wrapFunction0(csslt_TenguDartTrap_poisonAmount), "$canTarget", $rt_wrapFunction1(csslt_TenguDartTrap_canTarget)],
 cssah_HeroAction$Alchemy, "HeroAction$Alchemy", 18, cssah_HeroAction, [], 1, [cssah_HeroAction,cssah_HeroAction,"Alchemy"], 0, ["$_init_18", $rt_wrapFunction1(cssah_HeroAction$Alchemy__init_)],
@@ -1000029,8 +1000143,8 @@ cssu_OptionSlider, "OptionSlider", 31, cwnu_Component, [], 1025, [0,0,0], 0, ["$
 csss_HeroSelectScene$GameOptions$WndRandomize$3, "HeroSelectScene$GameOptions$WndRandomize$3", 35, cssu_OptionSlider, [], 0, [csss_HeroSelectScene$GameOptions$WndRandomize,0,0], 0, ["$_init_701", function(var_1, var_2, var_3, var_4, var_5, var_6, var_7) { csss_HeroSelectScene$GameOptions$WndRandomize$3__init_(this, var_1, var_2, var_3, var_4, var_5, var_6, var_7); }, "$onChange", $rt_wrapFunction0(csss_HeroSelectScene$GameOptions$WndRandomize$3_onChange)],
 csss_HeroSelectScene$GameOptions$WndRandomize$2, "HeroSelectScene$GameOptions$WndRandomize$2", 35, cssu_CheckBox, [], 0, [csss_HeroSelectScene$GameOptions$WndRandomize,0,0], 0, ["$_init_700", $rt_wrapFunction3(csss_HeroSelectScene$GameOptions$WndRandomize$2__init_), "$checked", $rt_wrapFunction1(csss_HeroSelectScene$GameOptions$WndRandomize$2_checked)],
 csss_HeroSelectScene$GameOptions$WndRandomize$1, "HeroSelectScene$GameOptions$WndRandomize$1", 35, cssu_CheckBox, [], 0, [csss_HeroSelectScene$GameOptions$WndRandomize,0,0], 0, ["$_init_700", $rt_wrapFunction3(csss_HeroSelectScene$GameOptions$WndRandomize$1__init_), "$checked", $rt_wrapFunction1(csss_HeroSelectScene$GameOptions$WndRandomize$1_checked)],
-csss_HeroSelectScene$GameOptions$WndRandomize$5, "HeroSelectScene$GameOptions$WndRandomize$5", 35, cssu_RedButton, [], 0, [csss_HeroSelectScene$GameOptions$WndRandomize,0,0], 0, ["$_init_700", $rt_wrapFunction3(csss_HeroSelectScene$GameOptions$WndRandomize$5__init_), "$onClick", $rt_wrapFunction0(csss_HeroSelectScene$GameOptions$WndRandomize$5_onClick)],
 cssw_WndBlacksmith$WndSmith$1, "WndBlacksmith$WndSmith$1", 8, cssu_ItemButton, [], 0, [cssw_WndBlacksmith$WndSmith,0,0], 0, ["$_init_997", $rt_wrapFunction3(cssw_WndBlacksmith$WndSmith$1__init_), "$onClick", $rt_wrapFunction0(cssw_WndBlacksmith$WndSmith$1_onClick)],
+csss_HeroSelectScene$GameOptions$WndRandomize$5, "HeroSelectScene$GameOptions$WndRandomize$5", 35, cssu_RedButton, [], 0, [csss_HeroSelectScene$GameOptions$WndRandomize,0,0], 0, ["$_init_700", $rt_wrapFunction3(csss_HeroSelectScene$GameOptions$WndRandomize$5__init_), "$onClick", $rt_wrapFunction0(csss_HeroSelectScene$GameOptions$WndRandomize$5_onClick)],
 cssamn_VaultTokenDoor, "VaultTokenDoor", 14, cssamn_NPC, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssamn_VaultTokenDoor__init_), "$throwItems", $rt_wrapFunction0(cssamn_VaultTokenDoor_throwItems), "$interact", $rt_wrapFunction1(cssamn_VaultTokenDoor_interact), "$defenseSkill", $rt_wrapFunction1(cssamn_VaultTokenDoor_defenseSkill), "$damage", $rt_wrapFunction2(cssamn_VaultTokenDoor_damage), "$add5", $rt_wrapFunction1(cssamn_VaultTokenDoor_add), "$reset16", $rt_wrapFunction0(cssamn_VaultTokenDoor_reset)],
 csss_HeroSelectScene$GameOptions$WndRandomize$4, "HeroSelectScene$GameOptions$WndRandomize$4", 35, cssu_RedButton, [], 0, [csss_HeroSelectScene$GameOptions$WndRandomize,0,0], 0, ["$_init_700", $rt_wrapFunction3(csss_HeroSelectScene$GameOptions$WndRandomize$4__init_), "$onClick", $rt_wrapFunction0(csss_HeroSelectScene$GameOptions$WndRandomize$4_onClick)],
 csss_RatSprite, "RatSprite", 9, csss_MobSprite, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(csss_RatSprite__init_)],
@@ -1000202,8 +1000316,8 @@ cgxgtbw_WebPreferences, "WebPreferences", 90, jl_Object, [cbg_Preferences], 1, [
 csst_DungeonTilemapDataAccessor, 0, jl_Object, [], 1, 0, 0, 0,
 cssiw_WandOfPrismaticLight, "WandOfPrismaticLight", 42, cssiw_DamageWand, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssiw_WandOfPrismaticLight__init_), "$min2", $rt_wrapFunction1(cssiw_WandOfPrismaticLight_min), "$max1", $rt_wrapFunction1(cssiw_WandOfPrismaticLight_max), "$onZap", $rt_wrapFunction1(cssiw_WandOfPrismaticLight_onZap), "$upgradeStat2", $rt_wrapFunction1(cssiw_WandOfPrismaticLight_upgradeStat2), "$upgradeStat3", $rt_wrapFunction1(cssiw_WandOfPrismaticLight_upgradeStat3), "$fx0", $rt_wrapFunction2(cssiw_WandOfPrismaticLight_fx),
 "$onHit", $rt_wrapFunction4(cssiw_WandOfPrismaticLight_onHit), "$staffFx", $rt_wrapFunction1(cssiw_WandOfPrismaticLight_staffFx)],
-cssij_RegionLorePage$Sewers, "RegionLorePage$Sewers", 54, cssij_DocumentPage, [], 1, [cssij_RegionLorePage,cssij_RegionLorePage,"Sewers"], 0, ["$_init_0", $rt_wrapFunction0(cssij_RegionLorePage$Sewers__init_), "$document", $rt_wrapFunction0(cssij_RegionLorePage$Sewers_document)],
 cssl_CavesBossLevel$PylonEnergy, "CavesBossLevel$PylonEnergy", 66, cssab_Blob, [], 1, [cssl_CavesBossLevel,cssl_CavesBossLevel,"PylonEnergy"], () => cssl_CavesBossLevel$PylonEnergy_$callClinit(), ["$_init_0", $rt_wrapFunction0(cssl_CavesBossLevel$PylonEnergy__init_), "$evolve", $rt_wrapFunction0(cssl_CavesBossLevel$PylonEnergy_evolve), "$fullyClear", $rt_wrapFunction0(cssl_CavesBossLevel$PylonEnergy_fullyClear), "$tileDesc0", $rt_wrapFunction0(cssl_CavesBossLevel$PylonEnergy_tileDesc), "$use", $rt_wrapFunction1(cssl_CavesBossLevel$PylonEnergy_use)],
+cssij_RegionLorePage$Sewers, "RegionLorePage$Sewers", 54, cssij_DocumentPage, [], 1, [cssij_RegionLorePage,cssij_RegionLorePage,"Sewers"], 0, ["$_init_0", $rt_wrapFunction0(cssij_RegionLorePage$Sewers__init_), "$document", $rt_wrapFunction0(cssij_RegionLorePage$Sewers_document)],
 ju_AbstractMap$Values, "AbstractMap$Values", 140, ju_AbstractCollection, [], 0, [ju_AbstractMap,ju_AbstractMap,0], 0, ["$size", $rt_wrapFunction0(ju_AbstractMap$Values_size), "$iterator", $rt_wrapFunction0(ju_AbstractMap$Values_iterator)],
 cssia_HolyTome$TomeRecharge, "HolyTome$TomeRecharge", 65, cssia_Artifact$ArtifactBuff, [cssu_ActionIndicator$Action], 1, [cssia_HolyTome,cssia_HolyTome,"TomeRecharge"], 0, ["$primaryVisual", $rt_wrapFunction0(cssu_ActionIndicator$Action_primaryVisual), "$secondaryVisual", $rt_wrapFunction0(cssu_ActionIndicator$Action_secondaryVisual), "$_init_897", $rt_wrapFunction1(cssia_HolyTome$TomeRecharge__init_), "$attachTo", $rt_wrapFunction1(cssia_HolyTome$TomeRecharge_attachTo), "$detach0", $rt_wrapFunction0(cssia_HolyTome$TomeRecharge_detach),
 "$act", $rt_wrapFunction0(cssia_HolyTome$TomeRecharge_act), "$actionName0", $rt_wrapFunction0(cssia_HolyTome$TomeRecharge_actionName), "$actionIcon", $rt_wrapFunction0(cssia_HolyTome$TomeRecharge_actionIcon), "$indicatorColor", $rt_wrapFunction0(cssia_HolyTome$TomeRecharge_indicatorColor), "$doAction", $rt_wrapFunction0(cssia_HolyTome$TomeRecharge_doAction)],
@@ -1001688,8 +1001802,8 @@ csss_LarvaSprite, "LarvaSprite", 9, csss_MobSprite, [], 1, [0,0,0], 0, ["$_init_
 $rt_metadata([cgxgtbw_WebClipboard$ClipboardWriteHandler, "WebClipboard$ClipboardWriteHandler", 90, jl_Object, [cgxgtbw_WebPermissions$TeaPermissionResult], 0, [cgxgtbw_WebClipboard,cgxgtbw_WebClipboard,"ClipboardWriteHandler"], 0, ["$granted", $rt_wrapFunction0(cgxgtbw_WebClipboard$ClipboardWriteHandler_granted), "$denied", $rt_wrapFunction0(cgxgtbw_WebClipboard$ClipboardWriteHandler_denied), "$prompt", $rt_wrapFunction0(cgxgtbw_WebClipboard$ClipboardWriteHandler_prompt)],
 cssaham_WildMagic$2$1, "WildMagic$2$1", 21, cwnt_Delayer, [], 0, [cssaham_WildMagic$2,0,0], 0, ["$_init_1182", $rt_wrapFunction2(cssaham_WildMagic$2$1__init_), "$onComplete0", $rt_wrapFunction0(cssaham_WildMagic$2$1_onComplete)],
 cssl_CavesBossLevel$2, "CavesBossLevel$2", 66, jl_Object, [cwu_Callback], 0, [cssl_CavesBossLevel,0,0], 0, ["$_init_1085", $rt_wrapFunction1(cssl_CavesBossLevel$2__init_), "$call", $rt_wrapFunction0(cssl_CavesBossLevel$2_call)],
-cssl_CavesBossLevel$1, "CavesBossLevel$1", 66, jl_Object, [cwu_Callback], 0, [cssl_CavesBossLevel,0,0], 0, ["$_init_1085", $rt_wrapFunction1(cssl_CavesBossLevel$1__init_), "$call", $rt_wrapFunction0(cssl_CavesBossLevel$1_call)],
 cssiw_CursedWand$1, "CursedWand$1", 42, jl_Object, [cwu_Callback], 0, [cssiw_CursedWand,0,0], 0, ["$_init_368", function(var_1, var_2, var_3, var_4, var_5, var_6) { cssiw_CursedWand$1__init_(this, var_1, var_2, var_3, var_4, var_5, var_6); }, "$call", $rt_wrapFunction0(cssiw_CursedWand$1_call)],
+cssl_CavesBossLevel$1, "CavesBossLevel$1", 66, jl_Object, [cwu_Callback], 0, [cssl_CavesBossLevel,0,0], 0, ["$_init_1085", $rt_wrapFunction1(cssl_CavesBossLevel$1__init_), "$call", $rt_wrapFunction0(cssl_CavesBossLevel$1_call)],
 cssam_GnollTrickster$Wandering, "GnollTrickster$Wandering", 13, cssam_Mob$Wandering, [], 1, [cssam_GnollTrickster,cssam_GnollTrickster,"Wandering"], 0, ["$_init_363", $rt_wrapFunction1(cssam_GnollTrickster$Wandering__init_), "$randomDestination0", $rt_wrapFunction0(cssam_GnollTrickster$Wandering_randomDestination)],
 csslrqv_VaultQuadrantsRoom, "VaultQuadrantsRoom", 79, csslrqv_VaultRoom, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(csslrqv_VaultQuadrantsRoom__init_), "$paint", $rt_wrapFunction1(csslrqv_VaultQuadrantsRoom_paint), "$canConnect", $rt_wrapFunction1(csslrqv_VaultQuadrantsRoom_canConnect)],
 jur_AbstractCharClass$LazyJavaDigit, "AbstractCharClass$LazyJavaDigit", 143, jur_AbstractCharClass$LazyCharClass, [], 0, [jur_AbstractCharClass,jur_AbstractCharClass,0], 0, ["$_init_0", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaDigit__init_), "$computeValue", $rt_wrapFunction0(jur_AbstractCharClass$LazyJavaDigit_computeValue)],
@@ -1001778,8 +1001892,8 @@ cssahs_HolyWard$HolyArmBuff, "HolyWard$HolyArmBuff", 26, cssab_FlavourBuff, [], 
 cssw_WndMonkAbilities$2, "WndMonkAbilities$2", 8, csss_CellSelector$Listener, [], 0, [cssw_WndMonkAbilities,0,0], 0, ["$_init_937", $rt_wrapFunction1(cssw_WndMonkAbilities$2__init_), "$onSelect0", $rt_wrapFunction1(cssw_WndMonkAbilities$2_onSelect), "$prompt0", $rt_wrapFunction0(cssw_WndMonkAbilities$2_prompt)],
 jur_AbstractCharClass$LazyJavaTitleCase$1, "AbstractCharClass$LazyJavaTitleCase$1", 143, jur_AbstractCharClass, [], 0, [jur_AbstractCharClass$LazyJavaTitleCase,0,0], 0, ["$_init_295", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaTitleCase$1__init_), "$contains5", $rt_wrapFunction1(jur_AbstractCharClass$LazyJavaTitleCase$1_contains)],
 cbggg_Material, "Material", 117, cbggg_Attributes, [], 1, [0,0,0], () => cbggg_Material_$callClinit(), ["$_init_0", $rt_wrapFunction0(cbggg_Material__init_1), "$_init_", $rt_wrapFunction1(cbggg_Material__init_0), "$_init_827", $rt_wrapFunction1(cbggg_Material__init_), "$_init_798", $rt_wrapFunction1(cbggg_Material__init_2), "$_init_797", $rt_wrapFunction2(cbggg_Material__init_3), "$copy4", $rt_wrapFunction0(cbggg_Material_copy), "$hashCode", $rt_wrapFunction0(cbggg_Material_hashCode), "$equals", $rt_wrapFunction1(cbggg_Material_equals)],
-cssw_WndMonkAbilities$1, "WndMonkAbilities$1", 8, cssu_RedButton, [], 0, [cssw_WndMonkAbilities,0,0], 0, ["$_init_938", $rt_wrapFunction4(cssw_WndMonkAbilities$1__init_), "$onClick", $rt_wrapFunction0(cssw_WndMonkAbilities$1_onClick)],
 cssab_MonkEnergy$MonkAbility$Dash, "MonkEnergy$MonkAbility$Dash", 27, cssab_MonkEnergy$MonkAbility, [], 1, [cssab_MonkEnergy$MonkAbility,cssab_MonkEnergy$MonkAbility,"Dash"], 0, ["$_init_0", $rt_wrapFunction0(cssab_MonkEnergy$MonkAbility$Dash__init_), "$energyCost", $rt_wrapFunction0(cssab_MonkEnergy$MonkAbility$Dash_energyCost), "$targetingPrompt", $rt_wrapFunction0(cssab_MonkEnergy$MonkAbility$Dash_targetingPrompt), "$doAbility", $rt_wrapFunction2(cssab_MonkEnergy$MonkAbility$Dash_doAbility)],
+cssw_WndMonkAbilities$1, "WndMonkAbilities$1", 8, cssu_RedButton, [], 0, [cssw_WndMonkAbilities,0,0], 0, ["$_init_938", $rt_wrapFunction4(cssw_WndMonkAbilities$1__init_), "$onClick", $rt_wrapFunction0(cssw_WndMonkAbilities$1_onClick)],
 cwg_Shader, "Shader", 127, jl_Object, [], 1, [0,0,0], () => cwg_Shader_$callClinit(), ["$_init_18", $rt_wrapFunction1(cwg_Shader__init_), "$handle3", $rt_wrapFunction0(cwg_Shader_handle), "$source", $rt_wrapFunction1(cwg_Shader_source), "$compile2", $rt_wrapFunction0(cwg_Shader_compile)],
 cssipe_ElixirOfMight$Recipe, "ElixirOfMight$Recipe", 60, cssi_Recipe$SimpleRecipe, [], 1, [cssipe_ElixirOfMight,cssipe_ElixirOfMight,"Recipe"], 0, ["$_init_0", $rt_wrapFunction0(cssipe_ElixirOfMight$Recipe__init_)],
 ju_Collections$_clinit_$lambda$_59_0, "Collections$<clinit>$lambda$_59_0", 140, jl_Object, [ju_Comparator], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(ju_Collections$_clinit_$lambda$_59_0__init_), "$compare", $rt_wrapFunction2(ju_Collections$_clinit_$lambda$_59_0_compare)],
@@ -1002025,8 +1002139,8 @@ cssw_WndTabbed$LabeledTab, "WndTabbed$LabeledTab", 8, cssw_WndTabbed$Tab, [], 1,
 cssik_WornKey, "WornKey", 39, cssik_Key, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssik_WornKey__init_0), "$_init_18", $rt_wrapFunction1(cssik_WornKey__init_), "$doPickUp", $rt_wrapFunction2(cssik_WornKey_doPickUp)],
 csss_GameScene, "GameScene", 35, csss_PixelScene, [], 1, [0,0,0], () => csss_GameScene_$callClinit(), ["$_init_0", $rt_wrapFunction0(csss_GameScene__init_), "$create2", $rt_wrapFunction0(csss_GameScene_create), "$destroy", $rt_wrapFunction0(csss_GameScene_destroy), "$waitForActorThread", $rt_wrapFunction2(csss_GameScene_waitForActorThread), "$onPause", $rt_wrapFunction0(csss_GameScene_onPause), "$update0", $rt_wrapFunction0(csss_GameScene_update), "$erase", $rt_wrapFunction1(csss_GameScene_erase), "$onBackPressed",
 $rt_wrapFunction0(csss_GameScene_onBackPressed), "$addCustomTile", $rt_wrapFunction1(csss_GameScene_addCustomTile), "$addCustomTerrain", $rt_wrapFunction1(csss_GameScene_addCustomTerrain), "$addCustomWall", $rt_wrapFunction1(csss_GameScene_addCustomWall), "$draw3D", $rt_wrapFunction0(csss_GameScene_draw3D), "$saveWindows", $rt_wrapFunction0(csss_GameScene_saveWindows), "$restoreWindows", $rt_wrapFunction0(csss_GameScene_restoreWindows)],
-cssia_TalismanOfForesight$CharDetectTracker, "TalismanOfForesight$CharDetectTracker", 65, cssab_Buff, [], 1, [cssia_TalismanOfForesight,cssia_TalismanOfForesight,"CharDetectTracker"], 0, ["$_init_0", $rt_wrapFunction0(cssia_TalismanOfForesight$CharDetectTracker__init_)],
 cssab_Bless, "Bless", 27, cssab_FlavourBuff, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssab_Bless__init_), "$icon0", $rt_wrapFunction0(cssab_Bless_icon), "$iconFadePercent", $rt_wrapFunction0(cssab_Bless_iconFadePercent)],
+cssia_TalismanOfForesight$CharDetectTracker, "TalismanOfForesight$CharDetectTracker", 65, cssab_Buff, [], 1, [cssia_TalismanOfForesight,cssia_TalismanOfForesight,"CharDetectTracker"], 0, ["$_init_0", $rt_wrapFunction0(cssia_TalismanOfForesight$CharDetectTracker__init_)],
 cssw_WndGameInProgress$2, "WndGameInProgress$2", 8, cssu_RedButton, [], 0, [cssw_WndGameInProgress,0,0], 0, ["$_init_315", $rt_wrapFunction3(cssw_WndGameInProgress$2__init_), "$onClick", $rt_wrapFunction0(cssw_WndGameInProgress$2_onClick)],
 cssw_WndGameInProgress$1, "WndGameInProgress$1", 8, cssu_RedButton, [], 0, [cssw_WndGameInProgress,0,0], 0, ["$_init_314", $rt_wrapFunction3(cssw_WndGameInProgress$1__init_), "$onClick", $rt_wrapFunction0(cssw_WndGameInProgress$1_onClick)],
 jur_PossessiveQuantifierSet, "PossessiveQuantifierSet", 143, jur_LeafQuantifierSet, [], 0, [0,0,0], 0, ["$_init_642", $rt_wrapFunction3(jur_PossessiveQuantifierSet__init_), "$matches", $rt_wrapFunction3(jur_PossessiveQuantifierSet_matches)],
@@ -1003149,8 +1003263,8 @@ cssw_WndJournal$5, "WndJournal$5", 8, cssw_WndTabbed$IconTab, [], 0, [cssw_WndJo
 cssw_WndJournal$4, "WndJournal$4", 8, cssw_WndTabbed$IconTab, [], 0, [cssw_WndJournal,0,0], 0, ["$_init_79", $rt_wrapFunction2(cssw_WndJournal$4__init_), "$select0", $rt_wrapFunction1(cssw_WndJournal$4_select), "$hoverText", $rt_wrapFunction0(cssw_WndJournal$4_hoverText)],
 cssw_WndJournal$3, "WndJournal$3", 8, cssw_WndTabbed$IconTab, [], 0, [cssw_WndJournal,0,0], 0, ["$_init_79", $rt_wrapFunction2(cssw_WndJournal$3__init_), "$select0", $rt_wrapFunction1(cssw_WndJournal$3_select), "$hoverText", $rt_wrapFunction0(cssw_WndJournal$3_hoverText)],
 cssw_WndJournal$2, "WndJournal$2", 8, cssw_WndTabbed$IconTab, [], 0, [cssw_WndJournal,0,0], 0, ["$_init_79", $rt_wrapFunction2(cssw_WndJournal$2__init_), "$select0", $rt_wrapFunction1(cssw_WndJournal$2_select), "$hoverText", $rt_wrapFunction0(cssw_WndJournal$2_hoverText)],
-cssw_WndJournal$1, "WndJournal$1", 8, cssw_WndTabbed$IconTab, [], 0, [cssw_WndJournal,0,0], 0, ["$_init_79", $rt_wrapFunction2(cssw_WndJournal$1__init_), "$select0", $rt_wrapFunction1(cssw_WndJournal$1_select), "$hoverText", $rt_wrapFunction0(cssw_WndJournal$1_hoverText)],
 cssu_TalentsPane, "TalentsPane", 31, cssu_ScrollPane, [], 1, [0,0,0], 0, ["$_init_552", $rt_wrapFunction1(cssu_TalentsPane__init_0), "$_init_351", $rt_wrapFunction2(cssu_TalentsPane__init_), "$layout", $rt_wrapFunction0(cssu_TalentsPane_layout)],
+cssw_WndJournal$1, "WndJournal$1", 8, cssw_WndTabbed$IconTab, [], 0, [cssw_WndJournal,0,0], 0, ["$_init_79", $rt_wrapFunction2(cssw_WndJournal$1__init_), "$select0", $rt_wrapFunction1(cssw_WndJournal$1_select), "$hoverText", $rt_wrapFunction0(cssw_WndJournal$1_hoverText)],
 cssia_MageArmor, "MageArmor", 55, cssia_ClassArmor, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssia_MageArmor__init_)],
 cssiw_WandOfDisintegration, "WandOfDisintegration", 42, cssiw_DamageWand, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssiw_WandOfDisintegration__init_), "$min2", $rt_wrapFunction1(cssiw_WandOfDisintegration_min), "$max1", $rt_wrapFunction1(cssiw_WandOfDisintegration_max), "$targetingPos", $rt_wrapFunction2(cssiw_WandOfDisintegration_targetingPos), "$onZap", $rt_wrapFunction1(cssiw_WandOfDisintegration_onZap), "$onHit", $rt_wrapFunction4(cssiw_WandOfDisintegration_onHit), "$upgradeStat2", $rt_wrapFunction1(cssiw_WandOfDisintegration_upgradeStat2),
 "$fx0", $rt_wrapFunction2(cssiw_WandOfDisintegration_fx), "$staffFx", $rt_wrapFunction1(cssiw_WandOfDisintegration_staffFx)],
@@ -1003516,8 +1003630,8 @@ cssiw_WandOfLivingEarth$EarthGuardian, "WandOfLivingEarth$EarthGuardian", 42, cs
 "$drRoll", $rt_wrapFunction0(cssiw_WandOfLivingEarth$EarthGuardian_drRoll), "$description", $rt_wrapFunction0(cssiw_WandOfLivingEarth$EarthGuardian_description), "$storeInBundle", $rt_wrapFunction1(cssiw_WandOfLivingEarth$EarthGuardian_storeInBundle), "$restoreFromBundle", $rt_wrapFunction1(cssiw_WandOfLivingEarth$EarthGuardian_restoreFromBundle)],
 cssah_Talent$LingeringMagicTracker, "Talent$LingeringMagicTracker", 18, cssab_FlavourBuff, [], 1, [cssah_Talent,cssah_Talent,"LingeringMagicTracker"], 0, ["$_init_0", $rt_wrapFunction0(cssah_Talent$LingeringMagicTracker__init_), "$icon0", $rt_wrapFunction0(cssah_Talent$LingeringMagicTracker_icon), "$tintIcon", $rt_wrapFunction1(cssah_Talent$LingeringMagicTracker_tintIcon), "$iconFadePercent", $rt_wrapFunction0(cssah_Talent$LingeringMagicTracker_iconFadePercent)],
 css_Chrome, 0, jl_Object, [], 1, 0, 0, 0,
-cssiw_WandOfBlastWave$1, "WandOfBlastWave$1", 42, jl_Object, [cwu_Callback], 0, [cssiw_WandOfBlastWave,0,0], 0, ["$_init_281", function(var_1, var_2, var_3, var_4, var_5, var_6, var_7) { cssiw_WandOfBlastWave$1__init_(this, var_1, var_2, var_3, var_4, var_5, var_6, var_7); }, "$call", $rt_wrapFunction0(cssiw_WandOfBlastWave$1_call)]]);
-$rt_metadata([css_Badges$1, 0, jl_Object, [], 32768, 0, () => css_Badges$1_$callClinit(), 0,
+css_Badges$1, 0, jl_Object, [], 32768, 0, () => css_Badges$1_$callClinit(), 0]);
+$rt_metadata([cssiw_WandOfBlastWave$1, "WandOfBlastWave$1", 42, jl_Object, [cwu_Callback], 0, [cssiw_WandOfBlastWave,0,0], 0, ["$_init_281", function(var_1, var_2, var_3, var_4, var_5, var_6, var_7) { cssiw_WandOfBlastWave$1__init_(this, var_1, var_2, var_3, var_4, var_5, var_6, var_7); }, "$call", $rt_wrapFunction0(cssiw_WandOfBlastWave$1_call)],
 ju_AbstractMap$KeySet$1, "AbstractMap$KeySet$1", 140, jl_Object, [ju_Iterator], 0, [ju_AbstractMap$KeySet,0,0], 0, ["$_init_1120", $rt_wrapFunction2(ju_AbstractMap$KeySet$1__init_), "$hasNext", $rt_wrapFunction0(ju_AbstractMap$KeySet$1_hasNext), "$next", $rt_wrapFunction0(ju_AbstractMap$KeySet$1_next), "$remove9", $rt_wrapFunction0(ju_AbstractMap$KeySet$1_remove)],
 cssam_DwarfKing$DKGolem, "DwarfKing$DKGolem", 13, cssam_Golem, [], 1, [cssam_DwarfKing,cssam_DwarfKing,"DKGolem"], 0, ["$_init_0", $rt_wrapFunction0(cssam_DwarfKing$DKGolem__init_)],
 cssahs_HolyLance, "HolyLance", 26, cssahs_TargetedClericSpell, [], 1, [0,0,0], () => cssahs_HolyLance_$callClinit(), ["$_init_0", $rt_wrapFunction0(cssahs_HolyLance__init_), "$icon0", $rt_wrapFunction0(cssahs_HolyLance_icon), "$desc", $rt_wrapFunction0(cssahs_HolyLance_desc), "$canCast", $rt_wrapFunction1(cssahs_HolyLance_canCast), "$chargeUse", $rt_wrapFunction1(cssahs_HolyLance_chargeUse), "$targetingFlags", $rt_wrapFunction0(cssahs_HolyLance_targetingFlags), "$onTargetSelected", $rt_wrapFunction3(cssahs_HolyLance_onTargetSelected)],
@@ -1003548,10 +1003662,10 @@ ji_UnsupportedEncodingException, "UnsupportedEncodingException", 147, ji_IOExcep
 cbgu_ObjectIntMap$Values, "ObjectIntMap$Values", 102, cbgu_ObjectIntMap$MapIterator, [], 1, [cbgu_ObjectIntMap,cbgu_ObjectIntMap,"Values"], 0, ["$_init_308", $rt_wrapFunction1(cbgu_ObjectIntMap$Values__init_), "$hasNext", $rt_wrapFunction0(cbgu_ObjectIntMap$Values_hasNext), "$next1", $rt_wrapFunction0(cbgu_ObjectIntMap$Values_next), "$iterator14", $rt_wrapFunction0(cbgu_ObjectIntMap$Values_iterator), "$toArray3", $rt_wrapFunction0(cbgu_ObjectIntMap$Values_toArray), "$toArray7", $rt_wrapFunction1(cbgu_ObjectIntMap$Values_toArray0),
 "$remove9", $rt_wrapFunction0(cbgu_ObjectIntMap$Values_remove), "$reset", $rt_wrapFunction0(cbgu_ObjectIntMap$Values_reset)],
 cssahs_GuidingLight, "GuidingLight", 26, cssahs_TargetedClericSpell, [], 1, [0,0,0], () => cssahs_GuidingLight_$callClinit(), ["$_init_0", $rt_wrapFunction0(cssahs_GuidingLight__init_), "$icon0", $rt_wrapFunction0(cssahs_GuidingLight_icon), "$onTargetSelected", $rt_wrapFunction3(cssahs_GuidingLight_onTargetSelected), "$chargeUse", $rt_wrapFunction1(cssahs_GuidingLight_chargeUse), "$desc", $rt_wrapFunction0(cssahs_GuidingLight_desc)],
-csslrse_LibraryHallEntranceRoom, "LibraryHallEntranceRoom", 74, csslrs_LibraryHallRoom, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(csslrse_LibraryHallEntranceRoom__init_), "$isEntrance", $rt_wrapFunction0(csslrse_LibraryHallEntranceRoom_isEntrance), "$paint", $rt_wrapFunction1(csslrse_LibraryHallEntranceRoom_paint)],
 cssiw_SpiritBow$SpiritArrow, "SpiritBow$SpiritArrow", 48, cssiwm_MissileWeapon, [], 1, [cssiw_SpiritBow,cssiw_SpiritBow,"SpiritArrow"], 0, ["$_init_757", $rt_wrapFunction1(cssiw_SpiritBow$SpiritArrow__init_), "$actions", $rt_wrapFunction1(cssiw_SpiritBow$SpiritArrow_actions), "$defaultAction", $rt_wrapFunction0(cssiw_SpiritBow$SpiritArrow_defaultAction), "$defaultQuantity", $rt_wrapFunction0(cssiw_SpiritBow$SpiritArrow_defaultQuantity), "$emitter", $rt_wrapFunction0(cssiw_SpiritBow$SpiritArrow_emitter), "$damageRoll0",
 $rt_wrapFunction1(cssiw_SpiritBow$SpiritArrow_damageRoll), "$hasEnchant", $rt_wrapFunction2(cssiw_SpiritBow$SpiritArrow_hasEnchant), "$proc1", $rt_wrapFunction3(cssiw_SpiritBow$SpiritArrow_proc), "$delayFactor0", $rt_wrapFunction1(cssiw_SpiritBow$SpiritArrow_delayFactor), "$accuracyFactor", $rt_wrapFunction2(cssiw_SpiritBow$SpiritArrow_accuracyFactor), "$STRReq0", $rt_wrapFunction1(cssiw_SpiritBow$SpiritArrow_STRReq), "$onThrow", $rt_wrapFunction1(cssiw_SpiritBow$SpiritArrow_onThrow), "$split", $rt_wrapFunction1(cssiw_SpiritBow$SpiritArrow_split),
 "$throwSound", $rt_wrapFunction0(cssiw_SpiritBow$SpiritArrow_throwSound), "$cast", $rt_wrapFunction2(cssiw_SpiritBow$SpiritArrow_cast)],
+csslrse_LibraryHallEntranceRoom, "LibraryHallEntranceRoom", 74, csslrs_LibraryHallRoom, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(csslrse_LibraryHallEntranceRoom__init_), "$isEntrance", $rt_wrapFunction0(csslrse_LibraryHallEntranceRoom_isEntrance), "$paint", $rt_wrapFunction1(csslrse_LibraryHallEntranceRoom_paint)],
 cgxgtbwf_HEXCoder, 0, jl_Object, [], 1, 0, () => cgxgtbwf_HEXCoder_$callClinit(), 0,
 cssit_PetrifiedSeed, "PetrifiedSeed", 40, cssit_Trinket, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssit_PetrifiedSeed__init_), "$upgradeEnergyCost", $rt_wrapFunction0(cssit_PetrifiedSeed_upgradeEnergyCost), "$statsDesc", $rt_wrapFunction0(cssit_PetrifiedSeed_statsDesc)],
 cssia_RogueArmor, "RogueArmor", 55, cssia_ClassArmor, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssia_RogueArmor__init_)],
@@ -1003622,8 +1003736,8 @@ cssahs_MindForm$targetSelector, "MindForm$targetSelector", 26, csss_CellSelector
 cbgssu_CheckBox$CheckBoxStyle, "CheckBox$CheckBoxStyle", 107, cbgssu_TextButton$TextButtonStyle, [], 1, [cbgssu_CheckBox,cbgssu_CheckBox,"CheckBoxStyle"], 0, ["$_init_0", $rt_wrapFunction0(cbgssu_CheckBox$CheckBoxStyle__init_), "$_init_1238", $rt_wrapFunction4(cbgssu_CheckBox$CheckBoxStyle__init_1), "$_init_1239", $rt_wrapFunction1(cbgssu_CheckBox$CheckBoxStyle__init_0)],
 cssit_TrinketCatalyst$WndTrinket, "TrinketCatalyst$WndTrinket", 40, cssu_Window, [], 1, [cssit_TrinketCatalyst,cssit_TrinketCatalyst,"WndTrinket"], 0, ["$_init_433", $rt_wrapFunction1(cssit_TrinketCatalyst$WndTrinket__init_), "$onBackPressed", $rt_wrapFunction0(cssit_TrinketCatalyst$WndTrinket_onBackPressed)],
 cssamn_Blacksmith$Quest, 0, jl_Object, [], 1, 0, () => cssamn_Blacksmith$Quest_$callClinit(), 0,
-cssu_ScrollPane$PointerController, "ScrollPane$PointerController", 31, cwn_ScrollArea, [], 1, [cssu_ScrollPane,cssu_ScrollPane,"PointerController"], 0, ["$_init_446", $rt_wrapFunction1(cssu_ScrollPane$PointerController__init_), "$onScroll", $rt_wrapFunction1(cssu_ScrollPane$PointerController_onScroll), "$onPointerUp0", $rt_wrapFunction1(cssu_ScrollPane$PointerController_onPointerUp), "$onClick0", $rt_wrapFunction1(cssu_ScrollPane$PointerController_onClick), "$onDrag", $rt_wrapFunction1(cssu_ScrollPane$PointerController_onDrag)],
 cssiw_WandOfLightning$LightningCharge, "WandOfLightning$LightningCharge", 42, cssab_FlavourBuff, [], 1, [cssiw_WandOfLightning,cssiw_WandOfLightning,"LightningCharge"], () => cssiw_WandOfLightning$LightningCharge_$callClinit(), ["$_init_0", $rt_wrapFunction0(cssiw_WandOfLightning$LightningCharge__init_), "$icon0", $rt_wrapFunction0(cssiw_WandOfLightning$LightningCharge_icon), "$tintIcon", $rt_wrapFunction1(cssiw_WandOfLightning$LightningCharge_tintIcon)],
+cssu_ScrollPane$PointerController, "ScrollPane$PointerController", 31, cwn_ScrollArea, [], 1, [cssu_ScrollPane,cssu_ScrollPane,"PointerController"], 0, ["$_init_446", $rt_wrapFunction1(cssu_ScrollPane$PointerController__init_), "$onScroll", $rt_wrapFunction1(cssu_ScrollPane$PointerController_onScroll), "$onPointerUp0", $rt_wrapFunction1(cssu_ScrollPane$PointerController_onPointerUp), "$onClick0", $rt_wrapFunction1(cssu_ScrollPane$PointerController_onClick), "$onDrag", $rt_wrapFunction1(cssu_ScrollPane$PointerController_onDrag)],
 cssib_PotionBandolier, "PotionBandolier", 38, cssib_Bag, [], 1, [0,0,0], 0, ["$_init_0", $rt_wrapFunction0(cssib_PotionBandolier__init_), "$canHold", $rt_wrapFunction1(cssib_PotionBandolier_canHold), "$capacity", $rt_wrapFunction0(cssib_PotionBandolier_capacity), "$value", $rt_wrapFunction0(cssib_PotionBandolier_value)],
 cssw_WndOptions$2, "WndOptions$2", 8, cssu_IconButton, [], 0, [cssw_WndOptions,0,0], 0, ["$_init_64", $rt_wrapFunction3(cssw_WndOptions$2__init_), "$onClick", $rt_wrapFunction0(cssw_WndOptions$2_onClick)],
 cssw_WndOptions$1, "WndOptions$1", 8, cssu_RedButton, [], 0, [cssw_WndOptions,0,0], 0, ["$_init_63", $rt_wrapFunction3(cssw_WndOptions$1__init_), "$onClick", $rt_wrapFunction0(cssw_WndOptions$1_onClick)],
@@ -1004300,13 +1004414,13 @@ $rt_reflection([
     cssamn_Blacksmith$2, {
 
     }, 
-    cssl_CityBossLevel$2$1, {
-
-    }, 
     cssw_WndTradeItem$4, {
 
     }, 
     cssw_WndBlacksmith$1, {
+
+    }, 
+    cssl_CityBossLevel$2$1, {
 
     }, 
     csst_TerrainFeaturesTilemap, {
@@ -1004330,10 +1004444,10 @@ $rt_reflection([
     cssw_WndSettings$UITab, {
 
     }, 
-    cssw_WndTradeItem$3, {
+    cssamn_Blacksmith$1, {
 
     }, 
-    cssamn_Blacksmith$1, {
+    cssw_WndTradeItem$3, {
 
     }, 
     cssiwc_Displacing, {
@@ -1005269,10 +1005383,10 @@ $rt_reflection([
     cssamn_Ghost$1, {
 
     }, 
-    cssep_FlameParticle$1, {
+    cssamn_Ghost$3, {
 
     }, 
-    cssamn_Ghost$3, {
+    cssep_FlameParticle$1, {
 
     }, 
     jur_CompositeRangeSet, {
@@ -1007211,10 +1007325,10 @@ $rt_reflection([
     otrfm_InMemoryVirtualFileSystem, {
 
     }, 
-    cssw_WndHeroInfo$ArmorAbilityInfoTab$1, {
+    cssl_CavesLevel$1, {
 
     }, 
-    cssl_CavesLevel$1, {
+    cssw_WndHeroInfo$ArmorAbilityInfoTab$1, {
 
     }, 
     cwn_Game$SceneChangeCallback, {
@@ -1007336,10 +1007450,10 @@ $rt_reflection([
     csslrq_MineGiantRoom, {
 
     }, 
-    cbggga_ColorAttribute, {
+    cssah_HeroAction$OpenChest, {
 
     }, 
-    cssah_HeroAction$OpenChest, {
+    cbggga_ColorAttribute, {
 
     }, 
     jur_CharClass$13, {
@@ -1007558,10 +1007672,10 @@ $rt_reflection([
     csslrs_CrystalPathRoom$1, {
 
     }, 
-    csslrs_CrystalPathRoom$2, {
+    cssl_HallsBossLevel$2$1, {
 
     }, 
-    cssl_HallsBossLevel$2$1, {
+    csslrs_CrystalPathRoom$2, {
 
     }, 
     csslt_TenguDartTrap, {
@@ -1007726,10 +1007840,10 @@ $rt_reflection([
     csss_HeroSelectScene$GameOptions$WndRandomize$1, {
 
     }, 
-    csss_HeroSelectScene$GameOptions$WndRandomize$5, {
+    cssw_WndBlacksmith$WndSmith$1, {
 
     }, 
-    cssw_WndBlacksmith$WndSmith$1, {
+    csss_HeroSelectScene$GameOptions$WndRandomize$5, {
 
     }, 
     cssamn_VaultTokenDoor, {
@@ -1008235,10 +1008349,10 @@ $rt_reflection([
     cssiw_WandOfPrismaticLight, {
 
     }, 
-    cssij_RegionLorePage$Sewers, {
+    cssl_CavesBossLevel$PylonEnergy, {
 
     }, 
-    cssl_CavesBossLevel$PylonEnergy, {
+    cssij_RegionLorePage$Sewers, {
 
     }, 
     ju_AbstractMap$Values, {
@@ -1012291,10 +1012405,10 @@ $rt_reflection([
     cwn_RenderedText$TextRenderBatch, {
 
     }, 
-    cssiw_WandOfMagicMissile$MagicCharge, {
+    cssi_Recipe, {
 
     }, 
-    cssi_Recipe, {
+    cssiw_WandOfMagicMissile$MagicCharge, {
 
     }, 
     cssp_Blindweed, {
@@ -1013416,10 +1013530,10 @@ $rt_reflection([
     cssl_CavesBossLevel$2, {
 
     }, 
-    cssl_CavesBossLevel$1, {
+    cssiw_CursedWand$1, {
 
     }, 
-    cssiw_CursedWand$1, {
+    cssl_CavesBossLevel$1, {
 
     }, 
     cssam_GnollTrickster$Wandering, {
@@ -1013763,10 +1013877,10 @@ $rt_reflection([
     cbggg_Material, {
 
     }, 
-    cssw_WndMonkAbilities$1, {
+    cssab_MonkEnergy$MonkAbility$Dash, {
 
     }, 
-    cssab_MonkEnergy$MonkAbility$Dash, {
+    cssw_WndMonkAbilities$1, {
 
     }, 
     cwg_Shader, {
@@ -1014602,10 +1014716,10 @@ $rt_reflection([
     csss_GameScene, {
 
     }, 
-    cssia_TalismanOfForesight$CharDetectTracker, {
+    cssab_Bless, {
 
     }, 
-    cssab_Bless, {
+    cssia_TalismanOfForesight$CharDetectTracker, {
 
     }, 
     cssw_WndGameInProgress$2, {
@@ -1018794,10 +1018908,10 @@ $rt_reflection([
     cssw_WndJournal$2, {
 
     }, 
-    cssw_WndJournal$1, {
+    cssu_TalentsPane, {
 
     }, 
-    cssu_TalentsPane, {
+    cssw_WndJournal$1, {
 
     }, 
     cssia_MageArmor, {
@@ -1020333,10 +1020447,10 @@ $rt_reflection([
     cssahs_GuidingLight, {
 
     }, 
-    csslrse_LibraryHallEntranceRoom, {
+    cssiw_SpiritBow$SpiritArrow, {
 
     }, 
-    cssiw_SpiritBow$SpiritArrow, {
+    csslrse_LibraryHallEntranceRoom, {
 
     }, 
     cssit_PetrifiedSeed, {
@@ -1020699,10 +1020813,10 @@ $rt_reflection([
     oti_Unmanaged, {
 
     }, 
-    cssu_ScrollPane$PointerController, {
+    cssiw_WandOfLightning$LightningCharge, {
 
     }, 
-    cssiw_WandOfLightning$LightningCharge, {
+    cssu_ScrollPane$PointerController, {
 
     }, 
     cssu_ScrollingListPane$ListItem, {
@@ -1021986,7 +1022100,7 @@ cwn_BitmapText, cwn_BitmapText__init_3, cssu_ExitButton, cssu_ExitButton__init_,
 csss_ItemSprite, csss_ItemSprite__init_2, cbgi_NativeInputConfiguration, cbgi_NativeInputConfiguration__init_, css_GamesInProgress$Info, css_GamesInProgress$Info__init_, csslf_LevelTransition, csslf_LevelTransition__init_1, cwu_Rect, cwu_Rect__init_1, cgxgtbwu_Timer, cgxgtbwu_Timer__init_, cwn_MovieClip, cwn_MovieClip__init_0, cbgi_NativeInputConfiguration$_init_$lambda$_0_0, cbgi_NativeInputConfiguration$_init_$lambda$_0_0__init_, csssn_NewsService$NewsResultCallback, csssn_NewsService$NewsResultCallback__init_,
 csssu_UpdateService$UpdateResultCallback, csssu_UpdateService$UpdateResultCallback__init_, cbgu_I18NBundle, cbgu_I18NBundle__init_, ju_Formatter, ju_Formatter__init_, cssah_Hero, cssah_Hero__init_, cssa_Char, cssa_Char__init_, ju_LinkedHashSet, ju_LinkedHashSet__init_1, cssam_CrystalSpire$SpireSpike, cssam_CrystalSpire$SpireSpike__init_, cssam_GnollGeomancer$Boulder, cssam_GnollGeomancer$Boulder__init_, cssam_GnollGeomancer$GnollRockFall, cssam_GnollGeomancer$GnollRockFall__init_, csslt_GnollRockfallTrap, csslt_GnollRockfallTrap__init_,
 cssam_DwarfKing$KingDamager, cssam_DwarfKing$KingDamager__init_, cssam_DwarfKing$Summoning, cssam_DwarfKing$Summoning__init_, cssab_LifeLink, cssab_LifeLink__init_, csslf_Chasm, csslf_Chasm__init_, cssiw_WandOfBlastWave$Knockback, cssiw_WandOfBlastWave$Knockback__init_, cssi_Heap, cssi_Heap__init_, cssam_Necromancer$SummoningBlockDamage, cssam_Necromancer$SummoningBlockDamage__init_, cssia_DriedRose$GhostHero$NoRoseDamage, cssia_DriedRose$GhostHero$NoRoseDamage__init_, cwn_RenderedText, cwn_RenderedText__init_,
-ju_FormatterClosedException, ju_FormatterClosedException__init_, cssam_DelayedRockFall, cssam_DelayedRockFall__init_, cssab_FlavourBuff, cssab_FlavourBuff__init_, cssab_Buff, cssab_Buff__init_, csslt_RockfallTrap, csslt_RockfallTrap__init_, csslt_Trap, csslt_Trap__init_, cssi_EquipableItem, cssi_EquipableItem__init_, cssia_ClassArmor, cssia_ClassArmor__init_, csssu_UpdateService, csssu_UpdateService__init_, csssn_NewsService, csssn_NewsService__init_, cssw_WndSettings, cssw_WndSettings__init_, cssw_WndTabbed,
+ju_FormatterClosedException, ju_FormatterClosedException__init_, cssam_DelayedRockFall, cssam_DelayedRockFall__init_, cssab_FlavourBuff, cssab_FlavourBuff__init_, cssab_Buff, cssab_Buff__init_, csslt_RockfallTrap, csslt_RockfallTrap__init_, csslt_Trap, csslt_Trap__init_, cssi_EquipableItem, cssi_EquipableItem__init_, cssia_ClassArmor, cssia_ClassArmor__init_, csssn_NewsService, csssn_NewsService__init_, csssu_UpdateService, csssu_UpdateService__init_, cssw_WndSettings, cssw_WndSettings__init_, cssw_WndTabbed,
 cssw_WndTabbed__init_, cbgu_SerializationException, cbgu_SerializationException__init_3, cssu_HealthBar, cssu_HealthBar__init_, cbgu_JsonValue$PrettyPrintSettings, cbgu_JsonValue$PrettyPrintSettings__init_, cssam_CrystalSpire, cssam_CrystalSpire__init_, cssam_Mob, cssam_Mob__init_, cssam_GnollGeomancer, cssam_GnollGeomancer__init_, cssam_DwarfKing, cssam_DwarfKing__init_, cssiw_WandOfBlastWave, cssiw_WandOfBlastWave__init_, cssiw_DamageWand, cssiw_DamageWand__init_, cssiw_Wand, cssiw_Wand__init_, cssam_Necromancer,
 cssam_Necromancer__init_, cssia_DriedRose$GhostHero, cssia_DriedRose$GhostHero__init_0, cssamn_DirectableAlly, cssamn_DirectableAlly__init_, cssamn_NPC, cssamn_NPC__init_, jl_NoSuchMethodException, jl_NoSuchMethodException__init_0, cbgu_Sort, cbgu_Sort__init_, cbgu_Select, cbgu_Select__init_, cbggg_ParticleEmitter, cbggg_ParticleEmitter__init_0, ji_UnsupportedEncodingException, ji_UnsupportedEncodingException__init_0, jt_DecimalFormat, jt_DecimalFormat__init_0, jt_DecimalFormatSymbols, jt_DecimalFormatSymbols__init_0,
 cssl_Level, cssl_Level__init_, csse_Ripple, csse_Ripple__init_, jt_NumberFormat, jt_NumberFormat__init_, csss_HeroSelectScene, csss_HeroSelectScene__init_, csst_DungeonTerrainTilemap, csst_DungeonTerrainTilemap__init_, csst_GridTileMap, csst_GridTileMap__init_, csst_WallOcclusionTilemap, csst_WallOcclusionTilemap__init_, csss_HeroSprite, csss_HeroSprite__init_, csst_RaisedTerrainTilemap, csst_RaisedTerrainTilemap__init_, csst_DungeonWallsTilemap, csst_DungeonWallsTilemap__init_, csst_WallBlockingTilemap, csst_WallBlockingTilemap__init_,
@@ -1021994,10 +1022108,10 @@ cssu_TargetHealthIndicator, cssu_TargetHealthIndicator__init_, cwn_Camera3D, cwn
 cssu_InventoryPane, cssu_InventoryPane__init_, cssab_AscensionChallenge, cssab_AscensionChallenge__init_, cssab_ChampionEnemy, cssab_ChampionEnemy__init_, cssit_DimensionalSundial, cssit_DimensionalSundial__init_, cssit_TrinketCatalyst, cssit_TrinketCatalyst__init_, cssi_Ankh, cssi_Ankh__init_, ju_Hashtable$5$iterator$lambda$_4_0, ju_Hashtable$5$iterator$lambda$_4_0__init_, cbgu_QuickSelect, cbgu_QuickSelect__init_, cbgggf_FreeTypeFontGenerator$FreeTypeFontParameter, cbgggf_FreeTypeFontGenerator$FreeTypeFontParameter__init_,
 cwnp_Emitter, cwnp_Emitter__init_0, cssiwm_MeleeWeapon$Charger, cssiwm_MeleeWeapon$Charger__init_, jl_Runtime, jl_Runtime__init_, csss_CharSprite, csss_CharSprite__init_, csse_TargetedCell, csse_TargetedCell__init_, cssab_Blob, cssab_Blob__init_, csst_CustomTilemap, csst_CustomTilemap__init_, cbgg_PerspectiveCamera, cbgg_PerspectiveCamera__init_, cssu_BusyIndicator, cssu_BusyIndicator__init_, cssis_ScrollOfTeleportation, cssis_ScrollOfTeleportation__init_, cssis_Scroll, cssis_Scroll__init_, csse_SpellSprite,
 csse_SpellSprite__init_, cssip_Potion, cssip_Potion__init_, cssp_Plant$Seed, cssp_Plant$Seed__init_, cssi_Honeypot, cssi_Honeypot__init_, cssam_DemonSpawner, cssam_DemonSpawner__init_, cssl_RegularLevel, cssl_RegularLevel__init_, csslr_Room, csslr_Room__init_, csslrs_SecretRoom, csslrs_SecretRoom__init_, csslrs_SpecialRoom, csslrs_SpecialRoom__init_, cssw_WndHero, cssw_WndHero__init_, cssit_Trinket, cssit_Trinket__init_, cssij_Guidebook, cssij_Guidebook__init_, csss_StartScene, csss_StartScene__init_, cssi_LostBackpack,
-cssi_LostBackpack__init_, cssia_SkeletonKey$KeyReplacementTracker, cssia_SkeletonKey$KeyReplacementTracker__init_, csslf_Chasm$Falling, csslf_Chasm$Falling__init_, cssij_DocumentPage, cssij_DocumentPage__init_, cssia_Armor$Glyph, cssia_Armor$Glyph__init_, cssi_BrokenSeal, cssi_BrokenSeal__init_, cssi_Waterskin, cssi_Waterskin__init_, cssab_HeroDisguise, cssab_HeroDisguise__init_, csse_Speck, csse_Speck__init_, cssj_Notes$LandmarkRecord, cssj_Notes$LandmarkRecord__init_0, cssab_AllyBuff, cssab_AllyBuff__init_,
-cssu_ItemButton, cssu_ItemButton__init_, cssw_WndBag$ItemSelector, cssw_WndBag$ItemSelector__init_, cssib_Bag, cssib_Bag__init_, cssl_SewerLevel, cssl_SewerLevel__init_, cssl_SewerBossLevel, cssl_SewerBossLevel__init_, cssl_PrisonLevel, cssl_PrisonLevel__init_, cssl_PrisonBossLevel, cssl_PrisonBossLevel__init_, cssl_CavesLevel, cssl_CavesLevel__init_, cssl_CavesBossLevel, cssl_CavesBossLevel__init_, cssl_CityLevel, cssl_CityLevel__init_, cssl_CityBossLevel, cssl_CityBossLevel__init_, cssl_HallsLevel, cssl_HallsLevel__init_,
-cssl_HallsBossLevel, cssl_HallsBossLevel__init_, cssl_LastLevel, cssl_LastLevel__init_, cssl_DeadEndLevel, cssl_DeadEndLevel__init_0, cssl_MiningLevel, cssl_MiningLevel__init_, cssl_VaultLevel, cssl_VaultLevel__init_, cssab_Light, cssab_Light__init_, cssir_Ring, cssir_Ring__init_, cssi_KindofMisc, cssi_KindofMisc__init_, ju_IdentityHashMap, ju_IdentityHashMap__init_1, cssj_Notes$Record, cssj_Notes$Record__init_, cssiwm_MeleeWeapon, cssiwm_MeleeWeapon__init_, cssiwm_MissileWeapon, cssiwm_MissileWeapon__init_,
-cssia_Artifact, cssia_Artifact__init_, cssif_Food, cssif_Food__init_, cssis_Runestone, cssis_Runestone__init_, cssi_Gold, cssi_Gold__init_, cssib_Bomb, cssib_Bomb__init_, cssipe_ExoticPotion, cssipe_ExoticPotion__init_, cssipb_Brew, cssipb_Brew__init_, cssipe_Elixir, cssipe_Elixir__init_, cssi_LiquidMetal, cssi_LiquidMetal__init_, cssise_ExoticScroll, cssise_ExoticScroll__init_, cssis_Spell, cssis_Spell__init_, cssi_ArcaneResin, cssi_ArcaneResin__init_, cssip_PotionOfStrength, cssip_PotionOfStrength__init_,
+cssi_LostBackpack__init_, cssia_SkeletonKey$KeyReplacementTracker, cssia_SkeletonKey$KeyReplacementTracker__init_, csslf_Chasm$Falling, csslf_Chasm$Falling__init_, cssij_DocumentPage, cssij_DocumentPage__init_, cssia_Armor$Glyph, cssia_Armor$Glyph__init_, cssi_BrokenSeal, cssi_BrokenSeal__init_, cssi_Waterskin, cssi_Waterskin__init_, jl_InterruptedException, jl_InterruptedException__init_0, cssab_HeroDisguise, cssab_HeroDisguise__init_, csse_Speck, csse_Speck__init_, cssj_Notes$LandmarkRecord, cssj_Notes$LandmarkRecord__init_0,
+cssab_AllyBuff, cssab_AllyBuff__init_, cssu_ItemButton, cssu_ItemButton__init_, cssw_WndBag$ItemSelector, cssw_WndBag$ItemSelector__init_, cssib_Bag, cssib_Bag__init_, cssl_SewerLevel, cssl_SewerLevel__init_, cssl_SewerBossLevel, cssl_SewerBossLevel__init_, cssl_PrisonLevel, cssl_PrisonLevel__init_, cssl_PrisonBossLevel, cssl_PrisonBossLevel__init_, cssl_CavesLevel, cssl_CavesLevel__init_, cssl_CavesBossLevel, cssl_CavesBossLevel__init_, cssl_CityLevel, cssl_CityLevel__init_, cssl_CityBossLevel, cssl_CityBossLevel__init_,
+cssl_HallsLevel, cssl_HallsLevel__init_, cssl_HallsBossLevel, cssl_HallsBossLevel__init_, cssl_LastLevel, cssl_LastLevel__init_, cssl_DeadEndLevel, cssl_DeadEndLevel__init_0, cssl_MiningLevel, cssl_MiningLevel__init_, cssl_VaultLevel, cssl_VaultLevel__init_, cssab_Light, cssab_Light__init_, cssir_Ring, cssir_Ring__init_, cssi_KindofMisc, cssi_KindofMisc__init_, ju_IdentityHashMap, ju_IdentityHashMap__init_1, cssj_Notes$Record, cssj_Notes$Record__init_, cssiwm_MeleeWeapon, cssiwm_MeleeWeapon__init_, cssiwm_MissileWeapon,
+cssiwm_MissileWeapon__init_, cssia_Artifact, cssia_Artifact__init_, cssif_Food, cssif_Food__init_, cssis_Runestone, cssis_Runestone__init_, cssi_Gold, cssi_Gold__init_, cssib_Bomb, cssib_Bomb__init_, cssipe_ExoticPotion, cssipe_ExoticPotion__init_, cssipb_Brew, cssipb_Brew__init_, cssipe_Elixir, cssipe_Elixir__init_, cssi_LiquidMetal, cssi_LiquidMetal__init_, cssise_ExoticScroll, cssise_ExoticScroll__init_, cssis_Spell, cssis_Spell__init_, cssi_ArcaneResin, cssi_ArcaneResin__init_, cssip_PotionOfStrength, cssip_PotionOfStrength__init_,
 cssip_PotionOfHealing, cssip_PotionOfHealing__init_, cssip_PotionOfMindVision, cssip_PotionOfMindVision__init_, cssip_PotionOfFrost, cssip_PotionOfFrost__init_, cssip_PotionOfLiquidFlame, cssip_PotionOfLiquidFlame__init_, cssip_PotionOfToxicGas, cssip_PotionOfToxicGas__init_, cssip_PotionOfHaste, cssip_PotionOfHaste__init_, cssip_PotionOfInvisibility, cssip_PotionOfInvisibility__init_, cssip_PotionOfLevitation, cssip_PotionOfLevitation__init_, cssip_PotionOfParalyticGas, cssip_PotionOfParalyticGas__init_, cssip_PotionOfPurity,
 cssip_PotionOfPurity__init_, cssip_PotionOfExperience, cssip_PotionOfExperience__init_, cssp_Rotberry$Seed, cssp_Rotberry$Seed__init_, cssp_Sungrass$Seed, cssp_Sungrass$Seed__init_, cssp_Fadeleaf$Seed, cssp_Fadeleaf$Seed__init_, cssp_Icecap$Seed, cssp_Icecap$Seed__init_, cssp_Firebloom$Seed, cssp_Firebloom$Seed__init_, cssp_Sorrowmoss$Seed, cssp_Sorrowmoss$Seed__init_, cssp_Swiftthistle$Seed, cssp_Swiftthistle$Seed__init_, cssp_Blindweed$Seed, cssp_Blindweed$Seed__init_, cssp_Stormvine$Seed, cssp_Stormvine$Seed__init_,
 cssp_Earthroot$Seed, cssp_Earthroot$Seed__init_, cssp_Mageroyal$Seed, cssp_Mageroyal$Seed__init_, cssp_Starflower$Seed, cssp_Starflower$Seed__init_, cssis_ScrollOfUpgrade, cssis_ScrollOfUpgrade__init_, cssis_ScrollOfIdentify, cssis_ScrollOfIdentify__init_, cssis_ScrollOfRemoveCurse, cssis_ScrollOfRemoveCurse__init_, cssis_ScrollOfMirrorImage, cssis_ScrollOfMirrorImage__init_, cssis_ScrollOfRecharging, cssis_ScrollOfRecharging__init_, cssis_ScrollOfLullaby, cssis_ScrollOfLullaby__init_, cssis_ScrollOfMagicMapping,
@@ -1022050,14 +1022164,15 @@ cssamqv_VaultElemental, cssamqv_VaultElemental__init_, cssahs_Stasis, cssahs_Sta
 cssiwe_Elastic__init_, cssiwe_Lucky, cssiwe_Lucky__init_, cssiwe_Projecting, cssiwe_Projecting__init_, cssiwe_Unstable, cssiwe_Unstable__init_, cssiwe_Vorpal, cssiwe_Vorpal__init_, cssiwe_Corrupting, cssiwe_Corrupting__init_, cssiwe_Crystal, cssiwe_Crystal__init_, cssiwe_Vampiric, cssiwe_Vampiric__init_, cssiwc_Annoying, cssiwc_Annoying__init_, cssiwc_Displacing, cssiwc_Displacing__init_, cssiwc_Dazzling, cssiwc_Dazzling__init_, cssiwc_Explosive, cssiwc_Explosive__init_, cssiwc_Friendly, cssiwc_Friendly__init_,
 cssiwc_Polarized, cssiwc_Polarized__init_, cssiwc_Pressurized, cssiwc_Pressurized__init_, cssiwc_Sacrificial, cssiwc_Sacrificial__init_, cssiwc_Wayward, cssiwc_Wayward__init_, cssiwc_Wondrous, cssiwc_Wondrous__init_, cssiwmd_RotDart, cssiwmd_RotDart__init_, cssiwmd_HealingDart, cssiwmd_HealingDart__init_, cssiwmd_DisplacingDart, cssiwmd_DisplacingDart__init_, cssiwmd_ChillingDart, cssiwmd_ChillingDart__init_, cssiwmd_IncendiaryDart, cssiwmd_IncendiaryDart__init_, cssiwmd_PoisonDart, cssiwmd_PoisonDart__init_,
 cssiwmd_AdrenalineDart, cssiwmd_AdrenalineDart__init_, cssiwmd_BlindingDart, cssiwmd_BlindingDart__init_, cssiwmd_ParalyticDart, cssiwmd_ParalyticDart__init_, cssiwmd_CleansingDart, cssiwmd_CleansingDart__init_, cssiwmd_HolyDart, cssiwmd_HolyDart__init_, cssab_Blizzard, cssab_Blizzard__init_, cssab_ConfusionGas, cssab_ConfusionGas__init_, cssab_CorrosiveGas, cssab_CorrosiveGas__init_, cssab_Fire, cssab_Fire__init_, csslrs_MagicalFireRoom$EternalFire, csslrs_MagicalFireRoom$EternalFire__init_, cssab_Freezing,
-cssab_Freezing__init_, cssab_Inferno, cssab_Inferno__init_, cssab_ParalyticGas, cssab_ParalyticGas__init_, cssab_Regrowth, cssab_Regrowth__init_, cssab_SmokeScreen, cssab_SmokeScreen__init_, cssab_StenchGas, cssab_StenchGas__init_, cssab_StormCloud, cssab_StormCloud__init_, cssab_Web, cssab_Web__init_, cssam_Tengu$FireAbility$FireBlob, cssam_Tengu$FireAbility$FireBlob__init_, cssab_VaultFlameTraps, cssab_VaultFlameTraps__init_, juz_Deflater, juz_Deflater__init_0, cjj_Deflater, cjj_Deflater__init_0, cssi_Honeypot$ShatteredPot,
-cssi_Honeypot$ShatteredPot__init_, cssab_Hunger, cssab_Hunger__init_, cssab_Healing, cssab_Healing__init_, cssab_ChampionEnemy$Giant, cssab_ChampionEnemy$Giant__init_, csslrs_StandardRoom, csslrs_StandardRoom__init_, cssab_SacrificialFire, cssab_SacrificialFire__init_, cssab_SacrificialFire$Marked, cssab_SacrificialFire$Marked__init_, cssah_Talent$RejuvenatingStepsCooldown, cssah_Talent$RejuvenatingStepsCooldown__init_, cssah_Talent$RejuvenatingStepsFurrow, cssah_Talent$RejuvenatingStepsFurrow__init_, cssiwm_HeavyBoomerang$CircleBack,
-cssiwm_HeavyBoomerang$CircleBack__init_, cssab_PinCushion, cssab_PinCushion__init_, cssj_Notes$KeyRecord, cssj_Notes$KeyRecord__init_, cssam_MobSpawner, cssam_MobSpawner__init_, cssab_Blindness, cssab_Blindness__init_, cssab_Shadows, cssab_Shadows__init_, cssab_Degrade, cssab_Degrade__init_, cssab_Berserk, cssab_Berserk__init_, cssab_LostInventory, cssab_LostInventory__init_, cssab_Invisibility, cssab_Invisibility__init_, cssab_AdrenalineSurge, cssab_AdrenalineSurge__init_, cssab_ShieldBuff, cssab_ShieldBuff__init_,
-cssab_Regeneration, cssab_Regeneration__init_, cbggg_TextureAtlas$TextureAtlasData$Region, cbggg_TextureAtlas$TextureAtlasData$Region__init_0, cbggg_TextureAtlas$TextureAtlasData$Page, cbggg_TextureAtlas$TextureAtlasData$Page__init_0, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_0, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_0__init_, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_1, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_1__init_, cssam_Elemental$AllyNewBornElemental, cssam_Elemental$AllyNewBornElemental__init_,
-csss_RatSprite, csss_RatSprite__init_, csss_SnakeSprite, csss_SnakeSprite__init_, csss_GnollSprite, csss_GnollSprite__init_, csss_SwarmSprite, csss_SwarmSprite__init_, csss_CrabSprite, csss_CrabSprite__init_, csss_SlimeSprite, csss_SlimeSprite__init_, csss_SkeletonSprite, csss_SkeletonSprite__init_, csss_ThiefSprite, csss_ThiefSprite__init_, csss_DM100Sprite, csss_DM100Sprite__init_, csss_GuardSprite, csss_GuardSprite__init_, csss_NecromancerSprite, csss_NecromancerSprite__init_, csss_BatSprite, csss_BatSprite__init_,
-csss_BruteSprite, csss_BruteSprite__init_, csss_ShamanSprite$Red, csss_ShamanSprite$Red__init_, csss_ShamanSprite$Blue, csss_ShamanSprite$Blue__init_, csss_ShamanSprite$Purple, csss_ShamanSprite$Purple__init_, csss_SpinnerSprite, csss_SpinnerSprite__init_, csss_DM200Sprite, csss_DM200Sprite__init_, csss_GhoulSprite, csss_GhoulSprite__init_, csss_ElementalSprite$Fire, csss_ElementalSprite$Fire__init_, csss_ElementalSprite$Frost, csss_ElementalSprite$Frost__init_, csss_ElementalSprite$Shock, csss_ElementalSprite$Shock__init_,
-csss_WarlockSprite, csss_WarlockSprite__init_, csss_MonkSprite, csss_MonkSprite__init_, csss_GolemSprite, csss_GolemSprite__init_, csss_RipperSprite, csss_RipperSprite__init_, csss_SpawnerSprite, csss_SpawnerSprite__init_, csss_SuccubusSprite, csss_SuccubusSprite__init_, csss_EyeSprite, csss_EyeSprite__init_, cssam_Eye$DeathGaze, cssam_Eye$DeathGaze__init_0, csss_ScorpioSprite, csss_ScorpioSprite__init_, csss_GooSprite, csss_GooSprite__init_, csss_TenguSprite, csss_TenguSprite__init_, cssab_Roots, cssab_Roots__init_,
-csss_PylonSprite, csss_PylonSprite__init_, csss_DM300Sprite, csss_DM300Sprite__init_, cssab_Cripple, cssab_Cripple__init_, csss_KingSprite, csss_KingSprite__init_, csss_LarvaSprite, csss_LarvaSprite__init_, csss_FistSprite$Burning, csss_FistSprite$Burning__init_, csss_FistSprite$Soiled, csss_FistSprite$Soiled__init_, csss_FistSprite$Rotting, csss_FistSprite$Rotting__init_, csss_FistSprite$Rusted, csss_FistSprite$Rusted__init_, csss_FistSprite$Bright, csss_FistSprite$Bright__init_, csss_FistSprite$Dark, csss_FistSprite$Dark__init_,
+cssab_Freezing__init_, cssab_Inferno, cssab_Inferno__init_, cssab_ParalyticGas, cssab_ParalyticGas__init_, cssab_Regrowth, cssab_Regrowth__init_, cssab_SmokeScreen, cssab_SmokeScreen__init_, cssab_StenchGas, cssab_StenchGas__init_, cssab_StormCloud, cssab_StormCloud__init_, cssab_Web, cssab_Web__init_, cssam_Tengu$FireAbility$FireBlob, cssam_Tengu$FireAbility$FireBlob__init_, cssab_VaultFlameTraps, cssab_VaultFlameTraps__init_, juz_Deflater, juz_Deflater__init_0, cjj_Deflater, cjj_Deflater__init_0, cssahs_BeamingRay$BeamingRayBoost,
+cssahs_BeamingRay$BeamingRayBoost__init_, cssahs_LifeLinkSpell$LifeLinkSpellBuff, cssahs_LifeLinkSpell$LifeLinkSpellBuff__init_, cssab_Hunger, cssab_Hunger__init_, cssab_Healing, cssab_Healing__init_, cssi_Honeypot$ShatteredPot, cssi_Honeypot$ShatteredPot__init_, cssahad_Challenge$DuelParticipant, cssahad_Challenge$DuelParticipant__init_, cssahad_Feint$AfterImage$FeintConfusion, cssahad_Feint$AfterImage$FeintConfusion__init_, cssab_ChampionEnemy$Giant, cssab_ChampionEnemy$Giant__init_, cssab_MagicImmune, cssab_MagicImmune__init_,
+csslrs_StandardRoom, csslrs_StandardRoom__init_, cssab_SacrificialFire, cssab_SacrificialFire__init_, cssab_SacrificialFire$Marked, cssab_SacrificialFire$Marked__init_, cssah_Talent$RejuvenatingStepsCooldown, cssah_Talent$RejuvenatingStepsCooldown__init_, cssah_Talent$RejuvenatingStepsFurrow, cssah_Talent$RejuvenatingStepsFurrow__init_, cssiwm_HeavyBoomerang$CircleBack, cssiwm_HeavyBoomerang$CircleBack__init_, cssab_PinCushion, cssab_PinCushion__init_, cssj_Notes$KeyRecord, cssj_Notes$KeyRecord__init_, cssam_MobSpawner,
+cssam_MobSpawner__init_, cssab_Blindness, cssab_Blindness__init_, cssab_Shadows, cssab_Shadows__init_, cssab_Degrade, cssab_Degrade__init_, cssahaw_Endure$EndureTracker, cssahaw_Endure$EndureTracker__init_, cssab_Foresight, cssab_Foresight__init_, cssab_Berserk, cssab_Berserk__init_, cssab_LostInventory, cssab_LostInventory__init_, cssab_Invisibility, cssab_Invisibility__init_, cssab_AdrenalineSurge, cssab_AdrenalineSurge__init_, cssab_ShieldBuff, cssab_ShieldBuff__init_, cssab_Regeneration, cssab_Regeneration__init_,
+cbggg_TextureAtlas$TextureAtlasData$Region, cbggg_TextureAtlas$TextureAtlasData$Region__init_0, cbggg_TextureAtlas$TextureAtlasData$Page, cbggg_TextureAtlas$TextureAtlasData$Page__init_0, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_0, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_0__init_, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_1, cbggg_TextureAtlas$TextureAtlasData$load$lambda$_2_1__init_, cssam_Elemental$AllyNewBornElemental, cssam_Elemental$AllyNewBornElemental__init_, csss_RatSprite,
+csss_RatSprite__init_, csss_SnakeSprite, csss_SnakeSprite__init_, csss_GnollSprite, csss_GnollSprite__init_, csss_SwarmSprite, csss_SwarmSprite__init_, csss_CrabSprite, csss_CrabSprite__init_, csss_SlimeSprite, csss_SlimeSprite__init_, csss_SkeletonSprite, csss_SkeletonSprite__init_, csss_ThiefSprite, csss_ThiefSprite__init_, csss_DM100Sprite, csss_DM100Sprite__init_, csss_GuardSprite, csss_GuardSprite__init_, csss_NecromancerSprite, csss_NecromancerSprite__init_, csss_BatSprite, csss_BatSprite__init_, csss_BruteSprite,
+csss_BruteSprite__init_, csss_ShamanSprite$Red, csss_ShamanSprite$Red__init_, csss_ShamanSprite$Blue, csss_ShamanSprite$Blue__init_, csss_ShamanSprite$Purple, csss_ShamanSprite$Purple__init_, csss_SpinnerSprite, csss_SpinnerSprite__init_, csss_DM200Sprite, csss_DM200Sprite__init_, csss_GhoulSprite, csss_GhoulSprite__init_, csss_ElementalSprite$Fire, csss_ElementalSprite$Fire__init_, csss_ElementalSprite$Frost, csss_ElementalSprite$Frost__init_, csss_ElementalSprite$Shock, csss_ElementalSprite$Shock__init_, csss_WarlockSprite,
+csss_WarlockSprite__init_, csss_MonkSprite, csss_MonkSprite__init_, csss_GolemSprite, csss_GolemSprite__init_, csss_RipperSprite, csss_RipperSprite__init_, csss_SpawnerSprite, csss_SpawnerSprite__init_, csss_SuccubusSprite, csss_SuccubusSprite__init_, csss_EyeSprite, csss_EyeSprite__init_, cssam_Eye$DeathGaze, cssam_Eye$DeathGaze__init_0, csss_ScorpioSprite, csss_ScorpioSprite__init_, csss_GooSprite, csss_GooSprite__init_, csss_TenguSprite, csss_TenguSprite__init_, cssab_Roots, cssab_Roots__init_, csss_PylonSprite,
+csss_PylonSprite__init_, csss_DM300Sprite, csss_DM300Sprite__init_, cssab_Cripple, cssab_Cripple__init_, csss_KingSprite, csss_KingSprite__init_, csss_LarvaSprite, csss_LarvaSprite__init_, csss_FistSprite$Burning, csss_FistSprite$Burning__init_, csss_FistSprite$Soiled, csss_FistSprite$Soiled__init_, csss_FistSprite$Rotting, csss_FistSprite$Rotting__init_, csss_FistSprite$Rusted, csss_FistSprite$Rusted__init_, csss_FistSprite$Bright, csss_FistSprite$Bright__init_, csss_FistSprite$Dark, csss_FistSprite$Dark__init_,
 csss_YogSprite, csss_YogSprite__init_, csss_WraithSprite, csss_WraithSprite__init_, csss_PiranhaSprite, csss_PiranhaSprite__init_, csss_MimicSprite, csss_MimicSprite__init_, csss_MimicSprite$Golden, csss_MimicSprite$Golden__init_, csss_MimicSprite$Ebony, csss_MimicSprite$Ebony__init_, csss_StatueSprite, csss_StatueSprite__init_, csslt_GuardianTrap$GuardianSprite, csslt_GuardianTrap$GuardianSprite__init_, csss_SentrySprite$Red, csss_SentrySprite$Red__init_, csss_AlbinoSprite, csss_AlbinoSprite__init_, csss_GnollExileSprite,
 csss_GnollExileSprite__init_, csss_HermitCrabSprite, csss_HermitCrabSprite__init_, csss_CausticSlimeSprite, csss_CausticSlimeSprite__init_, csss_BanditSprite, csss_BanditSprite__init_, csss_SpectralNecromancerSprite, csss_SpectralNecromancerSprite__init_, csss_ShieldedSprite, csss_ShieldedSprite__init_, csss_DM201Sprite, csss_DM201Sprite__init_, csss_ElementalSprite$Chaos, csss_ElementalSprite$Chaos__init_, csss_SeniorSprite, csss_SeniorSprite__init_, csss_AcidicSprite, csss_AcidicSprite__init_, csss_TormentedSpiritSprite,
 csss_TormentedSpiritSprite__init_, csss_PhantomPiranhaSprite, csss_PhantomPiranhaSprite__init_, csss_MimicSprite$Crystal, csss_MimicSprite$Crystal__init_, csss_FetidRatSprite, csss_FetidRatSprite__init_, csss_GnollTricksterSprite, csss_GnollTricksterSprite__init_, csss_GreatCrabSprite, csss_GreatCrabSprite__init_, csss_ElementalSprite$NewbornFire, csss_ElementalSprite$NewbornFire__init_, csss_RotLasherSprite, csss_RotLasherSprite__init_, csss_RotHeartSprite, csss_RotHeartSprite__init_, csss_CrystalWispSprite,
@@ -1022067,10 +1022182,11 @@ csss_ShamanSprite$Vault, csss_ShamanSprite$Vault__init_, csss_DM200Sprite$Vault,
 csss_BlacksmithSprite__init_, csss_ImpSprite, csss_ImpSprite__init_, csss_SheepSprite, csss_SheepSprite__init_, csss_BeeSprite, csss_BeeSprite__init_, csss_MirrorSprite, csss_MirrorSprite__init_, csss_PrismaticSprite, csss_PrismaticSprite__init_, csss_WardSprite, csss_WardSprite__init_, csss_EarthGuardianSprite, csss_EarthGuardianSprite__init_, cssahar_ShadowClone, cssahar_ShadowClone__init_, cssahar_ShadowClone$ShadowSprite, cssahar_ShadowClone$ShadowSprite__init_, cssahar_SmokeBomb, cssahar_SmokeBomb__init_,
 cssahar_SmokeBomb$NinjaLogSprite, cssahar_SmokeBomb$NinjaLogSprite__init_, cssahah_SpiritHawk, cssahah_SpiritHawk__init_, cssahah_SpiritHawk$HawkSprite, cssahah_SpiritHawk$HawkSprite__init_, cssahac_PowerOfMany$LightAllySprite, cssahac_PowerOfMany$LightAllySprite__init_, csss_LotusSprite, csss_LotusSprite__init_, cssab_Doom, cssab_Doom__init_, cssam_Necromancer$NecroSkeleton$NecroSkeletonSprite, cssam_Necromancer$NecroSkeleton$NecroSkeletonSprite__init_, cssahs_DivineSense, cssahs_DivineSense__init_, cssi_BrokenSeal$WarriorShield,
 cssi_BrokenSeal$WarriorShield__init_, cssam_Tengu$FireAbility, cssam_Tengu$FireAbility__init_, cssu_MenuPane$JournalButton, cssu_MenuPane$JournalButton__init_, cssu_MenuPane$MenuButton, cssu_MenuPane$MenuButton__init_, cssu_DangerIndicator, cssu_DangerIndicator__init_, cssu_Toolbar$PickedUpItem, cssu_Toolbar$PickedUpItem__init_, cssiwm_MissileWeapon$UpgradedSetTracker, cssiwm_MissileWeapon$UpgradedSetTracker__init_, csss_MobSprite, csss_MobSprite__init_, csse_FloatingText, csse_FloatingText__init_, cssab_AscensionChallenge$AscensionBuffBlocker,
-cssab_AscensionChallenge$AscensionBuffBlocker__init_, cssu_ItemSlot, cssu_ItemSlot__init_, cbggg_Model, cbggg_Model__init_, cbggg_Material, cbggg_Material__init_1, cbgggu_ModelBuilder, cbgggu_ModelBuilder__init_0, cbggg_ModelBatch, cbggg_ModelBatch__init_, jl_InterruptedException, jl_InterruptedException__init_0, cssep_SacrificialParticle, cssep_SacrificialParticle__init_, cwnp_PixelParticle$Shrinking, cwnp_PixelParticle$Shrinking__init_, cwnp_PixelParticle, cwnp_PixelParticle__init_, cwn_PseudoPixel, cwn_PseudoPixel__init_,
-cssab_LockedFloor, cssab_LockedFloor__init_, cssab_CounterBuff, cssab_CounterBuff__init_, csslt_Trap$HazardAssistTracker, csslt_Trap$HazardAssistTracker__init_, cssp_Swiftthistle$TimeBubble, cssp_Swiftthistle$TimeBubble__init_, csss_ShamanSprite, csss_ShamanSprite__init_, csss_ElementalSprite, csss_ElementalSprite__init_, csss_FistSprite, csss_FistSprite__init_, csss_SentrySprite, csss_SentrySprite__init_, cssep_BloodParticle, cssep_BloodParticle__init_, csslp_Painter, csslp_Painter__init_, cssaha_Ratmogrify$TransmogRat,
-cssaha_Ratmogrify$TransmogRat__init_, cbggg_Attributes, cbggg_Attributes__init_, csss_MissileSprite, csss_MissileSprite__init_, cssep_WindParticle, cssep_WindParticle__init_, cssep_FlowParticle, cssep_FlowParticle__init_, csss_DiscardedItemSprite, csss_DiscardedItemSprite__init_, cssah_Talent$WarriorFoodImmunity, cssah_Talent$WarriorFoodImmunity__init_, cssise_ScrollOfChallenge$ChallengeArena, cssise_ScrollOfChallenge$ChallengeArena__init_, cssahad_Challenge$DuelParticipant, cssahad_Challenge$DuelParticipant__init_,
-cssah_Talent$NatureBerriesDropped, cssah_Talent$NatureBerriesDropped__init_, cssab_WellWater, cssab_WellWater__init_, cssab_WaterOfHealth, cssab_WaterOfHealth__init_, cssab_WaterOfAwareness, cssab_WaterOfAwareness__init_, cssab_MagicImmune, cssab_MagicImmune__init_, cssahs_SpiritForm$SpiritFormBuff, cssahs_SpiritForm$SpiritFormBuff__init_, cssab_Weakness, cssab_Weakness__init_, cssab_Vulnerable, cssab_Vulnerable__init_, cssab_Drowsy, cssab_Drowsy__init_, cssab_Hex, cssab_Hex__init_, cssab_Daze, cssab_Daze__init_,
+cssab_AscensionChallenge$AscensionBuffBlocker__init_, cssu_ItemSlot, cssu_ItemSlot__init_, cbggg_Model, cbggg_Model__init_, cbggg_Material, cbggg_Material__init_1, cbgggu_ModelBuilder, cbgggu_ModelBuilder__init_0, cbggg_ModelBatch, cbggg_ModelBatch__init_, cssep_SacrificialParticle, cssep_SacrificialParticle__init_, cwnp_PixelParticle$Shrinking, cwnp_PixelParticle$Shrinking__init_, cwnp_PixelParticle, cwnp_PixelParticle__init_, cwn_PseudoPixel, cwn_PseudoPixel__init_, cssab_LockedFloor, cssab_LockedFloor__init_,
+cssab_CounterBuff, cssab_CounterBuff__init_, csslt_Trap$HazardAssistTracker, csslt_Trap$HazardAssistTracker__init_, cssp_Swiftthistle$TimeBubble, cssp_Swiftthistle$TimeBubble__init_, cssep_SparkParticle, cssep_SparkParticle__init_, cssep_ShadowParticle, cssep_ShadowParticle__init_, cssep_ElmoParticle, cssep_ElmoParticle__init_, cssah_HeroAction, cssah_HeroAction__init_, cssah_Talent$AggressiveBarrierCooldown, cssah_Talent$AggressiveBarrierCooldown__init_, cssab_Barrier, cssab_Barrier__init_, csss_AlchemyScene,
+csss_AlchemyScene__init_, csss_ShamanSprite, csss_ShamanSprite__init_, csss_ElementalSprite, csss_ElementalSprite__init_, csss_FistSprite, csss_FistSprite__init_, csss_SentrySprite, csss_SentrySprite__init_, cssep_BloodParticle, cssep_BloodParticle__init_, css_Rankings$Record, css_Rankings$Record__init_, csslp_Painter, csslp_Painter__init_, cssaha_Ratmogrify$TransmogRat, cssaha_Ratmogrify$TransmogRat__init_, cbggg_Attributes, cbggg_Attributes__init_, csss_MissileSprite, csss_MissileSprite__init_, cssep_WindParticle,
+cssep_WindParticle__init_, cssep_FlowParticle, cssep_FlowParticle__init_, csss_DiscardedItemSprite, csss_DiscardedItemSprite__init_, cssah_Talent$WarriorFoodImmunity, cssah_Talent$WarriorFoodImmunity__init_, cssise_ScrollOfChallenge$ChallengeArena, cssise_ScrollOfChallenge$ChallengeArena__init_, cssah_Talent$NatureBerriesDropped, cssah_Talent$NatureBerriesDropped__init_, cssab_WellWater, cssab_WellWater__init_, cssab_WaterOfHealth, cssab_WaterOfHealth__init_, cssab_WaterOfAwareness, cssab_WaterOfAwareness__init_,
+cssab_GreaterHaste, cssab_GreaterHaste__init_, cssab_Levitation, cssab_Levitation__init_, cssab_Momentum, cssab_Momentum__init_, cssia_TimekeepersHourglass$sandBag, cssia_TimekeepersHourglass$sandBag__init_, cssia_DriedRose$Petal, cssia_DriedRose$Petal__init_, cssahs_SpiritForm$SpiritFormBuff, cssahs_SpiritForm$SpiritFormBuff__init_, cssab_Weakness, cssab_Weakness__init_, cssab_Vulnerable, cssab_Vulnerable__init_, cssab_Drowsy, cssab_Drowsy__init_, cssab_Hex, cssab_Hex__init_, cssab_Daze, cssab_Daze__init_,
 cssab_MagicalSleep, cssab_MagicalSleep__init_, cssab_SoulMark, cssab_SoulMark__init_, cssib_HolyBomb$HolyDamage, cssib_HolyBomb$HolyDamage__init_, cssahs_GuidingLight, cssahs_GuidingLight__init_, cssahs_HolyWeapon, cssahs_HolyWeapon__init_, cssahs_Sunray, cssahs_Sunray__init_, cssahs_HolyLance, cssahs_HolyLance__init_, cssahs_Smite, cssahs_Smite__init_, cssahs_Judgement, cssahs_Judgement__init_, cssaham_ElementalBlast, cssaham_ElementalBlast__init_, cssiw_CursedWand, cssiw_CursedWand__init_, cssahad_ElementalStrike,
 cssahad_ElementalStrike__init_, cssaham_WarpBeacon, cssaham_WarpBeacon__init_, cssam_DM100$LightningBolt, cssam_DM100$LightningBolt__init_0, cssam_Shaman$EarthenBolt, cssam_Shaman$EarthenBolt__init_, cssam_CrystalWisp$LightBeam, cssam_CrystalWisp$LightBeam__init_, cssam_Warlock$DarkBolt, cssam_Warlock$DarkBolt__init_, cssam_YogFist$BrightFist$LightBeam, cssam_YogFist$BrightFist$LightBeam__init_, cssam_YogFist$DarkFist$DarkBolt, cssam_YogFist$DarkFist$DarkBolt__init_, cssahs_TargetedClericSpell, cssahs_TargetedClericSpell__init_,
 cssahs_HolyWard, cssahs_HolyWard__init_, cssahs_HolyIntuition, cssahs_HolyIntuition__init_, cssahs_InventoryClericSpell, cssahs_InventoryClericSpell__init_, cssahs_ShieldOfLight, cssahs_ShieldOfLight__init_, cssahs_RecallInscription, cssahs_RecallInscription__init_, cssahs_BlessSpell, cssahs_BlessSpell__init_, cssahs_Cleanse, cssahs_Cleanse__init_, cssahs_Radiance, cssahs_Radiance__init_, cssahs_LayOnHands, cssahs_LayOnHands__init_, cssahs_AuraOfProtection, cssahs_AuraOfProtection__init_, cssahs_WallOfLight,
@@ -1022078,82 +1022194,81 @@ cssahs_WallOfLight__init_, cssahs_HallowedGround, cssahs_HallowedGround__init_, 
 cbgggu_DefaultShaderProvider, cbgggu_DefaultShaderProvider__init_, cssep_LeafParticle, cssep_LeafParticle__init_, cssab_Barkskin, cssab_Barkskin__init_, cbgggu_TextureDescriptor, cbgggu_TextureDescriptor__init_, cbgggu_BaseShaderProvider, cbgggu_BaseShaderProvider__init_, csslrs_SewerPipeRoom, csslrs_SewerPipeRoom__init_, csslrs_RingRoom, csslrs_RingRoom__init_, csslrs_WaterBridgeRoom, csslrs_WaterBridgeRoom__init_, csslrs_RegionDecoPatchRoom, csslrs_RegionDecoPatchRoom__init_, csslrs_CircleBasinRoom, csslrs_CircleBasinRoom__init_,
 csslrs_RegionDecoLineRoom, csslrs_RegionDecoLineRoom__init_, csslrs_SegmentedRoom, csslrs_SegmentedRoom__init_, csslrs_PillarsRoom, csslrs_PillarsRoom__init_, csslrs_ChasmBridgeRoom, csslrs_ChasmBridgeRoom__init_, csslrs_CellBlockRoom, csslrs_CellBlockRoom__init_, csslrs_CaveRoom, csslrs_CaveRoom__init_, csslrs_RegionDecoBridgeRoom, csslrs_RegionDecoBridgeRoom__init_, csslrs_CavesFissureRoom, csslrs_CavesFissureRoom__init_, csslrs_CirclePitRoom, csslrs_CirclePitRoom__init_, csslrs_CircleWallRoom, csslrs_CircleWallRoom__init_,
 csslrs_HallwayRoom, csslrs_HallwayRoom__init_, csslrs_LibraryHallRoom, csslrs_LibraryHallRoom__init_, csslrs_LibraryRingRoom, csslrs_LibraryRingRoom__init_, csslrs_StatuesRoom, csslrs_StatuesRoom__init_, csslrs_SegmentedLibraryRoom, csslrs_SegmentedLibraryRoom__init_, csslrs_RuinsRoom, csslrs_RuinsRoom__init_, csslrs_ChasmRoom, csslrs_ChasmRoom__init_, csslrs_SkullsRoom, csslrs_SkullsRoom__init_, csslrs_RitualRoom, csslrs_RitualRoom__init_, csslrs_PlantsRoom, csslrs_PlantsRoom__init_, csslrs_AquariumRoom, csslrs_AquariumRoom__init_,
-csslrs_PlatformRoom, csslrs_PlatformRoom__init_, csslrs_BurnedRoom, csslrs_BurnedRoom__init_, csslrs_FissureRoom, csslrs_FissureRoom__init_, csslrs_GrassyGraveRoom, csslrs_GrassyGraveRoom__init_, csslrs_StripedRoom, csslrs_StripedRoom__init_, csslrs_StudyRoom, csslrs_StudyRoom__init_, csslrs_SuspiciousChestRoom, csslrs_SuspiciousChestRoom__init_, csslrs_MinefieldRoom, csslrs_MinefieldRoom__init_, cssahs_AuraOfProtection$AuraBuff, cssahs_AuraOfProtection$AuraBuff__init_, cssahs_LifeLinkSpell$LifeLinkSpellBuff,
-cssahs_LifeLinkSpell$LifeLinkSpellBuff__init_, cbgggs_DefaultShader$Config, cbgggs_DefaultShader$Config__init_, csslrs_StandardBridgeRoom, csslrs_StandardBridgeRoom__init_, csslrs_PatchRoom, csslrs_PatchRoom__init_, csslrs_StatueLineRoom, csslrs_StatueLineRoom__init_, cbgggm_Node, cbgggm_Node__init_, cbgggm_NodePart, cbgggm_NodePart__init_, cssah_Talent$LethalMomentumTracker, cssah_Talent$LethalMomentumTracker__init_, cssah_Talent$LethalHasteCooldown, cssah_Talent$LethalHasteCooldown__init_, cssab_GreaterHaste,
-cssab_GreaterHaste__init_, cssab_Corruption, cssab_Corruption__init_, cssiw_WandOfLivingEarth$RockArmor, cssiw_WandOfLivingEarth$RockArmor__init_, cssp_Earthroot$Armor, cssp_Earthroot$Armor__init_, cssahs_ShieldOfLight$ShieldOfLightTracker, cssahs_ShieldOfLight$ShieldOfLightTracker__init_, cssahs_HolyWard$HolyArmBuff, cssahs_HolyWard$HolyArmBuff__init_, cssib_Bomb$DoubleBomb, cssib_Bomb$DoubleBomb__init_, cssiwe_Crystal$CrystalRepair, cssiwe_Crystal$CrystalRepair__init_, cssahad_Challenge$SpectatorFreeze, cssahad_Challenge$SpectatorFreeze__init_,
-cssahad_Challenge$EliminationMatchTracker, cssahad_Challenge$EliminationMatchTracker__init_, cbgggs_BaseShader, cbgggs_BaseShader__init_, cssam_Brute$BruteRage, cssam_Brute$BruteRage__init_, cssiwe_Corrupting$CorruptingTracker, cssiwe_Corrupting$CorruptingTracker__init_, cssia_LloydsBeacon, cssia_LloydsBeacon__init_, ju_Hashtable$4$iterator$lambda$_5_0, ju_Hashtable$4$iterator$lambda$_5_0__init_, cssia_DriedRose$Petal, cssia_DriedRose$Petal__init_, cssah_Talent$CachedRationsDropped, cssah_Talent$CachedRationsDropped__init_,
-cssij_GuidePage, cssij_GuidePage__init_, csslp_CavesPainter, csslp_CavesPainter__init_, cssl_CavesBossLevel$CityEntrance, cssl_CavesBossLevel$CityEntrance__init_, cssl_CavesBossLevel$EntranceTerrain, cssl_CavesBossLevel$EntranceTerrain__init_, cssl_CavesBossLevel$EntranceOverhang, cssl_CavesBossLevel$EntranceOverhang__init_, cssl_CavesBossLevel$ArenaVisuals, cssl_CavesBossLevel$ArenaVisuals__init_, csslrs_ImpShopRoom, csslrs_ImpShopRoom__init_, csslp_CityPainter, csslp_CityPainter__init_, cssl_CityBossLevel$CustomGroundVisuals,
-cssl_CityBossLevel$CustomGroundVisuals__init_, cssl_CityBossLevel$CustomTerrainVisuals, cssl_CityBossLevel$CustomTerrainVisuals__init_, cssl_CityBossLevel$CustomWallVisuals, cssl_CityBossLevel$CustomWallVisuals__init_, cssl_HallsBossLevel$CenterPieceVisuals, cssl_HallsBossLevel$CenterPieceVisuals__init_, cssl_HallsBossLevel$CenterPieceWalls, cssl_HallsBossLevel$CenterPieceWalls__init_, cssl_LastLevel$CustomFloor, cssl_LastLevel$CustomFloor__init_, cssl_LastLevel$CenterPieceVisuals, cssl_LastLevel$CenterPieceVisuals__init_,
-cssl_LastLevel$CenterPieceWalls, cssl_LastLevel$CenterPieceWalls__init_, cssl_MiningLevel$BorderTopDarken, cssl_MiningLevel$BorderTopDarken__init_, cssl_MiningLevel$BorderWallsDarken, cssl_MiningLevel$BorderWallsDarken__init_, cssis_BeaconOfReturning$BeaconTracker, cssis_BeaconOfReturning$BeaconTracker__init_, cssahs_HolyWeapon$HolyWepBuff, cssahs_HolyWeapon$HolyWepBuff__init_, cssamqv_VaultBossElemental$PinCushionRemover, cssamqv_VaultBossElemental$PinCushionRemover__init_, cssis_ReclaimTrap$ReclaimedTrap,
-cssis_ReclaimTrap$ReclaimedTrap__init_, cssab_TimeStasis, cssab_TimeStasis__init_, cssipe_PotionOfCleansing$Cleanse, cssipe_PotionOfCleansing$Cleanse__init_, cssab_Combo, cssab_Combo__init_, cssiwm_Sai$ComboStrikeTracker, cssiwm_Sai$ComboStrikeTracker__init_, cssw_WndGame, cssw_WndGame__init_, cssipe_PotionOfDivineInspiration$DivineInspirationTracker, cssipe_PotionOfDivineInspiration$DivineInspirationTracker__init_, cssipe_ElixirOfMight$HTBoost, cssipe_ElixirOfMight$HTBoost__init_, cssahad_Challenge, cssahad_Challenge__init_,
-cssahs_BodyForm$BodyFormBuff, cssahs_BodyForm$BodyFormBuff__init_, cssu_KeyDisplay, cssu_KeyDisplay__init_, cssab_Preparation, cssab_Preparation__init_, cssiwm_RoundShield$GuardTracker, cssiwm_RoundShield$GuardTracker__init_, cssahar_DeathMark$DeathMarkTracker, cssahar_DeathMark$DeathMarkTracker__init_, cssep_ShadowParticle, cssep_ShadowParticle__init_, cssep_WebParticle, cssep_WebParticle__init_, cssep_PoisonParticle, cssep_PoisonParticle__init_, cssep_ElmoParticle, cssep_ElmoParticle__init_, cssep_ChallengeParticle,
-cssep_ChallengeParticle__init_, cwn_Halo, cwn_Halo__init_, cssep_SnowParticle, cssep_SnowParticle__init_, cssep_FlameParticle, cssep_FlameParticle__init_, cssep_SparkParticle, cssep_SparkParticle__init_, css_Rankings$Record, css_Rankings$Record__init_, csslrs_ShopRoom, csslrs_ShopRoom__init_, cssij_RegionLorePage$Sewers, cssij_RegionLorePage$Sewers__init_, cssij_RegionLorePage$Prison, cssij_RegionLorePage$Prison__init_, cssij_RegionLorePage$Caves, cssij_RegionLorePage$Caves__init_, cssij_RegionLorePage$City,
-cssij_RegionLorePage$City__init_, cssij_RegionLorePage$Halls, cssij_RegionLorePage$Halls__init_, cssam_Tengu$BombAbility$BombItem, cssam_Tengu$BombAbility$BombItem__init_, cssam_Tengu$ShockerAbility$ShockerItem, cssam_Tengu$ShockerAbility$ShockerItem__init_, csslp_RegularPainter, csslp_RegularPainter__init_, csslrqv_VaultFinalRoom, csslrqv_VaultFinalRoom__init_, cssw_WndJournal, cssw_WndJournal__init_, cssw_WndJournal$BadgesTab, cssw_WndJournal$BadgesTab__init_, cssib_Bomb$Fuse, cssib_Bomb$Fuse__init_, cssam_GnollGeomancer$RockArmor,
-cssam_GnollGeomancer$RockArmor__init_, csslr_Room$Door, csslr_Room$Door__init_0, csslrs_EmptyRoom, csslrs_EmptyRoom__init_0, csss_GooSprite$GooParticle, csss_GooSprite$GooParticle__init_, cssep_EarthParticle, cssep_EarthParticle__init_, cssah_HeroAction, cssah_HeroAction__init_, cbgggu_MeshBuilder, cbgggu_MeshBuilder__init_, cbgggm_Animation, cbgggm_Animation__init_, cbggg_Renderable, cbggg_Renderable__init_, csse_MagicMissile$MagicParticle, csse_MagicMissile$MagicParticle__init_, cssiwc_Explosive$ExplosiveCurseBomb,
-cssiwc_Explosive$ExplosiveCurseBomb__init_, cssib_Bomb$ConjuredBomb, cssib_Bomb$ConjuredBomb__init_, csslrq_MassGraveRoom, csslrq_MassGraveRoom__init_, cssiq_CorpseDust$DustGhostSpawner, cssiq_CorpseDust$DustGhostSpawner__init_, csslrq_RotGardenRoom, csslrq_RotGardenRoom__init_, csslrq_RitualSiteRoom, csslrq_RitualSiteRoom__init_, cbgggu_MeshPartBuilder$VertexInfo, cbgggu_MeshPartBuilder$VertexInfo__init_0, cbgu_ShortArray, cbgu_ShortArray__init_, cbgm_Matrix3, cbgm_Matrix3__init_0, cbgmc_BoundingBox, cbgmc_BoundingBox__init_,
-cssiw_CursedWand$BurnAndFreeze, cssiw_CursedWand$BurnAndFreeze__init_, cssiw_CursedWand$SpawnRegrowth, cssiw_CursedWand$SpawnRegrowth__init_, cssiw_CursedWand$RandomTeleport, cssiw_CursedWand$RandomTeleport__init_, cssiw_CursedWand$RandomGas, cssiw_CursedWand$RandomGas__init_, cssiw_CursedWand$RandomAreaEffect, cssiw_CursedWand$RandomAreaEffect__init_, cssiw_CursedWand$Bubbles, cssiw_CursedWand$Bubbles__init_, cssiw_CursedWand$RandomWand, cssiw_CursedWand$RandomWand__init_, cssiw_CursedWand$SelfOoze, cssiw_CursedWand$SelfOoze__init_,
-cssiw_CursedWand$RandomPlant, cssiw_CursedWand$RandomPlant__init_, cssiw_CursedWand$HealthTransfer, cssiw_CursedWand$HealthTransfer__init_, cssiw_CursedWand$Explosion, cssiw_CursedWand$Explosion__init_, cssiw_CursedWand$LightningBolt, cssiw_CursedWand$LightningBolt__init_, cssiw_CursedWand$Geyser, cssiw_CursedWand$Geyser__init_, cssiw_CursedWand$SummonSheep, cssiw_CursedWand$SummonSheep__init_, cssiw_CursedWand$Levitate, cssiw_CursedWand$Levitate__init_, cssiw_CursedWand$Alarm, cssiw_CursedWand$Alarm__init_,
-cssiw_CursedWand$SheepPolymorph, cssiw_CursedWand$SheepPolymorph__init_, cssiw_CursedWand$CurseEquipment, cssiw_CursedWand$CurseEquipment__init_, cssiw_CursedWand$InterFloorTeleport, cssiw_CursedWand$InterFloorTeleport__init_, cssiw_CursedWand$SummonMonsters, cssiw_CursedWand$SummonMonsters__init_, cssiw_CursedWand$FireBall, cssiw_CursedWand$FireBall__init_, cssiw_CursedWand$ConeOfColors, cssiw_CursedWand$ConeOfColors__init_, cssiw_CursedWand$MassInvuln, cssiw_CursedWand$MassInvuln__init_, cssiw_CursedWand$Petrify,
-cssiw_CursedWand$Petrify__init_, cssiw_CursedWand$ForestFire, cssiw_CursedWand$ForestFire__init_, cssiw_CursedWand$SpawnGoldenMimic, cssiw_CursedWand$SpawnGoldenMimic__init_, cssiw_CursedWand$AbortRetryFail, cssiw_CursedWand$AbortRetryFail__init_, cssiw_CursedWand$RandomTransmogrify, cssiw_CursedWand$RandomTransmogrify__init_, cssiw_CursedWand$HeroShapeShift, cssiw_CursedWand$HeroShapeShift__init_, cssiw_CursedWand$SuperNova, cssiw_CursedWand$SuperNova__init_, cssiw_CursedWand$SinkHole, cssiw_CursedWand$SinkHole__init_,
-cssiw_CursedWand$GravityChaos, cssiw_CursedWand$GravityChaos__init_, cbgggm_MeshPart, cbgggm_MeshPart__init_, cssiw_CursedWand$CursedEffect, cssiw_CursedWand$CursedEffect__init_, cssab_Barrier, cssab_Barrier__init_, cssia_TalismanOfForesight$CharDetectTracker, cssia_TalismanOfForesight$CharDetectTracker__init_, cssise_ScrollOfEnchantment$WndEnchantSelect, cssise_ScrollOfEnchantment$WndEnchantSelect__init_0, cssise_ScrollOfEnchantment$WndGlyphSelect, cssise_ScrollOfEnchantment$WndGlyphSelect__init_, cssise_ScrollOfSirensSong$Enthralled,
-cssise_ScrollOfSirensSong$Enthralled__init_, cssab_HoldFast, cssab_HoldFast__init_, cssah_Talent$PatientStrikeTracker, cssah_Talent$PatientStrikeTracker__init_, cssit_ChaoticCenser$CenserGasTracker, cssit_ChaoticCenser$CenserGasTracker__init_, cssir_RingOfForce$BrawlersStance, cssir_RingOfForce$BrawlersStance__init_, cssab_ArtifactRecharge, cssab_ArtifactRecharge__init_, cssab_Recharging, cssab_Recharging__init_, cssah_Talent$ProtectiveShadowsTracker, cssah_Talent$ProtectiveShadowsTracker__init_, cssab_Adrenaline,
-cssab_Adrenaline__init_, cssia_MasterThievesArmband$StolenTracker, cssia_MasterThievesArmband$StolenTracker__init_, cssiwe_Lucky$LuckProc, cssiwe_Lucky$LuckProc__init_, cssab_MonkEnergy$MonkAbility$UnarmedAbilityTracker, cssab_MonkEnergy$MonkAbility$UnarmedAbilityTracker__init_, cssahs_GuidingLight$Illuminated, cssahs_GuidingLight$Illuminated__init_, cssah_Talent$BountyHunterTracker, cssah_Talent$BountyHunterTracker__init_, cssab_Fury, cssab_Fury__init_, cssahs_BeamingRay$BeamingRayBoost, cssahs_BeamingRay$BeamingRayBoost__init_,
-cssahaw_Endure$EndureTracker, cssahaw_Endure$EndureTracker__init_, cssab_MonkEnergy$MonkAbility$Meditate$MeditateResistance, cssab_MonkEnergy$MonkAbility$Meditate$MeditateResistance__init_, cssiag_Viscosity$ViscosityTracker, cssiag_Viscosity$ViscosityTracker__init_, cssab_FireImbue, cssab_FireImbue__init_, cssab_FrostImbue, cssab_FrostImbue__init_, cssah_Talent$CombinedLethalityAbilityTracker, cssah_Talent$CombinedLethalityAbilityTracker__init_, cssab_MonkEnergy, cssab_MonkEnergy__init_, cssu_CurrencyIndicator,
-cssu_CurrencyIndicator__init_, cssahar_DeathMark, cssahar_DeathMark__init_, csslt_PitfallTrap$DelayedPit, csslt_PitfallTrap$DelayedPit__init_, cssl_CavesBossLevel$PylonEnergy, cssl_CavesBossLevel$PylonEnergy__init_, cssiwm_Sickle$HarvestBleedTracker, cssiwm_Sickle$HarvestBleedTracker__init_, cssab_ArcaneArmor, cssab_ArcaneArmor__init_, cssiwe_Grim$GrimTracker, cssiwe_Grim$GrimTracker__init_, cssiwe_Kinetic$KineticTracker, cssiwe_Kinetic$KineticTracker__init_, cssiwe_Kinetic$ConservedDamage, cssiwe_Kinetic$ConservedDamage__init_,
-cssiwe_Vorpal$VorpalTracker, cssiwe_Vorpal$VorpalTracker__init_, cssiag_Viscosity$DeferedDamage, cssiag_Viscosity$DeferedDamage__init_, cssam_DwarfKing$DKBarrior, cssam_DwarfKing$DKBarrior__init_, cssab_Haste, cssab_Haste__init_, cssab_EnhancedRings, cssab_EnhancedRings__init_, cssp_Sungrass$Health, cssp_Sungrass$Health__init_, cssab_ToxicImbue, cssab_ToxicImbue__init_, cssab_Levitation, cssab_Levitation__init_, cssab_Bless, cssab_Bless__init_, cssab_WellFed, cssab_WellFed__init_, cssam_ArmoredBrute$ArmoredRage,
-cssam_ArmoredBrute$ArmoredRage__init_, cssam_FungalSpinner, cssam_FungalSpinner__init_, csslb_FigureEightBuilder, csslb_FigureEightBuilder__init_0, csslb_LoopBuilder, csslb_LoopBuilder__init_, csslb_GridBuilder, csslb_GridBuilder__init_, csslrs_SewerBossEntranceRoom, csslrs_SewerBossEntranceRoom__init_, csslrs_SewerBossExitRoom, csslrs_SewerBossExitRoom__init_, csslrs_RatKingRoom, csslrs_RatKingRoom__init_, csslrs_DemonSpawnerRoom, csslrs_DemonSpawnerRoom__init_, csslrq_MineEntrance, csslrq_MineEntrance__init_,
-csslrq_MineGiantRoom, csslrq_MineGiantRoom__init_, csslrq_MineLargeRoom, csslrq_MineLargeRoom__init_, csslrq_MineSmallRoom, csslrq_MineSmallRoom__init_0, csslrq_MineSecretRoom, csslrq_MineSecretRoom__init_, csslrqv_VaultEntranceRoom, csslrqv_VaultEntranceRoom__init_, csslrqv_VaultTokensRoom, csslrqv_VaultTokensRoom__init_, csslrqv_VaultSimpleEnemyTreasureRoom, csslrqv_VaultSimpleEnemyTreasureRoom__init_, csslp_SewerPainter, csslp_SewerPainter__init_, csslp_PrisonPainter, csslp_PrisonPainter__init_, csslp_HallsPainter,
-csslp_HallsPainter__init_, csslp_MiningLevelPainter, csslp_MiningLevelPainter__init_, csss_SupporterScene, csss_SupporterScene__init_, csss_RankingsScene, csss_RankingsScene__init_, csss_JournalScene, csss_JournalScene__init_, csss_NewsScene, csss_NewsScene__init_, csss_ChangesScene, csss_ChangesScene__init_, csss_AboutScene, csss_AboutScene__init_, cssah_Talent$WandPreservationCounter, cssah_Talent$WandPreservationCounter__init_, cssiwm_Scimitar$SwordDance, cssiwm_Scimitar$SwordDance__init_, cbgggm_NodeAnimation,
-cbgggm_NodeAnimation__init_, cssah_Talent$PreciseAssaultTracker, cssah_Talent$PreciseAssaultTracker__init_, cssah_Talent$LiquidAgilACCTracker, cssah_Talent$LiquidAgilACCTracker__init_, cssab_SnipersMark, cssab_SnipersMark__init_, cssah_Talent$FollowupStrikeTracker, cssah_Talent$FollowupStrikeTracker__init_, cssah_Talent$DeadlyFollowupTracker, cssah_Talent$DeadlyFollowupTracker__init_, cssab_Foresight, cssab_Foresight__init_, cssahad_Feint$AfterImage$FeintConfusion, cssahad_Feint$AfterImage$FeintConfusion__init_,
-cssam_Monk$Focus, cssam_Monk$Focus__init_, cssep_ShaftParticle, cssep_ShaftParticle__init_, cssep_RainbowParticle, cssep_RainbowParticle__init_, cssep_CorrosionParticle, cssep_CorrosionParticle__init_, cssah_Talent$SearingLightCooldown, cssah_Talent$SearingLightCooldown__init_, csse_CheckedCell, csse_CheckedCell__init_, cssah_Talent$LiquidAgilEVATracker, cssah_Talent$LiquidAgilEVATracker__init_, cssw_WndJournal$GuideTab, cssw_WndJournal$GuideTab__init_, cssw_WndJournal$AlchemyTab, cssw_WndJournal$AlchemyTab__init_,
-cssw_WndJournal$CatalogTab, cssw_WndJournal$CatalogTab__init_, cssaha_Ratmogrify, cssaha_Ratmogrify__init_, cssep_BlastParticle, cssep_BlastParticle__init_, csse_MagicMissile$WardParticle, csse_MagicMissile$WardParticle__init_, cssir_RingOfWealth$TriesToDropTracker, cssir_RingOfWealth$TriesToDropTracker__init_, cssir_RingOfWealth$DropsToEquipTracker, cssir_RingOfWealth$DropsToEquipTracker__init_, cssab_WandEmpower, cssab_WandEmpower__init_, cssab_PhysicalEmpower, cssab_PhysicalEmpower__init_, cssah_Talent$SatiatedSpellsTracker,
-cssah_Talent$SatiatedSpellsTracker__init_, cssab_MonkEnergy$MonkAbility$Focus$FocusBuff, cssab_MonkEnergy$MonkAbility$Focus$FocusBuff__init_, cssia_TimekeepersHourglass$sandBag, cssia_TimekeepersHourglass$sandBag__init_, csse_Wound, csse_Wound__init_, cssep_PitfallParticle, cssep_PitfallParticle__init_, cssah_Talent$ProvokedAngerTracker, cssah_Talent$ProvokedAngerTracker__init_, cssiwm_RunicBlade$RunicSlashTracker, cssiwm_RunicBlade$RunicSlashTracker__init_, cssahs_Smite$SmiteTracker, cssahs_Smite$SmiteTracker__init_,
-cssahad_ElementalStrike$DirectedPowerTracker, cssahad_ElementalStrike$DirectedPowerTracker__init_, cssah_Talent$SpiritBladesTracker, cssah_Talent$SpiritBladesTracker__init_, cssah_Talent$StrikingWaveTracker, cssah_Talent$StrikingWaveTracker__init_, csss_FungalSpinnerSprite, csss_FungalSpinnerSprite__init_, cssab_ChampionEnemy$Blazing, cssab_ChampionEnemy$Blazing__init_, cssab_ChampionEnemy$Projecting, cssab_ChampionEnemy$Projecting__init_, cssab_ChampionEnemy$AntiMagic, cssab_ChampionEnemy$AntiMagic__init_,
-cssab_ChampionEnemy$Blessed, cssab_ChampionEnemy$Blessed__init_, cssab_ChampionEnemy$Growing, cssab_ChampionEnemy$Growing__init_, csslb_RegularBuilder, csslb_RegularBuilder__init_, csslb_Builder, csslb_Builder__init_, csslrse_EntranceRoom, csslrse_EntranceRoom__init_, csslrse_ExitRoom, csslrse_ExitRoom__init_, csslrs_LaboratoryRoom, csslrs_LaboratoryRoom__init_, csslrs_GooBossRoom, csslrs_GooBossRoom__init_, csslrs_DiamondGooRoom, csslrs_DiamondGooRoom__init_, csslrs_WalledGooRoom, csslrs_WalledGooRoom__init_,
-csslrs_ThinPillarsGooRoom, csslrs_ThinPillarsGooRoom__init_, csslrs_ThickPillarsGooRoom, csslrs_ThickPillarsGooRoom__init_, csslrq_BlacksmithRoom, csslrq_BlacksmithRoom__init_, csslrq_AmbitiousImpRoom, csslrq_AmbitiousImpRoom__init_, csslrqv_VaultRoom, csslrqv_VaultRoom__init_, csslrqv_VaultLongRoom, csslrqv_VaultLongRoom__init_, csslrqvt_VaultTreasureRoom, csslrqvt_VaultTreasureRoom__init_, cssl_PrisonBossLevel$ExitVisual, cssl_PrisonBossLevel$ExitVisual__init_, cssl_PrisonBossLevel$ExitVisualWalls, cssl_PrisonBossLevel$ExitVisualWalls__init_,
-cssab_ScrollEmpower, cssab_ScrollEmpower__init_, cssahs_RecallInscription$UsedItemTracker, cssahs_RecallInscription$UsedItemTracker__init_, cbggg_ParticleEmitter$RangedNumericValue, cbggg_ParticleEmitter$RangedNumericValue__init_0, cbggg_ParticleEmitter$IndependentScaledNumericValue, cbggg_ParticleEmitter$IndependentScaledNumericValue__init_0, cbggg_ParticleEmitter$ScaledNumericValue, cbggg_ParticleEmitter$ScaledNumericValue__init_0, cbggg_ParticleEmitter$GradientColorValue, cbggg_ParticleEmitter$GradientColorValue__init_,
-cbggg_ParticleEmitter$SpawnShapeValue, cbggg_ParticleEmitter$SpawnShapeValue__init_, cssah_Talent$AggressiveBarrierCooldown, cssah_Talent$AggressiveBarrierCooldown__init_, csss_AlchemyScene, csss_AlchemyScene__init_, cssipe_ElixirOfFeatherFall$FeatherBuff, cssipe_ElixirOfFeatherFall$FeatherBuff__init_, cssep_PurpleParticle, cssep_PurpleParticle__init_, cssj_Notes$CustomRecord, cssj_Notes$CustomRecord__init_0, cssu_CustomNoteButton, cssu_CustomNoteButton__init_, cssiwm_Quarterstaff$DefensiveStance, cssiwm_Quarterstaff$DefensiveStance__init_,
-cssab_Momentum, cssab_Momentum__init_, csslrse_WaterBridgeEntranceRoom, csslrse_WaterBridgeEntranceRoom__init_, csslrse_RegionDecoPatchEntranceRoom, csslrse_RegionDecoPatchEntranceRoom__init_, csslrse_RingEntranceRoom, csslrse_RingEntranceRoom__init_, csslrse_CircleBasinEntranceRoom, csslrse_CircleBasinEntranceRoom__init_, csslrse_RegionDecoLineEntranceRoom, csslrse_RegionDecoLineEntranceRoom__init_, csslrse_ChasmBridgeEntranceRoom, csslrse_ChasmBridgeEntranceRoom__init_, csslrse_PillarsEntranceRoom, csslrse_PillarsEntranceRoom__init_,
-csslrse_CellBlockEntranceRoom, csslrse_CellBlockEntranceRoom__init_, csslrse_CaveEntranceRoom, csslrse_CaveEntranceRoom__init_, csslrse_RegionDecoBridgeEntranceRoom, csslrse_RegionDecoBridgeEntranceRoom__init_, csslrse_CavesFissureEntranceRoom, csslrse_CavesFissureEntranceRoom__init_, csslrse_CircleWallEntranceRoom, csslrse_CircleWallEntranceRoom__init_, csslrse_HallwayEntranceRoom, csslrse_HallwayEntranceRoom__init_, csslrse_StatuesEntranceRoom, csslrse_StatuesEntranceRoom__init_, csslrse_LibraryHallEntranceRoom,
-csslrse_LibraryHallEntranceRoom__init_, csslrse_LibraryRingEntranceRoom, csslrse_LibraryRingEntranceRoom__init_, csslrse_RuinsEntranceRoom, csslrse_RuinsEntranceRoom__init_, csslrse_ChasmEntranceRoom, csslrse_ChasmEntranceRoom__init_, csslrse_RitualEntranceRoom, csslrse_RitualEntranceRoom__init_, csslrse_WaterBridgeExitRoom, csslrse_WaterBridgeExitRoom__init_, csslrse_RegionDecoPatchExitRoom, csslrse_RegionDecoPatchExitRoom__init_, csslrse_RingExitRoom, csslrse_RingExitRoom__init_, csslrse_CircleBasinExitRoom,
-csslrse_CircleBasinExitRoom__init_, csslrse_RegionDecoLineExitRoom, csslrse_RegionDecoLineExitRoom__init_, csslrse_ChasmBridgeExitRoom, csslrse_ChasmBridgeExitRoom__init_, csslrse_PillarsExitRoom, csslrse_PillarsExitRoom__init_, csslrse_CellBlockExitRoom, csslrse_CellBlockExitRoom__init_, csslrse_CaveExitRoom, csslrse_CaveExitRoom__init_, csslrse_RegionDecoBridgeExitRoom, csslrse_RegionDecoBridgeExitRoom__init_, csslrse_CavesFissureExitRoom, csslrse_CavesFissureExitRoom__init_, csslrse_CircleWallExitRoom, csslrse_CircleWallExitRoom__init_,
-csslrse_HallwayExitRoom, csslrse_HallwayExitRoom__init_, csslrse_StatuesExitRoom, csslrse_StatuesExitRoom__init_, csslrse_LibraryHallExitRoom, csslrse_LibraryHallExitRoom__init_, csslrse_LibraryRingExitRoom, csslrse_LibraryRingExitRoom__init_, csslrse_RuinsExitRoom, csslrse_RuinsExitRoom__init_, csslrse_ChasmExitRoom, csslrse_ChasmExitRoom__init_, csslrse_RitualExitRoom, csslrse_RitualExitRoom__init_, csslrqv_VaultRingRoom, csslrqv_VaultRingRoom__init_, csslrqv_VaultCrossRoom, csslrqv_VaultCrossRoom__init_,
-csslrqv_VaultQuadrantsRoom, csslrqv_VaultQuadrantsRoom__init_, csslrqv_VaultRingsRoom, csslrqv_VaultRingsRoom__init_, csslrqv_VaultEnemyCenterRoom, csslrqv_VaultEnemyCenterRoom__init_, csslrqv_VaultHallwayRoom, csslrqv_VaultHallwayRoom__init_, csslrqv_VaultLongRingsRoom, csslrqv_VaultLongRingsRoom__init_, csslrqv_VaultCircleRoom, csslrqv_VaultCircleRoom__init_, csslrqv_VaultAlternatingFireRoom, csslrqv_VaultAlternatingFireRoom__init_, csslrqv_VaultLasersRoom, csslrqv_VaultLasersRoom__init_, csslrqvt_VaultFlamePathRoom,
-csslrqvt_VaultFlamePathRoom__init_, csslrqvt_VaultLaserTreasureRoom, csslrqvt_VaultLaserTreasureRoom__init_, csslrqvt_VaultCircleScanTreasureRoom, csslrqvt_VaultCircleScanTreasureRoom__init_, csslrqvt_VaultSingleEnemyTreasureRoom, csslrqvt_VaultSingleEnemyTreasureRoom__init_, csslrqvt_VaultBookcaseTreasureRoom, csslrqvt_VaultBookcaseTreasureRoom__init_, csslrqvt_VaultFlamesTreasureRoom, csslrqvt_VaultFlamesTreasureRoom__init_, csslrqvt_VaultManyScansRoom, csslrqvt_VaultManyScansRoom__init_, csslrqvt_VaultMultipleEnemyTreasureRoom,
-csslrqvt_VaultMultipleEnemyTreasureRoom__init_, csslrqvt_VaultHardLaserTreasureRoom, csslrqvt_VaultHardLaserTreasureRoom__init_, cssl_PrisonBossLevel$FadingTraps, cssl_PrisonBossLevel$FadingTraps__init_, cbggg_ParticleEmitter$ParticleValue, cbggg_ParticleEmitter$ParticleValue__init_, cssep_EnergyParticle, cssep_EnergyParticle__init_, cssab_Stamina, cssab_Stamina__init_, csslrse_StatueLineEntranceRoom, csslrse_StatueLineEntranceRoom__init_, csslrse_StatueLineExitRoom, csslrse_StatueLineExitRoom__init_, cssiag_Flow$FlowTracker,
-cssiag_Flow$FlowTracker__init_, cssahaw_HeroicLeap, cssahaw_HeroicLeap__init_, cssahaw_Shockwave, cssahaw_Shockwave__init_, cssahaw_Endure, cssahaw_Endure__init_, cssaham_WildMagic, cssaham_WildMagic__init_, cssahah_SpectralBlades, cssahah_SpectralBlades__init_, cssahah_NaturesPower, cssahah_NaturesPower__init_, cssahad_Feint, cssahad_Feint__init_, cssahac_AscendedForm, cssahac_AscendedForm__init_, cssahac_Trinity, cssahac_Trinity__init_, cwu_PathFinder$Path, cwu_PathFinder$Path__init_, cssu_ScrollingGridPane,
-cssu_ScrollingGridPane__init_, cssia_CapeOfThorns, cssia_CapeOfThorns__init_, csse_MagicMissile, csse_MagicMissile__init_, cssl_SewerLevel$WaterParticle, cssl_SewerLevel$WaterParticle__init_, cssl_CityLevel$SmokeParticle, cssl_CityLevel$SmokeParticle__init_, cssl_CityLevel$GreenFlameParticle, cssl_CityLevel$GreenFlameParticle__init_, cssiwe_Blocking$BlockBuff, cssiwe_Blocking$BlockBuff__init_, cssl_CavesLevel$Sparkle, cssl_CavesLevel$Sparkle__init_, cssl_HallsLevel$FireParticle, cssl_HallsLevel$FireParticle__init_,
-cssab_MonkEnergy$MonkAbility, cssab_MonkEnergy$MonkAbility__init_, cssab_MonkEnergy$MonkAbility$Meditate, cssab_MonkEnergy$MonkAbility$Meditate__init_, cssahad_Feint$AfterImage, cssahad_Feint$AfterImage__init_, cssab_Invulnerability, cssab_Invulnerability__init_, cssab_MonkEnergy$MonkAbility$Focus, cssab_MonkEnergy$MonkAbility$Focus__init_, cssamn_MirrorImage$MirrorInvis, cssamn_MirrorImage$MirrorInvis__init_, cssab_Combo$ParryTracker, cssab_Combo$ParryTracker__init_, cssahad_ElementalStrike$ElementalStrikeFurrowCounter,
-cssahad_ElementalStrike$ElementalStrikeFurrowCounter__init_, cssahs_HallowedGround$HallowedFurrowTracker, cssahs_HallowedGround$HallowedFurrowTracker__init_, csslrs_WeakFloorRoom$HiddenWell, csslrs_WeakFloorRoom$HiddenWell__init_, csslrs_WeakFloorRoom$WellID, csslrs_WeakFloorRoom$WellID__init_, cssab_Foliage, cssab_Foliage__init_, cssp_BlandfruitBush$Seed, cssp_BlandfruitBush$Seed__init_0, csslrs_ToxicGasRoom$ToxicVent, csslrs_ToxicGasRoom$ToxicVent__init_, csslrs_ToxicGasRoom$ToxicGasSeed, csslrs_ToxicGasRoom$ToxicGasSeed__init_,
-cssiw_WandOfRegrowth$Seedpod$Seed, cssiw_WandOfRegrowth$Seedpod$Seed__init_0, cssiw_WandOfRegrowth$Dewcatcher$Seed, cssiw_WandOfRegrowth$Dewcatcher$Seed__init_0, cssab_Alchemy, cssab_Alchemy__init_, csstc_Carpet, csstc_Carpet__init_0, cssamn_ImpShopkeeper, cssamn_ImpShopkeeper__init_, cssab_Paralysis$ParalysisResist, cssab_Paralysis$ParalysisResist__init_, cssahac_AscendedForm$AscendBuff, cssahac_AscendedForm$AscendBuff__init_, cssaham_WildMagic$WildMagicTracker, cssaham_WildMagic$WildMagicTracker__init_, cssab_SwarmIntelTracker,
-cssab_SwarmIntelTracker__init_, cssis_StoneOfAggression$Aggression, cssis_StoneOfAggression$Aggression__init_, cssab_PrismaticGuard, cssab_PrismaticGuard__init_, cssam_DM300$FallingRockBuff, cssam_DM300$FallingRockBuff__init_, cssamqv_VaultBossElemental$FireWall, cssamqv_VaultBossElemental$FireWall__init_, cssamqv_VaultBossElemental$FrostVortex, cssamqv_VaultBossElemental$FrostVortex__init_, cssamqv_VaultBossElemental$LightningChase, cssamqv_VaultBossElemental$LightningChase__init_, cssiwm_Crossbow$ChargedShot,
-cssiwm_Crossbow$ChargedShot__init_, cssiwm_Flail$SpinAbilityTracker, cssiwm_Flail$SpinAbilityTracker__init_, cssab_Combo$RiposteTracker, cssab_Combo$RiposteTracker__init_, cssahah_NaturesPower$naturesPowerTracker, cssahah_NaturesPower$naturesPowerTracker__init_, csss_SurfaceScene, csss_SurfaceScene__init_, csss_TenguSprite$TenguShuriken, csss_TenguSprite$TenguShuriken__init_, cssiwc_Wayward$WaywardBuff, cssiwc_Wayward$WaywardBuff__init_, cssu_ScrollingListPane, cssu_ScrollingListPane__init_, csslrqv_VaultFinalRoom$MarkerTiles,
-csslrqv_VaultFinalRoom$MarkerTiles__init_, csslrqv_VaultFinalRoom$VaultTreasure, csslrqv_VaultFinalRoom$VaultTreasure__init_, csslrqv_VaultFinalRoom$FinalRoomDoor, csslrqv_VaultFinalRoom$FinalRoomDoor__init_, csslrqv_VaultFinalRoom$FinalRoomDoorOverhang, csslrqv_VaultFinalRoom$FinalRoomDoorOverhang__init_, cssep_SmokeParticle, cssep_SmokeParticle__init_, cssw_WndInfoTalent$TalentButtonCallback, cssw_WndInfoTalent$TalentButtonCallback__init_, csslrc_ConnectionRoom, csslrc_ConnectionRoom__init_, csse_Surprise,
-csse_Surprise__init_, cssab_MonkEnergy$MonkAbility$FlurryEmpowerTracker, cssab_MonkEnergy$MonkAbility$FlurryEmpowerTracker__init_, cssah_Talent$LingeringMagicTracker, cssah_Talent$LingeringMagicTracker__init_, cssah_Talent$SuckerPunchTracker, cssah_Talent$SuckerPunchTracker__init_, cssis_StoneOfIntuition$IntuitionUseTracker, cssis_StoneOfIntuition$IntuitionUseTracker__init_, cssiw_WandOfLightning$LightningCharge, cssiw_WandOfLightning$LightningCharge__init_, csse_MagicMissile$EarthParticle, csse_MagicMissile$EarthParticle__init_,
-cssib_Noisemaker$NoisemakerFuse, cssib_Noisemaker$NoisemakerFuse__init_, cssahs_HolyLance$HolyLanceVFX, cssahs_HolyLance$HolyLanceVFX__init_, csslrc_TunnelRoom, csslrc_TunnelRoom__init_, csslrc_BridgeRoom, csslrc_BridgeRoom__init_, csslrc_PerimeterRoom, csslrc_PerimeterRoom__init_, csslrc_WalkwayRoom, csslrc_WalkwayRoom__init_, csslrc_RingTunnelRoom, csslrc_RingTunnelRoom__init_, csslrc_RingBridgeRoom, csslrc_RingBridgeRoom__init_, cssit_ShardOfOblivion$WandUseTracker, cssit_ShardOfOblivion$WandUseTracker__init_,
-cssit_ShardOfOblivion$ThrownUseTracker, cssit_ShardOfOblivion$ThrownUseTracker__init_, cssab_MonkEnergy$MonkAbility$Flurry, cssab_MonkEnergy$MonkAbility$Flurry__init_, cssab_MonkEnergy$MonkAbility$Dash, cssab_MonkEnergy$MonkAbility$Dash__init_, cssab_MonkEnergy$MonkAbility$DragonKick, cssab_MonkEnergy$MonkAbility$DragonKick__init_, cbggge_AmbientCubemap, cbggge_AmbientCubemap__init_, cbggge_DirectionalLight, cbggge_DirectionalLight__init_, cbggge_PointLight, cbggge_PointLight__init_, cbggge_SpotLight, cbggge_SpotLight__init_,
-cbggge_BaseLight, cbggge_BaseLight__init_, cbgggs_BaseShader$LocalSetter, cbgggs_BaseShader$LocalSetter__init_, cbgggs_BaseShader$GlobalSetter, cbgggs_BaseShader$GlobalSetter__init_, cssw_WndDailies, cssw_WndDailies__init_, csslrq_RitualSiteRoom$Table, csslrq_RitualSiteRoom$Table__init_, csslrq_RitualSiteRoom$RitualMarker, csslrq_RitualSiteRoom$RitualMarker__init_, csslrq_BlacksmithRoom$QuestEntrance, csslrq_BlacksmithRoom$QuestEntrance__init_, csslrq_BlacksmithRoom$SmithyVisuals, csslrq_BlacksmithRoom$SmithyVisuals__init_,
-csslrq_BlacksmithRoom$FurnaceOverhang, csslrq_BlacksmithRoom$FurnaceOverhang__init_, csslrs_DemonSpawnerRoom$CustomFloor, csslrs_DemonSpawnerRoom$CustomFloor__init_, csslrq_AmbitiousImpRoom$QuestEntrance, csslrq_AmbitiousImpRoom$QuestEntrance__init_, csslrq_AmbitiousImpRoom$EntranceBarrier, csslrq_AmbitiousImpRoom$EntranceBarrier__init_, csslrq_AmbitiousImpRoom$WallBanners, csslrq_AmbitiousImpRoom$WallBanners__init_, csslrs_RatKingRoom$RatKingRoomDeco, csslrs_RatKingRoom$RatKingRoomDeco__init_, csslrs_RatKingRoom$RatKingStatues,
-csslrs_RatKingRoom$RatKingStatues__init_, csslrs_RatKingRoom$StatueOverhang, csslrs_RatKingRoom$StatueOverhang__init_, cssij_AlchemyPage, cssij_AlchemyPage__init_, csslrq_MassGraveRoom$MassGraveDeco, csslrq_MassGraveRoom$MassGraveDeco__init_, csslrq_MassGraveRoom$StatueRaised, csslrq_MassGraveRoom$StatueRaised__init_, csslrs_SewerBossExitRoom$SewerExit, csslrs_SewerBossExitRoom$SewerExit__init_, csslrs_SewerBossExitRoom$SewerExitOverhang, csslrs_SewerBossExitRoom$SewerExitOverhang__init_, cssamn_VaultTokenDoor,
-cssamn_VaultTokenDoor__init_, csslrqv_VaultTokensRoom$TokenDoorFloor, csslrqv_VaultTokensRoom$TokenDoorFloor__init_, cssamn_VaultMirror, cssamn_VaultMirror__init_, csslrqv_VaultEntranceRoom$QuestEntranceInternal, csslrqv_VaultEntranceRoom$QuestEntranceInternal__init_, cssam_FungalCore, cssam_FungalCore__init_, cssam_FungalSentry, cssam_FungalSentry__init_, csslrq_MineEntrance$QuestExit, csslrq_MineEntrance$QuestExit__init_, cssah_Talent$SeerShotCooldown, cssah_Talent$SeerShotCooldown__init_, cssiw_WandOfMagicMissile$MagicCharge,
-cssiw_WandOfMagicMissile$MagicCharge__init_, cssah_Talent$SwiftEquipCooldown, cssah_Talent$SwiftEquipCooldown__init_, cssiwm_Shuriken$ShurikenInstantTracker, cssiwm_Shuriken$ShurikenInstantTracker__init_, cssahs_GuidingLight$GuidingLightPriestCooldown, cssahs_GuidingLight$GuidingLightPriestCooldown__init_, cssahs_WallOfLight$LightWall, cssahs_WallOfLight$LightWall__init_, cssahs_GuidingLight$WasIlluminatedTracker, cssahs_GuidingLight$WasIlluminatedTracker__init_, cssahs_DivineIntervention$DivineShield, cssahs_DivineIntervention$DivineShield__init_,
-csslrc_MazeConnectionRoom, csslrc_MazeConnectionRoom__init_, cssah_Talent$EmpoweredStrikeTracker, cssah_Talent$EmpoweredStrikeTracker__init_, cssamqv_VaultBossElemental$FrostCone, cssamqv_VaultBossElemental$FrostCone__init_, cssamqv_VaultBossElemental$ShockResist, cssamqv_VaultBossElemental$ShockResist__init_, csse_MagicMissile$WhiteParticle, csse_MagicMissile$WhiteParticle__init_, csse_MagicMissile$SlowParticle, csse_MagicMissile$SlowParticle__init_, csse_MagicMissile$ForceParticle, csse_MagicMissile$ForceParticle__init_,
-csse_MagicMissile$ShamanParticle, csse_MagicMissile$ShamanParticle__init_, cssia_SkeletonKey$KeyWall, cssia_SkeletonKey$KeyWall__init_, cwnt_Delayer, cwnt_Delayer__init_0, cssit_ChaoticCenser$GasSpewer, cssit_ChaoticCenser$GasSpewer__init_, cssl_VaultLevel$VaultFlameTrap, cssl_VaultLevel$VaultFlameTrap__init_, csss_VaultTokenDoorSprite, csss_VaultTokenDoorSprite__init_, csss_VaultMirrorSprite, csss_VaultMirrorSprite__init_, csss_FungalCoreSprite, csss_FungalCoreSprite__init_, csss_FungalSentrySprite, csss_FungalSentrySprite__init_,
-csss_AmuletScene, csss_AmuletScene__init_, cssam_Tengu$BombAbility, cssam_Tengu$BombAbility__init_, cssam_Tengu$ShockerAbility, cssam_Tengu$ShockerAbility__init_, cssip_Potion$SeedToPotion, cssip_Potion$SeedToPotion__init_, cssp_Plant$Seed$PlaceHolder, cssp_Plant$Seed$PlaceHolder__init_, cssis_Scroll$ScrollToStone, cssis_Scroll$ScrollToStone__init_, cssif_StewedMeat$oneMeat, cssif_StewedMeat$oneMeat__init_, cssif_StewedMeat$twoMeat, cssif_StewedMeat$twoMeat__init_, cssif_StewedMeat$threeMeat, cssif_StewedMeat$threeMeat__init_,
-cssif_MeatPie$Recipe, cssif_MeatPie$Recipe__init_, cssif_MysteryMeat$PlaceHolder, cssif_MysteryMeat$PlaceHolder__init_, cssif_Blandfruit$CookFruit, cssif_Blandfruit$CookFruit__init_, cssipe_ExoticPotion$PotionToExotic, cssipe_ExoticPotion$PotionToExotic__init_, cssise_ExoticScroll$ScrollToExotic, cssise_ExoticScroll$ScrollToExotic__init_, cssib_Bomb$EnhanceBomb, cssib_Bomb$EnhanceBomb__init_, cssi_LiquidMetal$Recipe, cssi_LiquidMetal$Recipe__init_, cssiwm_MissileWeapon$PlaceHolder, cssiwm_MissileWeapon$PlaceHolder__init_,
-cssi_ArcaneResin$Recipe, cssi_ArcaneResin$Recipe__init_, cssiw_Wand$PlaceHolder, cssiw_Wand$PlaceHolder__init_, cssipb_UnstableBrew$Recipe, cssipb_UnstableBrew$Recipe__init_, cssip_Potion$PlaceHolder, cssip_Potion$PlaceHolder__init_, cssipb_CausticBrew$Recipe, cssipb_CausticBrew$Recipe__init_, cssipb_BlizzardBrew$Recipe, cssipb_BlizzardBrew$Recipe__init_, cssipb_ShockingBrew$Recipe, cssipb_ShockingBrew$Recipe__init_, cssipb_InfernalBrew$Recipe, cssipb_InfernalBrew$Recipe__init_, cssipb_AquaBrew$Recipe, cssipb_AquaBrew$Recipe__init_,
-cssipe_ElixirOfHoneyedHealing$Recipe, cssipe_ElixirOfHoneyedHealing$Recipe__init_, cssipe_ElixirOfAquaticRejuvenation$Recipe, cssipe_ElixirOfAquaticRejuvenation$Recipe__init_, cssipe_ElixirOfArcaneArmor$Recipe, cssipe_ElixirOfArcaneArmor$Recipe__init_, cssipe_ElixirOfIcyTouch$Recipe, cssipe_ElixirOfIcyTouch$Recipe__init_, cssipe_ElixirOfToxicEssence$Recipe, cssipe_ElixirOfToxicEssence$Recipe__init_, cssipe_ElixirOfDragonsBlood$Recipe, cssipe_ElixirOfDragonsBlood$Recipe__init_, cssipe_ElixirOfFeatherFall$Recipe,
-cssipe_ElixirOfFeatherFall$Recipe__init_, cssipe_ElixirOfMight$Recipe, cssipe_ElixirOfMight$Recipe__init_, cssis_UnstableSpell$Recipe, cssis_UnstableSpell$Recipe__init_, cssis_Scroll$PlaceHolder, cssis_Scroll$PlaceHolder__init_, cssis_Runestone$PlaceHolder, cssis_Runestone$PlaceHolder__init_, cssis_WildEnergy$Recipe, cssis_WildEnergy$Recipe__init_, cssis_TelekineticGrab$Recipe, cssis_TelekineticGrab$Recipe__init_, cssis_PhaseShift$Recipe, cssis_PhaseShift$Recipe__init_, cssis_Alchemize$Recipe, cssis_Alchemize$Recipe__init_,
-cssis_CurseInfusion$Recipe, cssis_CurseInfusion$Recipe__init_, cssis_MagicalInfusion$Recipe, cssis_MagicalInfusion$Recipe__init_, cssis_Recycle$Recipe, cssis_Recycle$Recipe__init_, cssis_ReclaimTrap$Recipe, cssis_ReclaimTrap$Recipe__init_, cssis_SummonElemental$Recipe, cssis_SummonElemental$Recipe__init_, cssis_BeaconOfReturning$Recipe, cssis_BeaconOfReturning$Recipe__init_, cssi_Recipe, cssi_Recipe__init_, cssit_TrinketCatalyst$Recipe, cssit_TrinketCatalyst$Recipe__init_, cssi_Recipe$SimpleRecipe, cssi_Recipe$SimpleRecipe__init_,
-cssit_Trinket$UpgradeTrinket, cssit_Trinket$UpgradeTrinket__init_, cssah_Talent$ImprovisedProjectileCooldown, cssah_Talent$ImprovisedProjectileCooldown__init_, cssw_WndSupportPrompt, cssw_WndSupportPrompt__init_, cssab_MonkEnergy$MonkAbility$FlurryCooldownTracker, cssab_MonkEnergy$MonkAbility$FlurryCooldownTracker__init_, cssamqv_VaultBossElemental$FrostResist, cssamqv_VaultBossElemental$FrostResist__init_, cssise_ScrollOfMetamorphosis$WndMetamorphReplace, cssise_ScrollOfMetamorphosis$WndMetamorphReplace__init_0,
-cssw_WndAndroidLocalBackupRestore, cssw_WndAndroidLocalBackupRestore__init_, cssamn_VaultMirror$MirrorSword, cssamn_VaultMirror$MirrorSword__init_, cssise_ScrollOfMetamorphosis$WndMetamorphChoose, cssise_ScrollOfMetamorphosis$WndMetamorphChoose__init_, cssab_SuperNovaTracker, cssab_SuperNovaTracker__init_, cssab_GravityChaosTracker, cssab_GravityChaosTracker__init_, csslrs_GooBossRoom$GooNest, csslrs_GooBossRoom$GooNest__init_, cbggga_DirectionalLightsAttribute, cbggga_DirectionalLightsAttribute__init_, cbggga_PointLightsAttribute,
-cbggga_PointLightsAttribute__init_, cbggga_SpotLightsAttribute, cbggga_SpotLightsAttribute__init_, cssahar_DeathMark$DoubleMarkTracker, cssahar_DeathMark$DoubleMarkTracker__init_, cssahaw_HeroicLeap$DoubleJumpTracker, cssahaw_HeroicLeap$DoubleJumpTracker__init_, cssif_Pasty$FishLeftover, cssif_Pasty$FishLeftover__init_, cssif_Berry$SeedCounter, cssif_Berry$SeedCounter__init_, cssis_SummonElemental$InvisAlly, cssis_SummonElemental$InvisAlly__init_, cssia_UnstableSpellbook$ExploitHandler, cssia_UnstableSpellbook$ExploitHandler__init_,
-cssipe_ElixirOfAquaticRejuvenation$AquaHealing, cssipe_ElixirOfAquaticRejuvenation$AquaHealing__init_, cssahs_HolyLance$LanceCooldown, cssahs_HolyLance$LanceCooldown__init_, cssiw_WandOfBlastWave$BWaveOnHitTracker, cssiw_WandOfBlastWave$BWaveOnHitTracker__init_, cssiwm_Sword$CleaveTracker, cssiwm_Sword$CleaveTracker__init_, cssiw_WandOfBlastWave$BlastWave, cssiw_WandOfBlastWave$BlastWave__init_, cssit_Trinket$PlaceHolder, cssit_Trinket$PlaceHolder__init_, cssah_Talent$VariedChargeTracker, cssah_Talent$VariedChargeTracker__init_,
-cssah_Talent$CounterAbilityTacker, cssah_Talent$CounterAbilityTacker__init_, cssah_Talent$CombinedEnergyAbilityTracker, cssah_Talent$CombinedEnergyAbilityTracker__init_, cssif_Blandfruit$Chunks, cssif_Blandfruit$Chunks__init_, cssise_ScrollOfEnchantment$WndConfirmCancel, cssise_ScrollOfEnchantment$WndConfirmCancel__init_, cssu_CustomNoteButton$WndItemtypeSelect, cssu_CustomNoteButton$WndItemtypeSelect__init_, cssaham_WarpBeacon$WarpBeaconTracker, cssaham_WarpBeacon$WarpBeaconTracker__init_, cssep_SpectralWallParticle,
-cssep_SpectralWallParticle__init_, cssam_Tengu$ShockerAbility$ShockerBlob, cssam_Tengu$ShockerAbility$ShockerBlob__init_, cssahad_Feint$AfterImage$AfterImageSprite, cssahad_Feint$AfterImage$AfterImageSprite__init_, cssab_SuperNovaTracker$NovaBombImmune, cssab_SuperNovaTracker$NovaBombImmune__init_, cssw_WndScoreBreakdown, cssw_WndScoreBreakdown__init_, cssahs_Sunray$SunRayUsedTracker, cssahs_Sunray$SunRayUsedTracker__init_, cssahs_Sunray$SunRayRecentlyBlindedTracker, cssahs_Sunray$SunRayRecentlyBlindedTracker__init_,
-cssahs_HallowedGround$HallowedTerrain, cssahs_HallowedGround$HallowedTerrain__init_, cssib_ArcaneBomb$ArcaneBombFuse, cssib_ArcaneBomb$ArcaneBombFuse__init_, cbgggm_NodePart$set$lambda$_4_0, cbgggm_NodePart$set$lambda$_4_0__init_, cbgggm_NodePart$set$lambda$_4_1, cbgggm_NodePart$set$lambda$_4_1__init_, cssahs_MindForm$targetSelector, cssahs_MindForm$targetSelector__init_, cssahad_ElementalStrike$ElementalStrikeLuckyTracker, cssahad_ElementalStrike$ElementalStrikeLuckyTracker__init_]);
-$rt_classAnnotationMetadata([ju_Comparator, [[jl_FunctionalInterface$$_impl_create]], cjj_ZStream, [[jl_Deprecated$$_impl_create]], jl_Double, [[oti_NoSideEffects$$_impl_create]], oti_Unmanaged, [[jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [4, 7]]], jl_Deprecated, [[jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [1, 2, 3, 4, 5, 6, 7]]], jla_Retention, [[jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [0]]], jla_Target, [[jla_Documented$$_impl_create], [jla_Retention$$_impl_create,
-1], [jla_Target$$_impl_create, [0]]], jla_Documented, [[jla_Documented$$_impl_create], [jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [0]]], jl_FunctionalInterface, [[jla_Documented$$_impl_create], [jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [7]]], oti_NoSideEffects, [[jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [4, 7, 1]]]]);
+csslrs_PlatformRoom, csslrs_PlatformRoom__init_, csslrs_BurnedRoom, csslrs_BurnedRoom__init_, csslrs_FissureRoom, csslrs_FissureRoom__init_, csslrs_GrassyGraveRoom, csslrs_GrassyGraveRoom__init_, csslrs_StripedRoom, csslrs_StripedRoom__init_, csslrs_StudyRoom, csslrs_StudyRoom__init_, csslrs_SuspiciousChestRoom, csslrs_SuspiciousChestRoom__init_, csslrs_MinefieldRoom, csslrs_MinefieldRoom__init_, cssahs_AuraOfProtection$AuraBuff, cssahs_AuraOfProtection$AuraBuff__init_, cwu_PathFinder$Path, cwu_PathFinder$Path__init_,
+cbgggs_DefaultShader$Config, cbgggs_DefaultShader$Config__init_, csslrs_StandardBridgeRoom, csslrs_StandardBridgeRoom__init_, csslrs_PatchRoom, csslrs_PatchRoom__init_, csslrs_StatueLineRoom, csslrs_StatueLineRoom__init_, cbgggm_Node, cbgggm_Node__init_, cbgggm_NodePart, cbgggm_NodePart__init_, cssab_SwarmIntelTracker, cssab_SwarmIntelTracker__init_, cssis_StoneOfAggression$Aggression, cssis_StoneOfAggression$Aggression__init_, cssah_Talent$LethalMomentumTracker, cssah_Talent$LethalMomentumTracker__init_, cssah_Talent$LethalHasteCooldown,
+cssah_Talent$LethalHasteCooldown__init_, cssab_Corruption, cssab_Corruption__init_, cssiwe_Crystal$CrystalRepair, cssiwe_Crystal$CrystalRepair__init_, cssia_LloydsBeacon, cssia_LloydsBeacon__init_, cssl_CavesBossLevel$PylonEnergy, cssl_CavesBossLevel$PylonEnergy__init_, cbgggs_BaseShader, cbgggs_BaseShader__init_, cssahad_Challenge$SpectatorFreeze, cssahad_Challenge$SpectatorFreeze__init_, cssahad_Challenge$EliminationMatchTracker, cssahad_Challenge$EliminationMatchTracker__init_, cssam_Brute$BruteRage, cssam_Brute$BruteRage__init_,
+cssiw_WandOfLivingEarth$RockArmor, cssiw_WandOfLivingEarth$RockArmor__init_, cssp_Earthroot$Armor, cssp_Earthroot$Armor__init_, cssahs_ShieldOfLight$ShieldOfLightTracker, cssahs_ShieldOfLight$ShieldOfLightTracker__init_, cssahs_HolyWard$HolyArmBuff, cssahs_HolyWard$HolyArmBuff__init_, cssiwe_Corrupting$CorruptingTracker, cssiwe_Corrupting$CorruptingTracker__init_, cssiq_CorpseDust$DustGhostSpawner, cssiq_CorpseDust$DustGhostSpawner__init_, cssib_Bomb$DoubleBomb, cssib_Bomb$DoubleBomb__init_, ju_Hashtable$4$iterator$lambda$_5_0,
+ju_Hashtable$4$iterator$lambda$_5_0__init_, cssah_Talent$CachedRationsDropped, cssah_Talent$CachedRationsDropped__init_, cssij_GuidePage, cssij_GuidePage__init_, csss_SurfaceScene, csss_SurfaceScene__init_, csslp_CavesPainter, csslp_CavesPainter__init_, cssl_CavesBossLevel$CityEntrance, cssl_CavesBossLevel$CityEntrance__init_, cssl_CavesBossLevel$EntranceTerrain, cssl_CavesBossLevel$EntranceTerrain__init_, cssl_CavesBossLevel$EntranceOverhang, cssl_CavesBossLevel$EntranceOverhang__init_, cssl_CavesBossLevel$ArenaVisuals,
+cssl_CavesBossLevel$ArenaVisuals__init_, csslrs_ImpShopRoom, csslrs_ImpShopRoom__init_, csslp_CityPainter, csslp_CityPainter__init_, cssl_CityBossLevel$CustomGroundVisuals, cssl_CityBossLevel$CustomGroundVisuals__init_, cssl_CityBossLevel$CustomTerrainVisuals, cssl_CityBossLevel$CustomTerrainVisuals__init_, cssl_CityBossLevel$CustomWallVisuals, cssl_CityBossLevel$CustomWallVisuals__init_, cssl_HallsBossLevel$CenterPieceVisuals, cssl_HallsBossLevel$CenterPieceVisuals__init_, cssl_HallsBossLevel$CenterPieceWalls,
+cssl_HallsBossLevel$CenterPieceWalls__init_, cssl_LastLevel$CustomFloor, cssl_LastLevel$CustomFloor__init_, cssl_LastLevel$CenterPieceVisuals, cssl_LastLevel$CenterPieceVisuals__init_, cssl_LastLevel$CenterPieceWalls, cssl_LastLevel$CenterPieceWalls__init_, cssl_MiningLevel$BorderTopDarken, cssl_MiningLevel$BorderTopDarken__init_, cssl_MiningLevel$BorderWallsDarken, cssl_MiningLevel$BorderWallsDarken__init_, cssis_BeaconOfReturning$BeaconTracker, cssis_BeaconOfReturning$BeaconTracker__init_, cssahs_HolyWeapon$HolyWepBuff,
+cssahs_HolyWeapon$HolyWepBuff__init_, cssab_TimeStasis, cssab_TimeStasis__init_, cssiwm_Sickle$HarvestBleedTracker, cssiwm_Sickle$HarvestBleedTracker__init_, cssiwe_Blocking$BlockBuff, cssiwe_Blocking$BlockBuff__init_, cssamqv_VaultBossElemental$PinCushionRemover, cssamqv_VaultBossElemental$PinCushionRemover__init_, cssiag_Viscosity$DeferedDamage, cssiag_Viscosity$DeferedDamage__init_, cssam_GnollGeomancer$RockArmor, cssam_GnollGeomancer$RockArmor__init_, cssam_DwarfKing$DKBarrior, cssam_DwarfKing$DKBarrior__init_,
+cssis_ReclaimTrap$ReclaimedTrap, cssis_ReclaimTrap$ReclaimedTrap__init_, cssab_WellFed, cssab_WellFed__init_, cssab_Combo, cssab_Combo__init_, cssam_Monk$Focus, cssam_Monk$Focus__init_, cssahad_Challenge, cssahad_Challenge__init_, cssahad_Feint$AfterImage, cssahad_Feint$AfterImage__init_, cssahaw_Endure, cssahaw_Endure__init_, cssipe_PotionOfCleansing$Cleanse, cssipe_PotionOfCleansing$Cleanse__init_, cssab_MonkEnergy$MonkAbility$Meditate$MeditateResistance, cssab_MonkEnergy$MonkAbility$Meditate$MeditateResistance__init_,
+cssahar_DeathMark$DeathMarkTracker, cssahar_DeathMark$DeathMarkTracker__init_, cssab_ArcaneArmor, cssab_ArcaneArmor__init_, cssiwe_Grim$GrimTracker, cssiwe_Grim$GrimTracker__init_, cssiwe_Kinetic$KineticTracker, cssiwe_Kinetic$KineticTracker__init_, cssiwe_Kinetic$ConservedDamage, cssiwe_Kinetic$ConservedDamage__init_, cssab_MonkEnergy$MonkAbility$UnarmedAbilityTracker, cssab_MonkEnergy$MonkAbility$UnarmedAbilityTracker__init_, cssiwe_Vorpal$VorpalTracker, cssiwe_Vorpal$VorpalTracker__init_, cssiwm_Sai$ComboStrikeTracker,
+cssiwm_Sai$ComboStrikeTracker__init_, cssw_WndGame, cssw_WndGame__init_, cssab_Invulnerability, cssab_Invulnerability__init_, cssipe_PotionOfDivineInspiration$DivineInspirationTracker, cssipe_PotionOfDivineInspiration$DivineInspirationTracker__init_, cssipe_ElixirOfMight$HTBoost, cssipe_ElixirOfMight$HTBoost__init_, cssahah_NaturesPower$naturesPowerTracker, cssahah_NaturesPower$naturesPowerTracker__init_, cssahac_AscendedForm$AscendBuff, cssahac_AscendedForm$AscendBuff__init_, cssahs_BodyForm$BodyFormBuff, cssahs_BodyForm$BodyFormBuff__init_,
+cssu_KeyDisplay, cssu_KeyDisplay__init_, cssab_Preparation, cssab_Preparation__init_, cssiwm_RoundShield$GuardTracker, cssiwm_RoundShield$GuardTracker__init_, cssam_Tengu$BombAbility$BombItem, cssam_Tengu$BombAbility$BombItem__init_, cssam_Tengu$ShockerAbility$ShockerItem, cssam_Tengu$ShockerAbility$ShockerItem__init_, cssab_Stamina, cssab_Stamina__init_, cssab_Adrenaline, cssab_Adrenaline__init_, cssab_Haste, cssab_Haste__init_, cssep_FlameParticle, cssep_FlameParticle__init_, cwn_Halo, cwn_Halo__init_, cssep_SnowParticle,
+cssep_SnowParticle__init_, cssep_PoisonParticle, cssep_PoisonParticle__init_, cssep_WebParticle, cssep_WebParticle__init_, csslrs_ShopRoom, csslrs_ShopRoom__init_, cssij_RegionLorePage$Sewers, cssij_RegionLorePage$Sewers__init_, cssij_RegionLorePage$Prison, cssij_RegionLorePage$Prison__init_, cssij_RegionLorePage$Caves, cssij_RegionLorePage$Caves__init_, cssij_RegionLorePage$City, cssij_RegionLorePage$City__init_, cssij_RegionLorePage$Halls, cssij_RegionLorePage$Halls__init_, csslp_RegularPainter, csslp_RegularPainter__init_,
+csslrqv_VaultFinalRoom, csslrqv_VaultFinalRoom__init_, cssw_WndJournal, cssw_WndJournal__init_, cssw_WndJournal$BadgesTab, cssw_WndJournal$BadgesTab__init_, cssib_Bomb$Fuse, cssib_Bomb$Fuse__init_, cssipe_ElixirOfFeatherFall$FeatherBuff, cssipe_ElixirOfFeatherFall$FeatherBuff__init_, cssaha_Ratmogrify, cssaha_Ratmogrify__init_, csse_CheckedCell, csse_CheckedCell__init_, cssep_ChallengeParticle, cssep_ChallengeParticle__init_, cssir_RingOfForce$BrawlersStance, cssir_RingOfForce$BrawlersStance__init_, cssib_Noisemaker$NoisemakerFuse,
+cssib_Noisemaker$NoisemakerFuse__init_, csslr_Room$Door, csslr_Room$Door__init_0, cssab_HoldFast, cssab_HoldFast__init_, cssah_Talent$ProvokedAngerTracker, cssah_Talent$ProvokedAngerTracker__init_, cssep_PurpleParticle, cssep_PurpleParticle__init_, csslrs_EmptyRoom, csslrs_EmptyRoom__init_0, csss_GooSprite$GooParticle, csss_GooSprite$GooParticle__init_, cssep_EarthParticle, cssep_EarthParticle__init_, cssiwm_RunicBlade$RunicSlashTracker, cssiwm_RunicBlade$RunicSlashTracker__init_, cssahs_Smite$SmiteTracker,
+cssahs_Smite$SmiteTracker__init_, cssahad_ElementalStrike$DirectedPowerTracker, cssahad_ElementalStrike$DirectedPowerTracker__init_, cssah_Talent$SpiritBladesTracker, cssah_Talent$SpiritBladesTracker__init_, cssah_Talent$StrikingWaveTracker, cssah_Talent$StrikingWaveTracker__init_, cssahar_DeathMark, cssahar_DeathMark__init_, cbgggu_MeshBuilder, cbgggu_MeshBuilder__init_, cbgggm_Animation, cbgggm_Animation__init_, cbggg_Renderable, cbggg_Renderable__init_, csslrs_WeakFloorRoom$WellID, csslrs_WeakFloorRoom$WellID__init_,
+csse_MagicMissile$MagicParticle, csse_MagicMissile$MagicParticle__init_, cssw_WndJournal$AlchemyTab, cssw_WndJournal$AlchemyTab__init_, cssw_WndJournal$CatalogTab, cssw_WndJournal$CatalogTab__init_, cssiag_Flow$FlowTracker, cssiag_Flow$FlowTracker__init_, cssiwc_Explosive$ExplosiveCurseBomb, cssiwc_Explosive$ExplosiveCurseBomb__init_, cssib_Bomb$ConjuredBomb, cssib_Bomb$ConjuredBomb__init_, csslrq_MassGraveRoom, csslrq_MassGraveRoom__init_, csslrq_RotGardenRoom, csslrq_RotGardenRoom__init_, csslrq_RitualSiteRoom,
+csslrq_RitualSiteRoom__init_, cssab_MonkEnergy$MonkAbility$Focus$FocusBuff, cssab_MonkEnergy$MonkAbility$Focus$FocusBuff__init_, cssab_Bless, cssab_Bless__init_, cssep_SmokeParticle, cssep_SmokeParticle__init_, cbgggu_MeshPartBuilder$VertexInfo, cbgggu_MeshPartBuilder$VertexInfo__init_0, cbgu_ShortArray, cbgu_ShortArray__init_, cbgm_Matrix3, cbgm_Matrix3__init_0, cbgmc_BoundingBox, cbgmc_BoundingBox__init_, cssiw_CursedWand$BurnAndFreeze, cssiw_CursedWand$BurnAndFreeze__init_, cssiw_CursedWand$SpawnRegrowth,
+cssiw_CursedWand$SpawnRegrowth__init_, cssiw_CursedWand$RandomTeleport, cssiw_CursedWand$RandomTeleport__init_, cssiw_CursedWand$RandomGas, cssiw_CursedWand$RandomGas__init_, cssiw_CursedWand$RandomAreaEffect, cssiw_CursedWand$RandomAreaEffect__init_, cssiw_CursedWand$Bubbles, cssiw_CursedWand$Bubbles__init_, cssiw_CursedWand$RandomWand, cssiw_CursedWand$RandomWand__init_, cssiw_CursedWand$SelfOoze, cssiw_CursedWand$SelfOoze__init_, cssiw_CursedWand$RandomPlant, cssiw_CursedWand$RandomPlant__init_, cssiw_CursedWand$HealthTransfer,
+cssiw_CursedWand$HealthTransfer__init_, cssiw_CursedWand$Explosion, cssiw_CursedWand$Explosion__init_, cssiw_CursedWand$LightningBolt, cssiw_CursedWand$LightningBolt__init_, cssiw_CursedWand$Geyser, cssiw_CursedWand$Geyser__init_, cssiw_CursedWand$SummonSheep, cssiw_CursedWand$SummonSheep__init_, cssiw_CursedWand$Levitate, cssiw_CursedWand$Levitate__init_, cssiw_CursedWand$Alarm, cssiw_CursedWand$Alarm__init_, cssiw_CursedWand$SheepPolymorph, cssiw_CursedWand$SheepPolymorph__init_, cssiw_CursedWand$CurseEquipment,
+cssiw_CursedWand$CurseEquipment__init_, cssiw_CursedWand$InterFloorTeleport, cssiw_CursedWand$InterFloorTeleport__init_, cssiw_CursedWand$SummonMonsters, cssiw_CursedWand$SummonMonsters__init_, cssiw_CursedWand$FireBall, cssiw_CursedWand$FireBall__init_, cssiw_CursedWand$ConeOfColors, cssiw_CursedWand$ConeOfColors__init_, cssiw_CursedWand$MassInvuln, cssiw_CursedWand$MassInvuln__init_, cssiw_CursedWand$Petrify, cssiw_CursedWand$Petrify__init_, cssiw_CursedWand$ForestFire, cssiw_CursedWand$ForestFire__init_,
+cssiw_CursedWand$SpawnGoldenMimic, cssiw_CursedWand$SpawnGoldenMimic__init_, cssiw_CursedWand$AbortRetryFail, cssiw_CursedWand$AbortRetryFail__init_, cssiw_CursedWand$RandomTransmogrify, cssiw_CursedWand$RandomTransmogrify__init_, cssiw_CursedWand$HeroShapeShift, cssiw_CursedWand$HeroShapeShift__init_, cssiw_CursedWand$SuperNova, cssiw_CursedWand$SuperNova__init_, cssiw_CursedWand$SinkHole, cssiw_CursedWand$SinkHole__init_, cssiw_CursedWand$GravityChaos, cssiw_CursedWand$GravityChaos__init_, cssep_EnergyParticle,
+cssep_EnergyParticle__init_, cssah_Talent$LiquidAgilEVATracker, cssah_Talent$LiquidAgilEVATracker__init_, cssiwm_Quarterstaff$DefensiveStance, cssiwm_Quarterstaff$DefensiveStance__init_, cssahs_GuidingLight$Illuminated, cssahs_GuidingLight$Illuminated__init_, cssah_Talent$PreciseAssaultTracker, cssah_Talent$PreciseAssaultTracker__init_, cssah_Talent$LiquidAgilACCTracker, cssah_Talent$LiquidAgilACCTracker__init_, cssiwm_Scimitar$SwordDance, cssiwm_Scimitar$SwordDance__init_, cbgggm_MeshPart, cbgggm_MeshPart__init_,
+cssiw_CursedWand$CursedEffect, cssiw_CursedWand$CursedEffect__init_, cssia_CapeOfThorns, cssia_CapeOfThorns__init_, cssia_TalismanOfForesight$CharDetectTracker, cssia_TalismanOfForesight$CharDetectTracker__init_, cssise_ScrollOfEnchantment$WndEnchantSelect, cssise_ScrollOfEnchantment$WndEnchantSelect__init_0, cssise_ScrollOfEnchantment$WndGlyphSelect, cssise_ScrollOfEnchantment$WndGlyphSelect__init_, cssise_ScrollOfSirensSong$Enthralled, cssise_ScrollOfSirensSong$Enthralled__init_, cssah_Talent$PatientStrikeTracker,
+cssah_Talent$PatientStrikeTracker__init_, cssah_Talent$ProtectiveShadowsTracker, cssah_Talent$ProtectiveShadowsTracker__init_, csss_TenguSprite$TenguShuriken, csss_TenguSprite$TenguShuriken__init_, cssab_ArtifactRecharge, cssab_ArtifactRecharge__init_, cssab_Recharging, cssab_Recharging__init_, cssit_ChaoticCenser$CenserGasTracker, cssit_ChaoticCenser$CenserGasTracker__init_, cssia_MasterThievesArmband$StolenTracker, cssia_MasterThievesArmband$StolenTracker__init_, cssiwe_Lucky$LuckProc, cssiwe_Lucky$LuckProc__init_,
+cssab_PrismaticGuard, cssab_PrismaticGuard__init_, cssab_MonkEnergy, cssab_MonkEnergy__init_, cssah_Talent$BountyHunterTracker, cssah_Talent$BountyHunterTracker__init_, cssab_Fury, cssab_Fury__init_, cssiag_Viscosity$ViscosityTracker, cssiag_Viscosity$ViscosityTracker__init_, cssab_FireImbue, cssab_FireImbue__init_, cssab_FrostImbue, cssab_FrostImbue__init_, cssah_Talent$CombinedLethalityAbilityTracker, cssah_Talent$CombinedLethalityAbilityTracker__init_, cssu_CurrencyIndicator, cssu_CurrencyIndicator__init_,
+cssab_MonkEnergy$MonkAbility$Meditate, cssab_MonkEnergy$MonkAbility$Meditate__init_, cssab_MonkEnergy$MonkAbility, cssab_MonkEnergy$MonkAbility__init_, cssahah_NaturesPower, cssahah_NaturesPower__init_, cssahac_AscendedForm, cssahac_AscendedForm__init_, csslt_PitfallTrap$DelayedPit, csslt_PitfallTrap$DelayedPit__init_, cssp_Sungrass$Health, cssp_Sungrass$Health__init_, cssab_ToxicImbue, cssab_ToxicImbue__init_, cssab_EnhancedRings, cssab_EnhancedRings__init_, cssam_ArmoredBrute$ArmoredRage, cssam_ArmoredBrute$ArmoredRage__init_,
+cssam_FungalSpinner, cssam_FungalSpinner__init_, csslb_FigureEightBuilder, csslb_FigureEightBuilder__init_0, csslb_LoopBuilder, csslb_LoopBuilder__init_, csslb_GridBuilder, csslb_GridBuilder__init_, csslrs_SewerBossEntranceRoom, csslrs_SewerBossEntranceRoom__init_, csslrs_SewerBossExitRoom, csslrs_SewerBossExitRoom__init_, csslrs_RatKingRoom, csslrs_RatKingRoom__init_, csslrs_DemonSpawnerRoom, csslrs_DemonSpawnerRoom__init_, csslrq_MineEntrance, csslrq_MineEntrance__init_, csslrq_MineGiantRoom, csslrq_MineGiantRoom__init_,
+csslrq_MineLargeRoom, csslrq_MineLargeRoom__init_, csslrq_MineSmallRoom, csslrq_MineSmallRoom__init_0, csslrq_MineSecretRoom, csslrq_MineSecretRoom__init_, csslrqv_VaultEntranceRoom, csslrqv_VaultEntranceRoom__init_, csslrqv_VaultTokensRoom, csslrqv_VaultTokensRoom__init_, csslrqv_VaultSimpleEnemyTreasureRoom, csslrqv_VaultSimpleEnemyTreasureRoom__init_, csslp_SewerPainter, csslp_SewerPainter__init_, csslp_PrisonPainter, csslp_PrisonPainter__init_, csslp_HallsPainter, csslp_HallsPainter__init_, csslp_MiningLevelPainter,
+csslp_MiningLevelPainter__init_, cssab_SnipersMark, cssab_SnipersMark__init_, cssah_Talent$FollowupStrikeTracker, cssah_Talent$FollowupStrikeTracker__init_, cssah_Talent$DeadlyFollowupTracker, cssah_Talent$DeadlyFollowupTracker__init_, cssam_DM300$FallingRockBuff, cssam_DM300$FallingRockBuff__init_, cssab_Combo$ParryTracker, cssab_Combo$ParryTracker__init_, cssamqv_VaultBossElemental$FireWall, cssamqv_VaultBossElemental$FireWall__init_, cssamqv_VaultBossElemental$FrostVortex, cssamqv_VaultBossElemental$FrostVortex__init_,
+cssamqv_VaultBossElemental$LightningChase, cssamqv_VaultBossElemental$LightningChase__init_, cssab_Paralysis$ParalysisResist, cssab_Paralysis$ParalysisResist__init_, csss_SupporterScene, csss_SupporterScene__init_, csss_RankingsScene, csss_RankingsScene__init_, csss_JournalScene, csss_JournalScene__init_, csss_NewsScene, csss_NewsScene__init_, csss_ChangesScene, csss_ChangesScene__init_, csss_AboutScene, csss_AboutScene__init_, cssah_Talent$WandPreservationCounter, cssah_Talent$WandPreservationCounter__init_,
+cssahs_WallOfLight$LightWall, cssahs_WallOfLight$LightWall__init_, cbgggm_NodeAnimation, cbgggm_NodeAnimation__init_, cssaham_WildMagic$WildMagicTracker, cssaham_WildMagic$WildMagicTracker__init_, csse_MagicMissile, csse_MagicMissile__init_, cssab_MonkEnergy$MonkAbility$Focus, cssab_MonkEnergy$MonkAbility$Focus__init_, cssiwm_Flail$SpinAbilityTracker, cssiwm_Flail$SpinAbilityTracker__init_, cssiwm_Crossbow$ChargedShot, cssiwm_Crossbow$ChargedShot__init_, cssab_Combo$RiposteTracker, cssab_Combo$RiposteTracker__init_,
+cssiwc_Wayward$WaywardBuff, cssiwc_Wayward$WaywardBuff__init_, cssep_BlastParticle, cssep_BlastParticle__init_, csse_MagicMissile$WardParticle, csse_MagicMissile$WardParticle__init_, cssep_CorrosionParticle, cssep_CorrosionParticle__init_, cssep_ShaftParticle, cssep_ShaftParticle__init_, cssep_RainbowParticle, cssep_RainbowParticle__init_, cssah_Talent$SearingLightCooldown, cssah_Talent$SearingLightCooldown__init_, cssw_WndJournal$GuideTab, cssw_WndJournal$GuideTab__init_, cwnt_Delayer, cwnt_Delayer__init_0,
+cssir_RingOfWealth$TriesToDropTracker, cssir_RingOfWealth$TriesToDropTracker__init_, cssir_RingOfWealth$DropsToEquipTracker, cssir_RingOfWealth$DropsToEquipTracker__init_, cssab_WandEmpower, cssab_WandEmpower__init_, cssab_PhysicalEmpower, cssab_PhysicalEmpower__init_, cssah_Talent$SatiatedSpellsTracker, cssah_Talent$SatiatedSpellsTracker__init_, csse_MagicMissile$EarthParticle, csse_MagicMissile$EarthParticle__init_, csse_Wound, csse_Wound__init_, cssep_PitfallParticle, cssep_PitfallParticle__init_, csss_FungalSpinnerSprite,
+csss_FungalSpinnerSprite__init_, cssab_ChampionEnemy$Blazing, cssab_ChampionEnemy$Blazing__init_, cssab_ChampionEnemy$Projecting, cssab_ChampionEnemy$Projecting__init_, cssab_ChampionEnemy$AntiMagic, cssab_ChampionEnemy$AntiMagic__init_, cssab_ChampionEnemy$Blessed, cssab_ChampionEnemy$Blessed__init_, cssab_ChampionEnemy$Growing, cssab_ChampionEnemy$Growing__init_, csslb_RegularBuilder, csslb_RegularBuilder__init_, csslb_Builder, csslb_Builder__init_, csslrse_EntranceRoom, csslrse_EntranceRoom__init_, csslrse_ExitRoom,
+csslrse_ExitRoom__init_, csslrs_LaboratoryRoom, csslrs_LaboratoryRoom__init_, csslrs_GooBossRoom, csslrs_GooBossRoom__init_, csslrs_DiamondGooRoom, csslrs_DiamondGooRoom__init_, csslrs_WalledGooRoom, csslrs_WalledGooRoom__init_, csslrs_ThinPillarsGooRoom, csslrs_ThinPillarsGooRoom__init_, csslrs_ThickPillarsGooRoom, csslrs_ThickPillarsGooRoom__init_, csslrq_BlacksmithRoom, csslrq_BlacksmithRoom__init_, csslrq_AmbitiousImpRoom, csslrq_AmbitiousImpRoom__init_, csslrqv_VaultRoom, csslrqv_VaultRoom__init_, csslrqv_VaultLongRoom,
+csslrqv_VaultLongRoom__init_, csslrqvt_VaultTreasureRoom, csslrqvt_VaultTreasureRoom__init_, cssl_PrisonBossLevel$ExitVisual, cssl_PrisonBossLevel$ExitVisual__init_, cssl_PrisonBossLevel$ExitVisualWalls, cssl_PrisonBossLevel$ExitVisualWalls__init_, cssab_ScrollEmpower, cssab_ScrollEmpower__init_, cssahs_RecallInscription$UsedItemTracker, cssahs_RecallInscription$UsedItemTracker__init_, cbggg_ParticleEmitter$RangedNumericValue, cbggg_ParticleEmitter$RangedNumericValue__init_0, cbggg_ParticleEmitter$IndependentScaledNumericValue,
+cbggg_ParticleEmitter$IndependentScaledNumericValue__init_0, cbggg_ParticleEmitter$ScaledNumericValue, cbggg_ParticleEmitter$ScaledNumericValue__init_0, cbggg_ParticleEmitter$GradientColorValue, cbggg_ParticleEmitter$GradientColorValue__init_, cbggg_ParticleEmitter$SpawnShapeValue, cbggg_ParticleEmitter$SpawnShapeValue__init_, cssiw_WandOfLightning$LightningCharge, cssiw_WandOfLightning$LightningCharge__init_, cssahs_HolyLance$HolyLanceVFX, cssahs_HolyLance$HolyLanceVFX__init_, cssi_Recipe, cssi_Recipe__init_,
+cssit_TrinketCatalyst$Recipe, cssit_TrinketCatalyst$Recipe__init_, cssj_Notes$CustomRecord, cssj_Notes$CustomRecord__init_0, cssu_CustomNoteButton, cssu_CustomNoteButton__init_, csslrse_WaterBridgeEntranceRoom, csslrse_WaterBridgeEntranceRoom__init_, csslrse_RegionDecoPatchEntranceRoom, csslrse_RegionDecoPatchEntranceRoom__init_, csslrse_RingEntranceRoom, csslrse_RingEntranceRoom__init_, csslrse_CircleBasinEntranceRoom, csslrse_CircleBasinEntranceRoom__init_, csslrse_RegionDecoLineEntranceRoom, csslrse_RegionDecoLineEntranceRoom__init_,
+csslrse_ChasmBridgeEntranceRoom, csslrse_ChasmBridgeEntranceRoom__init_, csslrse_PillarsEntranceRoom, csslrse_PillarsEntranceRoom__init_, csslrse_CellBlockEntranceRoom, csslrse_CellBlockEntranceRoom__init_, csslrse_CaveEntranceRoom, csslrse_CaveEntranceRoom__init_, csslrse_RegionDecoBridgeEntranceRoom, csslrse_RegionDecoBridgeEntranceRoom__init_, csslrse_CavesFissureEntranceRoom, csslrse_CavesFissureEntranceRoom__init_, csslrse_CircleWallEntranceRoom, csslrse_CircleWallEntranceRoom__init_, csslrse_HallwayEntranceRoom,
+csslrse_HallwayEntranceRoom__init_, csslrse_StatuesEntranceRoom, csslrse_StatuesEntranceRoom__init_, csslrse_LibraryHallEntranceRoom, csslrse_LibraryHallEntranceRoom__init_, csslrse_LibraryRingEntranceRoom, csslrse_LibraryRingEntranceRoom__init_, csslrse_RuinsEntranceRoom, csslrse_RuinsEntranceRoom__init_, csslrse_ChasmEntranceRoom, csslrse_ChasmEntranceRoom__init_, csslrse_RitualEntranceRoom, csslrse_RitualEntranceRoom__init_, csslrse_WaterBridgeExitRoom, csslrse_WaterBridgeExitRoom__init_, csslrse_RegionDecoPatchExitRoom,
+csslrse_RegionDecoPatchExitRoom__init_, csslrse_RingExitRoom, csslrse_RingExitRoom__init_, csslrse_CircleBasinExitRoom, csslrse_CircleBasinExitRoom__init_, csslrse_RegionDecoLineExitRoom, csslrse_RegionDecoLineExitRoom__init_, csslrse_ChasmBridgeExitRoom, csslrse_ChasmBridgeExitRoom__init_, csslrse_PillarsExitRoom, csslrse_PillarsExitRoom__init_, csslrse_CellBlockExitRoom, csslrse_CellBlockExitRoom__init_, csslrse_CaveExitRoom, csslrse_CaveExitRoom__init_, csslrse_RegionDecoBridgeExitRoom, csslrse_RegionDecoBridgeExitRoom__init_,
+csslrse_CavesFissureExitRoom, csslrse_CavesFissureExitRoom__init_, csslrse_CircleWallExitRoom, csslrse_CircleWallExitRoom__init_, csslrse_HallwayExitRoom, csslrse_HallwayExitRoom__init_, csslrse_StatuesExitRoom, csslrse_StatuesExitRoom__init_, csslrse_LibraryHallExitRoom, csslrse_LibraryHallExitRoom__init_, csslrse_LibraryRingExitRoom, csslrse_LibraryRingExitRoom__init_, csslrse_RuinsExitRoom, csslrse_RuinsExitRoom__init_, csslrse_ChasmExitRoom, csslrse_ChasmExitRoom__init_, csslrse_RitualExitRoom, csslrse_RitualExitRoom__init_,
+csslrqv_VaultRingRoom, csslrqv_VaultRingRoom__init_, csslrqv_VaultCrossRoom, csslrqv_VaultCrossRoom__init_, csslrqv_VaultQuadrantsRoom, csslrqv_VaultQuadrantsRoom__init_, csslrqv_VaultRingsRoom, csslrqv_VaultRingsRoom__init_, csslrqv_VaultEnemyCenterRoom, csslrqv_VaultEnemyCenterRoom__init_, csslrqv_VaultHallwayRoom, csslrqv_VaultHallwayRoom__init_, csslrqv_VaultLongRingsRoom, csslrqv_VaultLongRingsRoom__init_, csslrqv_VaultCircleRoom, csslrqv_VaultCircleRoom__init_, csslrqv_VaultAlternatingFireRoom, csslrqv_VaultAlternatingFireRoom__init_,
+csslrqv_VaultLasersRoom, csslrqv_VaultLasersRoom__init_, csslrqvt_VaultFlamePathRoom, csslrqvt_VaultFlamePathRoom__init_, csslrqvt_VaultLaserTreasureRoom, csslrqvt_VaultLaserTreasureRoom__init_, csslrqvt_VaultCircleScanTreasureRoom, csslrqvt_VaultCircleScanTreasureRoom__init_, csslrqvt_VaultSingleEnemyTreasureRoom, csslrqvt_VaultSingleEnemyTreasureRoom__init_, csslrqvt_VaultBookcaseTreasureRoom, csslrqvt_VaultBookcaseTreasureRoom__init_, csslrqvt_VaultFlamesTreasureRoom, csslrqvt_VaultFlamesTreasureRoom__init_,
+csslrqvt_VaultManyScansRoom, csslrqvt_VaultManyScansRoom__init_, csslrqvt_VaultMultipleEnemyTreasureRoom, csslrqvt_VaultMultipleEnemyTreasureRoom__init_, csslrqvt_VaultHardLaserTreasureRoom, csslrqvt_VaultHardLaserTreasureRoom__init_, cssl_PrisonBossLevel$FadingTraps, cssl_PrisonBossLevel$FadingTraps__init_, cbggg_ParticleEmitter$ParticleValue, cbggg_ParticleEmitter$ParticleValue__init_, cssis_Scroll$ScrollToStone, cssis_Scroll$ScrollToStone__init_, cssipe_ExoticPotion$PotionToExotic, cssipe_ExoticPotion$PotionToExotic__init_,
+cssise_ExoticScroll$ScrollToExotic, cssise_ExoticScroll$ScrollToExotic__init_, cssi_ArcaneResin$Recipe, cssi_ArcaneResin$Recipe__init_, cssi_LiquidMetal$Recipe, cssi_LiquidMetal$Recipe__init_, cssipb_BlizzardBrew$Recipe, cssipb_BlizzardBrew$Recipe__init_, cssipb_InfernalBrew$Recipe, cssipb_InfernalBrew$Recipe__init_, cssipb_AquaBrew$Recipe, cssipb_AquaBrew$Recipe__init_, cssipb_ShockingBrew$Recipe, cssipb_ShockingBrew$Recipe__init_, cssipe_ElixirOfDragonsBlood$Recipe, cssipe_ElixirOfDragonsBlood$Recipe__init_,
+cssipe_ElixirOfIcyTouch$Recipe, cssipe_ElixirOfIcyTouch$Recipe__init_, cssipe_ElixirOfToxicEssence$Recipe, cssipe_ElixirOfToxicEssence$Recipe__init_, cssipe_ElixirOfMight$Recipe, cssipe_ElixirOfMight$Recipe__init_, cssipe_ElixirOfFeatherFall$Recipe, cssipe_ElixirOfFeatherFall$Recipe__init_, cssis_MagicalInfusion$Recipe, cssis_MagicalInfusion$Recipe__init_, cssis_BeaconOfReturning$Recipe, cssis_BeaconOfReturning$Recipe__init_, cssis_PhaseShift$Recipe, cssis_PhaseShift$Recipe__init_, cssis_Recycle$Recipe, cssis_Recycle$Recipe__init_,
+cssis_TelekineticGrab$Recipe, cssis_TelekineticGrab$Recipe__init_, cssis_SummonElemental$Recipe, cssis_SummonElemental$Recipe__init_, cssif_StewedMeat$oneMeat, cssif_StewedMeat$oneMeat__init_, cssit_Trinket$UpgradeTrinket, cssit_Trinket$UpgradeTrinket__init_, cssif_Blandfruit$CookFruit, cssif_Blandfruit$CookFruit__init_, cssib_Bomb$EnhanceBomb, cssib_Bomb$EnhanceBomb__init_, cssipb_UnstableBrew$Recipe, cssipb_UnstableBrew$Recipe__init_, cssipb_CausticBrew$Recipe, cssipb_CausticBrew$Recipe__init_, cssipe_ElixirOfArcaneArmor$Recipe,
+cssipe_ElixirOfArcaneArmor$Recipe__init_, cssipe_ElixirOfAquaticRejuvenation$Recipe, cssipe_ElixirOfAquaticRejuvenation$Recipe__init_, cssipe_ElixirOfHoneyedHealing$Recipe, cssipe_ElixirOfHoneyedHealing$Recipe__init_, cssis_UnstableSpell$Recipe, cssis_UnstableSpell$Recipe__init_, cssis_Alchemize$Recipe, cssis_Alchemize$Recipe__init_, cssis_CurseInfusion$Recipe, cssis_CurseInfusion$Recipe__init_, cssis_ReclaimTrap$Recipe, cssis_ReclaimTrap$Recipe__init_, cssis_WildEnergy$Recipe, cssis_WildEnergy$Recipe__init_,
+cssif_StewedMeat$twoMeat, cssif_StewedMeat$twoMeat__init_, cssip_Potion$SeedToPotion, cssip_Potion$SeedToPotion__init_, cssif_StewedMeat$threeMeat, cssif_StewedMeat$threeMeat__init_, cssif_MeatPie$Recipe, cssif_MeatPie$Recipe__init_, cssab_MonkEnergy$MonkAbility$Flurry, cssab_MonkEnergy$MonkAbility$Flurry__init_, cssab_MonkEnergy$MonkAbility$Dash, cssab_MonkEnergy$MonkAbility$Dash__init_, cssab_MonkEnergy$MonkAbility$DragonKick, cssab_MonkEnergy$MonkAbility$DragonKick__init_, csslrse_StatueLineEntranceRoom,
+csslrse_StatueLineEntranceRoom__init_, csslrse_StatueLineExitRoom, csslrse_StatueLineExitRoom__init_, cssahaw_HeroicLeap, cssahaw_HeroicLeap__init_, cssahaw_Shockwave, cssahaw_Shockwave__init_, cssaham_WildMagic, cssaham_WildMagic__init_, cssahah_SpectralBlades, cssahah_SpectralBlades__init_, cssahad_Feint, cssahad_Feint__init_, cssahac_Trinity, cssahac_Trinity__init_, cssi_Recipe$SimpleRecipe, cssi_Recipe$SimpleRecipe__init_, cssu_ScrollingGridPane, cssu_ScrollingGridPane__init_, cssw_WndSupportPrompt, cssw_WndSupportPrompt__init_,
+cssl_SewerLevel$WaterParticle, cssl_SewerLevel$WaterParticle__init_, cssl_CityLevel$SmokeParticle, cssl_CityLevel$SmokeParticle__init_, cssl_CityLevel$GreenFlameParticle, cssl_CityLevel$GreenFlameParticle__init_, cssl_CavesLevel$Sparkle, cssl_CavesLevel$Sparkle__init_, cssl_HallsLevel$FireParticle, cssl_HallsLevel$FireParticle__init_, cssahs_DivineIntervention$DivineShield, cssahs_DivineIntervention$DivineShield__init_, cssah_Talent$SeerShotCooldown, cssah_Talent$SeerShotCooldown__init_, cssiwm_Shuriken$ShurikenInstantTracker,
+cssiwm_Shuriken$ShurikenInstantTracker__init_, cssis_StoneOfIntuition$IntuitionUseTracker, cssis_StoneOfIntuition$IntuitionUseTracker__init_, cssahad_ElementalStrike$ElementalStrikeFurrowCounter, cssahad_ElementalStrike$ElementalStrikeFurrowCounter__init_, cssahs_HallowedGround$HallowedFurrowTracker, cssahs_HallowedGround$HallowedFurrowTracker__init_, cssamn_MirrorImage$MirrorInvis, cssamn_MirrorImage$MirrorInvis__init_, csslrs_WeakFloorRoom$HiddenWell, csslrs_WeakFloorRoom$HiddenWell__init_, cssab_Foliage,
+cssab_Foliage__init_, cssp_BlandfruitBush$Seed, cssp_BlandfruitBush$Seed__init_0, csslrs_ToxicGasRoom$ToxicVent, csslrs_ToxicGasRoom$ToxicVent__init_, csslrs_ToxicGasRoom$ToxicGasSeed, csslrs_ToxicGasRoom$ToxicGasSeed__init_, cssiw_WandOfRegrowth$Seedpod$Seed, cssiw_WandOfRegrowth$Seedpod$Seed__init_0, cssiw_WandOfRegrowth$Dewcatcher$Seed, cssiw_WandOfRegrowth$Dewcatcher$Seed__init_0, cssab_Alchemy, cssab_Alchemy__init_, csstc_Carpet, csstc_Carpet__init_0, cssamn_ImpShopkeeper, cssamn_ImpShopkeeper__init_, cssamqv_VaultBossElemental$FrostCone,
+cssamqv_VaultBossElemental$FrostCone__init_, cssamqv_VaultBossElemental$ShockResist, cssamqv_VaultBossElemental$ShockResist__init_, cssiw_WandOfMagicMissile$MagicCharge, cssiw_WandOfMagicMissile$MagicCharge__init_, cssu_ScrollingListPane, cssu_ScrollingListPane__init_, csslrqv_VaultFinalRoom$MarkerTiles, csslrqv_VaultFinalRoom$MarkerTiles__init_, csslrqv_VaultFinalRoom$VaultTreasure, csslrqv_VaultFinalRoom$VaultTreasure__init_, csslrqv_VaultFinalRoom$FinalRoomDoor, csslrqv_VaultFinalRoom$FinalRoomDoor__init_,
+csslrqv_VaultFinalRoom$FinalRoomDoorOverhang, csslrqv_VaultFinalRoom$FinalRoomDoorOverhang__init_, csse_MagicMissile$WhiteParticle, csse_MagicMissile$WhiteParticle__init_, csse_MagicMissile$SlowParticle, csse_MagicMissile$SlowParticle__init_, csse_MagicMissile$ForceParticle, csse_MagicMissile$ForceParticle__init_, csse_MagicMissile$ShamanParticle, csse_MagicMissile$ShamanParticle__init_, csss_AmuletScene, csss_AmuletScene__init_, cssw_WndInfoTalent$TalentButtonCallback, cssw_WndInfoTalent$TalentButtonCallback__init_,
+cssp_Plant$Seed$PlaceHolder, cssp_Plant$Seed$PlaceHolder__init_, cssif_MysteryMeat$PlaceHolder, cssif_MysteryMeat$PlaceHolder__init_, cssiwm_MissileWeapon$PlaceHolder, cssiwm_MissileWeapon$PlaceHolder__init_, cssiw_Wand$PlaceHolder, cssiw_Wand$PlaceHolder__init_, cssip_Potion$PlaceHolder, cssip_Potion$PlaceHolder__init_, cssis_Scroll$PlaceHolder, cssis_Scroll$PlaceHolder__init_, cssis_Runestone$PlaceHolder, cssis_Runestone$PlaceHolder__init_, csslrc_ConnectionRoom, csslrc_ConnectionRoom__init_, cssam_Tengu$BombAbility,
+cssam_Tengu$BombAbility__init_, cssam_Tengu$ShockerAbility, cssam_Tengu$ShockerAbility__init_, csse_Surprise, csse_Surprise__init_, cssab_MonkEnergy$MonkAbility$FlurryEmpowerTracker, cssab_MonkEnergy$MonkAbility$FlurryEmpowerTracker__init_, cssah_Talent$LingeringMagicTracker, cssah_Talent$LingeringMagicTracker__init_, cssah_Talent$SuckerPunchTracker, cssah_Talent$SuckerPunchTracker__init_, cssah_Talent$EmpoweredStrikeTracker, cssah_Talent$EmpoweredStrikeTracker__init_, csslrc_TunnelRoom, csslrc_TunnelRoom__init_,
+csslrc_BridgeRoom, csslrc_BridgeRoom__init_, csslrc_PerimeterRoom, csslrc_PerimeterRoom__init_, csslrc_WalkwayRoom, csslrc_WalkwayRoom__init_, csslrc_RingTunnelRoom, csslrc_RingTunnelRoom__init_, csslrc_RingBridgeRoom, csslrc_RingBridgeRoom__init_, cssit_ShardOfOblivion$WandUseTracker, cssit_ShardOfOblivion$WandUseTracker__init_, cssit_ShardOfOblivion$ThrownUseTracker, cssit_ShardOfOblivion$ThrownUseTracker__init_, cbggge_AmbientCubemap, cbggge_AmbientCubemap__init_, cbggge_DirectionalLight, cbggge_DirectionalLight__init_,
+cbggge_PointLight, cbggge_PointLight__init_, cbggge_SpotLight, cbggge_SpotLight__init_, cbggge_BaseLight, cbggge_BaseLight__init_, cbgggs_BaseShader$LocalSetter, cbgggs_BaseShader$LocalSetter__init_, cbgggs_BaseShader$GlobalSetter, cbgggs_BaseShader$GlobalSetter__init_, cssw_WndDailies, cssw_WndDailies__init_, cssah_Talent$ImprovisedProjectileCooldown, cssah_Talent$ImprovisedProjectileCooldown__init_, cssit_Trinket$PlaceHolder, cssit_Trinket$PlaceHolder__init_, cssab_MonkEnergy$MonkAbility$FlurryCooldownTracker,
+cssab_MonkEnergy$MonkAbility$FlurryCooldownTracker__init_, cssahaw_HeroicLeap$DoubleJumpTracker, cssahaw_HeroicLeap$DoubleJumpTracker__init_, cssahar_DeathMark$DoubleMarkTracker, cssahar_DeathMark$DoubleMarkTracker__init_, csslrq_BlacksmithRoom$QuestEntrance, csslrq_BlacksmithRoom$QuestEntrance__init_, csslrq_BlacksmithRoom$SmithyVisuals, csslrq_BlacksmithRoom$SmithyVisuals__init_, csslrq_BlacksmithRoom$FurnaceOverhang, csslrq_BlacksmithRoom$FurnaceOverhang__init_, csslrq_RitualSiteRoom$Table, csslrq_RitualSiteRoom$Table__init_,
+csslrq_RitualSiteRoom$RitualMarker, csslrq_RitualSiteRoom$RitualMarker__init_, cssamqv_VaultBossElemental$FrostResist, cssamqv_VaultBossElemental$FrostResist__init_, csslrs_RatKingRoom$RatKingRoomDeco, csslrs_RatKingRoom$RatKingRoomDeco__init_, csslrs_RatKingRoom$RatKingStatues, csslrs_RatKingRoom$RatKingStatues__init_, csslrs_RatKingRoom$StatueOverhang, csslrs_RatKingRoom$StatueOverhang__init_, cssij_AlchemyPage, cssij_AlchemyPage__init_, csslrq_MassGraveRoom$MassGraveDeco, csslrq_MassGraveRoom$MassGraveDeco__init_,
+csslrq_MassGraveRoom$StatueRaised, csslrq_MassGraveRoom$StatueRaised__init_, csslrs_DemonSpawnerRoom$CustomFloor, csslrs_DemonSpawnerRoom$CustomFloor__init_, csslrq_AmbitiousImpRoom$QuestEntrance, csslrq_AmbitiousImpRoom$QuestEntrance__init_, csslrq_AmbitiousImpRoom$EntranceBarrier, csslrq_AmbitiousImpRoom$EntranceBarrier__init_, csslrq_AmbitiousImpRoom$WallBanners, csslrq_AmbitiousImpRoom$WallBanners__init_, cssamn_VaultTokenDoor, cssamn_VaultTokenDoor__init_, csslrqv_VaultTokensRoom$TokenDoorFloor, csslrqv_VaultTokensRoom$TokenDoorFloor__init_,
+cssamn_VaultMirror, cssamn_VaultMirror__init_, csslrs_SewerBossExitRoom$SewerExit, csslrs_SewerBossExitRoom$SewerExit__init_, csslrs_SewerBossExitRoom$SewerExitOverhang, csslrs_SewerBossExitRoom$SewerExitOverhang__init_, csslrqv_VaultEntranceRoom$QuestEntranceInternal, csslrqv_VaultEntranceRoom$QuestEntranceInternal__init_, cssam_FungalSentry, cssam_FungalSentry__init_, csslrq_MineEntrance$QuestExit, csslrq_MineEntrance$QuestExit__init_, cssam_FungalCore, cssam_FungalCore__init_, cssah_Talent$SwiftEquipCooldown,
+cssah_Talent$SwiftEquipCooldown__init_, cssahs_GuidingLight$GuidingLightPriestCooldown, cssahs_GuidingLight$GuidingLightPriestCooldown__init_, cssahs_GuidingLight$WasIlluminatedTracker, cssahs_GuidingLight$WasIlluminatedTracker__init_, cssise_ScrollOfMetamorphosis$WndMetamorphChoose, cssise_ScrollOfMetamorphosis$WndMetamorphChoose__init_, cssab_SuperNovaTracker, cssab_SuperNovaTracker__init_, cssab_GravityChaosTracker, cssab_GravityChaosTracker__init_, csslrc_MazeConnectionRoom, csslrc_MazeConnectionRoom__init_,
+cssia_SkeletonKey$KeyWall, cssia_SkeletonKey$KeyWall__init_, cssit_ChaoticCenser$GasSpewer, cssit_ChaoticCenser$GasSpewer__init_, cssl_VaultLevel$VaultFlameTrap, cssl_VaultLevel$VaultFlameTrap__init_, csss_VaultTokenDoorSprite, csss_VaultTokenDoorSprite__init_, csss_VaultMirrorSprite, csss_VaultMirrorSprite__init_, csss_FungalSentrySprite, csss_FungalSentrySprite__init_, csss_FungalCoreSprite, csss_FungalCoreSprite__init_, cssiw_WandOfBlastWave$BlastWave, cssiw_WandOfBlastWave$BlastWave__init_, cssu_CustomNoteButton$WndItemtypeSelect,
+cssu_CustomNoteButton$WndItemtypeSelect__init_, cssise_ScrollOfMetamorphosis$WndMetamorphReplace, cssise_ScrollOfMetamorphosis$WndMetamorphReplace__init_0, cssif_Blandfruit$Chunks, cssif_Blandfruit$Chunks__init_, cssw_WndAndroidLocalBackupRestore, cssw_WndAndroidLocalBackupRestore__init_, cssamn_VaultMirror$MirrorSword, cssamn_VaultMirror$MirrorSword__init_, cssise_ScrollOfEnchantment$WndConfirmCancel, cssise_ScrollOfEnchantment$WndConfirmCancel__init_, csslrs_GooBossRoom$GooNest, csslrs_GooBossRoom$GooNest__init_,
+cbggga_DirectionalLightsAttribute, cbggga_DirectionalLightsAttribute__init_, cbggga_PointLightsAttribute, cbggga_PointLightsAttribute__init_, cbggga_SpotLightsAttribute, cbggga_SpotLightsAttribute__init_, cssif_Pasty$FishLeftover, cssif_Pasty$FishLeftover__init_, cssif_Berry$SeedCounter, cssif_Berry$SeedCounter__init_, cssis_SummonElemental$InvisAlly, cssis_SummonElemental$InvisAlly__init_, cssia_UnstableSpellbook$ExploitHandler, cssia_UnstableSpellbook$ExploitHandler__init_, cssipe_ElixirOfAquaticRejuvenation$AquaHealing,
+cssipe_ElixirOfAquaticRejuvenation$AquaHealing__init_, cssahs_HolyLance$LanceCooldown, cssahs_HolyLance$LanceCooldown__init_, cssiw_WandOfBlastWave$BWaveOnHitTracker, cssiw_WandOfBlastWave$BWaveOnHitTracker__init_, cssiwm_Sword$CleaveTracker, cssiwm_Sword$CleaveTracker__init_, cssam_Tengu$ShockerAbility$ShockerBlob, cssam_Tengu$ShockerAbility$ShockerBlob__init_, cssab_SuperNovaTracker$NovaBombImmune, cssab_SuperNovaTracker$NovaBombImmune__init_, cssah_Talent$VariedChargeTracker, cssah_Talent$VariedChargeTracker__init_,
+cssah_Talent$CounterAbilityTacker, cssah_Talent$CounterAbilityTacker__init_, cssah_Talent$CombinedEnergyAbilityTracker, cssah_Talent$CombinedEnergyAbilityTracker__init_, cssib_ArcaneBomb$ArcaneBombFuse, cssib_ArcaneBomb$ArcaneBombFuse__init_, cssaham_WarpBeacon$WarpBeaconTracker, cssaham_WarpBeacon$WarpBeaconTracker__init_, cssep_SpectralWallParticle, cssep_SpectralWallParticle__init_, cssahad_Feint$AfterImage$AfterImageSprite, cssahad_Feint$AfterImage$AfterImageSprite__init_, cssw_WndScoreBreakdown, cssw_WndScoreBreakdown__init_,
+cssahs_Sunray$SunRayUsedTracker, cssahs_Sunray$SunRayUsedTracker__init_, cssahs_Sunray$SunRayRecentlyBlindedTracker, cssahs_Sunray$SunRayRecentlyBlindedTracker__init_, cssahs_HallowedGround$HallowedTerrain, cssahs_HallowedGround$HallowedTerrain__init_, cbgggm_NodePart$set$lambda$_4_0, cbgggm_NodePart$set$lambda$_4_0__init_, cbgggm_NodePart$set$lambda$_4_1, cbgggm_NodePart$set$lambda$_4_1__init_, cssahs_MindForm$targetSelector, cssahs_MindForm$targetSelector__init_, cssahad_ElementalStrike$ElementalStrikeLuckyTracker,
+cssahad_ElementalStrike$ElementalStrikeLuckyTracker__init_]);
+$rt_classAnnotationMetadata([ju_Comparator, [[jl_FunctionalInterface$$_impl_create]], cjj_ZStream, [[jl_Deprecated$$_impl_create]], jl_Double, [[oti_NoSideEffects$$_impl_create]], oti_Unmanaged, [[jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [4, 7]]], jl_Deprecated, [[jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [1, 2, 3, 4, 5, 6, 7]]], jla_Target, [[jla_Documented$$_impl_create], [jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [0]]], jla_Retention, [[jla_Retention$$_impl_create,
+1], [jla_Target$$_impl_create, [0]]], jla_Documented, [[jla_Documented$$_impl_create], [jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [0]]], oti_NoSideEffects, [[jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [4, 7, 1]]], jl_FunctionalInterface, [[jla_Documented$$_impl_create], [jla_Retention$$_impl_create, 1], [jla_Target$$_impl_create, [7]]]]);
 let $rt_booleanArrayCls = $rt_arraycls($rt_booleancls),
 $rt_charArrayCls = $rt_arraycls($rt_charcls),
 $rt_byteArrayCls = $rt_arraycls($rt_bytecls),
