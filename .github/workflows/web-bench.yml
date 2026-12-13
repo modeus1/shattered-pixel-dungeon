@@ -46,6 +46,22 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
+          # Attempt D (cache): writable cache, so the Gradle dependency
+          # cache (and TeaVM output under web/build) survives between
+          # runs instead of cold-downloading ~100 MB every time.
+          cache-read-only: false
+          cache-overwrite-existing: true
+
+      # Attempt D (cache): TeaVM 0.15.0 / gdx-teavm 1.6.2 have no
+      # cacheDirectory or incremental switches (checked in the jars),
+      # so cache the build output itself, keyed on the branch.
+      - name: Cache TeaVM build output
+        uses: actions/cache@v4
+        with:
+          path: web/build
+          key: teavm-web-bench-${{ github.ref_name }}-${{ hashFiles('web/build.gradle', 'gradle.properties', '**/*.java') }}
+          restore-keys: |
+            teavm-web-bench-${{ github.ref_name }}-
 
       # No Android SDK on the runner: drop the android and ios modules
       # from settings.gradle in this run only. The repo copy is unchanged.
