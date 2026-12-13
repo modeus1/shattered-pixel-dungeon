@@ -68,3 +68,11 @@ SDK in this workspace), and the 3D view has not been run in the game.
 - Run the game with 3D on and judge: water speed, fog dim 40%, particle
   cards, low-tilt wall hiding.
 - Say yes/no to commit. `.jdk/` and build output stay out of git.
+
+## Part 3b — items, weapons and effects in 3D (commit 84717b32c)
+- Floor items: per-class height/lift table in DungeonLevel3DRenderer (sword/spear/staff/whip tall, potion/scroll/ring low), real items.png icons, aspect kept.
+- Held weapon: in front of hero during attack/zap animation only, follows real frame timing, lean/reach toward attack direction; spear/whip reach longer.
+- Hit spark at strike on target, radius by weapon (dagger 0.45 .. greataxe 1.05); Splash particles scaled the same way via emitters group.
+- Thrown weapons: MissileSprites from mobs group drawn mid-flight with spin, landing spark at end only.
+- Beams/lightning/chains: directional cards keep world length/direction (north draws north).
+- Preview demo panel (floor/swing/thrown/wand/classes) + headless screenshots shot-swing/thrown/bolt/floor.png.
