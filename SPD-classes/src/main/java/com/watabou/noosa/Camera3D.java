@@ -177,7 +177,19 @@ public class Camera3D extends Gizmo {
 
 	/** The camera's right vector in world space (used to face billboards at the camera). */
 	public Vector3 rightVector() {
-		return camera.direction.crs(camera.up).nor();
+		return rightVector( _right );
+	}
+
+	private final Vector3 _right = new Vector3();
+
+	/** Reusable-out form: fills {@code out}, allocates nothing. */
+	public Vector3 rightVector( Vector3 out ) {
+		return out.set( camera.direction ).crs( camera.up ).nor();
+	}
+
+	/** True at the flat (top-down) tilt, where vertical cards are edge-on. */
+	public boolean isFlat() {
+		return tiltDegrees >= 89.9f;
 	}
 
 	/** Ray from the camera through a screen pixel, for tap-to-tile picking. */

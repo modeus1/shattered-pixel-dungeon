@@ -413,6 +413,7 @@ public class GameScene extends PixelScene {
 		};
 		turnLeftBtn.setSize( 40, 40 );
 		turnLeftBtn.visible = false;
+		turnLeftBtn.camera = uiCamera;
 		add( turnLeftBtn );
 		turnRightBtn = new IconButton( Icons.get( Icons.RIGHTARROW ) ) {
 			@Override
@@ -425,6 +426,7 @@ public class GameScene extends PixelScene {
 		};
 		turnRightBtn.setSize( 40, 40 );
 		turnRightBtn.visible = false;
+		turnRightBtn.camera = uiCamera;
 		add( turnRightBtn );
 		applyView3D(SPDSettings.view3D());
 
@@ -1486,11 +1488,28 @@ public class GameScene extends PixelScene {
 
 	/** Part 4: place the two turn buttons, bottom-left and bottom-right.
 	 *  They sit in the UI camera area, clear of the tile field, so a tap
-	 *  on the level still goes to CellSelector exactly as in 2D. */
+	 *  on the level still goes to CellSelector exactly as in 2D. Part 5: the
+	 *  buttons sit above the toolbar (and the side tags when present) so they
+	 *  never cover a HUD button in portrait or landscape. */
 	private void layoutTurnButtons() {
 		if (turnLeftBtn == null || turnRightBtn == null || uiCamera == null) return;
 		float bw = 40f, bh = 40f;
-		float y = uiCamera.height - bh - 8f;
+		//bottom of the play area: above the toolbar; in the desktop layout
+		//also above the inventory pane that sits under the toolbar
+		float bottom = uiCamera.height - 8f;
+		if (toolbar != null && toolbar.visible) bottom = Math.min( bottom, toolbar.top() - 4f );
+		if (inventory != null && inventory.visible) bottom = Math.min( bottom, inventory.top() - 4f );
+		if (tagAttack || tagLoot || tagAction || tagResume){
+			//side tags stack up from the toolbar top; stay clear of them too
+			float tagTop = uiCamera.height - 8f;
+			if (attack != null && attack.visible) tagTop = Math.min( tagTop, attack.top() - 4f );
+			if (loot != null && loot.visible) tagTop = Math.min( tagTop, loot.top() - 4f );
+			if (action != null && action.visible) tagTop = Math.min( tagTop, action.top() - 4f );
+			if (resume != null && resume.visible) tagTop = Math.min( tagTop, resume.top() - 4f );
+			bottom = Math.min( bottom, tagTop );
+		}
+		float y = bottom - bh;
+		if (y < 8f) y = 8f; //tiny screens: keep on screen (still clickable on top)
 		turnLeftBtn.setPos( 8f, y );
 		turnRightBtn.setPos( uiCamera.width - bw - 8f, y );
 	}

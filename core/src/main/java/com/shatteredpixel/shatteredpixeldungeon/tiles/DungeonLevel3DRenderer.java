@@ -206,19 +206,52 @@ public class DungeonLevel3DRenderer {
 		builtYawStep = yawStep;
 		builtAttackTarget = atk;
 		builtFocusStep = focusTile;
-		if (cam3d != null) cutCamPos = new Vector3(cam3d.camera.position.x, 0f, cam3d.camera.position.z);
+		if (cam3d != null) { cutCamPos = new Vector3(cam3d.camera.position.x, 0f, cam3d.camera.position.z); flatCards = cam3d.isFlat(); }
+		frameAttackTarget = atk;
 		build(ground, walls, raised, tex, w, h);
 	}
 
 	private int builtFocusStep = -999;
 	private Vector3 cutCamPos;
 
+	//Part 5 frame-cost: reused draw lists (cleared per call). The collect pass
+	//runs every frame, so per-frame ArrayList/Vector3 churn was needless GC.
+	private final ArrayList<ModelInstance> effectInstances = new ArrayList<>();
+	private final ArrayList<ModelInstance> cutoutInstances = new ArrayList<>();
+	private final Vector3 scratchV = new Vector3(); //reused translation scratch
+	private final ArrayList<Gizmo>[] membersSnapshots = new ArrayList[5]; //per-depth reused snapshots (collect depth <= 4)
+	private final float[] progressScratch = new float[2]; //reused attack-progress scratch
+	//Part 5: reflection fields resolved once, never per frame
+	private static Field curAnimField;
+	private static Field curFrameField;
+	private static Field frameTimerField;
+	private static Field finishedField;
+	private static Field attackAnimField;
+	private static Field zapAnimField;
+	private static boolean reflectionTried;
+	private static boolean belongsWeaponTried;
+	private static Field belongingsField;
+	private static Field weaponField;
+	private static java.lang.reflect.Method attackingWeaponMethod;
+	private static java.lang.reflect.Method attackTargetHeroMethod;
+	private static boolean attackTargetHeroTried;
+	private static int attackTargetHeroClassId;
+	private boolean flatCards; //true while the camera is at the flat top-down tilt
+	private int frameAttackTarget = -1; //attack target resolved once per draw
+	private java.lang.reflect.Method attackTargetMethod;
+	private boolean attackTargetMethodTried;
+
 	/** Attack target tile for cut-away bookkeeping; -1 when nobody is targeted. */
 	private int attackTargetPosQuiet() {
 		if (Dungeon.hero == null) return -1;
 		try {
-			java.lang.reflect.Method m = Dungeon.hero.getClass().getMethod("attackTarget");
-			Object t = m.invoke(Dungeon.hero);
+			if (!attackTargetMethodTried) {
+				attackTargetMethodTried = true;
+				try { attackTargetMethod = Dungeon.hero.getClass().getMethod("attackTarget"); }
+				catch (Exception e) { attackTargetMethod = null; }
+			}
+			if (attackTargetMethod == null) return -1;
+			Object t = attackTargetMethod.invoke(Dungeon.hero);
 			if (t instanceof Char) return ((Char) t).pos;
 		} catch (Exception e) { }
 		return -1;
@@ -235,8 +268,7 @@ public class DungeonLevel3DRenderer {
 		if (cutCamPos == null || Dungeon.level == null || Dungeon.hero == null) return false;
 		float cx = x + 0.5f, cz = y + 0.5f;
 		if (onCutLine(cx, cz, Dungeon.hero.pos)) return true;
-		int atk = attackTargetPosQuiet();
-		if (atk >= 0 && onCutLine(cx, cz, atk)) return true;
+		if (frameAttackTarget >= 0 && onCutLine(cx, cz, frameAttackTarget)) return true;
 		if (focusTile >= 0 && onCutLine(cx, cz, focusTile)) return true;
 		return false;
 	}
@@ -540,8 +572,8 @@ public class DungeonLevel3DRenderer {
 		for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
 			int pos = x + y * w;
 			if (Dungeon.level.map[pos] != com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.WATER) continue;
-			if (fogTint(pos) <= 0f) continue;
 			float fm = fogTint(pos);
+			if (fm <= 0f) continue;
 			Color c = new Color(fm, fm, fm, 1f);
 			float x0 = x, x1 = x + 1, z0 = y, z1 = y + 1, yy = 0.18f;
 			//UVs in level space, like the single 2D SkinnedBlock: the 32px
@@ -616,6 +648,7 @@ public class DungeonLevel3DRenderer {
 
 	public void draw(Camera3D cam3d, Group effects, Group spells, Group mobs, Group emitters) {
 		if (levelInstance == null || cam3d == null) return;
+		flatCards = cam3d.isFlat();
 
 		Gdx.gl.glEnable(GL20.GL_DEPTH_TEST);
 		Gdx.gl.glDepthMask(true);
@@ -673,11 +706,13 @@ public class DungeonLevel3DRenderer {
 	 */
 	private void drawEffects(Group group, Vector3 right) {
 		if (group == null || Dungeon.level == null) return;
-		ArrayList<ModelInstance> instances = new ArrayList<>();
+		ArrayList<ModelInstance> instances = effectInstances;
+		instances.clear();
 		collectEffects(group, right, instances, 0);
 		for (ModelInstance inst : instances) {
 			ModelBatch3D.get().render(inst);
 		}
+		instances.clear();
 	}
 
 	/**
@@ -696,11 +731,16 @@ public class DungeonLevel3DRenderer {
 		if (group == null || depth > 4 || !group.exists || !group.visible) return;
 		ArrayList<Gizmo> members = membersOf(group);
 		if (members == null) return;
-		ArrayList<Gizmo> snapshot;
+		//Part 5: no per-frame snapshot allocation. One reused list per
+		//recursion depth, so a nested group collect cannot clobber this loop.
+		ArrayList<Gizmo> snapshot = membersSnapshots[depth];
+		if (snapshot == null) { snapshot = new ArrayList<>(); membersSnapshots[depth] = snapshot; }
 		synchronized (members) {
-			snapshot = new ArrayList<>(members);
+			snapshot.clear();
+			snapshot.addAll(members);
 		}
-		for (Gizmo g : snapshot) {
+		for (int si = 0; si < snapshot.size(); si++) {
+			Gizmo g = snapshot.get(si);
 			if (g == null || !g.exists || !g.visible) continue;
 			if (g instanceof PixelParticle) {
 				if (particleScaleMul == 1f) addParticleCard(out, (PixelParticle) g, right); else addParticleCardScaled(out, (PixelParticle) g, right, particleScaleMul);
@@ -1086,10 +1126,24 @@ public class DungeonLevel3DRenderer {
 
 	/** True when the current animation is the zap pose (not the attack pose). */
 	private static boolean isZapAnim(CharSprite cs, Object anim) {
+		initReflection();
 		try {
-			Field fz = CharSprite.class.getDeclaredField("zap"); fz.setAccessible(true);
-			return anim != null && anim == fz.get(cs);
+			return anim != null && zapAnimField != null && anim == zapAnimField.get(cs);
 		} catch (Exception e) { return false; }
+	}
+
+	/** Part 5: resolve every reflection field once. The helpers below were
+	 *  calling getDeclaredField on every frame (attack/zap checks run per
+	 *  frame while the hero card is drawn). */
+	private static void initReflection() {
+		if (reflectionTried) return;
+		reflectionTried = true;
+		try { curAnimField = MovieClip.class.getDeclaredField("curAnim"); curAnimField.setAccessible(true); } catch (Exception e) { curAnimField = null; }
+		try { curFrameField = MovieClip.class.getDeclaredField("curFrame"); curFrameField.setAccessible(true); } catch (Exception e) { curFrameField = null; }
+		try { frameTimerField = MovieClip.class.getDeclaredField("frameTimer"); frameTimerField.setAccessible(true); } catch (Exception e) { frameTimerField = null; }
+		try { finishedField = MovieClip.class.getDeclaredField("finished"); finishedField.setAccessible(true); } catch (Exception e) { finishedField = null; }
+		try { attackAnimField = CharSprite.class.getDeclaredField("attack"); attackAnimField.setAccessible(true); } catch (Exception e) { attackAnimField = null; }
+		try { zapAnimField = CharSprite.class.getDeclaredField("zap"); zapAnimField.setAccessible(true); } catch (Exception e) { zapAnimField = null; }
 	}
 
 	/**
@@ -1180,31 +1234,34 @@ public class DungeonLevel3DRenderer {
 
 	// ---- reflection helpers (3D path only; 2D MovieClip fields are untouched) ----
 	private static Object curAnimOf(MovieClip mc) {
-		try { Field f = MovieClip.class.getDeclaredField("curAnim"); f.setAccessible(true); return f.get(mc); }
+		initReflection();
+		try { return curAnimField != null ? curAnimField.get(mc) : null; }
 		catch (Exception e) { return null; }
 	}
 	private static int curFrameOf(MovieClip mc) {
-		try { Field f = MovieClip.class.getDeclaredField("curFrame"); f.setAccessible(true); return f.getInt(mc); }
+		initReflection();
+		try { return curFrameField != null ? curFrameField.getInt(mc) : 0; }
 		catch (Exception e) { return 0; }
 	}
 	private static float frameTimerOf(MovieClip mc) {
-		try { Field f = MovieClip.class.getDeclaredField("frameTimer"); f.setAccessible(true); return f.getFloat(mc); }
+		initReflection();
+		try { return frameTimerField != null ? frameTimerField.getFloat(mc) : 0f; }
 		catch (Exception e) { return 0f; }
 	}
 	private static boolean finishedOf(MovieClip mc) {
-		try { Field f = MovieClip.class.getDeclaredField("finished"); f.setAccessible(true); return f.getBoolean(mc); }
+		initReflection();
+		try { return finishedField != null && finishedField.getBoolean(mc); }
 		catch (Exception e) { return false; }
 	}
 	private static boolean isAttackOrZap(CharSprite cs, Object anim) {
 		//CharSprite keeps its attack/zap Animation objects as protected fields
+		initReflection();
 		try {
-			Field fa = CharSprite.class.getDeclaredField("attack"); fa.setAccessible(true);
-			Field fz = CharSprite.class.getDeclaredField("zap"); fz.setAccessible(true);
-			Object a = fa.get(cs), z = fz.get(cs);
-			return anim != null && (anim == a || anim == z);
+			if (anim == null || attackAnimField == null || zapAnimField == null) return false;
+			return anim == attackAnimField.get(cs) || anim == zapAnimField.get(cs);
 		} catch (Exception e) { return false; }
 	}
-	private static float[] attackProgress(CharSprite cs) {
+	private float[] attackProgress(CharSprite cs) {
 		float delay = 1f / 15f;
 		try {
 			Object anim = curAnimOf(cs);
@@ -1225,24 +1282,38 @@ public class DungeonLevel3DRenderer {
 		int fi = curFrameOf(cs);
 		float ft = frameTimerOf(cs);
 		float p = frames <= 0 ? 0f : (fi + Math.min(1f, ft / Math.max(delay, 1e-4f))) / frames;
-		return new float[]{p, fi};
+		progressScratch[0] = p; progressScratch[1] = fi; return progressScratch; //Part 5: reused, caller reads at once
 	}
 	private static Item heldItem(Char hero) {
+		//Part 5: fields/method resolved once per hero class (the hero class
+		//never changes in a run), instead of getField on every frame.
 		try {
-			Field bf = hero.getClass().getField("belongings");
-			Object bel = bf.get(hero);
+			int cid = System.identityHashCode(hero.getClass());
+			if (!belongsWeaponTried || cid != attackTargetHeroClassId) {
+				belongsWeaponTried = true;
+				attackTargetHeroClassId = cid;
+				try { belongingsField = hero.getClass().getField("belongings"); } catch (Exception e) { belongingsField = null; }
+				weaponField = null; attackingWeaponMethod = null;
+				if (belongingsField != null) {
+					try { Object bel0 = belongingsField.get(hero); if (bel0 != null) { weaponField = bel0.getClass().getField("weapon"); } } catch (Exception e) { }
+					try { Object bel0b = belongingsField.get(hero); if (bel0b != null) attackingWeaponMethod = bel0b.getClass().getMethod("attackingWeapon"); } catch (Exception e) { attackingWeaponMethod = null; }
+				}
+				try { attackTargetHeroMethod = hero.getClass().getMethod("attackTarget"); attackTargetHeroTried = true; } catch (Exception e) { attackTargetHeroMethod = null; attackTargetHeroTried = true; }
+			}
+			if (belongingsField == null) return null;
+			Object bel = belongingsField.get(hero);
 			if (bel == null) return null;
-			Field wf = bel.getClass().getField("weapon");
-			Object w = wf.get(bel);
-			if (w instanceof Item) return (Item) w;
-			try { java.lang.reflect.Method m = bel.getClass().getMethod("attackingWeapon"); Object aw = m.invoke(bel); if (aw instanceof Item) return (Item) aw; } catch (Exception e2) { }
+			if (weaponField != null) { Object w = weaponField.get(bel); if (w instanceof Item) return (Item) w; }
+			if (attackingWeaponMethod != null) { Object aw = attackingWeaponMethod.invoke(bel); if (aw instanceof Item) return (Item) aw; }
 		} catch (Exception e) { }
 		return null;
 	}
 	private static int attackTargetPos(Char hero) {
 		try {
-			java.lang.reflect.Method m = hero.getClass().getMethod("attackTarget");
-			Object t = m.invoke(hero);
+			//reuse the method cached by heldItem (same hero class); resolve if needed
+			if (!attackTargetHeroTried) { try { attackTargetHeroMethod = hero.getClass().getMethod("attackTarget"); } catch (Exception e) { attackTargetHeroMethod = null; } attackTargetHeroTried = true; attackTargetHeroClassId = System.identityHashCode(hero.getClass()); }
+			if (attackTargetHeroMethod == null) throw new NoSuchMethodException();
+			Object t = attackTargetHeroMethod.invoke(hero);
 			if (t instanceof Char) return ((Char) t).pos;
 		} catch (Exception e) { }
 		//zap target is not stored on the hero; fall back to facing tile
@@ -1268,9 +1339,12 @@ public class DungeonLevel3DRenderer {
 		if (mobs == null) return;
 		ArrayList<Gizmo> members = membersOf(mobs);
 		if (members == null) return;
-		ArrayList<Gizmo> snapshot;
-		synchronized (members) { snapshot = new ArrayList<>(members); }
-		for (Gizmo g : snapshot) {
+		//Part 5: reused snapshot (drawMissiles does not recurse into collect).
+		ArrayList<Gizmo> snapshot = membersSnapshots[0];
+		if (snapshot == null) { snapshot = new ArrayList<>(); membersSnapshots[0] = snapshot; }
+		synchronized (members) { snapshot.clear(); snapshot.addAll(members); }
+		for (int si = 0; si < snapshot.size(); si++) {
+			Gizmo g = snapshot.get(si);
 			if (!(g instanceof MissileSprite)) continue;
 			MissileSprite ms = (MissileSprite) g;
 			if (!ms.exists || !ms.visible || ms.texture == null) continue;
@@ -1312,15 +1386,18 @@ public class DungeonLevel3DRenderer {
 			Item held = heldItem(Dungeon.hero);
 			if (held != null) mul = Math.max(0.7f, Math.min(1.6f, hitSparkRadius(held) / 0.65f));
 		} catch (Exception ignored) { }
-		ArrayList<ModelInstance> instances = new ArrayList<>();
+		ArrayList<ModelInstance> instances = effectInstances;
+		instances.clear();
 		collectEffects(emitters, right, instances, 0, mul);
 		for (ModelInstance inst : instances) ModelBatch3D.get().render(inst);
+		instances.clear();
 	}
 
 	private void drawCutouts(Vector3 right) {
 		if (Dungeon.level == null) return;
 
-		ArrayList<ModelInstance> instances = new ArrayList<>();
+		ArrayList<ModelInstance> instances = cutoutInstances;
+		instances.clear();
 
 		//hero + mobs (only those in FOV, mirroring the 2D visibility rules).
 		//Hit flash: CharSprite.flash() sets ra=ga=ba=1 on the sprite itself;
@@ -1348,6 +1425,7 @@ public class DungeonLevel3DRenderer {
 		for (ModelInstance inst : instances) {
 			ModelBatch3D.get().render(inst);
 		}
+		instances.clear();
 	}
 
 	private void addCutout(ArrayList<ModelInstance> out, Image sprite, int pos, Vector3 right, boolean actor) {
@@ -1382,18 +1460,40 @@ public class DungeonLevel3DRenderer {
 			hTiles = Math.min(hTiles, 0.9f);
 		}
 
-		int tx = pos % Dungeon.level.width();
+		//Part 5: at the flat top-down tilt a vertical card is edge-on and
+		//would vanish. Lie the card down on the floor (rotated 90 degrees
+		//into the ground plane), so the hero and mobs stay readable as
+		//flat figures seen from above, like the 2D map.
+		float baseY = actor ? 0f : 0.02f;
+		float yaw = (float) Math.atan2(right.x, right.z);
+		float cx0 = (pos % Dungeon.level.width() + 0.5f) * TILE;
+		float cz0 = (pos / Dungeon.level.width() + 0.5f) * TILE;
+		if (flatCards) {
+			Model model = billboardModel(sprite, frame, wTiles, hTiles);
+			if (model == null) return;
+			ModelInstance inst = new ModelInstance(model);
+			//lay the card flat: tip it toward the south (+z) so the sprite's
+			//head points north on screen, matching the 2D orientation
+			inst.transform.setToTranslation(new Vector3(cx0, 0.06f, cz0));
+			inst.transform.rotate(Vector3.X, -90f);
+			//card geometry runs y=0..h from its base; after the -90 tip it runs
+			//north from the tile centre, so shift half its height south to
+			//centre it on the tile (the hero marker stays on the hero tile)
+			inst.transform.translate(0f, 0f, hTiles * 0.5f);
+			if (sprite.flipHorizontal) inst.transform.scale(-1f, 1f, 1f);
+			out.add(inst);
+			return;
+		}
+		float tx = pos % Dungeon.level.width();
 		int ty = pos / Dungeon.level.width();
 		float cx = (tx + 0.5f) * TILE;
 		float cz = (ty + 0.5f) * TILE;
-		float baseY = actor ? 0f : 0.02f;
 
 		Model model = billboardModel(sprite, frame, wTiles, hTiles);
 		if (model == null) return;
 
 		ModelInstance inst = new ModelInstance(model);
 		//yaw the card so its local +x runs along the camera right vector
-		float yaw = (float) Math.atan2(right.x, right.z);
 		inst.transform.setToTranslation(new Vector3(cx, baseY, cz));
 		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
 		//flip horizontally to match the 2D sprite facing when needed

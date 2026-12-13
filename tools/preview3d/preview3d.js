@@ -10,6 +10,7 @@ const PRESETS = [
   { label: '60° (default)', tilt: 60 }, { label: '75°', tilt: 75 }, { label: 'Flat', tilt: 90 },
 ];
 let tiltDeg = 60;
+{ const tp = new URLSearchParams(location.search).get('tilt'); if (tp !== null) { const v = parseFloat(tp); if (!isNaN(v) && v >= 0 && v <= 90) tiltDeg = v; } } //Part 5: ?tilt=15..90 for tilt-end shots
 
 // --- five small rooms, one per region. How a tileset is chosen per depth:
 //    the game level class for Dungeon.depth picks the sheet (tilesTex());
@@ -286,7 +287,7 @@ async function main() {
     // Mapped tiles also carry the 2D blue tint (0x193366). Unseen = solid black.
     const fogGroup = new THREE.Group();
     fogGroup.userData.isFog = true;
-    fogGroup.visible = document.getElementById('fog').checked;
+    fogGroup.visible = document.getElementById('fog').checked || new URLSearchParams(location.search).get('fog') === '1';
     const dist = (x, y) => Math.abs(x - HERO.x) + Math.abs(y - HERO.y);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       if (dist(x, y) <= 4) continue; //seen: no overlay
@@ -359,6 +360,10 @@ async function main() {
     document.getElementById('fog').onchange = (e) => {
       levelGroup.children.forEach(c => { if (c.userData && c.userData.isFog) c.visible = e.target.checked; });
     };
+    if (new URLSearchParams(location.search).get('fog') === '1') {
+      document.getElementById('fog').checked = true;
+      levelGroup.children.forEach(c => { if (c.userData && c.userData.isFog) c.visible = true; });
+    }
     const dep = LEVELS[key].depth || [1, 25];
     if (!currentDepth || currentDepth < dep[0] || currentDepth > dep[1]) currentDepth = dep[0];
     const dsel = document.getElementById('depth');
@@ -577,18 +582,34 @@ async function main() {
   }
   if (params0.get('cut')) document.getElementById('turnLabel').textContent += ' · cut-away: ' + cutMode;
 
+  window.__p5 = { scene, camera, renderer, getLevel: () => levelGroup };
   await showLevel(current);
   if (demoMode) showDemo(demoMode);
 
   const flat = new THREE.Vector3();
+  const frameSamples = []; let frameCounter = 0;
   renderer.setAnimationLoop(() => {
     for (const m of cutouts) {
       flat.set(m.position.x - camera.position.x, 0, m.position.z - camera.position.z);
       m.rotation.y = Math.atan2(flat.x, flat.z);
+      //Part 5: at the flat tilt, lie cutouts down (mirrors addCutout flatCards)
+      if (tiltDeg >= 89.9) { m.rotation.x = -Math.PI / 2; m.position.y = 0.06; }
+      else { m.rotation.x = 0; m.position.y = 0; }
     }
     animateDemo(performance.now());
     controls.update();
+    const _t0 = performance.now();
     renderer.render(scene, camera);
+    //Part 5 frame meter (preview proxy): rolling average sample count
+    frameSamples.push(performance.now() - _t0);
+    if (frameSamples.length > 90) frameSamples.shift();
+    if (frameCounter++ % 30 === 0) {
+      const el = document.getElementById('frameStats');
+      if (el && frameSamples.length) {
+        const avg = frameSamples.reduce((a,b)=>a+b,0)/frameSamples.length;
+        el.textContent = 'frame render: ' + avg.toFixed(2) + ' ms avg (' + frameSamples.length + ' frames, JS render call only)';
+      }
+    }
   });
 }
 

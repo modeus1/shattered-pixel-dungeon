@@ -162,13 +162,16 @@ public class Game implements ApplicationListener {
 		NoosaScript.get().resetCamera();
 		Gdx.gl.glDisable(Gdx.gl.GL_SCISSOR_TEST);
 		Gdx.gl.glClear(Gdx.gl.GL_COLOR_BUFFER_BIT);
-		draw();
-		//3D pass is additive: if the current scene supplied a 3D camera and
-		// a drawable view, draw it after the 2D pass. Default scenes do nothing here.
+		//Part 5: the optional 3D pass runs BEFORE the 2D pass. The 2D draw
+		//includes the whole HUD (status bar, toolbar, quickslot, turn buttons)
+		//and any open window, on the uiCamera; drawing 3D after it let the
+		//level paint over those. 3D first keeps every 2D element on top and
+		//usable. Scenes without a 3D view are unaffected (draw3D is empty).
 		if (scene != null && scene.camera3D() != null) {
 			scene.draw3D();
+			ModelBatch3D.resetState();
 		}
-		ModelBatch3D.resetState();
+		draw();
 
 		Gdx.gl.glDisable( Gdx.gl.GL_SCISSOR_TEST );
 		
