@@ -55,13 +55,11 @@ jobs:
       # Attempt D (cache): TeaVM 0.15.0 / gdx-teavm 1.6.2 have no
       # cacheDirectory or incremental switches (checked in the jars),
       # so cache the build output itself, keyed on the branch.
-      - name: Cache TeaVM build output
-        uses: actions/cache@v4
-        with:
-          path: web/build
-          key: teavm-web-bench-${{ github.ref_name }}-${{ hashFiles('web/build.gradle', 'gradle.properties', '**/*.java') }}
-          restore-keys: |
-            teavm-web-bench-${{ github.ref_name }}-
+      # NOTE: web/build is intentionally NOT restored from cache. A stale
+      # cached TeaVM task output made the runner reuse a classpath that
+      # lacked the backend-web emulations (emu.* mapped classes), which
+      # failed fast with missing reflect/SharedLibraryLoader members,
+      # while a clean local build passed that stage. Build clean here.
 
       # No Android SDK on the runner: drop the android and ios modules
       # from settings.gradle in this run only. The repo copy is unchanged.
