@@ -37,7 +37,9 @@ public class WebBenchLauncher {
 		new WebApplication(new ShatteredPixelDungeon(new WebPlatformSupport()) {
 			@Override
 			public void create() {
+				logBoot("bench create: entering");
 				super.create();
+				logBoot("bench create: super.create done");
 				// Bench defaults: 3D on so the look under test is what loads.
 				// (Settings need the running app; see note in main above.)
 				SPDSettings.view3D(true);
@@ -48,11 +50,27 @@ public class WebBenchLauncher {
 				// Silence the audio engine paths that need native/web-audio plumbing.
 				try { Music.INSTANCE.enable(false); } catch (Throwable t) { }
 				try { Sample.INSTANCE.enable(false); } catch (Throwable t) { }
-				startBenchRun();			}
+				logBoot("bench create: settings+audio done, starting run");
+				startBenchRun();
+				logBoot("bench create: startBenchRun called");
+			}
+
+			@Override
+			public void render() {
+				super.render();
+				frame++;
+				if (frame == 1 || frame == 60 || frame == 600) {
+					logBoot("bench render frame " + frame);
+				}
+			}
 		}, config);
 	}
 
-	/** Same calls HeroSelectScene's start button makes: pick a class, init seed, descend. */
+	/** Bench heartbeat to the browser console: shows where boot stalls. */
+	private static int frame;
+	private static void logBoot(String msg) {
+		com.badlogic.gdx.Gdx.app.log("WEBBENCH", msg);
+	}
 	private static void startBenchRun() {
 		GamesInProgress.selectedClass = HeroClass.WARRIOR;
 		GamesInProgress.curSlot = 1;
