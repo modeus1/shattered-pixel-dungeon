@@ -41,6 +41,10 @@ gdxTeaVM {
     // the log shows; keep scanning off for everything else.
     reflectionEnabled = true
     reflectionScan = false
+    // reflectionDebug on so the plugin's reflection pass runs (without it
+    // the plugin only preserves the one named class and TeaVM then fails
+    // fast with missing reflect members).
+    reflectionDebug = true
     reflection(
         'com.badlogic.gdx.utils.reflect.**',
         'java.lang.reflect.**',
