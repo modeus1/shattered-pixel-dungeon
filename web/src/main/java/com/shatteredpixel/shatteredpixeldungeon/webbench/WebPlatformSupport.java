@@ -1,5 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.webbench;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -42,12 +43,15 @@ public class WebPlatformSupport extends PlatformSupport {
 	// from this class ever references FreeType at runtime
 	private HashMap<Integer, BitmapFont> bitmapFonts;
 	private SmartTexture sheet;
+	private Pixmap fontPixmap;
 	//libGDX Texture wrapping the same sheet pixmap (SmartTexture is the
 	//watabou glwrap Texture, not a libGDX one, so BitmapFont needs this)
 	private Texture fontTexture;
 
 	private static final String LATIN_FULL =
 		" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007F";
+
+	private static final String FONT_FILE = "fonts/pixel_font.png";
 
 	@Override
 	public void setupFontGenerators(int pageSize, boolean systemfont) {
@@ -56,9 +60,17 @@ public class WebPlatformSupport extends PlatformSupport {
 		this.systemfont = systemfont;
 		resetGenerators(false);
 		bitmapFonts = new HashMap<>();
-		sheet = TextureCache.get("fonts/pixel_font.png");
+		// Load the sheet pixmap directly. TextureCache.get() returns a
+		// SmartTexture whose bitmap is null until its async GL upload
+		// finishes; under backend-web that never happens before the
+		// first fonts are built (NullPointer on Pixmap.getWidth at
+		// boot, black canvas). new Pixmap(FileHandle) loads synchronously
+		// on the web backend, so segmentation always sees real pixels.
+		// TextureCache still loads its own copy for the 2D pixel font.
+		sheet = TextureCache.get(FONT_FILE);
+		fontPixmap = new Pixmap(Gdx.files.internal(FONT_FILE));
 		if (fontTexture == null) {
-			fontTexture = new Texture(sheet.bitmap);
+			fontTexture = new Texture(fontPixmap);
 			fontTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
 		}
 	}
@@ -71,6 +83,7 @@ public class WebPlatformSupport extends PlatformSupport {
 	@Override
 	public BitmapFont getFont(int size, String text, boolean flipped, boolean border) {
 		if (bitmapFonts == null) setupFontGenerators(pageSize, systemfont);
+		ensureFontPixmap();
 		int key = size;
 		if (border) key += Short.MAX_VALUE;
 		if (flipped) key = -key;
@@ -98,6 +111,10 @@ public class WebPlatformSupport extends PlatformSupport {
 			fontTexture.dispose();
 			fontTexture = null;
 		}
+		if (fontPixmap != null) {
+			fontPixmap.dispose();
+			fontPixmap = null;
+		}
 		if (setupAfter) setupFontGenerators(pageSize, systemfont);
 	}
 
@@ -109,8 +126,21 @@ public class WebPlatformSupport extends PlatformSupport {
 	/** Segments the sheet exactly like BitmapText.Font.splitBy with color
 	 * 0x00000000 over LATIN_FULL and maps each segment to a libGDX glyph,
 	 * scaled so the sheet's 8px line counts as one em of {@code size}. */
+	/** Loads the segmentation pixmap synchronously if needed. The
+	 *  SmartTexture pixmap can still be null (async upload pending),
+	 *  so fonts always read fontPixmap, created from the file itself. */
+	private void ensureFontPixmap() {
+		if (fontPixmap == null) {
+			fontPixmap = new Pixmap(Gdx.files.internal(FONT_FILE));
+			if (fontTexture == null) {
+				fontTexture = new Texture(fontPixmap);
+				fontTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+			}
+		}
+	}
+
 	private BitmapFont buildBitmapFont(int size, boolean flipped) {
-		Pixmap bitmap = sheet.bitmap;
+		Pixmap bitmap = fontPixmap;
 		int width = bitmap.getWidth();
 		int height = bitmap.getHeight();
 		int lineHeight = 8;
