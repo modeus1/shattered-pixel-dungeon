@@ -558,6 +558,7 @@ public class InterlevelScene extends PixelScene {
 			}
 			
 			if ((timeLeft -= Game.elapsed) <= 0) {
+				if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP switchToGameScene");
 				Game.switchScene( GameScene.class );
 				KeyEvent.clearListeners(); //removes potential listener for continue
 				thread = null;
@@ -644,6 +645,7 @@ public class InterlevelScene extends PixelScene {
 	}
 
 	private void afterLoading(){
+		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP afterLoading story="+(btnContinue != null));
 		if (btnContinue != null){
 			btnContinue.visible = true;
 			float alpha = btnContinue.alpha();

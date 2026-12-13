@@ -84,7 +84,8 @@ public class WebBenchLauncher {
 	/** Bench heartbeat to the browser console: shows where boot stalls. */
 	private static int frame;
 	private static void logBoot(String msg) {
-		com.badlogic.gdx.Gdx.app.log("WEBBENCH", msg);
+		// System.err reaches the browser console on backend-web; Gdx.app.log does not.
+		System.err.println("WEBBENCH " + msg);
 	}
 	private static void startBenchRun() {
 		GamesInProgress.selectedClass = HeroClass.WARRIOR;

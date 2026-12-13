@@ -145,6 +145,7 @@ import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.tweeners.Tweener;
 import com.watabou.utils.Callback;
+import com.watabou.utils.DeviceCompat;
 import com.watabou.utils.GameMath;
 import com.watabou.utils.PlatformSupport;
 import com.watabou.utils.Point;
@@ -231,6 +232,7 @@ public class GameScene extends PixelScene {
 
 	@Override
 	public void create() {
+		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP gameScene.create");
 		
 		if (Dungeon.hero == null || Dungeon.level == null){
 			ShatteredPixelDungeon.switchNoFade(TitleScene.class);
@@ -810,6 +812,7 @@ public class GameScene extends PixelScene {
 
 		if (!invVisible) toggleInvPane();
 		fadeIn();
+		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP gameScene.create.done");
 
 		//re-show WndResurrect if needed
 		if (!Dungeon.hero.isAlive()){
