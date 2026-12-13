@@ -28,19 +28,13 @@ configurations.all {
 gdxTeaVM {
     assets.from(file("../core/src/main/assets"))
 
-    // The game reads sprite/attack fields with reflection (3D held-weapon path)
-    // and libGDX Json/Skin read fields by name. TeaVM drops those unless the
-    // classes are named here. Bench-only: this list lives in web/ only.
-    reflectionEnabled = true
-    reflectionDefaults = true
-    reflectionScan = true
-    reflection(
-        'com.shatteredpixel.shatteredpixeldungeon.**',
-        'com.watabou.**',
-        'com.badlogic.gdx.utils.**',
-        'com.badlogic.gdx.graphics.**',
-        'org.json.**'
-    )
+    // Attempt B (find the blow-up): reflection scanning off. The big
+    // pattern list made TeaVM keep whole packages alive, which may be
+    // the memory blow-up. If the page then fails at start because a
+    // class is looked up by name, name only that class here, one by one.
+    reflectionEnabled = false
+    reflectionDefaults = false
+    reflectionScan = false
 
     webDefaults {
         mainClass = "com.shatteredpixel.shatteredpixeldungeon.webbench.WebBenchLauncher"
