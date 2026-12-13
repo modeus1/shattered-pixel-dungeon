@@ -38,6 +38,7 @@ import com.watabou.input.ScrollEvent;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.ScrollArea;
+import com.watabou.utils.DeviceCompat;
 import com.watabou.utils.GameMath;
 import com.watabou.utils.Point;
 import com.watabou.utils.PointF;
@@ -162,8 +163,12 @@ public class CellSelector extends ScrollArea {
 	}
 	
 	public void select( int cell, int button ) {
-		if (enabled && Dungeon.hero.ready && !GameScene.interfaceBlockingHero()
-				&& listener != null && cell != -1) {
+		//BENCHTRACE (bench only): which gate swallowed a tap, if any.
+		boolean benchGate = enabled && Dungeon.hero != null && Dungeon.hero.ready && !GameScene.interfaceBlockingHero() && listener != null && cell != -1;
+		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP select cell=" + cell + " ok=" + benchGate
+			+ " en=" + enabled + " ready=" + (Dungeon.hero != null ? Dungeon.hero.ready : "?")
+			+ " block=" + GameScene.interfaceBlockingHero() + " lis=" + (listener != null));
+		if (benchGate) {
 
 			switch (button){
 				default:

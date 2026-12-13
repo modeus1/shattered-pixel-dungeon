@@ -1480,8 +1480,11 @@ public class GameScene extends PixelScene {
 	public static int screenToTile3D(int screenX, int screenY) {
 		if (scene == null || !scene.view3DActive || scene.renderer3D == null || scene.camera3D == null) return -1;
 		int cell = scene.renderer3D.screenToTile3D(scene.camera3D, screenX, screenY);
-		//BENCHTRACE (bench only): what the 3D pick made of a tap.
-		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP pick3d " + screenX + "," + screenY + " -> " + cell);
+		//BENCHTRACE (bench only): hero tile + ready/enabled state at pick time.
+		if (DeviceCompat.isDesktop()) System.err.println("BENCHSTEP pick3d " + screenX + "," + screenY + " -> " + cell
+			+ " hero=" + (Dungeon.hero != null ? Dungeon.hero.pos + " ready=" + Dungeon.hero.ready + " action=" + Dungeon.hero.curAction : "none")
+			+ " selEnabled=" + (scene.cellSelector != null ? scene.cellSelector.enabled : "?")
+			+ " blocking=" + interfaceBlockingHero());
 		if (cell != -1) scene.renderer3D.setFocusTile(cell);
 		return cell;
 	}
