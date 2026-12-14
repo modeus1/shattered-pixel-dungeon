@@ -30,6 +30,7 @@ import com.badlogic.gdx.graphics.VertexAttributes;
 import com.badlogic.gdx.graphics.g3d.Material;
 import com.badlogic.gdx.graphics.g3d.Model;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
+import com.badlogic.gdx.graphics.g3d.attributes.BlendingAttribute;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.g3d.attributes.TextureAttribute;
 import com.badlogic.gdx.graphics.g3d.utils.MeshPartBuilder;
@@ -39,7 +40,9 @@ import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.math.Vector3;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
@@ -117,7 +120,7 @@ public class DungeonLevel3DRenderer {
 
 	//cap for billboard height, in tiles. A tall sprite is scaled down,
 	//never allowed to cover the tile behind it.
-	private static final float MAX_BILLBOARD_H = 1.6f;
+	private static final float MAX_BILLBOARD_H = 1.9f;
 
 	private Model levelModel;
 	private ModelInstance levelInstance;
@@ -359,10 +362,8 @@ public class DungeonLevel3DRenderer {
 				int visual = data[pos];
 				if (visual < 0) continue;
 
-				//field of view: unseen tiles are not drawn (black void);
-				//remembered tiles are drawn dimmed (see fogTint).
-				float fogMul = fogTint(pos);
-				if (fogMul <= 0f) continue;
+				Color fogMul = tileColour(pos);
+				if (Math.max(fogMul.r, Math.max(fogMul.g, fogMul.b)) <= 0f) continue;
 
 				//water visuals (32..47) on the ground layer are animated separately
 				if (isGround && visual >= DungeonTileSheet.WATER && visual < DungeonTileSheet.WATER + 16) continue;
@@ -401,27 +402,95 @@ public class DungeonLevel3DRenderer {
 	}
 
 	/**
-	 * Fog tint matched to the 2D FogOfWar by eye and by number:
-	 * 2D lays a black overlay with alpha 0x99 (=153/255 = 60%) over visited
-	 * tiles and 0x99 over mapped tiles (with a blue tint 0x193366), and
-	 * full black over unseen tiles. A 60% black overlay leaves 40% of the
-	 * tile showing, so remembered tiles are multiplied by 0.4 here.
-	 * Order matters: 2D checks visited before mapped (FogOfWar.getCellFog),
-	 * so a tile that is both visited and mapped keeps the visited tint.
-	 * Unseen tiles are skipped entirely: the clear colour is black, so
-	 * memory having nothing reads as a black void, as in 2D.
+	 * Vertex colour for one tile: this tile's contribution to the black
+	 * overlay (and blue mapped tint) FogOfWar would lay over it in 2D,
+	 * folded with a distance falloff inside the hero's light.
+	 *
+	 * 2D FogOfWar is binary: visible = no overlay; visited = 0x99/0x77/0x55
+	 * black by SPDSettings brightness; mapped = same alphas with 0x193366
+	 * (0x193388 at +brightness); unseen = 0xFF black. It gives no gradient:
+	 * the game's own light model gives the hero a view radius only
+	 * (heroFOV; radius = hero.viewDistance = level viewDistance 8, or
+	 * max(Light.DISTANCE=6, ...) while the Light buff is up, see
+	 * Dungeon.java). The goal has to be a light radius around the hero:
+	 * bright nearby, dark at the edge, moving with the hero (the mesh
+	 * already rebuilds on every hero step, lastFogHeroPos). So inside FOV
+	 * the same endpoint numbers are interpolated by Chebyshev distance
+	 * over the hero's view radius: 1.0 at the hero, down to the visited
+	 * value (1 - alpha) at the radius edge. The maximum extra falloff
+	 * over the old binary code is second-order (0.2 at the edge) and
+	 * cannot make the room darker than the 2D game itself; the floor of
+	 * the curve is the visited level, never black. Outside FOV the exact
+	 * FogOfWar numbers are used, and unseen tiles are skipped (black void).
+	 * Order matches getCellFog: visible, then visited, then mapped.
 	 */
+	private Color tileColour(int pos) {
+		if (Dungeon.level == null || Dungeon.hero == null) return new Color(1f, 1f, 1f, 1f);
+		if (pos < 0 || pos >= Dungeon.level.heroFOV.length) return new Color(1f, 1f, 1f, 1f);
+		int brightness = SPDSettings.brightness();
+		float visitedKeep = 1f - ((brightness >= 1 ? 0x77 : 0x99) / 255f);
+		if (Dungeon.level.heroFOV[pos]) {
+			//TorchHalo source: the Light buff adds its own halo in 2D; here
+			//it only widens the radius (already reflected in viewDistance
+			//by Dungeon.observe) and warms the colour slightly.
+			boolean lit = Dungeon.hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Light.class) != null;
+			float falloff = lightFalloff(pos, lit);
+			float k = visitedKeep + (1f - visitedKeep) * Math.min(1f, falloff);
+			if (lit) return new Color(k, k * 0.93f, k * 0.82f, 1f);
+			return new Color(k, k, k, 1f);
+		}
+		if (Dungeon.level.visited[pos]) return new Color(visitedKeep, visitedKeep, visitedKeep, 1f);
+		if (Dungeon.level.mapped[pos]) {
+			//0x193366 dark-blue memory tint: out = tile*(1-a) + tint*a
+			float a = 1f - visitedKeep;
+			float r = (1f - a) + a * (0x19 / 255f),
+				  g = (1f - a) + a * (0x33 / 255f),
+				  b = (1f - a) + a * (0x66 / 255f);
+			return new Color(r, g, b, 1f);
+		}
+		return new Color(0f, 0f, 0f, 1f);
+	}
+
+	/** Keep current for seen checks: seen = any colour above the void. */
 	private float fogTint(int pos) {
-		if (Dungeon.level == null || Dungeon.hero == null) return 1f;
-		if (pos < 0 || pos >= Dungeon.level.heroFOV.length) return 1f;
-		if (Dungeon.level.heroFOV[pos]) return 1f;
-		if (Dungeon.level.visited[pos]) return 0.40f; //153/255 black overlay removed -> 40% shows
-		if (Dungeon.level.mapped[pos]) return 0.40f;
-		return 0f;
+		Color c = tileColour(pos);
+		return Math.max(c.r, Math.max(c.g, c.b));
+	}
+
+	/**
+	 * Distance falloff 1 at the hero to 0 at the view radius, Chebyshev
+	 * distance in tiles, the same metric the game uses for viewDistance.
+	 * SacrificialFire blobs, if any, count as extra light sources: tiles
+	 * near one fall off from that tile instead of from the hero.
+	 */
+	private float lightFalloff(int pos, boolean lit) {
+		int w = Dungeon.level.width();
+		float radius = Math.max(1, Dungeon.hero.viewDistance);
+		int hx = Dungeon.hero.pos % w, hy = Dungeon.hero.pos / w;
+		int tx = pos % w, ty = pos / w;
+		float d = Math.max(Math.abs(tx - hx), Math.abs(ty - hy));
+		float f = 1f - d / (radius + 0.5f);
+		try {
+			if (Dungeon.level.blobs != null) {
+				for (Blob b : Dungeon.level.blobs.values()) {
+					if (!(b instanceof com.shatteredpixel.shatteredpixeldungeon.actors.blobs.SacrificialFire)) continue;
+					for (int cell = 0; cell < Dungeon.level.length(); cell++) {
+						if (Blob.volumeAt(cell, b.getClass()) <= 0) continue;
+						int bx = cell % w, by = cell / w;
+						float bd = Math.max(Math.abs(tx - bx), Math.abs(ty - by));
+						float bf = 1f - bd / (radius + 0.5f);
+						if (bf > f) f = bf;
+					}
+				}
+			}
+		} catch (Exception e) { }
+		if (f < 0f) f = 0f;
+		if (f > 1f) f = 1f;
+		return f;
 	}
 
 	private void addBlock(MeshPartBuilder part, int tx, int ty, float height,
-	                      RectF uv, SmartTexture tilesTex, int visual, DungeonTileTable3D.Look look, float fogMul) {
+	                      RectF uv, SmartTexture tilesTex, int visual, DungeonTileTable3D.Look look, Color fogMul) {
 		boolean column = look == DungeonTileTable3D.Look.COLUMN;
 		//columns are inset so they read as posts/pillars, not cubes
 		float inset = column ? 0.22f : 0f;
@@ -432,8 +501,9 @@ public class DungeonLevel3DRenderer {
 		float yTop = height;
 		float yBot = 0f;
 
-		Color topCol = new Color(fogMul, fogMul, fogMul, 1f);
-		Color sideCol = shade(sideColour(tilesTex, uv, visual, fogMul), fogMul);
+		Color topCol = fogMul;
+		Color sideCol;
+		{ Color sc = sideColour(tilesTex, uv, visual); sideCol = new Color(sc.r*fogMul.r, sc.g*fogMul.g, sc.b*fogMul.b, 1f); }
 		//doors: threshold floor + short lintel, never a solid block
 		if (look == DungeonTileTable3D.Look.DOOR) {
 			addQuad(part, x0, yBot, z0, x1, yBot, z0, x1, yBot, z1, x0, yBot, z1,
@@ -450,14 +520,14 @@ public class DungeonLevel3DRenderer {
 			0f, 1f, 0f, uv, topCol);
 
 		//four sides, plain palette-tinted colour, slightly shaded per face
-		addQuad(part, x0, yBot, z1, x1, yBot, z1, x1, yTop, z1, x0, yTop, z1,
-			0f, 0f, 1f, uv, shade(sideCol, 0.85f));
+						addQuad(part, x0, yBot, z1, x1, yBot, z1, x1, yTop, z1, x0, yTop, z1,
+				0f, 0f, 1f, uv, shade(sideCol, 0.90f));
 		addQuad(part, x1, yBot, z0, x0, yBot, z0, x0, yTop, z0, x1, yTop, z0,
-			0f, 0f, -1f, uv, shade(sideCol, 0.65f));
+				0f, 0f, -1f, uv, shade(sideCol, 0.78f));
 		addQuad(part, x1, yBot, z1, x1, yBot, z0, x1, yTop, z0, x1, yTop, z1,
-			1f, 0f, 0f, uv, shade(sideCol, 0.75f));
+				1f, 0f, 0f, uv, shade(sideCol, 0.85f));
 		addQuad(part, x0, yBot, z0, x0, yBot, z1, x0, yTop, z1, x0, yTop, z0,
-			-1f, 0f, 0f, uv, shade(sideCol, 0.55f));
+				-1f, 0f, 0f, uv, shade(sideCol, 0.70f));
 	}
 
 	private static Color shade(Color c, float f) {
@@ -484,7 +554,7 @@ public class DungeonLevel3DRenderer {
 	 * opaque ones. Falls back to a darkened version of the average, never
 	 * to flat grey, so a wall side always reads as belonging to its tile.
 	 */
-	private Color sideColour(SmartTexture tex, RectF uv, int visual, float fogMul) {
+	private Color sideColour(SmartTexture tex, RectF uv, int visual) {
 		Integer cached = paletteCache.get(visual);
 		int argb;
 		if (cached != null) {
@@ -572,7 +642,7 @@ public class DungeonLevel3DRenderer {
 			float fm = fogTint(pos);
 			if (fm <= 0f) continue;
 			Color c = new Color(fm, fm, fm, 1f);
-			float x0 = x, x1 = x + 1, z0 = y, z1 = y + 1, yy = 0.18f;
+	float x0 = x, x1 = x + 1, z0 = y, z1 = y + 1, yy = 0.18f;
 			//UVs in level space, like the single 2D SkinnedBlock: the 32px
 			//texture repeats every 2 tiles, v scrolls by the pixel offset.
 			//Colour attr is not in this mesh layout; fog needs colour, so
@@ -759,7 +829,8 @@ public class DungeonLevel3DRenderer {
 		//particles are dots: keep them near their 2D size, never huge cards
 		wTiles = Math.min(wTiles, 0.5f);
 		hTiles = Math.min(hTiles, 0.5f);
-		Model model = billboardModel(p.texture, frame, wTiles, hTiles, p.ra, p.ga, p.ba, p.aa);
+		Color c = spriteDiffuse(p);
+		Model model = billboardModel(p.texture, frame, wTiles, hTiles, c.r, c.g, c.b, c.a);
 		if (model == null) return;
 		ModelInstance inst = new ModelInstance(model);
 		float yaw = (float) Math.atan2(right.x, right.z);
@@ -789,7 +860,7 @@ public class DungeonLevel3DRenderer {
 		PointF c = img.center();
 		float wx = c.x / DungeonTilemap.SIZE;
 		float wz = c.y / DungeonTilemap.SIZE;
-		Model model = billboardModel(img.texture, frame, wTiles, hTiles, img.ra, img.ga, img.ba, img.aa);
+		Model model = billboardModel(img.texture, frame, wTiles, hTiles, spriteTint(img));
 		if (model == null) return;
 		ModelInstance inst = new ModelInstance(model);
 		float yaw = (float) Math.atan2(right.x, right.z);
@@ -815,7 +886,7 @@ public class DungeonLevel3DRenderer {
 		float wTiles = Math.max(img.height(), 1f) / DungeonTilemap.SIZE;
 		if (lenTiles > 14f) lenTiles = 14f;
 		if (wTiles > 2f) wTiles = 2f;
-		Model model = billboardModel(img.texture, frame, lenTiles, wTiles, img.ra, img.ga, img.ba, img.aa);
+		Model model = billboardModel(img.texture, frame, lenTiles, wTiles, spriteTint(img));
 		if (model == null) return;
 		ModelInstance inst = new ModelInstance(model);
 		float ang = (float) Math.toRadians(img.angle); //2D screen angle, +y down
@@ -845,7 +916,8 @@ public class DungeonLevel3DRenderer {
 		if (wTiles <= 0.01f || hTiles <= 0.01f) return;
 		wTiles = Math.min(wTiles, 1.4f);
 		hTiles = Math.min(hTiles, 1.4f);
-		Model model = billboardModel(p.texture, frame, wTiles, hTiles, p.ra, p.ga, p.ba, p.aa);
+		Color pc = spriteDiffuse(p);
+		Model model = billboardModel(p.texture, frame, wTiles, hTiles, pc.r, pc.g, pc.b, pc.a);
 		if (model == null) return;
 		ModelInstance inst = new ModelInstance(model);
 		float yaw = (float) Math.atan2(right.x, right.z);
@@ -1337,7 +1409,7 @@ public class DungeonLevel3DRenderer {
 		float hTiles = ms.height() / DungeonTilemap.SIZE;
 			if (wTiles <= 0.02f || hTiles <= 0.02f) continue;
 			Model model = billboardModel(ms.texture, frame, Math.min(wTiles, 1.2f), Math.min(hTiles, 1.2f),
-					ms.ra, ms.ga, ms.ba, ms.aa);
+					spriteTint(ms));
 			if (model == null) continue;
 			ModelInstance inst = new ModelInstance(model);
 			float wx = (ms.x + ms.width() / 2f) / DungeonTilemap.SIZE;
@@ -1501,8 +1573,28 @@ public class DungeonLevel3DRenderer {
 		return frame;
 	}
 
+/*2D verbatim: tex * uColorM + uColorA -> r = tex*rm + ra. The
+	 * additive fields (ra/ga/ba = 0 normally) are NOT a diffuse.
+	 * Passing ra/ga/ba/aa as the card diffuse made every plain sprite
+	 * transparent black (the web symptom: geometry only). rm/gm/bm/am
+	 * is the real multiply, and flash() sets ra=ga=ba=1 while am stays
+	 * 1, so adding the clamped sum keeps the hit flash exactly as in 2D. */
+	private Color spriteTint(Image img) { return spriteDiffuse(img); }
+
+	private Model billboardModel(SmartTexture tex, RectF frame, float wTiles, float hTiles, Color c) {
+		return billboardModel(tex, frame, wTiles, hTiles, c.r, c.g, c.b, c.a);
+	}
+
+	private Color spriteDiffuse(Image img) {
+		float r = clamp01(img.rm + img.ra), g = clamp01(img.gm + img.ga), b = clamp01(img.bm + img.ba);
+		return new Color(r, g, b, clamp01(img.am + img.aa));
+	}
+
+	private static float clamp01(float v) { return v < 0f ? 0f : (v > 1f ? 1f : v); }
+
 	private Model billboardModel(Image sprite, RectF frame, float wTiles, float hTiles) {
-		return billboardModel(sprite.texture, frame, wTiles, hTiles, sprite.ra, sprite.ga, sprite.ba, sprite.aa);
+		Color c = spriteDiffuse(sprite);
+		return billboardModel(sprite.texture, frame, wTiles, hTiles, c.r, c.g, c.b, c.a);
 	}
 
 	private Model billboardModel(SmartTexture tex, RectF frame, float wTiles, float hTiles,
@@ -1519,7 +1611,8 @@ public class DungeonLevel3DRenderer {
 
 		Material mat = new Material(
 			TextureAttribute.createDiffuse(gdxTex),
-			ColorAttribute.createDiffuse(new Color(tr, tg, tb, ta)));
+			ColorAttribute.createDiffuse(new Color(tr, tg, tb, ta)),
+			new BlendingAttribute(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA));
 		VertexAttributes attrs = new VertexAttributes(
 			VertexAttribute.Position(),
 			VertexAttribute.Normal(),

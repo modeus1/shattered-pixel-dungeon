@@ -7,6 +7,11 @@ import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ThrowingKnife;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene;
 import com.watabou.noosa.Game;
@@ -77,6 +82,10 @@ public class WebBenchLauncher {
 				if (frame == 1 || frame == 60 || frame == 600) {
 					logBoot("bench render frame " + frame);
 				}
+				if (frame % 60 == 0) {
+					try { stageBench(); } catch (Throwable e) { logBoot("stage err " + e); }
+					logState();
+				}
 			}
 		}, config);
 	}
@@ -87,6 +96,59 @@ public class WebBenchLauncher {
 		// System.err reaches the browser console on backend-web; Gdx.app.log does not.
 		System.err.println("WEBBENCH " + msg);
 	}
+	private static boolean staged;
+	private static void stageBench() {
+		if (staged || Dungeon.level == null || Dungeon.hero == null) return;
+		// wait until in GameScene (level created)
+		if (!(Game.scene() instanceof GameScene)) return;
+		try {
+			int w = Dungeon.level.width();
+			int hx = Dungeon.hero.pos % w, hy = Dungeon.hero.pos / w;
+			// find a passable empty tile 3 east/north in FOV
+			int ratPos = -1, itemPos = -1;
+			for (int dy=-4; dy<=4 && ratPos<0; dy++) for (int dx=-4; dx<=4; dx++) {
+				int x=hx+dx, y=hy+dy; if(x<1||y<1||x>=w-1||y>=Dungeon.level.height()-1) continue;
+				int c=x+y*w;
+				if (Math.abs(dx)+Math.abs(dy)==3 && Dungeon.level.passable[c] && Dungeon.level.heroFOV[c] && !occupied(c)) { ratPos=c; break; }
+			}
+			for (int dy=-4; dy<=4 && itemPos<0; dy++) for (int dx=-4; dx<=4; dx++) {
+				int x=hx+dx, y=hy+dy; if(x<1||y<1||x>=w-1||y>=Dungeon.level.height()-1) continue;
+				int c=x+y*w;
+				if (Math.abs(dx)+Math.abs(dy)==2 && Dungeon.level.passable[c] && Dungeon.level.heroFOV[c]) { itemPos=c; break; }
+			}
+			logBoot("stage try hero="+Dungeon.hero.pos+" ratPos="+ratPos+" itemPos="+itemPos+" exit="+Dungeon.level.exit());
+			if (ratPos>=0) {
+				Rat rat = new Rat();
+				rat.pos = ratPos;
+				GameScene.add(rat); // creates sprite via sprite(), adds to mobs group, schedules actor
+				logBoot("staged rat at "+ratPos+" hp="+rat.HP);
+			}
+			if (itemPos>=0) {
+				PotionOfHealing pot = new PotionOfHealing();
+				Dungeon.level.drop(pot, itemPos);
+				logBoot("staged potion at "+itemPos);
+			}
+			// give throwing knives + a wand for later manual test if simple
+			try {
+				ThrowingKnife k = new ThrowingKnife(); k.quantity(2);
+				if (k.collect(Dungeon.hero.belongings.backpack)) logBoot("gave knives");
+			} catch(Throwable e){ logBoot("knife err "+e); }
+			staged = true;
+			Dungeon.observe();
+		} catch(Throwable e){ logBoot("stageBench err "+e); }
+	}
+	private static boolean occupied(int c){ if(Dungeon.level.mobs!=null) for(Mob m:Dungeon.level.mobs) if(m.pos==c) return true; return Dungeon.hero!=null && Dungeon.hero.pos==c; }
+	private static void logState() {
+		try {
+			if (Dungeon.level==null||Dungeon.hero==null) return;
+			int cnt=0; if(Dungeon.hero.belongings!=null && Dungeon.hero.belongings.backpack!=null) cnt=Dungeon.hero.belongings.backpack.items.size();
+			String mobInfo="none";
+			if(Dungeon.level.mobs!=null) for(Mob m: Dungeon.level.mobs){ if(m!=null){ mobInfo=m.getClass().getSimpleName()+"@"+m.pos+" HP="+//HP
+m.HP+"/"+m.HT; break; } }
+			logBoot("state depth="+Dungeon.depth+" hero="+Dungeon.hero.pos+" HP="+Dungeon.hero.HP+" items="+cnt+" firstMob="+mobInfo+" exit="+Dungeon.level.exit()+" scene="+(Game.scene()!=null?Game.scene().getClass().getSimpleName():"null"));
+		} catch(Throwable e){ logBoot("logState err "+e); }
+	}
+
 	private static void startBenchRun() {
 		GamesInProgress.selectedClass = HeroClass.WARRIOR;
 		GamesInProgress.curSlot = 1;

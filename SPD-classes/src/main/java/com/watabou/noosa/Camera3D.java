@@ -80,7 +80,7 @@ public class Camera3D extends Gizmo {
 	}
 
 	//distance from the target, in tile units
-	public float distance = 16f;
+	public float distance = 12.5f; //closer than 16: sprites read on a phone portrait screen
 
 	private float smoothX;
 	private float smoothZ;

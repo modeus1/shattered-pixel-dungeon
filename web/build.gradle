@@ -50,6 +50,8 @@ configurations.all {
 
 gdxTeaVM {
     assets.from(file("../core/src/main/assets"))
+    // tiles3d.json lives in core resources, not assets; loader uses classpath. Ship it.
+    assets.from(file("../core/src/main/resources")) { include "tiles3d.json" }
 
     // Attempt B result (run 49122437700): with all reflection off the
     // build dies in 37 s, not OOM: TeaVM reports missing reflect APIs
