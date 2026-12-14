@@ -36,6 +36,7 @@ import java.util.regex.Pattern;
 public class WebPlatformSupport extends PlatformSupport {
 
 	@Override public void updateDisplaySize() { /* browser canvas size comes from Game */ }
+	@Override public RectF getSafeInsets( int level ) { return new RectF( 0, 0, 0, 0 ); } // bench: no browser chrome insets
 	@Override public void updateSystemUI() { /* nothing to do in a page */ }
 	@Override public boolean connectedToUnmeteredNetwork() { return true; }
 	@Override public boolean supportsVibration() { return false; }

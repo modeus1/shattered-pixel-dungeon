@@ -142,6 +142,13 @@ public class PixelScene extends Scene {
 			}
 		}
 
+		// Web bench only: at phone widths (<=480px) the mobile zoom of 3 makes
+		// the HUD tiny and clipped. Cap to 2 so the full-width UI fits and is
+		// readable. Desktop/Android/iOS unaffected (WebGL-gated, narrow only).
+		if (DeviceCompat.isWebGL() && Game.width <= 480 && defaultZoom > 2){
+			defaultZoom = 2;
+		}
+
 		minZoom = 1;
 		maxZoom = defaultZoom * 2;
 

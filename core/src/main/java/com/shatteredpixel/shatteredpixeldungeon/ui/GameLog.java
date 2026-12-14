@@ -25,7 +25,9 @@ import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.ui.Component;
+import com.watabou.utils.DeviceCompat;
 import com.watabou.utils.Signal;
 
 import java.util.ArrayList;
@@ -95,7 +97,7 @@ public class GameLog extends Component implements Signal.Listener<String> {
 
 					} else {
 
-						lastEntry = PixelScene.renderTextBlock( text, 6 );
+						lastEntry = webGL() ? webLogEntry( text ) : PixelScene.renderTextBlock( text, 6 );
 						lastEntry.hardlight( color );
 						lastColor = color;
 						add( lastEntry );
@@ -135,7 +137,7 @@ public class GameLog extends Component implements Signal.Listener<String> {
 	
 	private synchronized void recreateLines() {
 		for (Entry entry : entries) {
-			lastEntry = PixelScene.renderTextBlock( entry.text, 6 );
+			lastEntry = webGL() ? webLogEntry( entry.text ) : PixelScene.renderTextBlock( entry.text, 6 );
 			lastEntry.hardlight( lastColor = entry.color );
 			add( lastEntry );
 		}
@@ -162,6 +164,129 @@ public class GameLog extends Component implements Signal.Listener<String> {
 			entry.maxWidth((int)width);
 			entry.setPos(x, pos-entry.height());
 			pos -= entry.height()+2;
+		}
+	}
+
+	// WebGL stopgap: the libGDX BitmapFont path used by RenderedText /
+	// RenderedTextBlock draws garbled glyphs on the TeaVM backend (proven
+	// per earlier probes), while BitmapText over the 2D pixelFont renders
+	// correctly (e.g. the version label). On WebGL only, GameLog lines use
+	// that working path. Desktop/Android/iOS keep the rendered path.
+	private static boolean webGL(){
+		return DeviceCompat.isWebGL();
+	}
+
+	private static WebLogEntry webLogEntry( String text ){
+		WebLogEntry e = new WebLogEntry( text );
+		// same visual size as renderTextBlock( text, 6 ) at defaultZoom 2:
+		// logical 6px tall line, pixelFont glyphs are 6px
+		return e;
+	}
+
+	// BitmapText-backed stand-in for a RenderedTextBlock. Keeps the one
+	// field and the few methods GameLog uses (text(), nLines, hardlight).
+	private static class WebLogEntry extends RenderedTextBlock {
+
+		private final ArrayList<BitmapText> lines = new ArrayList<>();
+		private String plainText = "";
+		private int logColor = -1;
+		private int lineHeight = 8;
+
+		WebLogEntry( String text ){
+			super( 6 );
+			plainText = text == null ? "" : text;
+			text( plainText );
+		}
+
+		@Override
+		public void text( String t ){
+			if (t != null) plainText = t;
+			super.text( plainText ); // keep base field in sync, no words built
+			clear();
+			lines.clear();
+			BitmapText probe = new BitmapText( " ", PixelScene.pixelFont );
+			probe.measure();
+			// pixelFont: 3x5 glyphs, tracking -1 -> advance 2; space ~2px
+			float spaceW = Math.max( 2f, probe.width() );
+			float maxW = (maxWidth() == Integer.MAX_VALUE) ? 1e9f : (float)maxWidth();
+			String[] words = plainText.replace( '\n', ' ' ).split( " " );
+			StringBuilder cur = new StringBuilder();
+			float curW = 0f;
+			nLines = 1;
+			for (String w : words) {
+				if (w.length() == 0) continue;
+				BitmapText bt = new BitmapText( w, PixelScene.pixelFont );
+				bt.measure();
+				float add = (cur.length() == 0 ? bt.width() : curW + spaceW + bt.width());
+				if (cur.length() > 0 && add > maxW) {
+					flushLine( cur.toString() );
+					nLines++;
+					cur = new StringBuilder( w );
+					curW = bt.width();
+				} else {
+					if (cur.length() > 0) cur.append( ' ' );
+					cur.append( w );
+					curW = add;
+				}
+			}
+			flushLine( cur.toString() );
+			if (logColor != -1) {
+				for (BitmapText l : lines) l.hardlight( logColor );
+			}
+			layout();
+		}
+
+		private void flushLine( String s ){
+			if (s.length() == 0 && !lines.isEmpty()) return;
+			BitmapText bt = new BitmapText( s, PixelScene.pixelFont );
+			bt.measure();
+			lines.add( bt );
+			add( bt );
+		}
+
+		@Override
+		public String text(){
+			return plainText;
+		}
+
+		@Override
+		public synchronized void hardlight( int color ){
+			logColor = color;
+			for (BitmapText l : lines) l.hardlight( color );
+		}
+
+		@Override
+		public synchronized void resetColor(){
+			logColor = -1;
+			for (BitmapText l : lines) l.resetColor();
+		}
+
+		@Override
+		public synchronized void setHightlighting( boolean enabled ){
+			// no-op: GameLog.layout() calls this on every entry; the base
+			// implementation would rebuild garbled RenderedText words.
+		}
+
+		@Override
+		public synchronized void setHightlighting( boolean enabled, int color ){
+		}
+
+		@Override
+		public void maxWidth( int mw ){
+			super.maxWidth( mw );
+			text( plainText );
+		}
+
+		@Override
+		protected synchronized void layout(){
+			float ly = y;
+			width = 0;
+			for (BitmapText l : lines) {
+				l.x = x; l.y = ly;
+				if (l.width() > width) width = l.width();
+				ly += lineHeight + 2;
+			}
+			height = lines.isEmpty() ? 0 : ly - 2 - y;
 		}
 	}
 

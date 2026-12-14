@@ -15,6 +15,8 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ThrowingKn
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfMagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.TitleScene;
@@ -62,6 +64,14 @@ public class WebBenchLauncher { // retrigger build fix22
 			@Override
 			public void create() {
 				logBoot("bench create: entering");
+				// Cold load (bench only): force English messages BEFORE any
+				// Messages use, so only the 9 base .properties fetch instead
+				// of the per-locale fallback chain (minutes on a phone).
+				try {
+					SPDSettings.language(Languages.ENGLISH);
+					Messages.setup(Languages.ENGLISH);
+					logBoot("bench create: english messages forced");
+				} catch (Throwable t) { logBoot("bench create: lang force err " + t); }
 				super.create();
 				logBoot("bench create: super.create done");
 				// Bench defaults: 3D on so the look under test is what loads.
@@ -228,8 +238,17 @@ public class WebBenchLauncher { // retrigger build fix22
 					boolean ta = Dungeon.level.mobs!=null && Dungeon.level.mobs.contains(benchTarget);
 					tgtInfo=" tgt@"+benchTarget.pos+" HP="+benchTarget.HP+"/"+benchTarget.HT+" alive="+ta;
 				}
-				if(knivesStaged!=null) knifeQty = knivesStaged.quantity();
-				if(benchWand!=null) wandCharges = benchWand.curCharges;
+					// Bench counters must read the REAL backpack objects, not
+					// the staged references: collect() may merge stacks, and
+					// throwing detaches a knife stack, so knivesStaged/benchWand
+					// go stale (old counters read knives=2 forever).
+				knifeQty = 0; wandCharges = -1;
+				if(Dungeon.hero.belongings!=null && Dungeon.hero.belongings.backpack!=null){
+					for(Item it : Dungeon.hero.belongings.backpack.items){
+						if(it instanceof ThrowingKnife) knifeQty += it.quantity();
+						if(it instanceof Wand) wandCharges = ((Wand)it).curCharges;
+					}
+				}
 				tgtInfo += " knives="+knifeQty+" wandCharges="+wandCharges;
 			}catch(Throwable e){ tgtInfo=" tgtErr"; }
 			String proj="";
