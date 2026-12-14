@@ -53,7 +53,7 @@ import com.watabou.utils.SparseArray;
  */
 public class DungeonTileTable3D {
 
-	public enum Look { FLAT, BLOCK, COLUMN, HOLE, DOOR }
+	public enum Look { FLAT, BLOCK, COLUMN, HOLE, DOOR, STAIRS, PEDESTAL, BARRICADE, GRASSBLADES }
 
 	public static class Entry {
 		public final float height;

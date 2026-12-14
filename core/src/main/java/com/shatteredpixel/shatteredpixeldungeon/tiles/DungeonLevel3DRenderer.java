@@ -394,14 +394,22 @@ public class DungeonLevel3DRenderer {
 			VertexAttribute.TexCoords(0),
 			VertexAttribute.ColorUnpacked());
 
+		//side part: same vertex layout, side-atlas texture (cull off so
+		//grass cards and door posts show both faces).
+		Texture sideGdx = sideTexture(tilesTex);
+		Material sideMat = new Material(
+			TextureAttribute.createDiffuse(sideGdx != null ? sideGdx : gdxTex),
+			ColorAttribute.createDiffuse(Color.WHITE),
+			IntAttribute.createCullFace(0));
 		ModelBuilder mb = new ModelBuilder();
 		mb.begin();
 		MeshPartBuilder part = mb.part("level", GL20.GL_TRIANGLES, attrs, mat);
+		MeshPartBuilder sidePart = mb.part("sides", GL20.GL_TRIANGLES, attrs, sideMat);
 
 		//ground (thin blocks) then walls (full height), both on the main tileset.
 		//Water tiles are skipped here: they are the flat animated layer below.
-		addLayer(part, ground, film, tilesTex, w, h, true);
-		addLayer(part, walls, film, tilesTex, w, h, false);
+		addLayer(part, sidePart, ground, film, tilesTex, w, h, true);
+		addLayer(part, sidePart, walls, film, tilesTex, w, h, false);
 		levelModel = mb.end();
 		levelInstance = new ModelInstance(levelModel);
 
@@ -410,18 +418,24 @@ public class DungeonLevel3DRenderer {
 		Material raisedMat = new Material(
 			TextureAttribute.createDiffuse(gdxTexture(raisedTex)),
 			ColorAttribute.createDiffuse(Color.WHITE));
+		Texture raisedSideGdx = sideTexture(raisedTex);
+		Material raisedSideMat = new Material(
+			TextureAttribute.createDiffuse(raisedSideGdx != null ? raisedSideGdx : gdxTexture(raisedTex)),
+			ColorAttribute.createDiffuse(Color.WHITE),
+			IntAttribute.createCullFace(0));
 		ModelBuilder rmb = new ModelBuilder();
 		rmb.begin();
 		MeshPartBuilder rpart = rmb.part("raised", GL20.GL_TRIANGLES, attrs, raisedMat);
+		MeshPartBuilder rsidePart = rmb.part("raisedSides", GL20.GL_TRIANGLES, attrs, raisedSideMat);
 		TextureFilm rfilm = new TextureFilm(Assets.Environment.RAISED_TERRAIN, DungeonTilemap.SIZE, DungeonTilemap.SIZE);
-		addLayer(rpart, raised, rfilm, raisedTex, w, h, false);
+		addLayer(rpart, rsidePart, raised, rfilm, raisedTex, w, h, false);
 		raisedModel = rmb.end();
 		raisedInstance = new ModelInstance(raisedModel);
 
 		buildWater(0f);
 	}
 
-	private void addLayer(MeshPartBuilder part, Tilemap layer, TextureFilm film,
+	private void addLayer(MeshPartBuilder part, MeshPartBuilder sidePart, Tilemap layer, TextureFilm film,
 	                      SmartTexture tilesTex, int w, int h, boolean isGround) {
 		int[] data = layerData(layer);
 		if (data == null) return;
@@ -440,7 +454,11 @@ public class DungeonLevel3DRenderer {
 				if (isGround && visual >= DungeonTileSheet.WATER && visual < DungeonTileSheet.WATER + 16) continue;
 
 				DungeonTileTable3D.Entry e = DungeonTileTable3D.forVisual(visual);
-				if (e.look == DungeonTileTable3D.Look.HOLE) continue;
+				if (e.look == DungeonTileTable3D.Look.HOLE) {
+					//chasm: no floor, but dark inner sides on the pit walls
+					addChasmSides(sidePart, film, tilesTex, data, w, h, x, y, visual);
+					continue;
+				}
 
 				RectF uv = film.get(visual);
 				if (uv == null) continue;
@@ -463,11 +481,14 @@ public class DungeonLevel3DRenderer {
 				//visible. Every other tile keeps its table height, so rooms
 				//still read as rooms with solid walls.
 				if (!isGround && (e.look == DungeonTileTable3D.Look.BLOCK
-						|| e.look == DungeonTileTable3D.Look.COLUMN) && isCutAway(x, y)) {
+						|| e.look == DungeonTileTable3D.Look.COLUMN
+						|| e.look == DungeonTileTable3D.Look.PEDESTAL
+						|| e.look == DungeonTileTable3D.Look.BARRICADE) && isCutAway(x, y)) {
 					height = Math.min(height, 0.25f);
 				}
 
-				addBlock(part, x, y, height, uv, tilesTex, visual, e.look, fogMul);
+				RectF suv = sideUv(tilesTex, visual, uv);
+				addShapedBlock(part, sidePart, x, y, height, uv, suv, visual, e.look, fogMul);
 			}
 		}
 	}
@@ -604,52 +625,6 @@ public class DungeonLevel3DRenderer {
 		return f;
 	}
 
-	private void addBlock(MeshPartBuilder part, int tx, int ty, float height,
-	                      RectF uv, SmartTexture tilesTex, int visual, DungeonTileTable3D.Look look, Color fogMul) {
-		boolean column = look == DungeonTileTable3D.Look.COLUMN;
-		//columns are inset so they read as posts/pillars, not cubes
-		float inset = column ? 0.22f : 0f;
-		float x0 = tx * TILE + inset;
-		float x1 = (tx + 1) * TILE - inset;
-		float z0 = ty * TILE + inset;
-		float z1 = (ty + 1) * TILE - inset;
-		float yTop = height;
-		float yBot = 0f;
-
-		Color topCol = fogMul;
-		Color sideCol;
-		{ Color sc = sideColour(tilesTex, uv, visual); sideCol = new Color(sc.r*fogMul.r, sc.g*fogMul.g, sc.b*fogMul.b, 1f); }
-		//doors: threshold floor + short lintel, never a solid block
-		if (look == DungeonTileTable3D.Look.DOOR) {
-			//top-face winding must be CCW seen from above (normal +y):
-			//NW, SW, SE, NE. The old NW, NE, SE, SW order wound the
-			//geometric normal to -y, so GL back-face culling removed
-			//every floor top (black floor in the web bench).
-			addQuad(part, x0, yBot, z0, x0, yBot, z1, x1, yBot, z1, x1, yBot, z0,
-				0f, 1f, 0f, uv, topCol);
-			//south lintel face only (the face the camera approaches from)
-			addQuad(part, x0, height * 0.55f, z1, x1, height * 0.55f, z1,
-				x1, yTop, z1, x0, yTop, z1,
-				0f, 0f, 1f, uv, sideCol);
-			return;
-		}
-
-		//top face (textured); winding NW, SW, SE, NE so the face is
-		//front-facing from above (see door threshold note above)
-		addQuad(part, x0, yTop, z0, x0, yTop, z1, x1, yTop, z1, x1, yTop, z0,
-			0f, 1f, 0f, uv, topCol);
-
-		//four sides, plain palette-tinted colour, slightly shaded per face
-						addQuad(part, x0, yBot, z1, x1, yBot, z1, x1, yTop, z1, x0, yTop, z1,
-				0f, 0f, 1f, uv, shade(sideCol, 0.90f));
-		addQuad(part, x1, yBot, z0, x0, yBot, z0, x0, yTop, z0, x1, yTop, z0,
-				0f, 0f, -1f, uv, shade(sideCol, 0.78f));
-		addQuad(part, x1, yBot, z1, x1, yBot, z0, x1, yTop, z0, x1, yTop, z1,
-				1f, 0f, 0f, uv, shade(sideCol, 0.85f));
-		addQuad(part, x0, yBot, z0, x0, yBot, z1, x0, yTop, z1, x0, yTop, z0,
-				-1f, 0f, 0f, uv, shade(sideCol, 0.70f));
-	}
-
 	private static Color shade(Color c, float f) {
 		return new Color(c.r * f, c.g * f, c.b * f, c.a);
 	}
@@ -667,6 +642,402 @@ public class DungeonLevel3DRenderer {
 		short i3 = part.vertex(x3, y3, z3, nx, ny, nz, uv.right, uv.bottom, col.r, col.g, col.b, col.a);
 		short i4 = part.vertex(x4, y4, z4, nx, ny, nz, uv.left, uv.bottom, col.r, col.g, col.b, col.a);
 		part.rect(i1, i2, i3, i4);
+	}
+
+
+	// ---------- 3D assets pass: voxel actors, textured sides, tile shapes ----------
+
+	//Per-face light (vertex colour only, no shader): top full, south
+	//slightly darker, east darker, north/west darkest. Fog multiplies after.
+	private static final float SHADE_TOP = 1.00f;
+	private static final float SHADE_SOUTH = 0.90f;
+	private static final float SHADE_EAST = 0.78f;
+	private static final float SHADE_NORTH = 0.68f;
+	private static final float SHADE_WEST = 0.62f;
+
+	//Voxel actor cache: key = texture id + frame rect + scaled size + depth.
+	//Built once per sprite frame; instances are placed every frame.
+	private final SparseArray<Model> voxelCache = new SparseArray<>();
+	//Side-texture atlas: one 16x16 cell per tile visual, texture id -> Texture.
+	private static final IdentityHashMap<SmartTexture, Texture> sideTexCache = new IdentityHashMap<>();
+	private static final IdentityHashMap<SmartTexture, RectF[]> sideUvCache = new IdentityHashMap<>();
+	//Counters for the report (meshes built, triangles per typical mesh).
+	private static int voxelMeshCount;
+	private static long voxelTriApprox;
+
+	private RectF sideUv(SmartTexture tex, int visual, RectF topUv) {
+		if (tex == null || tex.bitmap == null) return topUv;
+		RectF[] cells = sideUvCache.get(tex);
+		if (cells == null) {
+			cells = buildSideAtlas(tex);
+			if (cells == null) return topUv;
+			sideUvCache.put(tex, cells);
+		}
+		if (visual < 0 || visual >= cells.length || cells[visual] == null) return topUv;
+		return cells[visual];
+	}
+
+	/** Build a 256x256 atlas (16x16 grid of 16px cells, one per visual id).
+	 *  Each cell is the tile sprite pixels, darkened, with brick row shading. */
+	private RectF[] buildSideAtlas(SmartTexture tex) {
+		try {
+			Pixmap src = tex.bitmap;
+			int tw = src.getWidth(), th = src.getHeight();
+			if (tw <= 0 || th <= 0) return null;
+			if (copyBlank(src)) return null;
+			int cols = Math.max(1, tw / 16);
+			int rows = Math.max(1, th / 16);
+			int atlasCols = 16, atlasRows = 16;
+			Pixmap atlas = new Pixmap(atlasCols * 16, atlasRows * 16, Pixmap.Format.RGBA8888);
+			atlas.setBlending(Pixmap.Blending.None);
+			for (int y = 0; y < atlas.getHeight(); y++)
+				for (int x = 0; x < atlas.getWidth(); x++) atlas.drawPixel(x, y, 0x000000FF);
+			RectF[] cells = new RectF[256];
+			int count = Math.min(256, cols * rows);
+			for (int v = 0; v < count; v++) {
+				int sx = (v % cols) * 16, sy = (v / cols) * 16;
+				int dx0 = (v % atlasCols) * 16, dy0 = (v / atlasCols) * 16;
+				for (int y = 0; y < 16; y++) {
+					for (int x = 0; x < 16; x++) {
+						int px = sx + x, py = sy + y;
+						int c = (px < tw && py < th) ? src.getPixel(px, py) : 0x000000FF;
+						int a = c & 0xFF; //Pixmap packing is RGBA (0xRRGGBBAA), not ARGB
+						if (a < 16) { atlas.drawPixel(dx0 + x, dy0 + y, 0x101010FF); continue; }
+						int r = (c >>> 24) & 0xFF, g = (c >>> 16) & 0xFF, b = (c >>> 8) & 0xFF;
+						float f = 0.72f;
+						if ((y & 4) == 0) f *= 0.88f;
+						if (y >= 13) f *= 0.75f;
+						if (x == 0 || x == 15) f *= 0.9f;
+						int nr = Math.min(255, (int) (r * f)), ng = Math.min(255, (int) (g * f)), nb = Math.min(255, (int) (b * f));
+						atlas.drawPixel(dx0 + x, dy0 + y, (nr << 24) | (ng << 16) | (nb << 8) | 0xFF);
+					}
+				}
+				float u0 = dx0 / (float) (atlasCols * 16), v0 = dy0 / (float) (atlasRows * 16);
+				float u1 = (dx0 + 16) / (float) (atlasCols * 16), v1 = (dy0 + 16) / (float) (atlasRows * 16);
+				cells[v] = new RectF(u0, v0, u1, v1);
+			}
+			Texture t = new Texture(atlas);
+			atlas.dispose();
+			t.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+			sideTexCache.put(tex, t);
+			return cells;
+		} catch (Exception e) {
+			return null;
+		}
+	}
+
+	private Texture sideTexture(SmartTexture tex) {
+		Texture t = sideTexCache.get(tex);
+		if (t != null) return t;
+		buildSideAtlas(tex);
+		return sideTexCache.get(tex);
+	}
+
+	private void quadUV(MeshPartBuilder part,
+	                    float x1, float y1, float z1, float x2, float y2, float z2,
+	                    float x3, float y3, float z3, float x4, float y4, float z4,
+	                    float nx, float ny, float nz, RectF uv, Color col) {
+		short i1 = part.vertex(x1, y1, z1, nx, ny, nz, uv.left, uv.top, col.r, col.g, col.b, col.a);
+		short i2 = part.vertex(x2, y2, z2, nx, ny, nz, uv.right, uv.top, col.r, col.g, col.b, col.a);
+		short i3 = part.vertex(x3, y3, z3, nx, ny, nz, uv.right, uv.bottom, col.r, col.g, col.b, col.a);
+		short i4 = part.vertex(x4, y4, z4, nx, ny, nz, uv.left, uv.bottom, col.r, col.g, col.b, col.a);
+		part.rect(i1, i2, i3, i4);
+	}
+
+	private void voxQuad(MeshPartBuilder part,
+	                     float x0, float y0, float x1, float y1, float z,
+	                     float nx, float ny, float nz,
+	                     float u0, float v0, float u1, float v1, Color col) {
+		short i1 = part.vertex(x0, y0, z, nx, ny, nz, u0, v1, col.r, col.g, col.b, col.a);
+		short i2 = part.vertex(x1, y0, z, nx, ny, nz, u1, v1, col.r, col.g, col.b, col.a);
+		short i3 = part.vertex(x1, y1, z, nx, ny, nz, u1, v0, col.r, col.g, col.b, col.a);
+		short i4 = part.vertex(x0, y1, z, nx, ny, nz, u0, v0, col.r, col.g, col.b, col.a);
+		part.rect(i1, i2, i3, i4);
+	}
+
+	/**
+	 * Build a voxel-relief mesh for one sprite frame. Each opaque pixel
+	 * (after 2x downsample on large frames) becomes a small block: front
+	 * face at +depth/2 textured with that pixel, back face at -depth/2,
+	 * and side quads only on the silhouette edge, so count stays small.
+	 * Returns null when the frame has no visible pixels (flat card fallback).
+	 */
+	private Model voxelModel(SmartTexture tex, RectF frame, float wTiles, float hTiles,
+	                         float depthTiles, Color tint) {
+		if (tex == null || tex.bitmap == null) return null;
+		String key = "vox:" + System.identityHashCode(tex) + ":" + frame.left + "," + frame.top
+			+ "," + frame.right + "," + frame.bottom + ":" + wTiles + "x" + hTiles + ":" + depthTiles
+			+ ":" + tint.r + "," + tint.g + "," + tint.b + "," + tint.a;
+		int id = key.hashCode();
+		Model cached = voxelCache.get(id);
+		if (cached != null) return cached;
+
+		Pixmap src = tex.bitmap;
+		int tw = src.getWidth(), th = src.getHeight();
+		int fx0 = (int) (frame.left * tw), fy0 = (int) (frame.top * th);
+		int fx1 = (int) (frame.right * tw), fy1 = (int) (frame.bottom * th);
+		int fw = fx1 - fx0, fh = fy1 - fy0;
+		if (fw <= 0 || fh <= 0) return null;
+		if (copyBlank(src)) return null;
+
+		int step = (fw > 24 || fh > 24) ? 2 : 1;
+		int gw = (fw + step - 1) / step, gh = (fh + step - 1) / step;
+		boolean[] opaque = new boolean[gw * gh];
+		for (int gy = 0; gy < gh; gy++) {
+			for (int gx = 0; gx < gw; gx++) {
+				int sx = fx0 + gx * step, sy = fy0 + gy * step;
+				int c = src.getPixel(Math.min(sx, tw - 1), Math.min(sy, th - 1));
+				if ((c & 0xFF) >= 40) opaque[gy * gw + gx] = true; //RGBA packing: alpha is the low byte
+			}
+		}
+		boolean any = false;
+		for (boolean b : opaque) if (b) { any = true; break; }
+		if (!any) return null;
+
+		Texture gdxTex = gdxTexture(tex);
+		if (gdxTex == null) return null;
+		Material mat = new Material(
+			TextureAttribute.createDiffuse(gdxTex),
+			ColorAttribute.createDiffuse(Color.WHITE),
+			new BlendingAttribute(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA),
+			IntAttribute.createCullFace(0));
+		VertexAttributes attrs = new VertexAttributes(
+			VertexAttribute.Position(), VertexAttribute.Normal(),
+			VertexAttribute.TexCoords(0), VertexAttribute.ColorUnpacked());
+		ModelBuilder mb = new ModelBuilder();
+		mb.begin();
+		MeshPartBuilder part = mb.part("voxel", GL20.GL_TRIANGLES, attrs, mat);
+
+		float cw = wTiles / gw, ch = hTiles / gh;
+		float hd = depthTiles / 2f;
+		float uStep = step / (float) tw, vStep = step / (float) th;
+		long tris = 0;
+		for (int gy = 0; gy < gh; gy++) {
+			for (int gx = 0; gx < gw; gx++) {
+				if (!opaque[gy * gw + gx]) continue;
+				float x0 = -wTiles / 2f + gx * cw, x1 = x0 + cw;
+				float y1 = hTiles - gy * ch, y0 = y1 - ch;
+				float u0 = (fx0 + gx * step) / (float) tw, u1 = u0 + uStep;
+				float v0 = (fy0 + gy * step) / (float) th, v1 = v0 + vStep;
+				Color front = tint;
+				voxQuad(part, x0, y0, x1, y1, hd, 0f, 0f, 1f, u0, v0, u1, v1, front); tris += 2;
+				voxQuad(part, x1, y0, x0, y1, -hd, 0f, 0f, -1f, u0, v0, u1, v1, shade(front, SHADE_NORTH)); tris += 2;
+				if (gy == 0 || !opaque[(gy - 1) * gw + gx]) {
+					voxQuad(part, x0, y1, x1, y1, hd, 0f, 1f, 0f, u0, v0, u1, v1, shade(front, SHADE_TOP)); tris += 2;
+				}
+				if (gy == gh - 1 || !opaque[(gy + 1) * gw + gx]) {
+					voxQuad(part, x0, y0, x1, y0, hd, 0f, -1f, 0f, u0, v0, u1, v1, shade(front, SHADE_WEST)); tris += 2;
+				}
+				if (gx == 0 || !opaque[gy * gw + gx - 1]) {
+					voxQuad(part, x0, y0, x0, y1, hd, -1f, 0f, 0f, u0, v0, u1, v1, shade(front, SHADE_WEST)); tris += 2;
+				}
+				if (gx == gw - 1 || !opaque[gy * gw + gx + 1]) {
+					voxQuad(part, x1, y0, x1, y1, hd, 1f, 0f, 0f, u0, v0, u1, v1, shade(front, SHADE_EAST)); tris += 2;
+				}
+			}
+		}
+		Model model = mb.end();
+		voxelCache.put(id, model);
+		voxelMeshCount++;
+		voxelTriApprox += tris;
+		return model;
+	}
+
+	private static float voxelDepthForItem(Item item) {
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Whip) return 0.10f;
+		if (item instanceof Spear || item instanceof Glaive) return 0.12f;
+		if (item instanceof Greataxe || item instanceof Greatsword) return 0.22f;
+		if (item instanceof MeleeWeapon) return 0.16f;
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon) return 0.10f;
+		if (item instanceof MagesStaff || item instanceof Quarterstaff) return 0.20f;
+		if (item instanceof Wand) return 0.14f;
+		if (item instanceof Armor) return 0.26f;
+		if (item instanceof Potion) return 0.30f;
+		if (item instanceof Ring) return 0.08f;
+		if (item instanceof Scroll) return 0.06f;
+		if (item instanceof Food) return 0.22f;
+		return 0.18f;
+	}
+
+	private Model voxelHeapModel(Heap heap, Image sprite, RectF frame, float wTiles, float hTiles) {
+		Item item = null;
+		try { item = heap != null ? heap.peek() : null; } catch (Exception ignored) { }
+		float depth;
+		switch (heap != null ? heap.type : Heap.Type.HEAP) {
+			case CHEST: case LOCKED_CHEST: case CRYSTAL_CHEST: depth = 0.42f; break;
+			case TOMB: depth = 0.38f; break;
+			case SKELETON: case REMAINS: depth = 0.20f; break;
+			default: depth = voxelDepthForItem(item); break;
+		}
+		return voxelModel(sprite.texture, frame, wTiles, hTiles, depth, spriteDiffuse(sprite));
+	}
+
+
+
+
+	/** Chasm pit walls: for each HOLE tile, draw dark side quads on edges
+	 *  that touch a non-hole neighbour. No floor is drawn. Side texture is
+	 *  the neighbour tile's side cell, darkened hard so the pit reads deep. */
+	private void addChasmSides(MeshPartBuilder sidePart, TextureFilm film, SmartTexture tilesTex,
+	                           int[] data, int w, int h, int x, int y, int visual) {
+		if (sidePart == null) return;
+		float x0 = x * TILE, x1 = (x + 1) * TILE;
+		float z0 = y * TILE, z1 = (y + 1) * TILE;
+		float pitDepth = 1.2f;
+		//neighbours: N (y-1), S (y+1), W (x-1), E (x+1)
+		int[][] dirs = new int[][]{{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
+		for (int[] d : dirs) {
+			int nx = x + d[0], ny = y + d[1];
+			if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+			int npos = nx + ny * w;
+			if (npos >= data.length) continue;
+			int nv = data[npos];
+			if (nv < 0) continue;
+			DungeonTileTable3D.Entry ne = DungeonTileTable3D.forVisual(nv);
+			if (ne.look == DungeonTileTable3D.Look.HOLE) continue;
+			RectF nuv = film.get(nv);
+			if (nuv == null) continue;
+			RectF suv = sideUv(tilesTex, nv, nuv);
+			Color fog = tileColour(npos);
+			if (Math.max(fog.r, Math.max(fog.g, fog.b)) <= 0f) continue;
+			Color dark = shade(new Color(fog.r * 0.35f, fog.g * 0.35f, fog.b * 0.4f, 1f), 0.6f);
+			if (d[1] == -1) { //north wall of pit: inner face looks south (+z)
+				quadUV(sidePart, x0, -pitDepth, z0, x1, -pitDepth, z0, x1, 0f, z0, x0, 0f, z0,
+					0f, 0f, 1f, suv, dark);
+			} else if (d[1] == 1) { //south wall: inner face looks north (-z)
+				quadUV(sidePart, x1, -pitDepth, z1, x0, -pitDepth, z1, x0, 0f, z1, x1, 0f, z1,
+					0f, 0f, -1f, suv, dark);
+			} else if (d[0] == -1) { //west wall: inner face looks east (+x)
+				quadUV(sidePart, x0, -pitDepth, z1, x0, -pitDepth, z0, x0, 0f, z0, x0, 0f, z1,
+					1f, 0f, 0f, suv, dark);
+			} else { //east wall: inner face looks west (-x)
+				quadUV(sidePart, x1, -pitDepth, z0, x1, -pitDepth, z1, x1, 0f, z1, x1, 0f, z0,
+					-1f, 0f, 0f, suv, dark);
+			}
+		}
+	}
+
+	/** A block built from the tile's own pixels: top textured with the tile
+	 *  UV, sides textured from the side atlas cell for this visual, fog
+	 *  multiplied on every face, per-face shade from vertex colour.
+	 *  Shapes by look: BLOCK full box; COLUMN inset box with a cap slab;
+	 *  PEDESTAL short inset box with a wide cap; BARRICADE low wide box;
+	 *  STAIRS three rising steps southward; DOOR frame posts + lintel with
+	 *  an open doorway; GRASSBLADES ground slab plus crossed blade cards. */
+	private void addShapedBlock(MeshPartBuilder part, MeshPartBuilder sidePart,
+	                            int tx, int ty, float height, RectF uv, RectF sideUvRect,
+	                            int visual, DungeonTileTable3D.Look look, Color fogMul) {
+		float x0 = tx * TILE, x1 = (tx + 1) * TILE;
+		float z0 = ty * TILE, z1 = (ty + 1) * TILE;
+		float yTop = height, yBot = 0f;
+		Color topCol = shade(fogMul, SHADE_TOP);
+		Color southCol = shade(fogMul, SHADE_SOUTH);
+		Color eastCol = shade(fogMul, SHADE_EAST);
+		Color northCol = shade(fogMul, SHADE_NORTH);
+		Color westCol = shade(fogMul, SHADE_WEST);
+
+		if (look == DungeonTileTable3D.Look.DOOR) {
+			//threshold floor (textured top, fog)
+			quadUV(part, x0, yBot, z0, x0, yBot, z1, x1, yBot, z1, x1, yBot, z0,
+				0f, 1f, 0f, uv, topCol);
+			//two side posts (textured sides) leaving an open doorway
+			float postW = 0.18f;
+			float mh = Math.max(height, 0.55f);
+			//left post
+			quadUV(sidePart, x0, yBot, z1, x0 + postW, yBot, z1, x0 + postW, mh, z1, x0, mh, z1,
+				0f, 0f, 1f, sideUvRect, southCol);
+			quadUV(sidePart, x0 + postW, yBot, z1, x0 + postW, yBot, z0, x0 + postW, mh, z0, x0 + postW, mh, z1,
+				1f, 0f, 0f, sideUvRect, eastCol);
+			quadUV(sidePart, x0, yBot, z0, x0, yBot, z1, x0, mh, z1, x0, mh, z0,
+				-1f, 0f, 0f, sideUvRect, westCol);
+			//right post
+			quadUV(sidePart, x1 - postW, yBot, z1, x1, yBot, z1, x1, mh, z1, x1 - postW, mh, z1,
+				0f, 0f, 1f, sideUvRect, southCol);
+			quadUV(sidePart, x1, yBot, z0, x1, yBot, z1, x1, mh, z1, x1, mh, z0,
+				1f, 0f, 0f, sideUvRect, eastCol);
+			quadUV(sidePart, x1 - postW, yBot, z0, x1 - postW, yBot, z1, x1 - postW, mh, z1, x1 - postW, mh, z0,
+				-1f, 0f, 0f, sideUvRect, westCol);
+			//lintel across the top (open doorway below it)
+			float lintelY0 = mh * 0.72f;
+			quadUV(sidePart, x0, lintelY0, z1, x1, lintelY0, z1, x1, mh, z1, x0, mh, z1,
+				0f, 0f, 1f, sideUvRect, southCol);
+			quadUV(part, x0, mh, z0, x0, mh, z1, x1, mh, z1, x1, mh, z0,
+				0f, 1f, 0f, uv, topCol);
+			return;
+		}
+
+		if (look == DungeonTileTable3D.Look.STAIRS) {
+			//three visible steps rising to the north (-z is up the stairs)
+			int steps = 3;
+			for (int s = 0; s < steps; s++) {
+				float sz0 = z0 + s * (TILE / steps), sz1 = sz0 + TILE / steps;
+				float sy = yTop * (1f - (float) s / steps) * 0.85f + yTop * 0.15f;
+				//step top (textured)
+				quadUV(part, x0, sy, sz0, x0, sy, sz1, x1, sy, sz1, x1, sy, sz0,
+					0f, 1f, 0f, uv, topCol);
+				//step riser (south face, textured side)
+				if (s > 0) {
+					float prevY = yTop * (1f - (float) (s - 1) / steps) * 0.85f + yTop * 0.15f;
+					quadUV(sidePart, x0, prevY, sz0, x1, prevY, sz0, x1, sy, sz0, x0, sy, sz0,
+						0f, 0f, 1f, sideUvRect, southCol);
+				}
+			}
+			//east/west cheeks
+			quadUV(sidePart, x1, yBot, z0, x1, yBot, z1, x1, yTop, z1, x1, yTop, z0,
+				1f, 0f, 0f, sideUvRect, eastCol);
+			quadUV(sidePart, x0, yBot, z1, x0, yBot, z0, x0, yTop, z0, x0, yTop, z1,
+				-1f, 0f, 0f, sideUvRect, westCol);
+			return;
+		}
+
+		if (look == DungeonTileTable3D.Look.GRASSBLADES) {
+			//ground slab (textured top + sides)
+			quadUV(part, x0, yTop, z0, x0, yTop, z1, x1, yTop, z1, x1, yTop, z0,
+				0f, 1f, 0f, uv, topCol);
+			quadUV(sidePart, x0, yBot, z1, x1, yBot, z1, x1, yTop, z1, x0, yTop, z1,
+				0f, 0f, 1f, sideUvRect, southCol);
+			//crossed blade cards (textured, double-sided via cull off on this part)
+			float bh = Math.max(0.30f, height + 0.18f);
+			float cx = (x0 + x1) * 0.5f, cz = (z0 + z1) * 0.5f;
+			//card along x
+			quadUV(part, x0 + 0.12f, yTop, cz, x1 - 0.12f, yTop, cz, x1 - 0.12f, yTop + bh, cz, x0 + 0.12f, yTop + bh, cz,
+				0f, 0f, 1f, uv, southCol);
+			//card along z
+			quadUV(part, cx, yTop, z0 + 0.12f, cx, yTop, z1 - 0.12f, cx, yTop + bh, z1 - 0.12f, cx, yTop + bh, z0 + 0.12f,
+				1f, 0f, 0f, uv, eastCol);
+			return;
+		}
+
+		//BOX-like shapes: BLOCK, COLUMN (inset + cap), PEDESTAL (inset + wide cap),
+		//BARRICADE (low, slightly inset), FLAT (thin slab, full footprint).
+		float inset = 0f;
+		float capOver = 0f;
+		float capThick = 0f;
+		if (look == DungeonTileTable3D.Look.COLUMN) { inset = 0.24f; capOver = 0.08f; capThick = 0.10f; }
+		else if (look == DungeonTileTable3D.Look.PEDESTAL) { inset = 0.20f; capOver = 0.12f; capThick = 0.12f; }
+		else if (look == DungeonTileTable3D.Look.BARRICADE) { inset = 0.06f; }
+		float bx0 = x0 + inset, bx1 = x1 - inset, bz0 = z0 + inset, bz1 = z1 - inset;
+		float bodyTop = (capThick > 0f) ? (yTop - capThick) : yTop;
+		//top (textured, fog, brightest)
+		float tx0 = bx0 - capOver, tx1 = bx1 + capOver, tz0 = bz0 - capOver, tz1 = bz1 + capOver;
+		quadUV(part, tx0, yTop, tz0, tx0, yTop, tz1, tx1, yTop, tz1, tx1, yTop, tz0,
+			0f, 1f, 0f, uv, topCol);
+		//four sides (side atlas texture, fog, per-face shade)
+		quadUV(sidePart, bx0, yBot, bz1, bx1, yBot, bz1, bx1, bodyTop, bz1, bx0, bodyTop, bz1,
+			0f, 0f, 1f, sideUvRect, southCol);
+		quadUV(sidePart, bx1, yBot, bz0, bx0, yBot, bz0, bx0, bodyTop, bz0, bx1, bodyTop, bz0,
+			0f, 0f, -1f, sideUvRect, northCol);
+		quadUV(sidePart, bx1, yBot, bz1, bx1, yBot, bz0, bx1, bodyTop, bz0, bx1, bodyTop, bz1,
+			1f, 0f, 0f, sideUvRect, eastCol);
+		quadUV(sidePart, bx0, yBot, bz0, bx0, yBot, bz1, bx0, bodyTop, bz1, bx0, bodyTop, bz0,
+			-1f, 0f, 0f, sideUvRect, westCol);
+		if (capThick > 0f) {
+			//cap underside lip on south face (textured side)
+			quadUV(sidePart, tx0, bodyTop, tz1, tx1, bodyTop, tz1, tx1, yTop, tz1, tx0, yTop, tz1,
+				0f, 0f, 1f, sideUvRect, southCol);
+			quadUV(sidePart, tx1, bodyTop, tz0, tx1, bodyTop, tz1, tx1, yTop, tz1, tx1, yTop, tz0,
+				1f, 0f, 0f, sideUvRect, eastCol);
+		}
 	}
 
 	/**
@@ -1135,19 +1506,44 @@ public class DungeonLevel3DRenderer {
 		try { item = heap.peek(); } catch (Exception ignored) { }
 		switch (heap.type) {
 			case CHEST: case LOCKED_CHEST: case CRYSTAL_CHEST:
-				addItemCard(out, heap.sprite, heap.pos, right, 1.25f, 0.03f);
+				addHeapCard(out, heap, heap.sprite, heap.pos, right, 1.25f, 0.03f);
 				return;
 			case TOMB:
-				addItemCard(out, heap.sprite, heap.pos, right, 1.35f, 0.03f);
+				addHeapCard(out, heap, heap.sprite, heap.pos, right, 1.35f, 0.03f);
 				return;
 			case SKELETON: case REMAINS:
-				addItemCard(out, heap.sprite, heap.pos, right, 0.70f, 0.03f);
+				addHeapCard(out, heap, heap.sprite, heap.pos, right, 0.70f, 0.03f);
 				return;
 			default:
 				break;
 		}
 		float[] hl = itemHeightLift(item);
-		addItemCard(out, heap.sprite, heap.pos, right, hl[0], hl[1]);
+		addHeapCard(out, heap, heap.sprite, heap.pos, right, hl[0], hl[1]);
+	}
+
+	private void addHeapCard(ArrayList<ModelInstance> out, Heap heap, Image sprite, int pos, Vector3 right, float hTiles, float lift) {
+		if (sprite == null || sprite.texture == null) return;
+		RectF frame = sprite.frame();
+		if (frame == null) return;
+		float texW = sprite.texture.width, texH = sprite.texture.height;
+		if (texW <= 0 || texH <= 0) return;
+		float frameW = (frame.right - frame.left) * texW;
+		float frameH = (frame.bottom - frame.top) * texH;
+		if (frameW <= 0 || frameH <= 0) return;
+		float wTiles = Math.min(hTiles * (frameW / frameH), 1.6f);
+		int tx = pos % Dungeon.level.width();
+		int ty = pos / Dungeon.level.width();
+		float cx = (tx + 0.5f) * TILE;
+		float cz = (ty + 0.5f) * TILE;
+		Model model = voxelHeapModel(heap, sprite, frame, wTiles, hTiles);
+		if (model == null) model = billboardModel(sprite, frame, wTiles, hTiles);
+		if (model == null) return;
+		ModelInstance inst = new ModelInstance(model);
+		float yaw = (float) Math.atan2(-right.z, right.x);
+		inst.transform.setToTranslation(new Vector3(cx, lift, cz));
+		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
+		if (sprite.flipHorizontal) inst.transform.scale(-1f, 1f, 1f);
+		out.add(inst);
 	}
 
 	private void addItemCard(ArrayList<ModelInstance> out, Image sprite, int pos, Vector3 right, float hTiles, float lift) {
@@ -1166,7 +1562,8 @@ public class DungeonLevel3DRenderer {
 		int ty = pos / Dungeon.level.width();
 		float cx = (tx + 0.5f) * TILE;
 		float cz = (ty + 0.5f) * TILE;
-		Model model = billboardModel(sprite, frame, wTiles, hTiles);
+		Model model = voxelModel(sprite.texture, frame, wTiles, hTiles, 0.20f, spriteDiffuse(sprite));
+		if (model == null) model = billboardModel(sprite, frame, wTiles, hTiles);
 		if (model == null) return;
 		ModelInstance inst = new ModelInstance(model);
 		float yaw = (float) Math.atan2(-right.z, right.x);
@@ -1682,7 +2079,8 @@ public class DungeonLevel3DRenderer {
 		float cx = (tx + 0.5f) * TILE;
 		float cz = (ty + 0.5f) * TILE;
 
-		Model model = billboardModel(sprite, frame, wTiles, hTiles);
+		Model model = voxelModel(sprite.texture, frame, wTiles, hTiles, actor ? 0.34f : 0.20f, spriteDiffuse(sprite));
+		if (model == null) model = billboardModel(sprite, frame, wTiles, hTiles);
 		if (model == null) return;
 
 		ModelInstance inst = new ModelInstance(model);
@@ -1823,5 +2221,9 @@ public class DungeonLevel3DRenderer {
 			if (m != null) m.dispose();
 		}
 		billboardCache.clear();
+		for (Model m : voxelCache.valueList()) {
+			if (m != null) m.dispose();
+		}
+		voxelCache.clear();
 	}
 }
