@@ -22,7 +22,7 @@ import com.watabou.utils.FileUtils;
 
 /** Bench-only launcher: real :core game on TeaVM, straight into a 3D run.
  *  One level (Sewers via a normal new run), 3D view on. No changes to shared code. */
-public class WebBenchLauncher {
+public class WebBenchLauncher { // retrigger build
 
 	public static void main(String[] args) {
 		Game.version = "4.0.3-webbench";
