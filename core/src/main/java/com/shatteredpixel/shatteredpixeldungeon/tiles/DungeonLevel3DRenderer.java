@@ -651,9 +651,9 @@ public class DungeonLevel3DRenderer {
 	//slightly darker, east darker, north/west darkest. Fog multiplies after.
 	private static final float SHADE_TOP = 1.00f;
 	private static final float SHADE_SOUTH = 0.90f;
-	private static final float SHADE_EAST = 0.78f;
-	private static final float SHADE_NORTH = 0.68f;
-	private static final float SHADE_WEST = 0.62f;
+	private static final float SHADE_EAST = 0.84f;
+	private static final float SHADE_NORTH = 0.86f;
+	private static final float SHADE_WEST = 0.82f;
 
 	//Voxel actor cache: key = texture id + frame rect + scaled size + depth.
 	//Built once per sprite frame; instances are placed every frame.
@@ -670,10 +670,20 @@ public class DungeonLevel3DRenderer {
 		RectF[] cells = sideUvCache.get(tex);
 		if (cells == null) {
 			cells = buildSideAtlas(tex);
-			if (cells == null) return topUv;
+			if (cells == null) {
+				//Bug 3: atlas unavailable. If the side material fell back
+				//to the main sheet, topUv is correct; otherwise grey cell.
+				return sideTexCache.containsKey(tex) ? new RectF(0f, 0f, 16f / 256f, 16f / 256f) : topUv;
+			}
 			sideUvCache.put(tex, cells);
 		}
-		if (visual < 0 || visual >= cells.length || cells[visual] == null) return topUv;
+		if (visual < 0 || visual >= cells.length || cells[visual] == null) {
+			//Bug 3: never fall back to topUv on the side part (that UV
+			//samples the main sheet while the part is textured with the
+			//side atlas, giving black/wrong cells). Use cell 0, which
+			//buildSideAtlas now fills stone-grey when empty.
+			return new RectF(0f, 0f, 16f / 256f, 16f / 256f);
+		}
 		return cells[visual];
 	}
 
@@ -691,20 +701,22 @@ public class DungeonLevel3DRenderer {
 			Pixmap atlas = new Pixmap(atlasCols * 16, atlasRows * 16, Pixmap.Format.RGBA8888);
 			atlas.setBlending(Pixmap.Blending.None);
 			for (int y = 0; y < atlas.getHeight(); y++)
-				for (int x = 0; x < atlas.getWidth(); x++) atlas.drawPixel(x, y, 0x000000FF);
+				for (int x = 0; x < atlas.getWidth(); x++) atlas.drawPixel(x, y, 0x6A6A6AFF); //bug 3: no black cells anywhere in atlas
 			RectF[] cells = new RectF[256];
-			int count = Math.min(256, cols * rows);
+			int sheetTiles = Math.max(1, cols * rows);
+			int count = 256; //bug 3: every visual gets a real cell; source wraps if sheet is smaller
 			for (int v = 0; v < count; v++) {
-				int sx = (v % cols) * 16, sy = (v / cols) * 16;
+				int sv = v % sheetTiles;
+				int sx = (sv % cols) * 16, sy = (sv / cols) * 16;
 				int dx0 = (v % atlasCols) * 16, dy0 = (v / atlasCols) * 16;
 				for (int y = 0; y < 16; y++) {
 					for (int x = 0; x < 16; x++) {
 						int px = sx + x, py = sy + y;
 						int c = (px < tw && py < th) ? src.getPixel(px, py) : 0x000000FF;
 						int a = c & 0xFF; //Pixmap packing is RGBA (0xRRGGBBAA), not ARGB
-						if (a < 16) { atlas.drawPixel(dx0 + x, dy0 + y, 0x101010FF); continue; }
+						if (a < 16) { atlas.drawPixel(dx0 + x, dy0 + y, 0x7A7A7AFF); continue; }
 						int r = (c >>> 24) & 0xFF, g = (c >>> 16) & 0xFF, b = (c >>> 8) & 0xFF;
-						float f = 0.72f;
+						float f = 1.0f; //bug 3: sides keep the tile's own brightness; brick bands still shade rows
 						if ((y & 4) == 0) f *= 0.88f;
 						if (y >= 13) f *= 0.75f;
 						if (x == 0 || x == 15) f *= 0.9f;
@@ -755,6 +767,27 @@ public class DungeonLevel3DRenderer {
 		part.rect(i1, i2, i3, i4);
 	}
 
+	/** Side face of one voxel pixel: a quad spanning the full depth
+	 *  (-hd..+hd) along one silhouette edge, textured with the pixel. */
+	private void voxSideQuad(MeshPartBuilder part,
+	                     float ex0, float ey0, float ex1, float ey1, float hd,
+	                     float nx, float ny, float nz,
+	                     float u0, float v0, float u1, float v1, Color col) {
+		short i1, i2, i3, i4;
+		if (nz == 0f && nx == 0f) { //top/bottom edge: quad in XZ at fixed y
+			i1 = part.vertex(ex0, ey0, -hd, nx, ny, nz, u0, v1, col.r, col.g, col.b, col.a);
+			i2 = part.vertex(ex1, ey1, -hd, nx, ny, nz, u1, v1, col.r, col.g, col.b, col.a);
+			i3 = part.vertex(ex1, ey1, hd, nx, ny, nz, u1, v0, col.r, col.g, col.b, col.a);
+			i4 = part.vertex(ex0, ey0, hd, nx, ny, nz, u0, v0, col.r, col.g, col.b, col.a);
+		} else { //left/right edge: quad in YZ at fixed x
+			i1 = part.vertex(ex0, ey0, -hd, nx, ny, nz, u0, v1, col.r, col.g, col.b, col.a);
+			i2 = part.vertex(ex1, ey1, -hd, nx, ny, nz, u1, v1, col.r, col.g, col.b, col.a);
+			i3 = part.vertex(ex1, ey1, hd, nx, ny, nz, u1, v0, col.r, col.g, col.b, col.a);
+			i4 = part.vertex(ex0, ey0, hd, nx, ny, nz, u0, v0, col.r, col.g, col.b, col.a);
+		}
+		part.rect(i1, i2, i3, i4);
+	}
+
 	/**
 	 * Build a voxel-relief mesh for one sprite frame. Each opaque pixel
 	 * (after 2x downsample on large frames) becomes a small block: front
@@ -780,19 +813,28 @@ public class DungeonLevel3DRenderer {
 		if (fw <= 0 || fh <= 0) return null;
 		if (copyBlank(src)) return null;
 
-		int step = (fw > 24 || fh > 24) ? 2 : 1;
-		int gw = (fw + step - 1) / step, gh = (fh + step - 1) / step;
-		boolean[] opaque = new boolean[gw * gh];
-		for (int gy = 0; gy < gh; gy++) {
-			for (int gx = 0; gx < gw; gx++) {
-				int sx = fx0 + gx * step, sy = fy0 + gy * step;
-				int c = src.getPixel(Math.min(sx, tw - 1), Math.min(sy, th - 1));
-				if ((c & 0xFF) >= 40) opaque[gy * gw + gx] = true; //RGBA packing: alpha is the low byte
+		//Fix wave 2 (bugs 1+5): step 2 on >32px frames only, so faces stay
+		//readable at phone size. Bug 4: if the coarse scan finds almost
+		//nothing (thin sprite), rescan at step 1 before giving up, so the
+		//caller falls back to the flat card instead of hiding the actor.
+		int step = (fw > 32 || fh > 32) ? 2 : 1;
+		boolean[] opaque = null;
+		int gw = 0, gh = 0, opaqueCount = 0;
+		for (int attempt = 0; attempt < 2; attempt++) {
+			gw = (fw + step - 1) / step; gh = (fh + step - 1) / step;
+			opaque = new boolean[gw * gh];
+			opaqueCount = 0;
+			for (int gy = 0; gy < gh; gy++) {
+				for (int gx = 0; gx < gw; gx++) {
+					int sx = fx0 + gx * step, sy = fy0 + gy * step;
+					int c = src.getPixel(Math.min(sx, tw - 1), Math.min(sy, th - 1));
+					if ((c & 0xFF) >= 40) { opaque[gy * gw + gx] = true; opaqueCount++; } //RGBA packing: alpha is the low byte
+				}
 			}
+			if (opaqueCount >= 3 || step == 1) break;
+			step = 1;
 		}
-		boolean any = false;
-		for (boolean b : opaque) if (b) { any = true; break; }
-		if (!any) return null;
+		if (opaqueCount < 3) return null;
 
 		Texture gdxTex = gdxTexture(tex);
 		if (gdxTex == null) return null;
@@ -820,19 +862,23 @@ public class DungeonLevel3DRenderer {
 				float u0 = (fx0 + gx * step) / (float) tw, u1 = u0 + uStep;
 				float v0 = (fy0 + gy * step) / (float) th, v1 = v0 + vStep;
 				Color front = tint;
+				//Bug 1 (double copy): NO back face. The old back face at
+				//-hd, textured with the same pixels, projected above the
+				//front face at tilt and read as a second stacked copy.
+				//One textured front face per pixel now; sides span the
+				//full depth so the block still has thickness.
 				voxQuad(part, x0, y0, x1, y1, hd, 0f, 0f, 1f, u0, v0, u1, v1, front); tris += 2;
-				voxQuad(part, x1, y0, x0, y1, -hd, 0f, 0f, -1f, u0, v0, u1, v1, shade(front, SHADE_NORTH)); tris += 2;
 				if (gy == 0 || !opaque[(gy - 1) * gw + gx]) {
-					voxQuad(part, x0, y1, x1, y1, hd, 0f, 1f, 0f, u0, v0, u1, v1, shade(front, SHADE_TOP)); tris += 2;
+					voxSideQuad(part, x0, y1, x1, y1, hd, 0f, 1f, 0f, u0, v0, u1, v1, shade(front, SHADE_TOP)); tris += 2;
 				}
 				if (gy == gh - 1 || !opaque[(gy + 1) * gw + gx]) {
-					voxQuad(part, x0, y0, x1, y0, hd, 0f, -1f, 0f, u0, v0, u1, v1, shade(front, SHADE_WEST)); tris += 2;
+					voxSideQuad(part, x0, y0, x1, y0, hd, 0f, -1f, 0f, u0, v0, u1, v1, shade(front, SHADE_WEST)); tris += 2;
 				}
 				if (gx == 0 || !opaque[gy * gw + gx - 1]) {
-					voxQuad(part, x0, y0, x0, y1, hd, -1f, 0f, 0f, u0, v0, u1, v1, shade(front, SHADE_WEST)); tris += 2;
+					voxSideQuad(part, x0, y0, x0, y1, hd, -1f, 0f, 0f, u0, v0, u1, v1, shade(front, SHADE_WEST)); tris += 2;
 				}
 				if (gx == gw - 1 || !opaque[gy * gw + gx + 1]) {
-					voxQuad(part, x1, y0, x1, y1, hd, 1f, 0f, 0f, u0, v0, u1, v1, shade(front, SHADE_EAST)); tris += 2;
+					voxSideQuad(part, x1, y0, x1, y1, hd, 1f, 0f, 0f, u0, v0, u1, v1, shade(front, SHADE_EAST)); tris += 2;
 				}
 			}
 		}
@@ -844,29 +890,30 @@ public class DungeonLevel3DRenderer {
 	}
 
 	private static float voxelDepthForItem(Item item) {
-		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Whip) return 0.10f;
-		if (item instanceof Spear || item instanceof Glaive) return 0.12f;
-		if (item instanceof Greataxe || item instanceof Greatsword) return 0.22f;
-		if (item instanceof MeleeWeapon) return 0.16f;
-		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon) return 0.10f;
-		if (item instanceof MagesStaff || item instanceof Quarterstaff) return 0.20f;
-		if (item instanceof Wand) return 0.14f;
-		if (item instanceof Armor) return 0.26f;
-		if (item instanceof Potion) return 0.30f;
-		if (item instanceof Ring) return 0.08f;
-		if (item instanceof Scroll) return 0.06f;
-		if (item instanceof Food) return 0.22f;
-		return 0.18f;
+		//Bug 5: depths roughly halved so sprite faces stay readable.
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Whip) return 0.06f;
+		if (item instanceof Spear || item instanceof Glaive) return 0.08f;
+		if (item instanceof Greataxe || item instanceof Greatsword) return 0.12f;
+		if (item instanceof MeleeWeapon) return 0.09f;
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon) return 0.06f;
+		if (item instanceof MagesStaff || item instanceof Quarterstaff) return 0.11f;
+		if (item instanceof Wand) return 0.08f;
+		if (item instanceof Armor) return 0.14f;
+		if (item instanceof Potion) return 0.16f;
+		if (item instanceof Ring) return 0.05f;
+		if (item instanceof Scroll) return 0.04f;
+		if (item instanceof Food) return 0.12f;
+		return 0.10f;
 	}
 
-	private Model voxelHeapModel(Heap heap, Image sprite, RectF frame, float wTiles, float hTiles) {
+	private Model voxelHeapModel(Heap heap, Image sprite, RectF frame, float wTiles, float hTiles) { //bug 5: depths halved below
 		Item item = null;
 		try { item = heap != null ? heap.peek() : null; } catch (Exception ignored) { }
 		float depth;
 		switch (heap != null ? heap.type : Heap.Type.HEAP) {
-			case CHEST: case LOCKED_CHEST: case CRYSTAL_CHEST: depth = 0.42f; break;
-			case TOMB: depth = 0.38f; break;
-			case SKELETON: case REMAINS: depth = 0.20f; break;
+			case CHEST: case LOCKED_CHEST: case CRYSTAL_CHEST: depth = 0.22f; break;
+			case TOMB: depth = 0.20f; break;
+			case SKELETON: case REMAINS: depth = 0.12f; break;
 			default: depth = voxelDepthForItem(item); break;
 		}
 		return voxelModel(sprite.texture, frame, wTiles, hTiles, depth, spriteDiffuse(sprite));
@@ -997,13 +1044,17 @@ public class DungeonLevel3DRenderer {
 			quadUV(sidePart, x0, yBot, z1, x1, yBot, z1, x1, yTop, z1, x0, yTop, z1,
 				0f, 0f, 1f, sideUvRect, southCol);
 			//crossed blade cards (textured, double-sided via cull off on this part)
-			float bh = Math.max(0.30f, height + 0.18f);
+			//Bug 2: blades only on seen tiles. addLayer already skips
+			//tiles whose fog colour is zero (unseen), so no card is built
+			//there. Blades now sit low at slab top, shorter, so they no
+			//longer float as bright strokes over the void at the edge.
+			float bh = 0.22f;
 			float cx = (x0 + x1) * 0.5f, cz = (z0 + z1) * 0.5f;
 			//card along x
-			quadUV(part, x0 + 0.12f, yTop, cz, x1 - 0.12f, yTop, cz, x1 - 0.12f, yTop + bh, cz, x0 + 0.12f, yTop + bh, cz,
+			quadUV(part, x0 + 0.20f, yTop, cz, x1 - 0.20f, yTop, cz, x1 - 0.20f, yTop + bh, cz, x0 + 0.20f, yTop + bh, cz,
 				0f, 0f, 1f, uv, southCol);
 			//card along z
-			quadUV(part, cx, yTop, z0 + 0.12f, cx, yTop, z1 - 0.12f, cx, yTop + bh, z1 - 0.12f, cx, yTop + bh, z0 + 0.12f,
+			quadUV(part, cx, yTop, z0 + 0.20f, cx, yTop, z1 - 0.20f, cx, yTop + bh, z1 - 0.20f, cx, yTop + bh, z0 + 0.20f,
 				1f, 0f, 0f, uv, eastCol);
 			return;
 		}
@@ -2000,7 +2051,10 @@ public class DungeonLevel3DRenderer {
 		}
 		for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
 			if (mob.sprite == null) continue;
-			if (!mob.sprite.visibleOutOfFFOV && !Dungeon.level.heroFOV[mob.pos]) continue;
+			//Bug 4: also draw mobs on visited (fog-tinted) tiles, not only
+			//heroFOV. The 2D health indicator group stays visible over 3D,
+			//so a mob skipped here showed as a lone green bar with no body.
+			if (!mob.sprite.visibleOutOfFFOV && !Dungeon.level.heroFOV[mob.pos] && fogTint(mob.pos) <= 0f) continue;
 			addCutout(instances, mob.sprite, mob.pos, right, true);
 		}
 
@@ -2079,7 +2133,7 @@ public class DungeonLevel3DRenderer {
 		float cx = (tx + 0.5f) * TILE;
 		float cz = (ty + 0.5f) * TILE;
 
-		Model model = voxelModel(sprite.texture, frame, wTiles, hTiles, actor ? 0.34f : 0.20f, spriteDiffuse(sprite));
+		Model model = voxelModel(sprite.texture, frame, wTiles, hTiles, actor ? 0.16f : 0.10f, spriteDiffuse(sprite)); //bug 5: shallower, faces read at phone size
 		if (model == null) model = billboardModel(sprite, frame, wTiles, hTiles);
 		if (model == null) return;
 
