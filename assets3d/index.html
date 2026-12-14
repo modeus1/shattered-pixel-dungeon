@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Voxel Depths - web bench</title>
+        <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+        <style>
+            html, body {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                height: 100%;
+                background: #000;
+                overflow: hidden;
+            }
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            #canvas {
+                border: none;
+                width: 100%;
+                height: 100%;
+                display: block;
+                touch-action: none;
+            }
+        </style>
+    </head>
+    <body oncontextmenu="return false">
+        <canvas id="canvas"></canvas>
+        <script>
+            function fitCanvas() {
+                var c = document.getElementById('canvas');
+                if (!c) return;
+                c.style.width = window.innerWidth + 'px';
+                c.style.height = window.innerHeight + 'px';
+            }
+            fitCanvas();
+            window.addEventListener('resize', fitCanvas);
+            window.addEventListener('orientationchange', fitCanvas);
+            function start() { main(); }
+            window.addEventListener('load', start);
+        </script>
+        <script type="text/javascript" charset="utf-8" src="app.js"></script>
+    </body>
+</html>
