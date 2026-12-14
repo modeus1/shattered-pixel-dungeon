@@ -86,6 +86,18 @@ public class DungeonTileTable3D {
 		loaded = true;
 		try {
 			FileHandle fh = Gdx.files.classpath(JSON_PATH);
+			// Web bench only: the TeaVM backend cannot read classpath files
+			// (gdx.files.classpath throws), but the bench ships tiles3d.json
+			// as a regular asset. Fall back to the internal (asset) handle
+			// when the classpath handle has no such file, so the height
+			// table loads on web too. Desktop/Android/iOS keep the
+			// classpath file, which exists there, so nothing changes.
+			try {
+				if (!fh.exists()) {
+					FileHandle alt = Gdx.files.internal(JSON_PATH);
+					if (alt != null && alt.exists()) fh = alt;
+				}
+			} catch (Exception ignored) { }
 			JsonValue root = new JsonReader().parse(fh);
 			for (JsonValue t : root.get("tiles")) {
 				int index = t.getInt("index");

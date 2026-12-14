@@ -97,6 +97,8 @@ public class WebBenchLauncher { // retrigger build
 		System.err.println("WEBBENCH " + msg);
 	}
 	private static boolean staged;
+	private static Mob benchRat;
+	private static int benchRatPos=-1, benchItemPos=-1;
 	private static void stageBench() {
 		if (staged || Dungeon.level == null || Dungeon.hero == null) return;
 		// wait until in GameScene (level created)
@@ -120,10 +122,12 @@ public class WebBenchLauncher { // retrigger build
 			if (ratPos>=0) {
 				Rat rat = new Rat();
 				rat.pos = ratPos;
+				benchRat = rat; benchRatPos = ratPos;
 				GameScene.add(rat); // creates sprite via sprite(), adds to mobs group, schedules actor
 				logBoot("staged rat at "+ratPos+" hp="+rat.HP);
 			}
 			if (itemPos>=0) {
+				benchItemPos = itemPos;
 				PotionOfHealing pot = new PotionOfHealing();
 				Dungeon.level.drop(pot, itemPos);
 				logBoot("staged potion at "+itemPos);
@@ -142,13 +146,69 @@ public class WebBenchLauncher { // retrigger build
 		try {
 			if (Dungeon.level==null||Dungeon.hero==null) return;
 			int cnt=0; if(Dungeon.hero.belongings!=null && Dungeon.hero.belongings.backpack!=null) cnt=Dungeon.hero.belongings.backpack.items.size();
-			String mobInfo="none";
-			if(Dungeon.level.mobs!=null) for(Mob m: Dungeon.level.mobs){ if(m!=null){ mobInfo=m.getClass().getSimpleName()+"@"+m.pos+" HP="+//HP
-m.HP+"/"+m.HT; break; } }
-			logBoot("state depth="+Dungeon.depth+" hero="+Dungeon.hero.pos+" HP="+Dungeon.hero.HP+" items="+cnt+" firstMob="+mobInfo+" exit="+Dungeon.level.exit()+" scene="+(Game.scene()!=null?Game.scene().getClass().getSimpleName():"null"));
+			String ratInfo="RID=none";
+			boolean ratAlive=false;
+			if (benchRat!=null) {
+				ratAlive = Dungeon.level.mobs!=null && Dungeon.level.mobs.contains(benchRat);
+				ratInfo="rat@"+benchRat.pos+" HP="+benchRat.HP+"/"+benchRat.HT+" alive="+ratAlive+" st="+(benchRat.state!=null?benchRat.state.getClass().getSimpleName():"?");
+			}
+			String proj="";
+			try {
+				if (Game.scene()!=null && Game.scene().camera3D()!=null) {
+					com.watabou.noosa.Camera3D c3 = Game.scene().camera3D();
+					int w=Dungeon.level.width();
+					proj = " ratPx="+project(c3, benchRat!=null?benchRat.pos:benchRatPos, w)+" itemPx="+project(c3, benchItemPos, w)+" exitPx="+project(c3, Dungeon.level.exit(), w)+" exitStepPx="+project(c3, exitStep(), w)+" exitStep="+exitStep()+" stepTerr="+(exitStep()>=0?Dungeon.level.map[exitStep()]:-1)+"/"+(exitStep()>=0&&Dungeon.level.passable[exitStep()]?1:0)+" heroPx="+project(c3, Dungeon.hero.pos, w);
+				}
+			} catch(Throwable e){ proj=" projErr="+e; }
+			String nbInfo="";
+			try{ int ww=Dungeon.level.width(); int hp0=Dungeon.hero.pos; int[] offs={0,-1,1,-ww,ww,-ww-1,-ww+1,ww-1,ww+1}; String[] names={"C","W","E","N","S","NW","NE","SW","SE"}; StringBuilder sb=new StringBuilder(); for(int i=0;i<offs.length;i++){ int c=hp0+offs[i]; if(c>=0&&c< Dungeon.level.map.length){ sb.append(names[i]).append(":t").append(Dungeon.level.map[c]).append("/p").append(Dungeon.level.passable[c]?1:0).append(" "); } } nbInfo=" NB["+sb+"]"; }catch(Throwable e){ nbInfo=" NBerr"; }
+			logBoot("state depth="+Dungeon.depth+" hero="+Dungeon.hero.pos+" HP="+Dungeon.hero.HP+" items="+cnt+" "+ratInfo+" itemPos="+benchItemPos+" exit="+Dungeon.level.exit()+" scene="+(Game.scene()!=null?Game.scene().getClass().getSimpleName():"null")+nbInfo+proj);
 		} catch(Throwable e){ logBoot("logState err "+e); }
 	}
-
+	private static int exitStep(){
+		try{
+			int from=Dungeon.hero.pos, to=Dungeon.level.exit();
+			if(from==to) return to;
+			int w=Dungeon.level.width(), h=Dungeon.level.height();
+			// bench-only BFS over every tile the hero could walk (passable or door/exit), ignoring fog: only used to log a tap point.
+			int[] prev=new int[w*h]; java.util.Arrays.fill(prev,-2);
+			int[] q=new int[w*h]; int head=0,tail=0; q[tail++]=from; prev[from]=-1;
+			while(head<tail){
+				int s=q[head++]; if(s==to) break;
+				int sx=s%w, sy=s/w;
+				int[] nb={s-1,s+1,s-w,s+w,s-w-1,s-w+1,s+w-1,s+w+1};
+				for(int n: nb){
+					if(n<0||n>=w*h) continue; int nx=n%w, ny=n/w;
+					if(Math.abs(nx-sx)>1||Math.abs(ny-sy)>1) continue;
+					if(prev[n]!=-2) continue;
+					int terr=Dungeon.level.map[n];
+					boolean walk = Dungeon.level.passable[n] || terr==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.DOOR || terr==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.OPEN_DOOR || terr==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.EXIT || terr==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.LOCKED_EXIT || terr==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.UNLOCKED_EXIT || terr==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.ENTRANCE || n==to;
+					if(!walk) continue;
+					// No diagonal corner-cutting: a diagonal step is only legal,
+					// in the real game, when both orthogonal neighbours are
+					// walkable. PathFinder does the same check. Without it the
+					// logged "next step" was a tile the hero can never enter.
+					int ddx=nx-sx, ddy=ny-sy;
+					if(ddx!=0 && ddy!=0){
+						int ox=s+ddx, oy=s+ddy*w;
+						if(!(Dungeon.level.passable[ox]||Dungeon.level.map[ox]==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.OPEN_DOOR)) continue;
+						if(!(Dungeon.level.passable[oy]||Dungeon.level.map[oy]==com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.OPEN_DOOR)) continue;
+					}
+					prev[n]=s; q[tail++]=n;
+				}
+			}
+			if(prev[to]==-2) return to;
+			int cur=to; while(prev[cur]!=from && prev[cur]!=-1) cur=prev[cur];
+			return cur;
+		}catch(Throwable e){}
+		return Dungeon.level.exit();
+	}
+	private static String project(com.watabou.noosa.Camera3D c3, int pos, int w){
+		if(pos<0) return "none";
+		com.badlogic.gdx.math.Vector3 v=new com.badlogic.gdx.math.Vector3((pos%w)+0.5f, 0f, (pos/w)+0.5f);
+		c3.camera.project(v);
+		return ((int)v.x)+","+((int)v.y);
+	}
 	private static void startBenchRun() {
 		GamesInProgress.selectedClass = HeroClass.WARRIOR;
 		GamesInProgress.curSlot = 1;
