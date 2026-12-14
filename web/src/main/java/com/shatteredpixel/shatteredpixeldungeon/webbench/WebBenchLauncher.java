@@ -224,6 +224,10 @@ public class WebBenchLauncher { // retrigger build fix22
 				}
 				if(opened>0){ GameScene.updateMap(); Dungeon.observe(); logBoot("opened doors="+opened); }
 			} catch(Throwable e){ logBoot("doors err "+e); }
+			// Bench-only look fix: mark every seen tile visited so the 3D
+			// renderer stops treating in-FOV corners as unseen. The 2D
+			// fog overlay still applies its own dimming on top.
+			com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonLevel3DRenderer.flipSeenTilesToVisible();
 			staged = true;
 			Dungeon.observe();
 		} catch(Throwable e){ logBoot("stageBench err "+e); }

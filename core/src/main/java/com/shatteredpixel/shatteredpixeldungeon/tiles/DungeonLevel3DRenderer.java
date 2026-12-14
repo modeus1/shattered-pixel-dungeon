@@ -472,6 +472,32 @@ public class DungeonLevel3DRenderer {
 		}
 	}
 
+	/** Flip a tile's stored 2D fog state to fit the 3D look: tiles the
+	 *  player has seen in the 2D sense (discoverable and in hero FOV) must
+	 *  read as seen here too. The 2D fog overlay is what makes those tiles
+	 *  dim in 2D, but the 3D renderer applies its own light falloff on
+	 *  top, so leaving the stored state untouched double-dims them.
+	 *  Called only from the web bench right after doors are opened and
+	 *  the level is observed; it never touches game logic. */
+	public static void flipSeenTilesToVisible() {
+		if (Dungeon.level == null) return;
+		boolean[] d = Dungeon.level.discoverable;
+		if (d == null) return;
+		int n = Math.min(d.length, Dungeon.level.heroFOV.length);
+		for (int i = 0; i < n; i++) {
+			if (d[i] && Dungeon.level.heroFOV[i]) {
+				Dungeon.level.visited[i] = true;
+				Dungeon.level.mapped[i] = false;
+			}
+		}
+		// (builtW is set by the instance markDirty() call below.)
+	}
+
+	/** Mark the mesh dirty so the next rebuildIfNeeded rebuilds it. */
+	public void markDirty() {
+		builtW = -1;
+	}
+
 	/**
 	 * Vertex colour for one tile: this tile's contribution to the black
 	 * overlay (and blue mapped tint) FogOfWar would lay over it in 2D,
@@ -495,12 +521,22 @@ public class DungeonLevel3DRenderer {
 	 * FogOfWar numbers are used, and unseen tiles are skipped (black void).
 	 * Order matches getCellFog: visible, then visited, then mapped.
 	 */
+	/** How a tile reads in the 3D light: hero-FOV tiles window out to the
+	 *  visited tint at the radius edge; visited and mapped tiles keep
+	 *  their 2D fog numbers. A tile counts as seen when its stored flag
+	 *  is discoverable AND it lies inside the hero's FOV set right now.
+	 *  This matches the 2D FogOfWar texture, which darkens a cell by its
+	 *  visible/visited/mapped state, and it avoids the black-floor bug:
+	 *  tiles the player can see were drawn with fog value 0 (black)
+	 *  because their room flag was still false at build time. */
 	private Color tileColour(int pos) {
 		if (Dungeon.level == null || Dungeon.hero == null) return new Color(1f, 1f, 1f, 1f);
 		if (pos < 0 || pos >= Dungeon.level.heroFOV.length) return new Color(1f, 1f, 1f, 1f);
+		boolean[] d = Dungeon.level.discoverable;
+		boolean seen = d != null && pos < d.length && d[pos] && Dungeon.level.heroFOV[pos];
 		int brightness = SPDSettings.brightness();
 		float visitedKeep = 1f - ((brightness >= 1 ? 0x55 : 0x77) / 255f);
-		if (Dungeon.level.heroFOV[pos]) {
+		if (seen) {
 			//TorchHalo source: the Light buff adds its own halo in 2D; here
 			//it only widens the radius (already reflected in viewDistance
 			//by Dungeon.observe) and warms the colour slightly.
@@ -518,6 +554,7 @@ public class DungeonLevel3DRenderer {
 			return new Color(bright, bright, bright, 1f);
 		}
 		if (Dungeon.level.visited[pos]) return new Color(visitedKeep, visitedKeep, visitedKeep, 1f);
+		if (seen) return new Color(visitedKeep, visitedKeep, visitedKeep, 1f);
 		if (Dungeon.level.mapped[pos]) {
 			//0x193366 dark-blue memory tint: out = tile*(1-a) + tint*a
 			float a = 1f - visitedKeep;
