@@ -30,8 +30,14 @@ import com.badlogic.gdx.graphics.VertexAttributes;
 import com.badlogic.gdx.graphics.g3d.Material;
 import com.badlogic.gdx.graphics.g3d.Model;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
+import com.badlogic.gdx.graphics.g3d.Environment;
+import com.badlogic.gdx.graphics.g3d.environment.PointLight;
 import com.badlogic.gdx.graphics.g3d.attributes.BlendingAttribute;
+import com.badlogic.gdx.graphics.g3d.attributes.IntAttribute;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
+import com.badlogic.gdx.graphics.GLTexture;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.g3d.utils.TextureDescriptor;
 import com.badlogic.gdx.graphics.g3d.attributes.TextureAttribute;
 import com.badlogic.gdx.graphics.g3d.utils.MeshPartBuilder;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
@@ -163,13 +169,78 @@ public class DungeonLevel3DRenderer {
 
 	static Texture gdxTexture(SmartTexture st) {
 		if (st == null || st.bitmap == null) return null;
+		//Do not cache a copy of a texture whose pixels are not ready yet.
+		//On web a SmartTexture can exist with a correctly sized Pixmap
+		//whose bytes are still blank; copying it once and caching the
+		//copy forever makes that sheet black for the whole session
+		//(the warrior sheet: hero invisible while its 2D sprite, drawn
+		//from the live SmartTexture after upload, shows fine).
+		if (copyBlank(st.bitmap)) return null;
 		Texture t = gdxTexCache.get(st);
 		if (t == null) {
-			t = new Texture(st.bitmap);
+			//Copy the pixels into a fresh Pixmap instead of wrapping SPD's
+			//bitmap directly. On web the game loads assets very early, before
+			//the GL context exists; a Texture built from that Pixmap then
+			//uploads an empty image when first bound, so every mesh samples
+			//black. A fresh copy made here (first draw, context live) uploads
+			//the real pixels. Pixmap.getPixel returns RGBA8888 on every
+			//platform, which keeps the byte order right on web too.
+			Pixmap src = st.bitmap;
+			Pixmap copy = copyViaPixels(src);
+			t = new Texture(copy);
+			copy.dispose();
 			t.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
 			gdxTexCache.put(st, t);
 		}
 		return t;
+	}
+
+	/** Per-pixel copy via setPixel/getPixel. On the web backend the
+	 *  Pixmap.drawPixmap copy swaps channels in the destination buffer
+	 *  (tiles upload dark/green, floor reads black), while setPixel/
+	 *  getPixel round-trip correctly (bench probe: 11223344/aabbccdd).
+	 *  Used for every 3D texture copy; the 2D path is unchanged. */
+	private static Pixmap copyViaPixels(Pixmap src) {
+		Pixmap copy = new Pixmap(src.getWidth(), src.getHeight(), Pixmap.Format.RGBA8888);
+		copy.setBlending(Pixmap.Blending.None);
+		for (int y = 0; y < src.getHeight(); y++) {
+			for (int x = 0; x < src.getWidth(); x++) {
+				copy.drawPixel(x, y, src.getPixel(x, y));
+			}
+		}
+		return copy;
+	}
+
+	/** True while a pixmap holds no visible pixel yet (sampled coarse grid,
+	 *  alpha-aware). Cheap enough per call site: called once per cached
+	 *  texture lookup, never per pixel of the level mesh. */
+	private static boolean copyBlank(Pixmap pm) {
+		try {
+			int w = pm.getWidth(), h = pm.getHeight();
+			if (w <= 0 || h <= 0) return true;
+			int stepX = Math.max(1, w / 32), stepY = Math.max(1, h / 32);
+			for (int y = 0; y < h; y += stepY) {
+				for (int x = 0; x < w; x += stepX) {
+					int p = pm.getPixel(x, y);
+					int a = (p >>> 24) & 0xFF;
+					if (a == 0) continue;
+					if (((p >>> 16) & 0xFF) > 8 || ((p >>> 8) & 0xFF) > 8 || (p & 0xFF) > 8) return false;
+				}
+			}
+			return true;
+		} catch (Exception e) {
+			return false;
+		}
+	}
+
+	/** Bind a libGDX texture through its descriptor, never the raw texture.
+	 *  ModelBatch would otherwise upload a texture built before the GL
+	 *  context existed as an empty image. */
+	static TextureDescriptor desc(Texture t) {
+		TextureDescriptor d = new TextureDescriptor((com.badlogic.gdx.graphics.Texture) t);
+		d.magFilter = Texture.TextureFilter.Nearest;
+		d.minFilter = Texture.TextureFilter.Nearest;
+		return d;
 	}
 
 	// ------------------------------------------------------------------
@@ -428,7 +499,7 @@ public class DungeonLevel3DRenderer {
 		if (Dungeon.level == null || Dungeon.hero == null) return new Color(1f, 1f, 1f, 1f);
 		if (pos < 0 || pos >= Dungeon.level.heroFOV.length) return new Color(1f, 1f, 1f, 1f);
 		int brightness = SPDSettings.brightness();
-		float visitedKeep = 1f - ((brightness >= 1 ? 0x77 : 0x99) / 255f);
+		float visitedKeep = 1f - ((brightness >= 1 ? 0x55 : 0x77) / 255f);
 		if (Dungeon.level.heroFOV[pos]) {
 			//TorchHalo source: the Light buff adds its own halo in 2D; here
 			//it only widens the radius (already reflected in viewDistance
@@ -442,7 +513,9 @@ public class DungeonLevel3DRenderer {
 			float f2 = falloff * falloff;
 			float k = visitedKeep + (1f - visitedKeep) * Math.min(1f, f2);
 			if (lit) return new Color(k, k * 0.93f, k * 0.82f, 1f);
-			return new Color(k, k, k, 1f);
+			float pool = 0.18f * Math.max(0f, falloff - 0.25f) / 0.75f;
+			float bright = Math.min(1f, k + pool);
+			return new Color(bright, bright, bright, 1f);
 		}
 		if (Dungeon.level.visited[pos]) return new Color(visitedKeep, visitedKeep, visitedKeep, 1f);
 		if (Dungeon.level.mapped[pos]) {
@@ -511,7 +584,11 @@ public class DungeonLevel3DRenderer {
 		{ Color sc = sideColour(tilesTex, uv, visual); sideCol = new Color(sc.r*fogMul.r, sc.g*fogMul.g, sc.b*fogMul.b, 1f); }
 		//doors: threshold floor + short lintel, never a solid block
 		if (look == DungeonTileTable3D.Look.DOOR) {
-			addQuad(part, x0, yBot, z0, x1, yBot, z0, x1, yBot, z1, x0, yBot, z1,
+			//top-face winding must be CCW seen from above (normal +y):
+			//NW, SW, SE, NE. The old NW, NE, SE, SW order wound the
+			//geometric normal to -y, so GL back-face culling removed
+			//every floor top (black floor in the web bench).
+			addQuad(part, x0, yBot, z0, x0, yBot, z1, x1, yBot, z1, x1, yBot, z0,
 				0f, 1f, 0f, uv, topCol);
 			//south lintel face only (the face the camera approaches from)
 			addQuad(part, x0, height * 0.55f, z1, x1, height * 0.55f, z1,
@@ -520,8 +597,9 @@ public class DungeonLevel3DRenderer {
 			return;
 		}
 
-		//top face (textured)
-		addQuad(part, x0, yTop, z0, x1, yTop, z0, x1, yTop, z1, x0, yTop, z1,
+		//top face (textured); winding NW, SW, SE, NE so the face is
+		//front-facing from above (see door threshold note above)
+		addQuad(part, x0, yTop, z0, x0, yTop, z1, x1, yTop, z1, x1, yTop, z0,
 			0f, 1f, 0f, uv, topCol);
 
 		//four sides, plain palette-tinted colour, slightly shaded per face
@@ -658,9 +736,9 @@ public class DungeonLevel3DRenderer {
 			float u0 = x * 0.5f, u1 = (x + 1) * 0.5f;
 			float v0 = off + y * 0.5f, v1 = off + (y + 1) * 0.5f;
 			short i1 = part.vertex(x0, yy, z0, 0f, 1f, 0f, u0, v0);
-			short i2 = part.vertex(x1, yy, z0, 0f, 1f, 0f, u1, v0);
+			short i2 = part.vertex(x0, yy, z1, 0f, 1f, 0f, u0, v1);
 			short i3 = part.vertex(x1, yy, z1, 0f, 1f, 0f, u1, v1);
-			short i4 = part.vertex(x0, yy, z1, 0f, 1f, 0f, u0, v1);
+			short i4 = part.vertex(x1, yy, z0, 0f, 1f, 0f, u1, v0);
 			part.rect(i1, i2, i3, i4);
 		}
 		waterModel = mb.end();
@@ -754,6 +832,24 @@ public class DungeonLevel3DRenderer {
 		Gdx.gl.glDisable(GL20.GL_DEPTH_TEST);
 	}
 
+	private Environment lightEnvCache;
+	private Environment lightEnv() {
+		Environment e = new Environment();
+		if (Dungeon.hero != null && Dungeon.level != null) {
+			int hx = Dungeon.hero.pos % Dungeon.level.width();
+			int hy = Dungeon.hero.pos / Dungeon.level.width();
+			// NOTE: lightEnv is kept for reference but is no longer passed to
+			// ModelBatch. DefaultShader turns lighting on when an environment
+			// is present, which REPLACES the v_color (tileColour) contribution
+			// with tex*materialDiffuse*lightDiffuse, making tiles near-black.
+			// Tile light comes from tileColour (fogMul) vertex colours only.
+			// This method is unused; hero light is baked into vertex colours.
+			e.add(new PointLight().set(1f, 0.95f, 0.85f, hx + 0.5f, 2.2f, hy + 0.5f, 9f));
+		}
+		lightEnvCache = e;
+		return e;
+	}
+
 	private static Field groupMembers;
 
 	@SuppressWarnings("unchecked")
@@ -838,7 +934,7 @@ public class DungeonLevel3DRenderer {
 		Model model = billboardModel(p.texture, frame, wTiles, hTiles, c.r, c.g, c.b, c.a);
 		if (model == null) return;
 		ModelInstance inst = new ModelInstance(model);
-		float yaw = (float) Math.atan2(right.x, right.z);
+		float yaw = (float) Math.atan2(-right.z, right.x);
 		inst.transform.setToTranslation(new Vector3(p.x / DungeonTilemap.SIZE, 0.1f, p.y / DungeonTilemap.SIZE));
 		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
 		out.add(inst);
@@ -868,7 +964,7 @@ public class DungeonLevel3DRenderer {
 		Model model = billboardModel(img.texture, frame, wTiles, hTiles, spriteTint(img));
 		if (model == null) return;
 		ModelInstance inst = new ModelInstance(model);
-		float yaw = (float) Math.atan2(right.x, right.z);
+		float yaw = (float) Math.atan2(-right.z, right.x);
 		inst.transform.setToTranslation(new Vector3(wx, 0.1f, wz));
 		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
 		if (img.flipHorizontal) inst.transform.scale(-1f, 1f, 1f);
@@ -897,7 +993,7 @@ public class DungeonLevel3DRenderer {
 		float ang = (float) Math.toRadians(img.angle); //2D screen angle, +y down
 		//world direction: east = +x, south = +z (2D +y is south on the ground)
 		float dx = (float) Math.cos(ang), dz = (float) Math.sin(ang);
-		float yaw = (float) Math.atan2(dx, dz);
+		float yaw = (float) Math.atan2(-dz, dx); //local +x (length after Z-tip) onto beam dir
 		//the card model spans y=0..h and x=-w/2..w/2; rotate it so its width
 		//runs along the beam and translate its base to the start point, at
 		//hand height, so a north beam draws north on the ground plane.
@@ -925,7 +1021,7 @@ public class DungeonLevel3DRenderer {
 		Model model = billboardModel(p.texture, frame, wTiles, hTiles, pc.r, pc.g, pc.b, pc.a);
 		if (model == null) return;
 		ModelInstance inst = new ModelInstance(model);
-		float yaw = (float) Math.atan2(right.x, right.z);
+		float yaw = (float) Math.atan2(-right.z, right.x);
 		inst.transform.setToTranslation(new Vector3(p.x / DungeonTilemap.SIZE, 0.55f, p.y / DungeonTilemap.SIZE));
 		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
 		out.add(inst);
@@ -1036,7 +1132,7 @@ public class DungeonLevel3DRenderer {
 		Model model = billboardModel(sprite, frame, wTiles, hTiles);
 		if (model == null) return;
 		ModelInstance inst = new ModelInstance(model);
-		float yaw = (float) Math.atan2(right.x, right.z);
+		float yaw = (float) Math.atan2(-right.z, right.x);
 		inst.transform.setToTranslation(new Vector3(cx, lift, cz));
 		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
 		if (sprite.flipHorizontal) inst.transform.scale(-1f, 1f, 1f);
@@ -1047,7 +1143,7 @@ public class DungeonLevel3DRenderer {
 		Model m = sparkModel(radius);
 		if (m == null) return;
 		ModelInstance inst = new ModelInstance(m);
-		float yaw = (float) Math.atan2(right.x, right.z);
+		float yaw = (float) Math.atan2(-right.z, right.x);
 		inst.transform.setToTranslation(new Vector3(cx, cy, cz));
 		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
 		out.add(inst);
@@ -1160,7 +1256,7 @@ public class DungeonLevel3DRenderer {
 		float sideX = -dz, sideZ = dx;
 		float px = (hx + 0.5f) + dx * reach * 0.5f + sideX * 0.22f;
 		float pz = (hy + 0.5f) + dz * reach * 0.5f + sideZ * 0.22f;
-		float yaw = (float) Math.atan2(right.x, right.z);
+		float yaw = (float) Math.atan2(-right.z, right.x);
 		float targetYaw = (float) Math.atan2(dx, dz);
 		float relYaw = targetYaw - yaw;
 		while (relYaw > Math.PI) relYaw -= (float) (2 * Math.PI);
@@ -1249,7 +1345,7 @@ public class DungeonLevel3DRenderer {
 		float px = (hx + 0.5f) + fx * 0.28f;
 		float pz = (hy + 0.5f) + 0.10f;
 		ModelInstance inst = new ModelInstance(model);
-		float yaw = (float) Math.atan2(right.x, right.z);
+		float yaw = (float) Math.atan2(-right.z, right.x);
 		inst.transform.setToTranslation(new Vector3(px, 0.45f, pz));
 		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
 		if (flip) inst.transform.scale(-1f, 1f, 1f);
@@ -1419,7 +1515,7 @@ public class DungeonLevel3DRenderer {
 			ModelInstance inst = new ModelInstance(model);
 			float wx = (ms.x + ms.width() / 2f) / DungeonTilemap.SIZE;
 			float wz = (ms.y + ms.height() / 2f) / DungeonTilemap.SIZE;
-			float yaw = (float) Math.atan2(right.x, right.z);
+			float yaw = (float) Math.atan2(-right.z, right.x);
 			inst.transform.setToTranslation(new Vector3(wx, 0.55f, wz));
 			inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
 			inst.transform.rotate(Vector3.Z, ms.angle);
@@ -1525,7 +1621,7 @@ public class DungeonLevel3DRenderer {
 		//into the ground plane), so the hero and mobs stay readable as
 		//flat figures seen from above, like the 2D map.
 		float baseY = actor ? 0f : 0.02f;
-		float yaw = (float) Math.atan2(right.x, right.z);
+		float yaw = (float) Math.atan2(-right.z, right.x);
 		float cx0 = (pos % Dungeon.level.width() + 0.5f) * TILE;
 		float cz0 = (pos / Dungeon.level.width() + 0.5f) * TILE;
 		if (flatCards) {
@@ -1617,7 +1713,8 @@ public class DungeonLevel3DRenderer {
 		Material mat = new Material(
 			TextureAttribute.createDiffuse(gdxTex),
 			ColorAttribute.createDiffuse(new Color(tr, tg, tb, ta)),
-			new BlendingAttribute(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA));
+			new BlendingAttribute(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA),
+			IntAttribute.createCullFace(0));
 		VertexAttributes attrs = new VertexAttributes(
 			VertexAttribute.Position(),
 			VertexAttribute.Normal(),

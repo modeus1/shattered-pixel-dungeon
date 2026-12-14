@@ -26,7 +26,10 @@ import com.watabou.gltextures.SmartTexture;
 import com.watabou.glwrap.Matrix;
 import com.watabou.glwrap.Quad;
 import com.watabou.glwrap.Vertexbuffer;
+import com.watabou.utils.DeviceCompat;
+import com.watabou.utils.PlatformSupport;
 import com.watabou.utils.RectF;
+import com.watabou.noosa.Game;
 
 import java.nio.Buffer;
 import java.nio.FloatBuffer;
@@ -338,21 +341,82 @@ public class BitmapText extends Visual {
 		
 		private boolean colorNotMatch(Pixmap pixmap, int x, int y, int color) {
 			int pixel = pixmap.getPixel(x, y);
+			if (DeviceCompat.isWebGL()) {
+				//fix9: backend-web's wasm getPixel returns ABGR-packed
+				//bytes (alpha in the low byte). Normalise before the
+				//alpha-aware background test below, or transparent
+				//columns read as ink and every glyph frame shifts.
+				try {
+					Object ps = Game.platform;
+					java.lang.reflect.Method dm = ps.getClass().getMethod("detectWebPixelSwap");
+					Object r = dm.invoke(ps);
+					if (r instanceof Boolean && (Boolean) r) pixel = Integer.reverseBytes(pixel);
+				} catch (Exception e) { }
+			}
 			if ((pixel & 0xFF) == 0) {
 				return color != 0;
 			}
-			return pixel != color;
+		return pixel != color;
 		}
 		
+		public void useFrames(java.util.Map<Character, RectF> rgbFrames) {
+			frames.clear();
+			for (java.util.Map.Entry<Character, RectF> e : rgbFrames.entrySet()) {
+				frames.put(e.getKey(), e.getValue());
+			}
+			if (!frames.containsKey('?')) {
+				frames.put('?', new RectF(0, 0, 0.01f, 0.125f));
+			}
+		}
 		public static Font colorMarked( SmartTexture tex, int color, String chars ) {
 			Font font = new Font( tex );
-			font.splitBy( tex.bitmap, tex.height, color, chars );
+			if (DeviceCompat.isWebGL()) {
+				// Web: tex.bitmap may be the ink sheet (WebPlatformSupport)
+				// or the original with broken getPixel byte order. Try the
+				// RGB-frame method first; if it returns an empty map, fall
+				// back to normal splitBy on whatever bitmap is present.
+				try {
+					java.lang.reflect.Method m = Game.platform.getClass().getMethod("getRGBFontFrames");
+					Object frames = m.invoke(Game.platform);
+					@SuppressWarnings("unchecked")
+					java.util.Map<Character, RectF> fm = (java.util.Map<Character, RectF>) frames;
+					if (fm != null && !fm.isEmpty()) {
+						font.useFrames(fm);
+					} else {
+						font.splitBy( tex.bitmap, tex.height, color, chars );
+					}
+				} catch (Exception e) {
+					font.splitBy( tex.bitmap, tex.height, color, chars );
+				}
+			} else {
+				font.splitBy( tex.bitmap, tex.height, color, chars );
+			}
 			return font;
 		}
 		 
 		public static Font colorMarked( SmartTexture tex, int height, int color, String chars ) {
 			Font font = new Font( tex );
-			font.splitBy( tex.bitmap, height, color, chars );
+			if (DeviceCompat.isWebGL()) {
+				// Same web path as the draw()-only overload below: PixelScene
+				// pixelFont uses THIS overload, and it was missing the RGB
+				// fallback, so the pixel font segmented with the broken web
+				// getPixel byte order while the fallback sat unused.
+				try {
+					java.lang.reflect.Method m = Game.platform.getClass().getMethod("getRGBFontFrames");
+					Object frames = m.invoke(Game.platform);
+					@SuppressWarnings("unchecked")
+					java.util.Map<Character, RectF> fm = (java.util.Map<Character, RectF>) frames;
+					if (fm != null && !fm.isEmpty()) {
+						font.useFrames(fm);
+					} else {
+						font.splitBy( tex.bitmap, height, color, chars );
+					}
+				} catch (Exception e) {
+					font.splitBy( tex.bitmap, height, color, chars );
+				}
+			} else {
+				font.splitBy( tex.bitmap, height, color, chars );
+			}
 			return font;
 		}
 		

@@ -26,7 +26,7 @@ import com.watabou.utils.FileUtils;
 
 /** Bench-only launcher: real :core game on TeaVM, straight into a 3D run.
  *  One level (Sewers via a normal new run), 3D view on. No changes to shared code. */
-public class WebBenchLauncher { // retrigger build
+public class WebBenchLauncher { // retrigger build fix22
 
 	public static void main(String[] args) {
 		Game.version = "4.0.3-webbench";
@@ -66,6 +66,7 @@ public class WebBenchLauncher { // retrigger build
 				logBoot("bench create: super.create done");
 				// Bench defaults: 3D on so the look under test is what loads.
 				// (Settings need the running app; see note in main above.)
+				SPDSettings.brightness(1);
 				SPDSettings.view3D(true);
 				SPDSettings.tilt3D(3);
 				SPDSettings.yaw3D(0);
@@ -241,7 +242,64 @@ public class WebBenchLauncher { // retrigger build
 			} catch(Throwable e){ proj=" projErr="+e; }
 			String nbInfo="";
 			try{ int ww=Dungeon.level.width(); int hp0=Dungeon.hero.pos; int[] offs={0,-1,1,-ww,ww,-ww-1,-ww+1,ww-1,ww+1}; String[] names={"C","W","E","N","S","NW","NE","SW","SE"}; StringBuilder sb=new StringBuilder(); for(int i=0;i<offs.length;i++){ int c=hp0+offs[i]; if(c>=0&&c< Dungeon.level.map.length){ sb.append(names[i]).append(":t").append(Dungeon.level.map[c]).append("/p").append(Dungeon.level.passable[c]?1:0).append(" "); } } nbInfo=" NB["+sb+"]"; }catch(Throwable e){ nbInfo=" NBerr"; }
-			logBoot("state depth="+Dungeon.depth+" hero="+Dungeon.hero.pos+" HP="+Dungeon.hero.HP+" items="+cnt+" "+ratInfo+tgtInfo+" itemPos="+benchItemPos+" exit="+Dungeon.level.exit()+" scene="+(Game.scene()!=null?Game.scene().getClass().getSimpleName():"null")+nbInfo+proj);
+			String heroInfo="";
+			try{
+				if(Dungeon.hero.sprite!=null){
+					com.watabou.noosa.Image hs=Dungeon.hero.sprite;
+					String tw = hs.texture!=null ? (hs.texture.width+"x"+hs.texture.height) : "null";
+					String fs="null"; try{ Object fr=hs.frame(); if(fr!=null) fs=fr.toString(); }catch(Throwable e2){}
+					heroInfo=" heroVis="+hs.visible+" heroExists="+hs.exists+" heroTex="+tw+" heroFrame="+fs;
+				} else heroInfo=" heroSprite=null";
+			}catch(Throwable e){ heroInfo=" heroErr="+e; }
+			//fix9 diagnostics, once per state line (bench only): light inputs,
+			//level-texture brightness, and the web Pixmap byte order probe
+			//(setPixel/getPixel round-trip + known ink/blank pixels).
+			try{
+				int hp=Dungeon.hero.pos;
+				com.badlogic.gdx.graphics.Pixmap probe=new com.badlogic.gdx.graphics.Pixmap(2,1,com.badlogic.gdx.graphics.Pixmap.Format.RGBA8888);
+				probe.setColor(0x11223344); probe.drawPixel(0,0); probe.drawPixel(1,0,0xAABBCCDD);
+				long rt1=probe.getPixel(0,0)&0xffffffffL, rt2=probe.getPixel(1,0)&0xffffffffL;
+				probe.dispose();
+				com.badlogic.gdx.graphics.Pixmap font=new com.badlogic.gdx.graphics.Pixmap(com.badlogic.gdx.Gdx.files.internal("fonts/pixel_font.png"));
+				long f0=font.getPixel(0,0)&0xffffffffL, f4=font.getPixel(4,0)&0xffffffffL, f100=font.getPixel(100,4)&0xffffffffL;
+				//fix11: same pixel through drawPixmap vs per-pixel copy
+				com.badlogic.gdx.graphics.Pixmap viaDraw=new com.badlogic.gdx.graphics.Pixmap(font.getWidth(),font.getHeight(),com.badlogic.gdx.graphics.Pixmap.Format.RGBA8888);
+				viaDraw.setBlending(com.badlogic.gdx.graphics.Pixmap.Blending.None); viaDraw.drawPixmap(font,0,0);
+				com.badlogic.gdx.graphics.Pixmap viaPix=new com.badlogic.gdx.graphics.Pixmap(font.getWidth(),font.getHeight(),com.badlogic.gdx.graphics.Pixmap.Format.RGBA8888);
+				viaPix.setBlending(com.badlogic.gdx.graphics.Pixmap.Blending.None);
+				for(int yy=0;yy<font.getHeight();yy++) for(int xx=0;xx<font.getWidth();xx++) viaPix.drawPixel(xx,yy,font.getPixel(xx,yy));
+				String cp=" draw4="+Long.toHexString(viaDraw.getPixel(4,1)&0xffffffffL)+"/"+Long.toHexString(viaDraw.getPixel(4,3)&0xffffffffL)+" pix4="+Long.toHexString(viaPix.getPixel(4,1)&0xffffffffL)+"/"+Long.toHexString(viaPix.getPixel(4,3)&0xffffffffL)+" draw100="+Long.toHexString(viaDraw.getPixel(100,4)&0xffffffffL)+" pix100="+Long.toHexString(viaPix.getPixel(100,4)&0xffffffffL);
+				viaDraw.dispose(); viaPix.dispose();
+				//fix12: raw buffer bytes of a known pixel (font (4,1) is
+				//white ink, (4,0) is black outline, (0,0) is transparent)
+				try{
+					java.nio.ByteBuffer fb=font.getPixels();
+					int w=font.getWidth();
+					StringBuilder sb=new StringBuilder();
+					int[][] pts={{0,0},{4,0},{4,1},{4,3},{100,4}};
+					for(int[] p:pts){ int idx=(p[1]*w+p[0])*4; sb.append(' ').append(Integer.toHexString(fb.get(idx)&0xff)).append(',').append(Integer.toHexString(fb.get(idx+1)&0xff)).append(',').append(Integer.toHexString(fb.get(idx+2)&0xff)).append(',').append(Integer.toHexString(fb.get(idx+3)&0xff)); }
+					cp += " bufPx="+sb.toString();
+				}catch(Throwable e4){ cp += " bufErr="+e4; }
+				font.dispose();
+				//fix13d: log the glyphs the libGDX BitmapFont builder actually
+				//produced for flipped+border size 6 (the GameLog path), so the
+				//rendered shapes can be compared with srcX/width directly
+				//instead of guessing. Expected 'T': srcX~293/width~3 on ink,
+				//or ~298/width~5 on alpha.
+				String glyphLog="";
+				try{
+					com.badlogic.gdx.graphics.g2d.BitmapFont bf=((com.watabou.utils.PlatformSupport)Game.platform).getFont(6,"",true,true);
+					StringBuilder gb=new StringBuilder();
+					char[] cs={'+','T','a','p','l','o','c','n','i','m','.',' '};
+					for(char gc: cs){ com.badlogic.gdx.graphics.g2d.BitmapFont.Glyph gl=bf.getData().getGlyph(gc); gb.append(gc).append('[').append(gl!=null?gl.srcX:-1).append(',').append(gl!=null?gl.width:-1).append(',').append(gl!=null?gl.xadvance:-1).append('|').append(gl!=null?String.valueOf(gl.u):"?").append(',').append(gl!=null?String.valueOf(gl.u2):"?").append(',').append(gl!=null?String.valueOf(gl.v):"?").append(',').append(gl!=null?String.valueOf(gl.v2):"?").append(']').append(' '); }
+					glyphLog=" glyphs="+gb.toString()+" tex="+(bf.getRegion().getTexture()!=null?bf.getRegion().getTexture().getWidth()+"x"+bf.getRegion().getTexture().getHeight()+"@"+System.identityHashCode(bf.getRegion().getTexture()):"null");
+				}catch(Throwable e5){ glyphLog=" glyphErr="+e5; }
+				String tilesBmp="null";
+				try{ com.watabou.gltextures.SmartTexture tt=com.watabou.gltextures.TextureCache.get(Dungeon.level.tilesTex());
+					if(tt!=null&&tt.bitmap!=null){ int nz=0,tot=0; for(int y=0;y<tt.bitmap.getHeight();y+=16){ for(int xx=0;xx<tt.bitmap.getWidth();xx+=16){ tot++; if(tt.bitmap.getPixel(xx,y)!=0) nz++; } } tilesBmp=nz+"/"+tot; } }catch(Throwable e3){}
+				heroInfo += " lightProbe fov="+Dungeon.level.heroFOV[hp]+" vis="+Dungeon.level.visited[hp]+" vdist="+Dungeon.hero.viewDistance+" bright="+com.shatteredpixel.shatteredpixeldungeon.SPDSettings.brightness()+" pixRT="+Long.toHexString(rt1)+"/"+Long.toHexString(rt2)+" fontPx="+Long.toHexString(f0)+"/"+Long.toHexString(f4)+"/"+Long.toHexString(f100)+cp+" tilesBmp="+tilesBmp+glyphLog;
+			}catch(Throwable e){ heroInfo += " lightProbeErr="+e; }
+			logBoot("state depth="+Dungeon.depth+" hero="+Dungeon.hero.pos+" HP="+Dungeon.hero.HP+" items="+cnt+" "+ratInfo+tgtInfo+" itemPos="+benchItemPos+" exit="+Dungeon.level.exit()+" scene="+(Game.scene()!=null?Game.scene().getClass().getSimpleName():"null")+nbInfo+heroInfo+proj);
 		} catch(Throwable e){ logBoot("logState err "+e); }
 	}
 	private static int exitStep(){
