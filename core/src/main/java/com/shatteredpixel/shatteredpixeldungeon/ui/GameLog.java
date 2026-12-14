@@ -71,6 +71,11 @@ public class GameLog extends Component implements Signal.Listener<String> {
 					}
 
 					int color = CharSprite.DEFAULT;
+					// Web bench only: draw every log line in the
+					// normal white colour. The bright green positive
+					// colour reads as noise on the phone. The
+					// meaning of the line is unchanged.
+					if (webGL()) color = 0xFFFFFF;
 					if (text.startsWith( GLog.POSITIVE )) {
 						text = text.substring( GLog.POSITIVE.length() );
 						color = CharSprite.POSITIVE;
@@ -87,6 +92,7 @@ public class GameLog extends Component implements Signal.Listener<String> {
 						text = text.substring( GLog.HIGHLIGHT.length() );
 						color = CharSprite.NEUTRAL;
 					}
+					if (webGL()) color = 0xFFFFFF;
 
 					if (lastEntry != null && color == lastColor && lastEntry.nLines < maxLines) {
 

@@ -82,6 +82,13 @@ public class WebBenchLauncher { // retrigger build fix22
 				SPDSettings.yaw3D(0);
 				SPDSettings.music(false);
 				SPDSettings.soundFx(false);
+				// Web bench only: skip the first-run tutorial. It hides
+				// the status pane and toolbar (GameScene intro block),
+				// which left the bench with no HUD at all. The bench
+				// starts a run by itself, so the tutorial steps that
+				// need taps would never finish. Gameplay unchanged.
+				SPDSettings.intro(false);
+				SPDSettings.interfaceSize(0);
 				// Silence the audio engine paths that need native/web-audio plumbing.
 				try { Music.INSTANCE.enable(false); } catch (Throwable t) { }
 				try { Sample.INSTANCE.enable(false); } catch (Throwable t) { }

@@ -333,6 +333,298 @@ public class PixelScene extends Scene {
 		}
 	}
 
+	// Web bench only: BitmapText-backed stand-in for RenderedTextBlock.
+	// Keeps the surface windows use (text, maxWidth, hardlight,
+	// resetColor, alpha, invert, align, highlighting, zoom) but
+	// draws with the pixel font, which is proven correct here.
+	// Highlighted words draw in TITLE_COLOR. Size N uses glyph
+	// scale N/6 so blocks keep their old heights.
+	private static class WebTextBlock extends RenderedTextBlock {
+
+		private final ArrayList<BitmapText> runs = new ArrayList<>();
+		private final ArrayList<Float> runLineX = new ArrayList<>();
+		private String plainText = "";
+		private int blockSize;
+		private int webColor = -1;
+		private int hlColor = Window.TITLE_COLOR;
+		private boolean hlEnabled = true;
+		private int alignMode = LEFT_ALIGN;
+		private int maxW = Integer.MAX_VALUE;
+		private float scaleFactor = 1f;
+		private boolean invertOn = false;
+		private float alphaVal = 1f;
+
+		WebTextBlock(int size){
+			super(size);
+			blockSize = size;
+		}
+
+		private float glyphScale(){
+			return scaleFactor * (blockSize / 6f);
+		}
+
+		private float glyphH(){
+			return 6f * glyphScale();
+		}
+
+		private static float textW(String s){
+			if (pixelFont == null) return s.length() * 2f;
+			BitmapText bt = new BitmapText(s, pixelFont);
+			bt.measure();
+			return bt.width();
+		}
+
+		@Override
+		public synchronized void text(String t){
+			clear();
+			runs.clear();
+			runLineX.clear();
+			if (t == null) t = "";
+			plainText = t;
+			super.text(t);
+			rebuild();
+		}
+
+		@Override
+		public synchronized void tokens(String... words){
+			StringBuilder full = new StringBuilder();
+			for (String w : words) full.append(w);
+			text(full.toString());
+		}
+
+		@Override
+		public String text(){
+			return plainText;
+		}
+
+		private float spaceW(){
+			if (pixelFont == null) return 2f;
+			BitmapText bt = new BitmapText(" ", pixelFont);
+			bt.measure();
+			return Math.max(1f, bt.width());
+		}
+
+		private void rebuild(){
+			for (BitmapText bt : runs) remove(bt);
+			runs.clear();
+			runLineX.clear();
+			float maxWidthPx = (maxW == Integer.MAX_VALUE) ? 1e9f : (float)maxW;
+			float sw = spaceW() * glyphScale();
+			nLines = 0;
+			float maxLineW = 0;
+			float totalH = 0;
+			String[] paras = plainText.split("\n", -1);
+			for (String para : paras){
+				ArrayList<String[]> segs = new ArrayList<>();
+				boolean hl = false;
+				if (hlEnabled){
+					int i = 0;
+					StringBuilder cur = new StringBuilder();
+					while (i < para.length()){
+						if (para.startsWith("**", i)){
+							if (cur.length() > 0){ segs.add(new String[]{cur.toString(), hl ? "1" : "0"}); cur = new StringBuilder(); }
+							hl = !hl; i += 2;
+						} else if (para.charAt(i) == '_'){
+							if (cur.length() > 0){ segs.add(new String[]{cur.toString(), hl ? "1" : "0"}); cur = new StringBuilder(); }
+							hl = !hl; i += 1;
+						} else { cur.append(para.charAt(i)); i++; }
+					}
+					if (cur.length() > 0) segs.add(new String[]{cur.toString(), hl ? "1" : "0"});
+				} else {
+					segs.add(new String[]{para, "0"});
+				}
+				ArrayList<String[]> words = new ArrayList<>();
+				for (String[] seg : segs){
+					String[] ws = seg[0].split(" ", -1);
+					for (String w : ws) if (w.length() > 0) words.add(new String[]{w, seg[1]});
+				}
+				if (words.isEmpty()){ nLines++; totalH += glyphH() + 2f; continue; }
+				ArrayList<ArrayList<String[]>> wrap = new ArrayList<>();
+				ArrayList<String[]> curLine = new ArrayList<>();
+				float curW = 0;
+				for (String[] w : words){
+					float ww = textW(w[0]) * glyphScale();
+					float add = curLine.isEmpty() ? ww : curW + sw + ww;
+					if (!curLine.isEmpty() && add > maxWidthPx){
+						wrap.add(curLine);
+						curLine = new ArrayList<>();
+						curLine.add(w);
+						curW = ww;
+					} else { curLine.add(w); curW = add; }
+				}
+				if (!curLine.isEmpty()) wrap.add(curLine);
+				for (ArrayList<String[]> wl : wrap){
+					nLines++;
+					totalH += glyphH() + 2f;
+					float lx = 0;
+					String curStr = null;
+					int curHl = -1;
+					for (int wi = 0; wi < wl.size(); wi++){
+						String[] w = wl.get(wi);
+						int wHl = "1".equals(w[1]) ? 1 : 0;
+						if (curStr == null || wHl != curHl){
+							if (curStr != null) lx = flushRun(curStr, curHl, lx);
+							curStr = w[0]; curHl = wHl;
+						} else { curStr += " " + w[0]; }
+						if (wi == wl.size() - 1 && curStr != null) lx = flushRun(curStr, curHl, lx);
+					}
+					if (lx > maxLineW) maxLineW = lx;
+				}
+			}
+			width = maxLineW;
+			height = (totalH > 0) ? totalH - 2f : 0;
+			if (nLines == 0) nLines = 1;
+			layout();
+		}
+
+		private float flushRun(String s, int hl, float lx){
+			BitmapText bt = new BitmapText(s, pixelFont);
+			bt.measure();
+			bt.scale.set(glyphScale());
+			bt.x = lx;
+			bt.y = 0;
+			runLineX.add(lx);
+			applyColor(bt, hl);
+			runs.add(bt);
+			add(bt);
+			return lx + bt.width() * glyphScale();
+		}
+
+		private void applyColor(BitmapText bt, int hl){
+			if (invertOn){
+				bt.ra = 0.77f; bt.ga = 0.73f; bt.ba = 0.62f;
+				bt.rm = -0.77f; bt.gm = -0.73f; bt.bm = -0.62f;
+			} else if (hl == 1){
+				bt.hardlight(hlColor);
+			} else if (webColor != -1){
+				bt.hardlight(webColor);
+			} else {
+				bt.resetColor();
+			}
+			bt.alpha(alphaVal);
+		}
+
+		@Override
+		public synchronized void hardlight(int color){
+			webColor = color;
+			rebuild();
+		}
+
+		@Override
+		public synchronized void resetColor(){
+			webColor = -1;
+			rebuild();
+		}
+
+		@Override
+		public synchronized void alpha(float value){
+			alphaVal = value;
+			for (BitmapText bt : runs) bt.alpha(value);
+		}
+
+		@Override
+		public synchronized void invert(){
+			invertOn = true;
+			rebuild();
+		}
+
+		@Override
+		public synchronized void align(int align){
+			alignMode = align;
+			layout();
+		}
+
+		@Override
+		public synchronized void setHightlighting(boolean enabled){
+			setHightlighting(enabled, Window.TITLE_COLOR);
+		}
+
+		@Override
+		public synchronized void setHightlighting(boolean enabled, int color){
+			if (enabled != hlEnabled || color != hlColor){
+				hlEnabled = enabled;
+				hlColor = color;
+				rebuild();
+			}
+		}
+
+		@Override
+		public synchronized void zoom(float zoom){
+			scaleFactor = zoom;
+			rebuild();
+		}
+
+		@Override
+		public void maxWidth(int mw){
+			if (maxW != mw){
+				maxW = mw;
+				super.maxWidth(mw);
+				rebuild();
+			}
+		}
+
+		@Override
+		public int maxWidth(){
+			return maxW;
+		}
+
+		@Override
+		public synchronized void text(String t, int mw){
+			maxW = mw;
+			super.maxWidth(mw);
+			text(t);
+		}
+
+		@Override
+		protected synchronized void layout(){
+			super.layout();
+			if (runs.isEmpty()){ height = 0; return; }
+			// runs are in reading order; a run with stored x 0 after
+			// the first starts a new line (flushRun resets lx per line)
+			float ly = y;
+			float prevStoredX = -1;
+			float lineStart = Float.MAX_VALUE;
+			float lineEnd = -Float.MAX_VALUE;
+			for (int i = 0; i < runs.size(); i++){
+				BitmapText bt = runs.get(i);
+				float storedX = runLineX.get(i);
+				if (i > 0 && storedX == 0f){
+					finishLine(lineStart, lineEnd);
+					ly += glyphH() + 2f;
+					lineStart = Float.MAX_VALUE; lineEnd = -Float.MAX_VALUE;
+				}
+				bt.x = x + storedX;
+				bt.y = ly;
+				lineStart = Math.min(lineStart, bt.x);
+				lineEnd = Math.max(lineEnd, bt.x + bt.width() * glyphScale());
+				prevStoredX = storedX;
+			}
+			finishLine(lineStart, lineEnd);
+			height = (ly - y) + glyphH();
+		}
+
+		private void finishLine(float lineStart, float lineEnd){
+			if (alignMode == LEFT_ALIGN) return;
+			if (lineStart == Float.MAX_VALUE) return;
+			float lineW = lineEnd - lineStart;
+			float shift = (alignMode == CENTER_ALIGN) ? (width - lineW) / 2f : (width - lineW);
+			if (shift == 0) return;
+			for (int i = 0; i < runs.size(); i++){
+				if (runs.get(i).y == y + (linesBefore(i) * (glyphH() + 2f))){
+					runs.get(i).x += shift;
+				}
+			}
+		}
+
+		private int linesBefore(int idx){
+			int n = 0;
+			for (int i = 1; i <= idx && i < runs.size(); i++){
+				if (runLineX.get(i) == 0f) n++;
+			}
+			return n;
+		}
+	}
+
 	public static boolean landscape(){
 		return SPDSettings.interfaceSize() > 0 || Game.width > Game.height;
 	}
@@ -346,6 +638,17 @@ public class PixelScene extends Scene {
 		//some systems (macOS mainly) require this back buffer check to ensure
 		// that we're working with real pixels, not logical ones
 		float scale = DeviceCompat.getRealPixelScaleX();
+		// Web bench only: the libGDX BitmapFont path inside
+		// RenderedText draws wrong glyph shapes on this backend
+		// (proven). BitmapText over the 2D pixel font draws true
+		// shapes (version label, GameLog). Route every window text
+		// block through that path. Desktop/Android/iOS unchanged.
+		if (DeviceCompat.isWebGL()){
+			RenderedTextBlock webResult = new WebTextBlock(size);
+			webResult.zoom(1f);
+			if (text != null && !text.equals("")) webResult.text(text);
+			return webResult;
+		}
 		RenderedTextBlock result = new RenderedTextBlock( text, size*Math.round(defaultZoom*scale));
 		result.zoom(1/(float)Math.round(defaultZoom*scale));
 		return result;
