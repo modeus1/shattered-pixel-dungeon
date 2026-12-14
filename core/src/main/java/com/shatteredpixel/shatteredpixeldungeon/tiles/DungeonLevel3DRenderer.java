@@ -435,7 +435,12 @@ public class DungeonLevel3DRenderer {
 			//by Dungeon.observe) and warms the colour slightly.
 			boolean lit = Dungeon.hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Light.class) != null;
 			float falloff = lightFalloff(pos, lit);
-			float k = visitedKeep + (1f - visitedKeep) * Math.min(1f, falloff);
+			//Square the falloff: tiles near the hero stay at full light and
+			//only the outer part of the radius dims, so the room reads as a
+			//pool of light around the hero instead of a flat dark wash.
+			//The floor is still the visited value, never black.
+			float f2 = falloff * falloff;
+			float k = visitedKeep + (1f - visitedKeep) * Math.min(1f, f2);
 			if (lit) return new Color(k, k * 0.93f, k * 0.82f, 1f);
 			return new Color(k, k, k, 1f);
 		}

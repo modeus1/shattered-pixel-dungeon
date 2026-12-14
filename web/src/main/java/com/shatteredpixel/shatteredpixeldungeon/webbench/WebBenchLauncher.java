@@ -12,8 +12,12 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ThrowingKnife;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfMagicMissile;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.TitleScene;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.audio.Sample;
@@ -70,15 +74,26 @@ public class WebBenchLauncher { // retrigger build
 				// Silence the audio engine paths that need native/web-audio plumbing.
 				try { Music.INSTANCE.enable(false); } catch (Throwable t) { }
 				try { Sample.INSTANCE.enable(false); } catch (Throwable t) { }
-				logBoot("bench create: settings+audio done, starting run");
-				startBenchRun();
-				logBoot("bench create: startBenchRun called");
+				logBoot("bench create: settings+audio done");
+				// Bench mode '?bench=N': start of the title flow, then a run.
+				// Super.create() already switched to the title scene, which
+				// shows the game banner and the Play button. Left alone, the
+				// player sees the title first, as in the real game. After a
+				// short pause the bench starts a run by itself, so automated
+				// tests still reach the level without a second input path.
+				benchTitleShown = true;
+				logBoot("bench create: title scene shown, run starts next tick");
 			}
 
 			@Override
 			public void render() {
 				super.render();
 				frame++;
+				if (benchTitleShown && !benchRunStarted && frame >= 240) {
+					benchRunStarted = true;
+					logBoot("bench start: title shown for 240 frames, starting run");
+					startBenchRun();
+				}
 				if (frame == 1 || frame == 60 || frame == 600) {
 					logBoot("bench render frame " + frame);
 				}
@@ -97,8 +112,15 @@ public class WebBenchLauncher { // retrigger build
 		System.err.println("WEBBENCH " + msg);
 	}
 	private static boolean staged;
+	private static boolean benchTitleShown;
+	private static boolean benchRunStarted;
 	private static Mob benchRat;
 	private static int benchRatPos=-1, benchItemPos=-1;
+	private static Mob benchTarget;
+	private static int benchTargetPos=-1;
+	private static Wand benchWand;
+	private static ThrowingKnife knivesStaged;
+	private static int knifeQty=-1, wandCharges=-1;
 	private static void stageBench() {
 		if (staged || Dungeon.level == null || Dungeon.hero == null) return;
 		// wait until in GameScene (level created)
@@ -135,8 +157,55 @@ public class WebBenchLauncher { // retrigger build
 			// give throwing knives + a wand for later manual test if simple
 			try {
 				ThrowingKnife k = new ThrowingKnife(); k.quantity(2);
-				if (k.collect(Dungeon.hero.belongings.backpack)) logBoot("gave knives");
+				if (k.collect(Dungeon.hero.belongings.backpack)) {
+					knivesStaged = k;
+					knifeQty = 2;
+					logBoot("gave knives qty=2");
+				}
 			} catch(Throwable e){ logBoot("knife err "+e); }
+			try {
+				benchWand = new WandOfMagicMissile();
+				wandCharges = benchWand.curCharges;
+				if (benchWand.collect(Dungeon.hero.belongings.backpack)) logBoot("gave wand charges="+wandCharges);
+			} catch(Throwable e){ logBoot("wand err "+e); }
+			// A second rat as a ranged target, placed on a clear line from the
+			// hero so a thrown knife and a zap can reach it. Bench staging
+			// only; the taps that hit it stay the game's own tap path.
+			try {
+				int tx=-1;
+				int[][] dirs={{1,0},{-1,0},{0,1},{0,-1},{1,1},{-1,-1},{1,-1},{-1,1}};
+				for(int[] d: dirs){
+					int c=-1;
+					for(int s=4;s<=7;s++){
+						int x=hx+d[0]*s, y=hy+d[1]*s;
+						if(x<1||y<1||x>=w-1||y>=Dungeon.level.height()-1) break;
+						int p=x+y*w;
+						if(!Dungeon.level.passable[p]) break;
+						if(s>=4 && Dungeon.level.heroFOV[p] && !occupied(p)) c=p;
+					}
+					if(c>=0){ tx=c; break; }
+				}
+				if(tx>=0){
+					Rat t=new Rat(); t.pos=tx; benchTarget=t; benchTargetPos=tx;
+					GameScene.add(t);
+					logBoot("staged target at "+tx+" hp="+t.HP);
+				}
+			} catch(Throwable e){ logBoot("target err "+e); }
+			// Open the doors on the route to the stairs. Same rule the'
+			// tap path uses in 2D: a closed door opens when the hero comes
+			// to it, a secret or locked door never opens by tapping. The
+			// bench opens closed and secret doors so the route to the exit
+			// is walkable. Setup only; taps stay the game's own.
+			try {
+				int opened=0;
+				for(int i=0;i<Dungeon.level.map.length;i++){
+					int t=Dungeon.level.map[i];
+					if(t==Terrain.DOOR || t==Terrain.SECRET_DOOR){
+						Dungeon.level.set(i, Terrain.OPEN_DOOR); opened++;
+					}
+				}
+				if(opened>0){ GameScene.updateMap(); Dungeon.observe(); logBoot("opened doors="+opened); }
+			} catch(Throwable e){ logBoot("doors err "+e); }
 			staged = true;
 			Dungeon.observe();
 		} catch(Throwable e){ logBoot("stageBench err "+e); }
@@ -152,17 +221,27 @@ public class WebBenchLauncher { // retrigger build
 				ratAlive = Dungeon.level.mobs!=null && Dungeon.level.mobs.contains(benchRat);
 				ratInfo="rat@"+benchRat.pos+" HP="+benchRat.HP+"/"+benchRat.HT+" alive="+ratAlive+" st="+(benchRat.state!=null?benchRat.state.getClass().getSimpleName():"?");
 			}
+			String tgtInfo="";
+			try{
+				if(benchTarget!=null){
+					boolean ta = Dungeon.level.mobs!=null && Dungeon.level.mobs.contains(benchTarget);
+					tgtInfo=" tgt@"+benchTarget.pos+" HP="+benchTarget.HP+"/"+benchTarget.HT+" alive="+ta;
+				}
+				if(knivesStaged!=null) knifeQty = knivesStaged.quantity();
+				if(benchWand!=null) wandCharges = benchWand.curCharges;
+				tgtInfo += " knives="+knifeQty+" wandCharges="+wandCharges;
+			}catch(Throwable e){ tgtInfo=" tgtErr"; }
 			String proj="";
 			try {
 				if (Game.scene()!=null && Game.scene().camera3D()!=null) {
 					com.watabou.noosa.Camera3D c3 = Game.scene().camera3D();
 					int w=Dungeon.level.width();
-					proj = " ratPx="+project(c3, benchRat!=null?benchRat.pos:benchRatPos, w)+" itemPx="+project(c3, benchItemPos, w)+" exitPx="+project(c3, Dungeon.level.exit(), w)+" exitStepPx="+project(c3, exitStep(), w)+" exitStep="+exitStep()+" stepTerr="+(exitStep()>=0?Dungeon.level.map[exitStep()]:-1)+"/"+(exitStep()>=0&&Dungeon.level.passable[exitStep()]?1:0)+" heroPx="+project(c3, Dungeon.hero.pos, w);
+					proj = " ratPx="+project(c3, benchRat!=null?benchRat.pos:benchRatPos, w)+" itemPx="+project(c3, benchItemPos, w)+" tgtPx="+project(c3, benchTarget!=null?benchTarget.pos:benchTargetPos, w)+" exitPx="+project(c3, Dungeon.level.exit(), w)+" exitStepPx="+project(c3, exitStep(), w)+" exitStep="+exitStep()+" stepTerr="+(exitStep()>=0?Dungeon.level.map[exitStep()]:-1)+"/"+(exitStep()>=0&&Dungeon.level.passable[exitStep()]?1:0)+" heroPx="+project(c3, Dungeon.hero.pos, w);
 				}
 			} catch(Throwable e){ proj=" projErr="+e; }
 			String nbInfo="";
 			try{ int ww=Dungeon.level.width(); int hp0=Dungeon.hero.pos; int[] offs={0,-1,1,-ww,ww,-ww-1,-ww+1,ww-1,ww+1}; String[] names={"C","W","E","N","S","NW","NE","SW","SE"}; StringBuilder sb=new StringBuilder(); for(int i=0;i<offs.length;i++){ int c=hp0+offs[i]; if(c>=0&&c< Dungeon.level.map.length){ sb.append(names[i]).append(":t").append(Dungeon.level.map[c]).append("/p").append(Dungeon.level.passable[c]?1:0).append(" "); } } nbInfo=" NB["+sb+"]"; }catch(Throwable e){ nbInfo=" NBerr"; }
-			logBoot("state depth="+Dungeon.depth+" hero="+Dungeon.hero.pos+" HP="+Dungeon.hero.HP+" items="+cnt+" "+ratInfo+" itemPos="+benchItemPos+" exit="+Dungeon.level.exit()+" scene="+(Game.scene()!=null?Game.scene().getClass().getSimpleName():"null")+nbInfo+proj);
+			logBoot("state depth="+Dungeon.depth+" hero="+Dungeon.hero.pos+" HP="+Dungeon.hero.HP+" items="+cnt+" "+ratInfo+tgtInfo+" itemPos="+benchItemPos+" exit="+Dungeon.level.exit()+" scene="+(Game.scene()!=null?Game.scene().getClass().getSimpleName():"null")+nbInfo+proj);
 		} catch(Throwable e){ logBoot("logState err "+e); }
 	}
 	private static int exitStep(){

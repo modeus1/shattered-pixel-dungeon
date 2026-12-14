@@ -47,6 +47,17 @@ public class WebPlatformSupport extends PlatformSupport {
 	//libGDX Texture wrapping the same sheet pixmap (SmartTexture is the
 	//watabou glwrap Texture, not a libGDX one, so BitmapFont needs this)
 	private Texture fontTexture;
+	//Web-only copy of the sheet with black converted to transparent.
+	//The sheet stores glyphs as white strokes plus black outline pixels
+	//on a transparent ground. On the web backend, Pixmap.getPixel does
+	//not report alpha the way the native backend does, so the splitBy
+	//test reads many background pixels as glyph pixels and every glyph
+	//frame shifts (the unreadable dialog text). This copy makes the
+	//sheet match the test on every backend: solid ink is white opaque,
+	//everything else is transparent. Fonts and the 2D pixel font share
+	//no texture, so 2D rendering is unchanged.
+	private Pixmap fontInkPixmap;
+	private Texture fontInkTexture;
 
 	private static final String LATIN_FULL =
 		" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007F";
@@ -73,6 +84,7 @@ public class WebPlatformSupport extends PlatformSupport {
 			fontTexture = new Texture(fontPixmap);
 			fontTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
 		}
+		buildInkSheet();
 	}
 
 	@Override
@@ -115,6 +127,14 @@ public class WebPlatformSupport extends PlatformSupport {
 			fontPixmap.dispose();
 			fontPixmap = null;
 		}
+		if (fontInkTexture != null) {
+			fontInkTexture.dispose();
+			fontInkTexture = null;
+		}
+		if (fontInkPixmap != null) {
+			fontInkPixmap.dispose();
+			fontInkPixmap = null;
+		}
 		if (setupAfter) setupFontGenerators(pageSize, systemfont);
 	}
 
@@ -136,11 +156,43 @@ public class WebPlatformSupport extends PlatformSupport {
 				fontTexture = new Texture(fontPixmap);
 				fontTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
 			}
+			buildInkSheet();
 		}
 	}
 
+	/** Builds the ink-only sheet: white opaque where the sheet has a
+	 * light pixel, transparent elsewhere. A light pixel is one whose
+	 * red, green and blue channels are all at least 0x70. The test reads
+	 * the three channels directly, so it gives the same result on the
+	 * web backend and on the native backends. */
+	private void buildInkSheet() {
+		if (fontInkPixmap != null) return;
+		fontInkPixmap = new Pixmap(fontPixmap.getWidth(), fontPixmap.getHeight(), Pixmap.Format.RGBA8888);
+		fontInkPixmap.setColor(0x00000000);
+		fontInkPixmap.fill();
+		for (int y = 0; y < fontPixmap.getHeight(); y++) {
+			for (int x = 0; x < fontPixmap.getWidth(); x++) {
+				if (isInk(fontPixmap.getPixel(x, y))) {
+					fontInkPixmap.drawPixel(x, y, 0xFFFFFFFF);
+				}
+			}
+		}
+		fontInkTexture = new Texture(fontInkPixmap);
+		fontInkTexture.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+	}
+
+	/** True when all three colour channels of a libGDX RGBA pixel are
+	 * at least 0x70. The alpha byte is never read. */
+	static boolean isInk(int pixel) {
+		return ((pixel >>> 24) & 0xFF) >= 0x70
+			&& ((pixel >>> 16) & 0xFF) >= 0x70
+			&& ((pixel >>> 8) & 0xFF) >= 0x70;
+	}
+
 	private BitmapFont buildBitmapFont(int size, boolean flipped) {
-		Pixmap bitmap = fontPixmap;
+		// Segment and draw the ink copy, so the test and the texture
+		// always agree. The original sheet still backs the 2D pixel font.
+		Pixmap bitmap = fontInkPixmap != null ? fontInkPixmap : fontPixmap;
 		int width = bitmap.getWidth();
 		int height = bitmap.getHeight();
 		int lineHeight = 8;
@@ -236,7 +288,7 @@ public class WebPlatformSupport extends PlatformSupport {
 		data.setGlyph('�', missing);
 		data.missingGlyph = missing;
 
-		TextureRegion region = new TextureRegion(fontTexture);
+		TextureRegion region = new TextureRegion(fontInkTexture);
 		BitmapFont font = new BitmapFont(data, region, true);
 		font.setOwnsTexture(false);
 		return font;
