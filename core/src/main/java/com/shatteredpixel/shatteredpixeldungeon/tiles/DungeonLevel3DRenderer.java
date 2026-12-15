@@ -574,6 +574,21 @@ public class DungeonLevel3DRenderer {
 				//unseen is skipped; remembered (visited/mapped) tiles
 				//in the ring still draw.
 				if (!isGround) {
+					//Fix 2 (wide south platform): the 2D wall sheets draw a
+					//"wall with the floor below it" cell on the tile just
+					//INSIDE the south wall (the overhang strip), and the 3D
+					//remap turned that strip into a full wall block. South
+					//thus had two wall rows (platform) while north had one.
+					//Skip side-sheet multi-row cells on floor tiles; the
+					//ground layer already draws the floor there. Wall tiles
+					//and door tiles keep their cells.
+					{
+						int terrHere = pos < Dungeon.level.map.length ? Dungeon.level.map[pos] : -1;
+						boolean solidWallHere = terrHere == Terrain.WALL || terrHere == Terrain.WALL_DECO
+								|| terrHere == Terrain.BOOKSHELF || terrHere == Terrain.SECRET_DOOR
+								|| DungeonTileSheet.doorTile(terrHere);
+						if (!solidWallHere && visual >= DungeonTileSheet.WALL_OVERHANG) continue;
+					}
 					if (fogTint(pos) <= 0f) continue;
 					//Fix 2 ring: one-tile ring only. The tile must touch a
 					//seen or remembered floor or door tile.
@@ -1592,7 +1607,7 @@ public class DungeonLevel3DRenderer {
 		try {
 			float off = waterOfsPx / 32f;
 			for (int i = 0; i < waterUvIdx.length; i++) { int vi = waterUvIdx[i]; waterVerts[vi] = waterBaseVerts[vi] + off * waterUvK[i]; }
-			waterMesh.setVertices(waterVerts, waterVertOff * 12, waterVertCount * 12);
+			waterMesh.updateVertices(waterVertOff * 12, waterVerts, waterVertOff * 12, waterVertCount * 12); //fix 3: in-place; setVertices copied the part to buffer start and overran the index buffer
 		} catch (Exception e) { }
 	}
 	public void draw(Camera3D cam3d) {
@@ -2420,6 +2435,29 @@ public class DungeonLevel3DRenderer {
 		instances.clear();
 	}
 
+
+	/** Fix 1 (void sprites): a sprite may draw only when its tile is a
+	 *  seen or remembered floor tile. "Floor tile" = not a wall-family
+	 *  tile (wall, deco, bookshelf, solid door, secret door, exit door,
+	 *  statue, region deco, mine crystal/boulder). Barricade and alchemy
+	 *  pot tiles are solid objects too, never sprite ground. Water and
+	 *  chasm also excluded. Bounds-checked. */
+	private boolean spriteTileOk(int pos) {
+		if (Dungeon.level == null || pos < 0) return false;
+		int[] map = Dungeon.level.map;
+		if (map == null || pos >= map.length) return false;
+		int t = map[pos];
+		if (t == Terrain.WALL || t == Terrain.WALL_DECO || t == Terrain.BOOKSHELF
+				|| t == Terrain.SECRET_DOOR || t == Terrain.LOCKED_EXIT || t == Terrain.UNLOCKED_EXIT
+				|| t == Terrain.STATUE || t == Terrain.STATUE_SP
+				|| t == Terrain.REGION_DECO || t == Terrain.REGION_DECO_ALT
+				|| t == Terrain.MINE_CRYSTAL || t == Terrain.MINE_BOULDER
+				|| t == Terrain.BARRICADE || t == Terrain.ALCHEMY
+				|| t == Terrain.WATER || t == Terrain.CHASM) return false;
+		if (DungeonTileSheet.doorTile(t) && t != Terrain.OPEN_DOOR) return false;
+		return fogTint(pos) > 0f;
+	}
+
 	private void drawCutouts(Vector3 right) {
 		if (Dungeon.level == null) return;
 
@@ -2440,7 +2478,7 @@ public class DungeonLevel3DRenderer {
 			//Bug 4: also draw mobs on visited (fog-tinted) tiles, not only
 			//heroFOV. The 2D health indicator group stays visible over 3D,
 			//so a mob skipped here showed as a lone green bar with no body.
-			if (!mob.sprite.visibleOutOfFFOV && !Dungeon.level.heroFOV[mob.pos] && fogTint(mob.pos) <= 0f) continue;
+			if (!spriteTileOk(mob.pos)) continue; //fix 1: never in the void, even when visibleOutOfFFOV
 			addCutout(instances, mob.sprite, mob.pos, right, true);
 		}
 
@@ -2448,7 +2486,7 @@ public class DungeonLevel3DRenderer {
 		//item-class table below (a sword stands tall, a ring sits low)
 		for (Heap heap : Dungeon.level.heaps.valueList()) {
 			if (heap.sprite == null) continue;
-			if (fogTint(heap.pos) <= 0f) continue;
+			if (!spriteTileOk(heap.pos)) continue; //fix 1: items only on seen floor
 			addHeapCutout(instances, heap, right);
 		}
 
