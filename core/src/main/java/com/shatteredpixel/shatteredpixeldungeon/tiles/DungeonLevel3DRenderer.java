@@ -440,12 +440,38 @@ public class DungeonLevel3DRenderer {
 		MeshPartBuilder rpart = rmb.part("raised", GL20.GL_TRIANGLES, attrs, raisedMat);
 		MeshPartBuilder rsidePart = rmb.part("raisedSides", GL20.GL_TRIANGLES, attrs, raisedSideMat);
 		TextureFilm rfilm = new TextureFilm(Assets.Environment.RAISED_TERRAIN, DungeonTilemap.SIZE, DungeonTilemap.SIZE);
+		mainSheetPass = false;
 		addLayer(rpart, rsidePart, raised, rfilm, raisedTex, w, h, false);
+		mainSheetPass = true;
 		raisedModel = rmb.end();
 		raisedInstance = new ModelInstance(raisedModel);
 
 		buildWater(0f);
 	}
+
+	//Second-pass fix 1: inner walls are black in the 2D sheet (drawn only
+	//as cover for the front wall). In 3D a black cell makes a black gap,
+	//so inner and raised wall visuals use the flat wall brick sprite
+	//(DungeonTileSheet.FLAT_WALL_DECO for deco range) for top and sides.
+	private static int wallVisualRemap(int visual, int terrainPos, int w, int h) {
+		if (terrainPos < 0 || Dungeon.level == null || Dungeon.level.map == null) return visual;
+		int t = Dungeon.level.map[terrainPos];
+		if (visual >= DungeonTileSheet.WALL_OVERHANG && visual < DungeonTileSheet.WALL_OVERHANG + 4) {
+			return DungeonTileSheet.FLAT_WALL;
+		}
+		if (visual >= DungeonTileSheet.WALLS_INTERNAL && visual < DungeonTileSheet.WALLS_INTERNAL + 48) {
+			if (t == Terrain.WALL_DECO) return DungeonTileSheet.FLAT_WALL_DECO;
+			if (t == Terrain.BOOKSHELF
+					|| (terrainPos + w < Dungeon.level.map.length && Dungeon.level.map[terrainPos + w] == Terrain.BOOKSHELF)) {
+				return DungeonTileSheet.FLAT_BOOKSHELF;
+			}
+			if (t == Terrain.LOCKED_EXIT || t == Terrain.UNLOCKED_EXIT) return visual;
+			return DungeonTileSheet.FLAT_WALL;
+		}
+		return visual;
+	}
+
+	private boolean mainSheetPass = true;
 
 	private void addLayer(MeshPartBuilder part, MeshPartBuilder sidePart, Tilemap layer, TextureFilm film,
 	                      SmartTexture tilesTex, int w, int h, boolean isGround) {
@@ -468,6 +494,7 @@ public class DungeonLevel3DRenderer {
 				//water visuals (32..47) on the ground layer are animated separately
 				if (isGround && visual >= DungeonTileSheet.WATER && visual < DungeonTileSheet.WATER + 16) continue;
 
+				if (!isGround) visual = wallVisualRemap(visual, pos, w, h); //second-pass 1
 				DungeonTileTable3D.Entry e = DungeonTileTable3D.forVisual(visual);
 				if (e.look == DungeonTileTable3D.Look.HOLE) {
 					//chasm: no floor, but dark inner sides on the pit walls
@@ -503,13 +530,12 @@ public class DungeonLevel3DRenderer {
 				}
 
 				RectF suv = sideUv(tilesTex, visual, uv);
-				//Map-fix 2 bridge: FLOOR_SP (4 / alt 10) next to water is a
-				//bridge deck. Raise it and use the low inset box shape so
-				//it reads as planks over water, not flat floor.
+				//Second-pass 2 bridge: FLOOR_SP next to water keeps its flat
+				//floor height and shape; only the plank top striping in
+				//addShapedBlock marks it, so it lies level with the floor.
 				DungeonTileTable3D.Look useLook = e.look;
 				if (isGround && (visual == 4 || visual == 10) && touchesWater(x, y, w, h)) {
-					useLook = DungeonTileTable3D.Look.BARRICADE;
-					height = Math.max(height, 0.42f);
+					useLook = DungeonTileTable3D.Look.BARRICADE; //marker for flat plank top only
 				}
 				addShapedBlock(part, sidePart, x, y, height, uv, suv, visual, useLook, fogMul);
 			}
@@ -1081,6 +1107,12 @@ public class DungeonLevel3DRenderer {
 		}
 
 		if (look == DungeonTileTable3D.Look.GRASSBLADES) {
+			//Second-pass 3: green grass ground over the whole tile at
+			//floor level (GRASS sprite, index 2, on the main sheet only).
+			if (mainSheetPass) {
+				RectF guv = new RectF(2f / 16f, 0f, 3f / 16f, 1f / 16f);
+				quadUV(part, x0, 0.255f, z0, x0, 0.255f, z1, x1, 0.255f, z1, x1, 0.255f, z0, 0f, 1f, 0f, guv, topCol);
+			}
 			//ground slab (textured top + sides)
 			quadUV(part, x0, yTop, z0, x0, yTop, z1, x1, yTop, z1, x1, yTop, z0,
 				0f, 1f, 0f, uv, topCol);
@@ -1106,29 +1138,19 @@ public class DungeonLevel3DRenderer {
 			return;
 		}
 
-		//Map-fix 2 bridge deck: planks (striped top) + raised edge rails.
+		//Second-pass 2 bridge: flat planks level with the floor, as in
+		//the old flat build. Thin slab top only, plank gaps by shade;
+		//no raised sides and no rails.
 		if ((visual == 4 || visual == 10) && look == DungeonTileTable3D.Look.BARRICADE) {
-			float bx0 = x0 + 0.06f, bx1 = x1 - 0.06f, bz0 = z0 + 0.06f, bz1 = z1 - 0.06f;
-			//sides
-			quadUV(sidePart, bx0, yBot, bz1, bx1, yBot, bz1, bx1, yTop, bz1, bx0, yTop, bz1, 0f,0f,1f, sideUvRect, southCol);
-			quadUV(sidePart, bx1, yBot, bz0, bx0, yBot, bz0, bx0, yTop, bz0, bx1, yTop, bz0, 0f,0f,-1f, sideUvRect, northCol);
-			quadUV(sidePart, bx1, yBot, bz1, bx1, yBot, bz0, bx1, yTop, bz0, bx1, yTop, bz1, 1f,0f,0f, sideUvRect, eastCol);
-			quadUV(sidePart, bx0, yBot, bz0, bx0, yBot, bz1, bx0, yTop, bz1, bx0, yTop, bz0, -1f,0f,0f, sideUvRect, westCol);
-			//plank strips across the top (alternating shade = plank gaps)
+			float slabH = Math.min(yTop, 0.26f);
 			for (int k = 0; k < 4; k++) {
 				float sz0 = z0 + k * 0.25f, sz1 = sz0 + 0.25f;
-				Color pc = (k % 2 == 0) ? topCol : shade(fogMul, 0.82f);
+				Color pc = (k % 2 == 0) ? topCol : shade(fogMul, 0.80f);
 				float v0 = uv.top + (uv.bottom - uv.top) * k / 4f;
 				float v1 = uv.top + (uv.bottom - uv.top) * (k + 1) / 4f;
 				RectF puv = new RectF(uv.left, v0, uv.right, v1);
-				quadUV(part, x0, yTop, sz0, x0, yTop, sz0 + 0.25f, x1, yTop, sz0 + 0.25f, x1, yTop, sz0, 0f,1f,0f, puv, pc);
+				quadUV(part, x0, slabH, sz0, x0, slabH, sz1, x1, slabH, sz1, x1, slabH, sz0, 0f,1f,0f, puv, pc);
 			}
-			//raised edge rails on east/west (bridge sides)
-			float railH = yTop + 0.10f;
-			quadUV(sidePart, bx0, yTop, bz1, bx0 + 0.10f, yTop, bz1, bx0 + 0.10f, railH, bz1, bx0, railH, bz1, 0f,0f,1f, sideUvRect, southCol);
-			quadUV(sidePart, bx1 - 0.10f, yTop, bz1, bx1, yTop, bz1, bx1, railH, bz1, bx1 - 0.10f, railH, bz1, 0f,0f,1f, sideUvRect, southCol);
-			quadUV(part, bx0, railH, bz0, bx0, railH, bz1, bx0 + 0.10f, railH, bz1, bx0 + 0.10f, railH, bz0, 0f,1f,0f, uv, topCol);
-			quadUV(part, bx1 - 0.10f, railH, bz0, bx1 - 0.10f, railH, bz1, bx1, railH, bz1, bx1, railH, bz0, 0f,1f,0f, uv, topCol);
 			return;
 		}
 
@@ -1273,8 +1295,8 @@ public class DungeonLevel3DRenderer {
 			part.rect(i1, i2, i3, i4);
 			//Map-fix 2 shore edge: darker inset strip where water meets
 			//non-water (stitched-edge read from the 2D tile).
-			Color dark = shade(c, 0.45f);
-			float in = 0.14f;
+			Color dark = shade(c, 0.32f); //second-pass 3: stronger shore line
+			float in = 0.22f; //second-pass 3: wider shore at phone size
 			if (y > 0 && Dungeon.level.map[pos - w] != Terrain.WATER) {
 				short a = part.vertex(x0, yy + 0.012f, z0, 0f,1f,0f, u0, v0, dark.r,dark.g,dark.b,1f);
 				short b = part.vertex(x1, yy + 0.012f, z0, 0f,1f,0f, u1, v0, dark.r,dark.g,dark.b,1f);
@@ -1325,13 +1347,13 @@ public class DungeonLevel3DRenderer {
 		//advance the water scroll exactly as GameScene does for its
 		//SkinnedBlock: -5 px/sec of Game.elapsed, frozen while emitters freeze
 		if (!Emitter.freezeEmitters) {
-			waterOfsPx -= 5f * Game.elapsed;
+			waterOfsPx -= 2.5f * Game.elapsed; //second-pass 3: slower scroll reads as ripple at phone size (2D keeps -5)
 			while (waterOfsPx > 32f) waterOfsPx -= 32f;
 			while (waterOfsPx < -32f) waterOfsPx += 32f;
 		}
 		//rebuild at most every 1/12s: at 5px/s that is <0.5px per step,
 		//so the motion reads smooth and the mesh is not rebuilt every frame
-		float wframe = (float) Math.floor(waterOfsPx * 4f) / 4f; //map-fix 2: rebuild on real scroll step, not wall time
+		float wframe = (float) Math.floor(waterOfsPx * 16f) / 16f; //second-pass 3: 1/16px steps so motion reads at 412px
 		if (wframe != lastWaterFrame) {
 			lastWaterFrame = wframe;
 			buildWater(waterOfsPx);
@@ -1371,11 +1393,11 @@ public class DungeonLevel3DRenderer {
 		if (raisedInstance != null) ModelBatch3D.get().render(raisedInstance);
 
 		if (!Emitter.freezeEmitters) {
-			waterOfsPx -= 5f * Game.elapsed;
+			waterOfsPx -= 2.5f * Game.elapsed; //second-pass 3: slower scroll reads as ripple at phone size (2D keeps -5)
 			while (waterOfsPx > 32f) waterOfsPx -= 32f;
 			while (waterOfsPx < -32f) waterOfsPx += 32f;
 		}
-		float wframe = (float) Math.floor(waterOfsPx * 4f) / 4f; //map-fix 2: rebuild on real scroll step, not wall time
+		float wframe = (float) Math.floor(waterOfsPx * 16f) / 16f; //second-pass 3: 1/16px steps so motion reads at 412px
 		if (wframe != lastWaterFrame) {
 			lastWaterFrame = wframe;
 			buildWater(waterOfsPx);
