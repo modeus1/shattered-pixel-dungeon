@@ -341,56 +341,56 @@
   {
    "index": 48,
    "name": "FLAT_WALL",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 49,
    "name": "FLAT_WALL_DECO",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 50,
    "name": "FLAT_BOOKSHELF",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 51,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 52,
    "name": "FLAT_WALL_ALT",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 53,
    "name": "FLAT_WALL_DECO_ALT",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 54,
    "name": "FLAT_BOOKSHELF_ALT",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 55,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -439,14 +439,14 @@
   {
    "index": 62,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 63,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -481,7 +481,7 @@
   {
    "index": 68,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -502,7 +502,7 @@
   {
    "index": 71,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -558,231 +558,231 @@
   {
    "index": 79,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 80,
    "name": "RAISED_WALL",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 81,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 82,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 83,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 84,
    "name": "RAISED_WALL_DECO",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 85,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 86,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 87,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 88,
    "name": "RAISED_WALL_DOOR",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 89,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 90,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 91,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 92,
    "name": "RAISED_WALL_BOOKSHELF",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 93,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 94,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 95,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 96,
    "name": "RAISED_WALL_ALT",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 97,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 98,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 99,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 100,
    "name": "RAISED_WALL_DECO_ALT",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 101,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 102,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 103,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 104,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 105,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 106,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 107,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 108,
    "name": "RAISED_WALL_BOOKSHELF_ALT",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 109,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 110,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 111,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -824,21 +824,21 @@
   {
    "index": 117,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 118,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 119,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -873,7 +873,7 @@
   {
    "index": 124,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -894,7 +894,7 @@
   {
    "index": 127,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -971,490 +971,490 @@
   {
    "index": 138,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 139,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 140,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 141,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 142,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 143,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 144,
    "name": "WALLS_INTERNAL",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 145,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 146,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 147,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 148,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 149,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 150,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 151,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 152,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 153,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 154,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 155,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 156,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 157,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 158,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 159,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 160,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 161,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 162,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 163,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 164,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 165,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 166,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 167,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 168,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 169,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 170,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 171,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 172,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 173,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 174,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 175,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 176,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 177,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 178,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 179,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 180,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 181,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 182,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 183,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 184,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 185,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 186,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 187,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 188,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 189,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 190,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 191,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 192,
    "name": "WALL_OVERHANG",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 193,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 194,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 195,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 196,
    "name": "WALL_OVERHANG_DECO",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 197,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 198,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 199,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 200,
    "name": "WALL_OVERHANG_WOODEN",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 201,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 202,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 203,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 204,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 205,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 206,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 207,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -1468,21 +1468,21 @@
   {
    "index": 209,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 210,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 211,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -1496,21 +1496,21 @@
   {
    "index": 213,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 214,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 215,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -1524,21 +1524,21 @@
   {
    "index": 217,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 218,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 219,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -1552,21 +1552,21 @@
   {
    "index": 221,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 222,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 223,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -1622,7 +1622,7 @@
   {
    "index": 231,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -1657,7 +1657,7 @@
   {
    "index": 236,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -1678,7 +1678,7 @@
   {
    "index": 239,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
@@ -1734,63 +1734,63 @@
   {
    "index": 247,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 248,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 249,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 250,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 251,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 252,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 253,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 254,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   },
   {
    "index": 255,
    "name": "",
-   "height": 1.0,
+   "height": 0.7,
    "look": "BLOCK",
    "sideColorSource": "palette"
   }
@@ -2144,56 +2144,56 @@
     {
      "index": 48,
      "name": "FLAT_WALL",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 49,
      "name": "FLAT_WALL_DECO",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 50,
      "name": "FLAT_BOOKSHELF",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 51,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 52,
      "name": "FLAT_WALL_ALT",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 53,
      "name": "FLAT_WALL_DECO_ALT",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 54,
      "name": "FLAT_BOOKSHELF_ALT",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 55,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -2242,14 +2242,14 @@
     {
      "index": 62,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 63,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -2284,7 +2284,7 @@
     {
      "index": 68,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -2305,7 +2305,7 @@
     {
      "index": 71,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -2361,231 +2361,231 @@
     {
      "index": 79,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 80,
      "name": "RAISED_WALL",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 81,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 82,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 83,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 84,
      "name": "RAISED_WALL_DECO",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 85,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 86,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 87,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 88,
      "name": "RAISED_WALL_DOOR",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 89,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 90,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 91,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 92,
      "name": "RAISED_WALL_BOOKSHELF",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 93,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 94,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 95,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 96,
      "name": "RAISED_WALL_ALT",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 97,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 98,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 99,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 100,
      "name": "RAISED_WALL_DECO_ALT",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 101,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 102,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 103,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 104,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 105,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 106,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 107,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 108,
      "name": "RAISED_WALL_BOOKSHELF_ALT",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 109,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 110,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 111,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -2627,21 +2627,21 @@
     {
      "index": 117,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 118,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 119,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -2676,7 +2676,7 @@
     {
      "index": 124,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -2697,7 +2697,7 @@
     {
      "index": 127,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -2774,490 +2774,490 @@
     {
      "index": 138,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 139,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 140,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 141,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 142,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 143,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 144,
      "name": "WALLS_INTERNAL",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 145,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 146,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 147,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 148,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 149,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 150,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 151,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 152,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 153,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 154,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 155,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 156,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 157,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 158,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 159,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 160,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 161,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 162,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 163,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 164,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 165,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 166,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 167,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 168,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 169,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 170,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 171,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 172,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 173,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 174,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 175,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 176,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 177,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 178,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 179,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 180,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 181,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 182,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 183,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 184,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 185,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 186,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 187,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 188,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 189,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 190,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 191,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 192,
      "name": "WALL_OVERHANG",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 193,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 194,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 195,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 196,
      "name": "WALL_OVERHANG_DECO",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 197,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 198,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 199,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 200,
      "name": "WALL_OVERHANG_WOODEN",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 201,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 202,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 203,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 204,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 205,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 206,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 207,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -3271,21 +3271,21 @@
     {
      "index": 209,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 210,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 211,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -3299,21 +3299,21 @@
     {
      "index": 213,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 214,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 215,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -3327,21 +3327,21 @@
     {
      "index": 217,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 218,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 219,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -3355,21 +3355,21 @@
     {
      "index": 221,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 222,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 223,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -3425,7 +3425,7 @@
     {
      "index": 231,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -3460,7 +3460,7 @@
     {
      "index": 236,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -3481,7 +3481,7 @@
     {
      "index": 239,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
@@ -3537,63 +3537,63 @@
     {
      "index": 247,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 248,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 249,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 250,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 251,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 252,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 253,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 254,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     },
     {
      "index": 255,
      "name": "",
-     "height": 1.0,
+     "height": 0.7,
      "look": "BLOCK",
      "sideColorSource": "palette"
     }

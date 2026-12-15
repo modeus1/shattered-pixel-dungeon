@@ -1482,6 +1482,12 @@ public class GameScene extends PixelScene {
 		return cell;
 	}
 
+	/** Bench log only: the last tile the 3D pick resolved to. */
+	public static int lastPickTile3D() {
+		if (scene == null || scene.renderer3D == null) return -1;
+		return scene.renderer3D.getLastPickTile();
+	}
+
 	@Override
 	public void draw3D() {
 		if (!view3DActive || renderer3D == null || camera3D == null) return;

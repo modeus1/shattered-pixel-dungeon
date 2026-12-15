@@ -329,7 +329,7 @@ public class WebBenchLauncher { // retrigger build fix22
 					if(tt!=null&&tt.bitmap!=null){ int nz=0,tot=0; for(int y=0;y<tt.bitmap.getHeight();y+=16){ for(int xx=0;xx<tt.bitmap.getWidth();xx+=16){ tot++; if(tt.bitmap.getPixel(xx,y)!=0) nz++; } } tilesBmp=nz+"/"+tot; } }catch(Throwable e3){}
 				heroInfo += " lightProbe fov="+Dungeon.level.heroFOV[hp]+" vis="+Dungeon.level.visited[hp]+" vdist="+Dungeon.hero.viewDistance+" bright="+com.shatteredpixel.shatteredpixeldungeon.SPDSettings.brightness()+" pixRT="+Long.toHexString(rt1)+"/"+Long.toHexString(rt2)+" fontPx="+Long.toHexString(f0)+"/"+Long.toHexString(f4)+"/"+Long.toHexString(f100)+cp+" tilesBmp="+tilesBmp+glyphLog;
 			}catch(Throwable e){ heroInfo += " lightProbeErr="+e; }
-			logBoot("state depth="+Dungeon.depth+" hero="+Dungeon.hero.pos+" HP="+Dungeon.hero.HP+" items="+cnt+" "+ratInfo+tgtInfo+" itemPos="+benchItemPos+" exit="+Dungeon.level.exit()+" scene="+(Game.scene()!=null?Game.scene().getClass().getSimpleName():"null")+nbInfo+heroInfo+proj);
+			logBoot("state depth="+Dungeon.depth+" hero="+Dungeon.hero.pos+" pick="+com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.lastPickTile3D()+" HP="+Dungeon.hero.HP+" items="+cnt+" "+ratInfo+tgtInfo+" itemPos="+benchItemPos+" exit="+Dungeon.level.exit()+" scene="+(Game.scene()!=null?Game.scene().getClass().getSimpleName():"null")+nbInfo+heroInfo+proj);
 		} catch(Throwable e){ logBoot("logState err "+e); }
 	}
 	private static int exitStep(){

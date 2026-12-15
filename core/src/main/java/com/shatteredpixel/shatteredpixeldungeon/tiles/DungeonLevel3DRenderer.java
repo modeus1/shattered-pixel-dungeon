@@ -36,6 +36,7 @@ import com.badlogic.gdx.graphics.g3d.attributes.BlendingAttribute;
 import com.badlogic.gdx.graphics.g3d.attributes.IntAttribute;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
 import com.badlogic.gdx.graphics.GLTexture;
+import com.badlogic.gdx.graphics.Mesh;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.g3d.utils.TextureDescriptor;
 import com.badlogic.gdx.graphics.g3d.attributes.TextureAttribute;
@@ -136,6 +137,16 @@ public class DungeonLevel3DRenderer {
 	private ModelInstance raisedInstance;
 	//water is a flat animated layer on the level water texture (one of water0..4 by depth)
 	private Model waterModel;
+	//Water fix: scroll by UV offset only. Base verts stored once; per frame
+	//only the V coordinate moves (mesh.setVertices), no shape rebuild.
+	private Mesh waterMesh;
+	private float[] waterBaseVerts;
+	private float[] waterVerts;
+	private int[] waterUvIdx; //float index of V (and U=V-1) per vertex
+	private float[] waterUvK; //per-vertex V scroll factor (0 lip/shore, 0.6 layer2, 1 rest)
+	private int lastPickTile = -1;
+	private final java.util.ArrayList<Float> waterKList = new java.util.ArrayList<>();
+	private int waterVertOff, waterVertCount;
 	private ModelInstance waterInstance;
 	private int lastFogHeroPos = -1;
 	//Part 4 cut-away: the last tile the player tapped (set from GameScene's
@@ -473,6 +484,73 @@ public class DungeonLevel3DRenderer {
 
 	private boolean mainSheetPass = true;
 
+	//Blank-picture fix 1: a cell counts as blank when it is fully clear or
+	//one flat colour (clear, pure black, one solid tone). Sparse cards
+	//(grass blades, water stitch) have many colours and are never blank.
+	//Blank cells are cached per sheet. The first hit is logged loudly;
+	//the tile then uses a real picture of the same kind. Flat grey is
+	//never used as a fill anywhere.
+	private static final IdentityHashMap<SmartTexture, boolean[]> blankCache = new IdentityHashMap<>();
+	private static final java.util.Set<String> blankLogged = new java.util.HashSet<>();
+	private static boolean[] blankCells(SmartTexture tex) {
+		boolean[] c = blankCache.get(tex);
+		if (c != null || tex == null || tex.bitmap == null) return c;
+		try {
+			Pixmap pm = tex.bitmap;
+			int cols = Math.max(1, pm.getWidth() / 16), rows = Math.max(1, pm.getHeight() / 16);
+			c = new boolean[cols * rows];
+			for (int v = 0; v < c.length; v++) {
+				int sx = (v % cols) * 16, sy = (v / cols) * 16;
+				int opaque = 0; java.util.Set<Integer> colsSeen = new java.util.HashSet<>();
+				for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) {
+					int px = pm.getPixel(sx + x, sy + y);
+					if ((px & 0xFF) >= 16) { opaque++; colsSeen.add(px >>> 8); }
+				}
+				c[v] = opaque == 0 || (opaque >= 250 && colsSeen.size() <= 1);
+			}
+			blankCache.put(tex, c);
+		} catch (Exception e) { c = null; }
+		return c;
+	}
+	private boolean isBlankVisual(SmartTexture tex, int visual) {
+		if (tex == null || visual < 0) return false;
+		boolean[] c = blankCells(tex);
+		if (c == null) return false;
+		return visual >= c.length || c[visual];
+	}
+	/** Real-picture fallback of the same kind for a blank visual. */
+	private int blankFallback(int visual, int terr, boolean isGround) {
+		if (terr == Terrain.WATER && isGround) return DungeonTileSheet.WATER;
+		if (terr == Terrain.WALL_DECO) return DungeonTileSheet.FLAT_WALL_DECO;
+		if (terr == Terrain.BOOKSHELF) return DungeonTileSheet.FLAT_BOOKSHELF;
+		if (terr == Terrain.WALL || terr == Terrain.SECRET_DOOR || terr == Terrain.LOCKED_EXIT || terr == Terrain.UNLOCKED_EXIT) return DungeonTileSheet.FLAT_WALL;
+		if (DungeonTileSheet.doorTile(terr)) return DungeonTileSheet.FLAT_DOOR_OPEN;
+		if (terr == Terrain.HIGH_GRASS || terr == Terrain.FURROWED_GRASS) return DungeonTileSheet.FLAT_HIGH_GRASS;
+		if (terr == Terrain.BARRICADE) return DungeonTileSheet.FLAT_BARRICADE;
+		if (terr == Terrain.ALCHEMY) return DungeonTileSheet.FLAT_ALCHEMY_POT;
+		if (terr == Terrain.STATUE) return DungeonTileSheet.FLAT_STATUE;
+		if (terr == Terrain.STATUE_SP) return DungeonTileSheet.FLAT_STATUE_SP;
+		if (terr == Terrain.EMPTY_DECO) return 1;
+		if (!isGround) return DungeonTileSheet.FLAT_WALL; //walls layer: wall kind
+		return 0; //plain floor picture
+	}
+	/** One-tile ring (fix 2): a wall-layer tile draws only when a neighbour
+	 *  is a seen or remembered floor or door tile. No apron behind a room. */
+	private boolean touchesSeenFloor(int x, int y, int w, int h) {
+		for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) {
+			if (dx == 0 && dy == 0) continue;
+			int nx = x + dx, ny = y + dy;
+			if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+			int np = nx + ny * w;
+			if (fogTint(np) <= 0f) continue;
+			int t = Dungeon.level.map[np];
+			if (t == Terrain.WALL || t == Terrain.WALL_DECO || t == Terrain.BOOKSHELF
+					|| t == Terrain.SECRET_DOOR || t == Terrain.LOCKED_EXIT || t == Terrain.UNLOCKED_EXIT) continue;
+			return true;
+		}
+		return false;
+	}
+
 	private void addLayer(MeshPartBuilder part, MeshPartBuilder sidePart, Tilemap layer, TextureFilm film,
 	                      SmartTexture tilesTex, int w, int h, boolean isGround) {
 		int[] data = layerData(layer);
@@ -497,26 +575,24 @@ public class DungeonLevel3DRenderer {
 				//in the ring still draw.
 				if (!isGround) {
 					if (fogTint(pos) <= 0f) continue;
-					int terr = (pos < Dungeon.level.map.length) ? Dungeon.level.map[pos] : -1;
-					if (terr == Terrain.WALL || terr == Terrain.WALL_DECO
-							|| terr == Terrain.BOOKSHELF || terr == Terrain.SECRET_DOOR
-							|| terr == Terrain.DOOR || terr == Terrain.LOCKED_DOOR
-							|| terr == Terrain.HERO_LKD_DR || terr == Terrain.CRYSTAL_DOOR
-							|| terr == Terrain.LOCKED_EXIT) {
-						if (fogTint(pos) < 0.05f) continue;
-					}
+					//Fix 2 ring: one-tile ring only. The tile must touch a
+					//seen or remembered floor or door tile.
+					if (!touchesSeenFloor(x, y, w, h)) continue;
 				}
 
 				//water visuals (32..47) on the ground layer are animated separately
 				if (isGround && visual >= DungeonTileSheet.WATER && visual < DungeonTileSheet.WATER + 16) continue;
 
 				if (!isGround) visual = wallVisualRemap(visual, pos, w, h); //second-pass 1
-				//Depth 6a: transparent ghost indices (their pixels hold
-				//RGB with alpha 0, sewers 13/14/15/21/29/30/31/68) showed
-				//as a blank light-grey square. Use the plain floor tile.
-				if (visual == 13 || visual == 14 || visual == 15 || visual == 21
-						|| visual == 29 || visual == 30 || visual == 31 || visual == 68) {
-					visual = 0;
+				//Fix 1: blank or near-blank picture (fully clear or one flat
+				//colour) on the main sheet maps to a real picture of the same
+				//kind, by terrain. Chasm (24) is a real black pit: kept.
+				//Raised sheet sparse cards are intended art: not remapped.
+				if (mainSheetPass && visual != 24 && isBlankVisual(tilesTex, visual)) {
+					int fb = blankFallback(visual, pos < Dungeon.level.map.length ? Dungeon.level.map[pos] : -1, isGround);
+					String key = System.identityHashCode(tilesTex) + ":" + visual;
+					if (blankLogged.add(key)) System.err.println("WEBBENCH BLANKVIS visual=" + visual + " fallback=" + fb + " ground=" + isGround);
+					visual = fb;
 				}
 				DungeonTileTable3D.Entry e = DungeonTileTable3D.forVisual(visual);
 				if (e.look == DungeonTileTable3D.Look.HOLE) {
@@ -549,7 +625,7 @@ public class DungeonLevel3DRenderer {
 						|| e.look == DungeonTileTable3D.Look.COLUMN
 						|| e.look == DungeonTileTable3D.Look.PEDESTAL
 						|| e.look == DungeonTileTable3D.Look.BARRICADE) && isCutAway(x, y)) {
-					height = Math.min(height, 0.45f); //map-fix 1: taller stub keeps brick face readable
+					height = height * 0.75f; //fix 2: cut wall keeps 3/4 height, close to its neighbours
 				}
 
 				//Depth 1: tiny per-tile floor height variation (+/-0.02),
@@ -736,8 +812,8 @@ public class DungeonLevel3DRenderer {
 	private static final float SHADE_NORTH = 0.88f;
 	private static final float SHADE_WEST = 0.82f;
 	private static final float FLOOR_TOP = 0.18f; //depth pass 1: floor tiles are 0.18 high blocks
-	private static final float WATER_BED = -0.07f; //depth pass 2: bed under the floor top, surface at -0.05
-	private static final float WATER_SURF = -0.05f;
+	private static final float WATER_BED = -0.17f; //water fix: bed 0.35 below floor top (0.18)
+	private static final float WATER_SURF = -0.09f; //water fix: surface below floor top, above bed
 
 	//Voxel actor cache: key = texture id + frame rect + scaled size + depth.
 	//Built once per sprite frame; instances are placed every frame.
@@ -787,7 +863,7 @@ public class DungeonLevel3DRenderer {
 			Pixmap atlas = new Pixmap(atlasCols * 16, atlasRows * 16, Pixmap.Format.RGBA8888);
 			atlas.setBlending(Pixmap.Blending.None);
 			for (int y = 0; y < atlas.getHeight(); y++)
-				for (int x = 0; x < atlas.getWidth(); x++) atlas.drawPixel(x, y, 0x6A6A6AFF); //bug 3: no black cells anywhere in atlas
+				for (int x = 0; x < atlas.getWidth(); x++) atlas.drawPixel(x, y, 0x00000000); //fix 1: no flat fill; blank pixels take the fallback picture
 			RectF[] cells = new RectF[256];
 			int sheetTiles = Math.max(1, cols * rows);
 			int count = 256; //bug 3: every visual gets a real cell; source wraps if sheet is smaller
@@ -800,7 +876,7 @@ public class DungeonLevel3DRenderer {
 						int px = sx + x, py = sy + y;
 						int c = (px < tw && py < th) ? src.getPixel(px, py) : 0x000000FF;
 						int a = c & 0xFF; //Pixmap packing is RGBA (0xRRGGBBAA), not ARGB
-						if (a < 16) { atlas.drawPixel(dx0 + x, dy0 + y, 0x7A7A7AFF); continue; }
+						if (a < 16) { int fc = src.getPixel(x, y); if ((fc & 0xFF) < 16) fc = 0x3A3630FF; int fr = (fc >>> 24) & 0xFF, fg = (fc >>> 16) & 0xFF, fb = (fc >>> 8) & 0xFF; float ff = 1.0f; if ((y & 4) == 0) ff *= 0.88f; if (y >= 13) ff *= 0.75f; atlas.drawPixel(dx0 + x, dy0 + y, ((int)(fr*ff) << 24) | ((int)(fg*ff) << 16) | ((int)(fb*ff) << 8) | 0xFF); continue; } //fix 1: fallback picture, never flat grey
 						int r = (c >>> 24) & 0xFF, g = (c >>> 16) & 0xFF, b = (c >>> 8) & 0xFF;
 						float f = 1.0f; //bug 3: sides keep the tile's own brightness; brick bands still shade rows
 						if ((y & 4) == 0) f *= 0.88f;
@@ -1340,6 +1416,7 @@ public class DungeonLevel3DRenderer {
 	 * moves at the same speed, in the same direction, as the 2D water.
 	 */
 	private void buildWater(float frame) {
+		waterKList.clear();
 		if (waterModel != null) {
 			waterModel.dispose();
 			waterModel = null;
@@ -1366,8 +1443,8 @@ public class DungeonLevel3DRenderer {
 		float offPx = waterOfsPx;
 		while (offPx > 32f) offPx -= 32f;
 		while (offPx < -32f) offPx += 32f;
-		float off = offPx / 32f;
-		float off2 = off * 0.6f + 0.25f; //depth 2: second layer, slower + phase-shifted
+		float off = 0f; //water fix: base UVs carry no scroll; applyWaterScroll adds it
+		float off2 = 0.25f; //layer 2 phase shift; scrolls at 0.6 via UV offset
 		for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
 			int pos = x + y * w;
 			if (Dungeon.level.map[pos] != com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.WATER) continue;
@@ -1394,12 +1471,15 @@ public class DungeonLevel3DRenderer {
 			short b3 = part.vertex(x1, WATER_BED, z1, 0f, 1f, 0f, u1, v1 + 0.13f, bed.r, bed.g, bed.b, 1f);
 			short b4 = part.vertex(x1, WATER_BED, z0, 0f, 1f, 0f, u1, v0 + 0.13f, bed.r, bed.g, bed.b, 1f);
 			part.rect(b1, b2, b3, b4);
-			Color surfC = new Color(c.r, c.g, c.b, 0.72f);
+			for (int q = 0; q < 4; q++) waterKList.add(1f);
+			c = new Color(c.r * 0.55f, c.g * 0.85f, c.b * 0.95f, c.a); //water fix: darker teal
+			Color surfC = new Color(c.r, c.g, c.b, 0.82f);
 			short i1 = part.vertex(x0, yy, z0, 0f, 1f, 0f, u0, v0, surfC.r, surfC.g, surfC.b, surfC.a);
 			short i2 = part.vertex(x0, yy, z1, 0f, 1f, 0f, u0, v1, surfC.r, surfC.g, surfC.b, surfC.a);
 			short i3 = part.vertex(x1, yy, z1, 0f, 1f, 0f, u1, v1, surfC.r, surfC.g, surfC.b, surfC.a);
 			short i4 = part.vertex(x1, yy, z0, 0f, 1f, 0f, u1, v0, surfC.r, surfC.g, surfC.b, surfC.a);
 			part.rect(i1, i2, i3, i4);
+			for (int q = 0; q < 4; q++) waterKList.add(1f);
 			//second scrolling layer just above, more transparent
 			float v0b = off2 + y * 0.5f, v1b = off2 + (y + 1) * 0.5f;
 			Color surf2 = new Color(c.r * 0.85f, c.g * 0.9f, c.b, 0.45f);
@@ -1408,6 +1488,7 @@ public class DungeonLevel3DRenderer {
 			short j3 = part.vertex(x1, yy + 0.03f, z1, 0f, 1f, 0f, u1, v1b, surf2.r, surf2.g, surf2.b, surf2.a);
 			short j4 = part.vertex(x1, yy + 0.03f, z0, 0f, 1f, 0f, u1, v0b, surf2.r, surf2.g, surf2.b, surf2.a);
 			part.rect(j1, j2, j3, j4);
+			for (int q = 0; q < 4; q++) waterKList.add(0.6f);
 			//Map-fix 2 shore edge: darker inset strip where water meets
 			//non-water (stitched-edge read from the 2D tile).
 			Color dark = shade(c, 0.32f); //second-pass 3: stronger shore line
@@ -1476,9 +1557,44 @@ public class DungeonLevel3DRenderer {
 			}
 		}
 		waterModel = mb.end();
+		captureWaterVerts();
 		waterInstance = new ModelInstance(waterModel);
 	}
 
+	/** Water fix: store built vertices once; per frame only V moves. */
+	private void captureWaterVerts() {
+		waterMesh = null; waterBaseVerts = null; waterVerts = null; waterUvIdx = null; waterUvK = null;
+		try {
+			if (waterModel == null || waterModel.meshParts == null || waterModel.meshParts.size == 0) return;
+			//One part, one shared mesh. The V offset for vertex i is at
+			//float index (part offset + i) * 12 + 7 in the shared buffer.
+			//getVertices copies the WHOLE buffer; we then write back only
+			//the water part range with setVertices(offset,count,...).
+			com.badlogic.gdx.graphics.g3d.model.MeshPart mp = waterModel.meshParts.get(0);
+			waterMesh = mp.mesh;
+			if (waterMesh == null) return;
+			int nv = waterMesh.getNumVertices();
+			waterBaseVerts = new float[nv * 12];
+			waterMesh.getVertices(0, nv * 12, waterBaseVerts);
+			waterVerts = waterBaseVerts.clone();
+			waterUvIdx = new int[mp.size]; waterUvK = new float[mp.size];
+			for (int i = 0; i < mp.size; i++) {
+				int vi = mp.offset + i;
+				waterUvIdx[i] = vi * 12 + 7;
+				waterUvK[i] = i < waterKList.size() ? waterKList.get(i) : 0f;
+			}
+			waterVertOff = mp.offset;
+			waterVertCount = mp.size;
+		} catch (Exception e) { waterMesh = null; }
+	}
+	private void applyWaterScroll() {
+		if (waterMesh == null || waterBaseVerts == null || waterVerts == null || waterUvIdx == null) return;
+		try {
+			float off = waterOfsPx / 32f;
+			for (int i = 0; i < waterUvIdx.length; i++) { int vi = waterUvIdx[i]; waterVerts[vi] = waterBaseVerts[vi] + off * waterUvK[i]; }
+			waterMesh.setVertices(waterVerts, waterVertOff * 12, waterVertCount * 12);
+		} catch (Exception e) { }
+	}
 	public void draw(Camera3D cam3d) {
 		draw(cam3d, null, null);
 	}
@@ -1496,17 +1612,14 @@ public class DungeonLevel3DRenderer {
 		//advance the water scroll exactly as GameScene does for its
 		//SkinnedBlock: -5 px/sec of Game.elapsed, frozen while emitters freeze
 		if (!Emitter.freezeEmitters) {
-			waterOfsPx -= 2.5f * Game.elapsed; //second-pass 3: slower scroll reads as ripple at phone size (2D keeps -5)
+			waterOfsPx -= 4.0f * Game.elapsed; //second-pass 3: slower scroll reads as ripple at phone size (2D keeps -5)
 			while (waterOfsPx > 32f) waterOfsPx -= 32f;
 			while (waterOfsPx < -32f) waterOfsPx += 32f;
 		}
-		//rebuild at most every 1/12s: at 5px/s that is <0.5px per step,
-		//so the motion reads smooth and the mesh is not rebuilt every frame
-		float wframe = (float) Math.floor(waterOfsPx * 16f) / 16f; //second-pass 3: 1/16px steps so motion reads at 412px
-		if (wframe != lastWaterFrame) {
-			lastWaterFrame = wframe;
-			buildWater(waterOfsPx);
-		}
+			//Water fix: the scroll now only changes UVs. The water mesh is
+			//built once per level (UV from one tile of the texture) and the
+			//texture offset moves. No full rebuild per frame.
+		applyWaterScroll();
 		if (waterInstance != null) ModelBatch3D.get().render(waterInstance);
 
 		drawCutouts(cam3d.rightVector());
@@ -1542,15 +1655,11 @@ public class DungeonLevel3DRenderer {
 		if (raisedInstance != null) ModelBatch3D.get().render(raisedInstance);
 
 		if (!Emitter.freezeEmitters) {
-			waterOfsPx -= 2.5f * Game.elapsed; //second-pass 3: slower scroll reads as ripple at phone size (2D keeps -5)
+			waterOfsPx -= 4.0f * Game.elapsed; //second-pass 3: slower scroll reads as ripple at phone size (2D keeps -5)
 			while (waterOfsPx > 32f) waterOfsPx -= 32f;
 			while (waterOfsPx < -32f) waterOfsPx += 32f;
 		}
-		float wframe = (float) Math.floor(waterOfsPx * 16f) / 16f; //second-pass 3: 1/16px steps so motion reads at 412px
-		if (wframe != lastWaterFrame) {
-			lastWaterFrame = wframe;
-			buildWater(waterOfsPx);
-		}
+		applyWaterScroll();
 		if (waterInstance != null) ModelBatch3D.get().render(waterInstance);
 
 		Vector3 right = cam3d.rightVector();
@@ -2541,24 +2650,60 @@ public class DungeonLevel3DRenderer {
 		return model;
 	}
 
-	/** Screen tap -> tile, in 3D. Ray to the floor plane, snap to nearest tile centre. */
+	/** Screen tap -> tile in 3D. The hit tile is the first tile the ray
+	 *  meets: it tests each tile top (floor top, raised tops, wall tops)
+	 *  and each tile front/side face, then takes the nearest hit. A tap
+	 *  on a wall front picks the wall tile; a tap on a raised edge picks
+	 *  that tile, not the floor behind it. One tap, one tile: the caller
+	 *  (CellSelector) applies the original rule to that tile. */
 	public int screenToTile3D(Camera3D cam3d, int screenX, int screenY) {
 		if (cam3d == null || Dungeon.level == null) return -1;
 		com.badlogic.gdx.math.collision.Ray ray = cam3d.pickRay(screenX, screenY);
-		//intersect with floor plane y=0: origin.y + t*dir.y = 0
-		float dy = ray.direction.y;
-		if (Math.abs(dy) < 1e-6f) return -1;
-		float t = -ray.origin.y / dy;
-		if (t < 0) return -1;
-		float hx = ray.origin.x + ray.direction.x * t;
-		float hz = ray.origin.z + ray.direction.z * t;
-		//the whole tile is tappable, top face or sides: snap to nearest centre
-		int tx = (int) Math.floor(hx / TILE);
-		int ty = (int) Math.floor(hz / TILE);
-		if (tx < 0 || ty < 0 || tx >= Dungeon.level.width() || ty >= Dungeon.level.height()) return -1;
-		return tx + ty * Dungeon.level.width();
+		int w = Dungeon.level.width(), h = Dungeon.level.height();
+		float bestT = Float.MAX_VALUE; int best = -1;
+		Vector3 o = ray.origin, d = ray.direction;
+		//near ray start: only tiles within 16 of the floor-plane point matter
+		int cx = (int) Math.floor(hitX(o, d, FLOOR_TOP)), cz = (int) Math.floor(hitZ(o, d, FLOOR_TOP));
+		for (int ty = Math.max(0, cz - 4); ty <= Math.min(h - 1, cz + 4); ty++) {
+			for (int tx = Math.max(0, cx - 4); tx <= Math.min(w - 1, cx + 4); tx++) {
+				int pos = tx + ty * w;
+				float top = pickTop(d, o, tx, ty);
+				if (top < 0f) continue;
+				float t = rayBox(o, d, tx, top, ty, tx + 1, 0f, ty + 1);
+				if (t >= 0f && t < bestT) { bestT = t; best = pos; }
+			}
+		}
+		lastPickTile = best;
+		return best;
 	}
-
+	public int getLastPickTile() { return lastPickTile; }
+	private float hitX(Vector3 o, Vector3 d, float y) { return Math.abs(d.y) < 1e-6f ? o.x : o.x + d.x * ((y - o.y) / d.y); }
+	private float hitZ(Vector3 o, Vector3 d, float y) { return Math.abs(d.y) < 1e-6f ? o.z : o.z + d.z * ((y - o.y) / d.y); }
+	/** Top height a tap can land on for this tile: wall 0.7 (cut tiles 0.75x
+	 *  are near enough), block/table heights, floor 0.18, water surface. */
+	private float pickTop(Vector3 d, Vector3 o, int tx, int ty) {
+		int pos = tx + ty * Dungeon.level.width();
+		int terr = pos < Dungeon.level.map.length ? Dungeon.level.map[pos] : -1;
+		if (terr == Terrain.WATER) return WATER_SURF;
+		if (terr == Terrain.WALL || terr == Terrain.WALL_DECO || terr == Terrain.BOOKSHELF) return 0.7f;
+		if (DungeonTileSheet.doorTile(terr) || terr == Terrain.SECRET_DOOR) return 0.7f;
+		if (terr == Terrain.BARRICADE || terr == Terrain.ALCHEMY) return 0.5f;
+		if (terr == Terrain.STATUE || terr == Terrain.STATUE_SP) return 0.8f;
+		if (terr == Terrain.PEDESTAL) return 0.5f;
+		if (terr == Terrain.HIGH_GRASS || terr == Terrain.FURROWED_GRASS) return 0.45f;
+		return FLOOR_TOP;
+	}
+	/** Slab-box ray test (AABB). Returns t for the entry face or -1. */
+	private float rayBox(Vector3 o, Vector3 d, float x0, float y0, float z0, float x1, float y1, float z1) {
+		float tmin = 0f, tmax = Float.MAX_VALUE;
+		if (Math.abs(d.x) < 1e-8f) { if (o.x < x0 || o.x > x1) return -1f; }
+		else { float ta = (x0 - o.x) / d.x, tb = (x1 - o.x) / d.x; tmin = Math.max(tmin, Math.min(ta, tb)); tmax = Math.min(tmax, Math.max(ta, tb)); }
+		if (Math.abs(d.y) < 1e-8f) { if (o.y < y0 || o.y > y1) return -1f; }
+		else { float ta = (y0 - o.y) / d.y, tb = (y1 - o.y) / d.y; tmin = Math.max(tmin, Math.min(ta, tb)); tmax = Math.min(tmax, Math.max(ta, tb)); }
+		if (Math.abs(d.z) < 1e-8f) { if (o.z < z0 || o.z > z1) return -1f; }
+		else { float ta = (z0 - o.z) / d.z, tb = (z1 - o.z) / d.z; tmin = Math.max(tmin, Math.min(ta, tb)); tmax = Math.min(tmax, Math.max(ta, tb)); }
+		return tmax >= Math.max(tmin, 0f) ? Math.max(tmin, 0f) : -1f;
+	}
 	public void dispose() {
 		if (levelModel != null) {
 			levelModel.dispose();
