@@ -53,6 +53,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Fireball;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -338,10 +339,21 @@ public class DungeonLevel3DRenderer {
 	private boolean isCutAway(int x, int y) {
 		if (cutCamPos == null || Dungeon.level == null || Dungeon.hero == null) return false;
 		float cx = x + 0.5f, cz = y + 0.5f;
-		if (onCutLine(cx, cz, Dungeon.hero.pos)) return true;
+		//Map-fix 1: never cut a wall touching the protected tile, and drop
+		//the hero line unless a real blocker stands between camera and hero.
+		//The old 0.75 halo cut the whole south/east room ring into stubs.
+		if (frameAttackTarget >= 0 && adjacentTo(x, y, frameAttackTarget)) return false;
+		if (focusTile >= 0 && adjacentTo(x, y, focusTile)) return false;
 		if (frameAttackTarget >= 0 && onCutLine(cx, cz, frameAttackTarget)) return true;
 		if (focusTile >= 0 && onCutLine(cx, cz, focusTile)) return true;
-		return false;
+		if (adjacentTo(x, y, Dungeon.hero.pos)) return false;
+		return onCutLine(cx, cz, Dungeon.hero.pos);
+	}
+
+	private boolean adjacentTo(int x, int y, int targetPos) {
+		int w = Dungeon.level.width();
+		int tx = targetPos % w, ty = targetPos / w;
+		return Math.abs(x - tx) <= 1 && Math.abs(y - ty) <= 1;
 	}
 
 	private boolean onCutLine(float cx, float cz, int targetPos) {
@@ -354,7 +366,7 @@ public class DungeonLevel3DRenderer {
 		float t = ((cx - cutCamPos.x) * dx + (cz - cutCamPos.z) * dz) / len2;
 		if (t <= 0.02f || t >= 0.98f) return false; //not between camera and target
 		float px = cutCamPos.x + dx * t, pz = cutCamPos.z + dz * t;
-		float halo = 0.75f;
+		float halo = 0.45f; //map-fix 1: tight corridor; only a wall truly on the sight line is cut
 		return (cx - px) * (cx - px) + (cz - pz) * (cz - pz) < halo * halo;
 	}
 
@@ -449,6 +461,9 @@ public class DungeonLevel3DRenderer {
 
 				Color fogMul = tileColour(pos);
 				if (Math.max(fogMul.r, Math.max(fogMul.g, fogMul.b)) <= 0f) continue;
+				//Map-fix 4: never draw a lone slab in the void. A tile with
+				//some fog but no lit neighbour within 1 tile is hidden.
+				if (!hasLitNeighbour(x, y, w, h)) continue;
 
 				//water visuals (32..47) on the ground layer are animated separately
 				if (isGround && visual >= DungeonTileSheet.WATER && visual < DungeonTileSheet.WATER + 16) continue;
@@ -484,11 +499,19 @@ public class DungeonLevel3DRenderer {
 						|| e.look == DungeonTileTable3D.Look.COLUMN
 						|| e.look == DungeonTileTable3D.Look.PEDESTAL
 						|| e.look == DungeonTileTable3D.Look.BARRICADE) && isCutAway(x, y)) {
-					height = Math.min(height, 0.25f);
+					height = Math.min(height, 0.45f); //map-fix 1: taller stub keeps brick face readable
 				}
 
 				RectF suv = sideUv(tilesTex, visual, uv);
-				addShapedBlock(part, sidePart, x, y, height, uv, suv, visual, e.look, fogMul);
+				//Map-fix 2 bridge: FLOOR_SP (4 / alt 10) next to water is a
+				//bridge deck. Raise it and use the low inset box shape so
+				//it reads as planks over water, not flat floor.
+				DungeonTileTable3D.Look useLook = e.look;
+				if (isGround && (visual == 4 || visual == 10) && touchesWater(x, y, w, h)) {
+					useLook = DungeonTileTable3D.Look.BARRICADE;
+					height = Math.max(height, 0.42f);
+				}
+				addShapedBlock(part, sidePart, x, y, height, uv, suv, visual, useLook, fogMul);
 			}
 		}
 	}
@@ -922,6 +945,26 @@ public class DungeonLevel3DRenderer {
 
 
 
+	private boolean touchesWater(int x, int y, int w, int h) {
+		int[][] dirs = new int[][]{{0,-1},{0,1},{-1,0},{1,0}};
+		for (int[] d : dirs) {
+			int nx = x + d[0], ny = y + d[1];
+			if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+			if (Dungeon.level.map[nx + ny * w] == Terrain.WATER) return true;
+		}
+		return false;
+	}
+
+	private boolean hasLitNeighbour(int x, int y, int w, int h) {
+		for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++) {
+			if (dx == 0 && dy == 0) continue;
+			int nx = x + dx, ny = y + dy;
+			if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+			if (fogTint(nx + ny * w) > 0f) return true;
+		}
+		return false;
+	}
+
 	/** Chasm pit walls: for each HOLE tile, draw dark side quads on edges
 	 *  that touch a non-hole neighbour. No floor is drawn. Side texture is
 	 *  the neighbour tile's side cell, darkened hard so the pit reads deep. */
@@ -1048,14 +1091,44 @@ public class DungeonLevel3DRenderer {
 			//tiles whose fog colour is zero (unseen), so no card is built
 			//there. Blades now sit low at slab top, shorter, so they no
 			//longer float as bright strokes over the void at the edge.
-			float bh = 0.22f;
+			//Map-fix 3: dense high grass. The tile UV is the flat high-grass
+			//sprite (all opaque) / raised sprite; draw it large on three
+			//full-width crossed cards so the tile fills with green.
+			float bh = 0.72f;
 			float cx = (x0 + x1) * 0.5f, cz = (z0 + z1) * 0.5f;
-			//card along x
-			quadUV(part, x0 + 0.20f, yTop, cz, x1 - 0.20f, yTop, cz, x1 - 0.20f, yTop + bh, cz, x0 + 0.20f, yTop + bh, cz,
-				0f, 0f, 1f, uv, southCol);
-			//card along z
-			quadUV(part, cx, yTop, z0 + 0.20f, cx, yTop, z1 - 0.20f, cx, yTop + bh, z1 - 0.20f, cx, yTop + bh, z0 + 0.20f,
-				1f, 0f, 0f, uv, eastCol);
+			for (int k = 0; k < 3; k++) {
+				float off = (k - 1) * 0.24f;
+				quadUV(part, x0 + 0.04f, yTop, cz + off, x1 - 0.04f, yTop, cz + off, x1 - 0.04f, yTop + bh, cz + off, x0 + 0.04f, yTop + bh, cz + off,
+					0f, 0f, 1f, uv, southCol);
+				quadUV(part, cx + off, yTop, z0 + 0.04f, cx + off, yTop, z1 - 0.04f, cx + off, yTop + bh, z1 - 0.04f, cx + off, yTop + bh, z0 + 0.04f,
+					1f, 0f, 0f, uv, eastCol);
+			}
+			return;
+		}
+
+		//Map-fix 2 bridge deck: planks (striped top) + raised edge rails.
+		if ((visual == 4 || visual == 10) && look == DungeonTileTable3D.Look.BARRICADE) {
+			float bx0 = x0 + 0.06f, bx1 = x1 - 0.06f, bz0 = z0 + 0.06f, bz1 = z1 - 0.06f;
+			//sides
+			quadUV(sidePart, bx0, yBot, bz1, bx1, yBot, bz1, bx1, yTop, bz1, bx0, yTop, bz1, 0f,0f,1f, sideUvRect, southCol);
+			quadUV(sidePart, bx1, yBot, bz0, bx0, yBot, bz0, bx0, yTop, bz0, bx1, yTop, bz0, 0f,0f,-1f, sideUvRect, northCol);
+			quadUV(sidePart, bx1, yBot, bz1, bx1, yBot, bz0, bx1, yTop, bz0, bx1, yTop, bz1, 1f,0f,0f, sideUvRect, eastCol);
+			quadUV(sidePart, bx0, yBot, bz0, bx0, yBot, bz1, bx0, yTop, bz1, bx0, yTop, bz0, -1f,0f,0f, sideUvRect, westCol);
+			//plank strips across the top (alternating shade = plank gaps)
+			for (int k = 0; k < 4; k++) {
+				float sz0 = z0 + k * 0.25f, sz1 = sz0 + 0.25f;
+				Color pc = (k % 2 == 0) ? topCol : shade(fogMul, 0.82f);
+				float v0 = uv.top + (uv.bottom - uv.top) * k / 4f;
+				float v1 = uv.top + (uv.bottom - uv.top) * (k + 1) / 4f;
+				RectF puv = new RectF(uv.left, v0, uv.right, v1);
+				quadUV(part, x0, yTop, sz0, x0, yTop, sz0 + 0.25f, x1, yTop, sz0 + 0.25f, x1, yTop, sz0, 0f,1f,0f, puv, pc);
+			}
+			//raised edge rails on east/west (bridge sides)
+			float railH = yTop + 0.10f;
+			quadUV(sidePart, bx0, yTop, bz1, bx0 + 0.10f, yTop, bz1, bx0 + 0.10f, railH, bz1, bx0, railH, bz1, 0f,0f,1f, sideUvRect, southCol);
+			quadUV(sidePart, bx1 - 0.10f, yTop, bz1, bx1, yTop, bz1, bx1, railH, bz1, bx1 - 0.10f, railH, bz1, 0f,0f,1f, sideUvRect, southCol);
+			quadUV(part, bx0, railH, bz0, bx0, railH, bz1, bx0 + 0.10f, railH, bz1, bx0 + 0.10f, railH, bz0, 0f,1f,0f, uv, topCol);
+			quadUV(part, bx1 - 0.10f, railH, bz0, bx1 - 0.10f, railH, bz1, bx1, railH, bz1, bx1, railH, bz0, 0f,1f,0f, uv, topCol);
 			return;
 		}
 
@@ -1167,7 +1240,7 @@ public class DungeonLevel3DRenderer {
 			TextureAttribute.createDiffuse(gt),
 			ColorAttribute.createDiffuse(Color.WHITE));
 		VertexAttributes attrs = new VertexAttributes(
-			VertexAttribute.Position(), VertexAttribute.Normal(), VertexAttribute.TexCoords(0));
+			VertexAttribute.Position(), VertexAttribute.Normal(), VertexAttribute.TexCoords(0), VertexAttribute.ColorUnpacked());
 		ModelBuilder mb = new ModelBuilder();
 		mb.begin();
 		MeshPartBuilder part = mb.part("water", GL20.GL_TRIANGLES, attrs, mat);
@@ -1181,9 +1254,8 @@ public class DungeonLevel3DRenderer {
 		for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
 			int pos = x + y * w;
 			if (Dungeon.level.map[pos] != com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.WATER) continue;
-			float fm = fogTint(pos);
-			if (fm <= 0f) continue;
-			Color c = new Color(fm, fm, fm, 1f);
+			Color c = tileColour(pos); //map-fix 2: fog dims water like tiles
+			if (Math.max(c.r, Math.max(c.g, c.b)) <= 0f) continue;
 	float x0 = x, x1 = x + 1, z0 = y, z1 = y + 1, yy = 0.18f;
 			//UVs in level space, like the single 2D SkinnedBlock: the 32px
 			//texture repeats every 2 tiles, v scrolls by the pixel offset.
@@ -1194,11 +1266,43 @@ public class DungeonLevel3DRenderer {
 			// accepted, water is flat and shallow.)
 			float u0 = x * 0.5f, u1 = (x + 1) * 0.5f;
 			float v0 = off + y * 0.5f, v1 = off + (y + 1) * 0.5f;
-			short i1 = part.vertex(x0, yy, z0, 0f, 1f, 0f, u0, v0);
-			short i2 = part.vertex(x0, yy, z1, 0f, 1f, 0f, u0, v1);
-			short i3 = part.vertex(x1, yy, z1, 0f, 1f, 0f, u1, v1);
-			short i4 = part.vertex(x1, yy, z0, 0f, 1f, 0f, u1, v0);
+			short i1 = part.vertex(x0, yy, z0, 0f, 1f, 0f, u0, v0, c.r, c.g, c.b, c.a);
+			short i2 = part.vertex(x0, yy, z1, 0f, 1f, 0f, u0, v1, c.r, c.g, c.b, c.a);
+			short i3 = part.vertex(x1, yy, z1, 0f, 1f, 0f, u1, v1, c.r, c.g, c.b, c.a);
+			short i4 = part.vertex(x1, yy, z0, 0f, 1f, 0f, u1, v0, c.r, c.g, c.b, c.a);
 			part.rect(i1, i2, i3, i4);
+			//Map-fix 2 shore edge: darker inset strip where water meets
+			//non-water (stitched-edge read from the 2D tile).
+			Color dark = shade(c, 0.45f);
+			float in = 0.14f;
+			if (y > 0 && Dungeon.level.map[pos - w] != Terrain.WATER) {
+				short a = part.vertex(x0, yy + 0.012f, z0, 0f,1f,0f, u0, v0, dark.r,dark.g,dark.b,1f);
+				short b = part.vertex(x1, yy + 0.012f, z0, 0f,1f,0f, u1, v0, dark.r,dark.g,dark.b,1f);
+				short cc = part.vertex(x1, yy + 0.012f, z0 + in, 0f,1f,0f, u1, v0 + 0.07f, dark.r,dark.g,dark.b,1f);
+				short d2 = part.vertex(x0, yy + 0.012f, z0 + in, 0f,1f,0f, u0, v0 + 0.07f, dark.r,dark.g,dark.b,1f);
+				part.rect(a, b, cc, d2);
+			}
+			if (y + 1 < h && Dungeon.level.map[pos + w] != Terrain.WATER) {
+				short a = part.vertex(x0, yy + 0.012f, z1 - in, 0f,1f,0f, u0, v1 - 0.07f, dark.r,dark.g,dark.b,1f);
+				short b = part.vertex(x1, yy + 0.012f, z1 - in, 0f,1f,0f, u1, v1 - 0.07f, dark.r,dark.g,dark.b,1f);
+				short cc = part.vertex(x1, yy + 0.012f, z1, 0f,1f,0f, u1, v1, dark.r,dark.g,dark.b,1f);
+				short d2 = part.vertex(x0, yy + 0.012f, z1, 0f,1f,0f, u0, v1, dark.r,dark.g,dark.b,1f);
+				part.rect(a, b, cc, d2);
+			}
+			if (x > 0 && Dungeon.level.map[pos - 1] != Terrain.WATER) {
+				short a = part.vertex(x0, yy + 0.012f, z0, 0f,1f,0f, u0, v0, dark.r,dark.g,dark.b,1f);
+				short b = part.vertex(x0 + in, yy + 0.012f, z0, 0f,1f,0f, u0 + 0.07f, v0, dark.r,dark.g,dark.b,1f);
+				short cc = part.vertex(x0 + in, yy + 0.012f, z1, 0f,1f,0f, u0 + 0.07f, v1, dark.r,dark.g,dark.b,1f);
+				short d2 = part.vertex(x0, yy + 0.012f, z1, 0f,1f,0f, u0, v1, dark.r,dark.g,dark.b,1f);
+				part.rect(a, b, cc, d2);
+			}
+			if (x + 1 < w && Dungeon.level.map[pos + 1] != Terrain.WATER) {
+				short a = part.vertex(x1 - in, yy + 0.012f, z0, 0f,1f,0f, u1 - 0.07f, v0, dark.r,dark.g,dark.b,1f);
+				short b = part.vertex(x1, yy + 0.012f, z0, 0f,1f,0f, u1, v0, dark.r,dark.g,dark.b,1f);
+				short cc = part.vertex(x1, yy + 0.012f, z1, 0f,1f,0f, u1, v1, dark.r,dark.g,dark.b,1f);
+				short d2 = part.vertex(x1 - in, yy + 0.012f, z1, 0f,1f,0f, u1 - 0.07f, v1, dark.r,dark.g,dark.b,1f);
+				part.rect(a, b, cc, d2);
+			}
 		}
 		waterModel = mb.end();
 		waterInstance = new ModelInstance(waterModel);
@@ -1227,7 +1331,7 @@ public class DungeonLevel3DRenderer {
 		}
 		//rebuild at most every 1/12s: at 5px/s that is <0.5px per step,
 		//so the motion reads smooth and the mesh is not rebuilt every frame
-		float wframe = (float) Math.floor(Game.timeTotal * 12f) / 12f;
+		float wframe = (float) Math.floor(waterOfsPx * 4f) / 4f; //map-fix 2: rebuild on real scroll step, not wall time
 		if (wframe != lastWaterFrame) {
 			lastWaterFrame = wframe;
 			buildWater(waterOfsPx);
@@ -1271,7 +1375,7 @@ public class DungeonLevel3DRenderer {
 			while (waterOfsPx > 32f) waterOfsPx -= 32f;
 			while (waterOfsPx < -32f) waterOfsPx += 32f;
 		}
-		float wframe = (float) Math.floor(Game.timeTotal * 12f) / 12f;
+		float wframe = (float) Math.floor(waterOfsPx * 4f) / 4f; //map-fix 2: rebuild on real scroll step, not wall time
 		if (wframe != lastWaterFrame) {
 			lastWaterFrame = wframe;
 			buildWater(waterOfsPx);
