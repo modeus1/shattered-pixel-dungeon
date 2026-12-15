@@ -483,6 +483,11 @@ public class DungeonLevel3DRenderer {
 	}
 
 	private boolean mainSheetPass = true;
+	//Grass void fix: count of grass tiles the ground pass draws, and a
+	//one-time log when a raised-pass grass cell is skipped (no stone under it).
+	private static final java.util.Set<String> grassSkipLogged = new java.util.HashSet<>();
+	private static int grassDrawnCount;
+	//Crop fix: log once per visual id that this branch runs.
 	//Crop-fix round: one-time branch logs. GrassLog fires once per visual
 	//id; itemLog fires once per (item class, branch) so a live run can
 	//prove no floor item takes the card fallback.
@@ -1269,22 +1274,51 @@ public class DungeonLevel3DRenderer {
 		}
 
 		if (look == DungeonTileTable3D.Look.GRASSBLADES) {
-			//Crop fix: visible tufts. Log once per visual id that this branch
-			//runs, then build bigger tufts standing on the stone slab.
-			if (grassLogged.add("v" + visual + ":" + mainSheetPass)) System.err.println("WEBBENCH GRASSLOG visual=" + visual + " mainSheet=" + mainSheetPass);
+			//Grass void fix: grass obeys the same rule as mobs and items.
+			//It draws only on a seen or remembered floor tile (fog > 0),
+			//and only in the ground (main sheet) pass, where the stone
+			//slab under it is drawn in the same pass. The raised pass
+			//skips grass: its fog gate allowed blades over the black
+			//void with no tile under them.
+			{
+				int gpos = tx + ty * Dungeon.level.width();
+				int gt = gpos < Dungeon.level.map.length ? Dungeon.level.map[gpos] : -1;
+				//Ground pass: the tile's own stone is drawn in the same call.
+				//The tile must be seen or remembered (fog > 0) and must be a
+				//floor-like tile, so no grass draws in the void.
+				boolean seenFloor = fogTint(gpos) > 0f && gt != Terrain.WALL && gt != Terrain.WALL_DECO
+						&& gt != Terrain.BOOKSHELF && gt != Terrain.WATER && gt != Terrain.CHASM;
+				boolean raisedPass = !mainSheetPass;
+				//Raised pass (visuals 0-3/8-11 on the small sheet): draw
+				//blades only when the ground pass drew this tile's stone.
+				//Ground grass is the 122/123 family only (see the ground
+				//tilemap), so a seen ground tile with no ground grass
+				//visual still has its stone: require fog > 0 and a lit
+				//neighbour, which is exactly the ground pass gate.
+				if (raisedPass) seenFloor = seenFloor && tileColour(gpos) != null
+						&& Math.max(tileColour(gpos).r, Math.max(tileColour(gpos).g, tileColour(gpos).b)) > 0f;
+				if (!seenFloor) {
+					if (grassSkipLogged.add("s" + visual + ":" + mainSheetPass + ":" + seenFloor))
+						System.err.println("WEBBENCH GRASSSKIP visual=" + visual + " mainSheet=" + mainSheetPass + " seenFloor=" + seenFloor);
+					return;
+				}
+				grassDrawnCount++;
+			}
+			//Log once per visual id that this branch runs, then build the tufts.
+			if (grassLogged.add("v" + visual + ":" + mainSheetPass)) System.err.println("WEBBENCH GRASSLOG visual=" + visual + " mainSheet=" + mainSheetPass + " drawn=" + grassDrawnCount);
 			float groundY = FLOOR_TOP;
 			RectF stoneUv = new RectF(0f, 0f, 1f / 16f, 1f / 16f);
-			//raised pass: ground pass already drew stone+contact; blades only
-			if (mainSheetPass) {
+			//Stone slab under the tuft (the old beige patch was the stone
+			//picture at full fog tint; the slab top takes the tile's own
+			//top colour so the floor reads as stone, and the soft shadow
+			//under the blades replaces the beige patch).
 			quadUV(part, x0, groundY - 0.01f, z0, x0, groundY - 0.01f, z1, x1, groundY - 0.01f, z1, x1, groundY - 0.01f, z0, 0f, 1f, 0f, stoneUv, topCol);
 			quadUV(sidePart, x0, yBot, z1, x1, yBot, z1, x1, groundY, z1, x0, groundY, z1,
 				0f, 0f, 1f, sideUvRect, southCol);
-			} // end mainSheetPass stone
-			int terrHere = (tx + ty * Dungeon.level.width()) < Dungeon.level.map.length ? Dungeon.level.map[tx + ty * Dungeon.level.width()] : -1;
+			//soft dark shadow spot at the base of the tuft
+			quadUV(part, x0 + 0.20f, groundY + 0.006f, z0 + 0.20f, x0 + 0.20f, groundY + 0.006f, z1 - 0.20f, x1 - 0.20f, groundY + 0.006f, z1 - 0.20f, x1 - 0.20f, groundY + 0.006f, z0 + 0.20f, 0f,1f,0f, stoneUv, shade(fogMul, 0.30f));			int terrHere = (tx + ty * Dungeon.level.width()) < Dungeon.level.map.length ? Dungeon.level.map[tx + ty * Dungeon.level.width()] : -1;
 			boolean furrowed = terrHere == Terrain.FURROWED_GRASS || visual == 67 || visual == 70 || visual == 123 || visual == 126;
-			//dark stone contact patch (stone picture, dark shade)
-			if (mainSheetPass) quadUV(part, x0 + 0.16f, groundY + 0.004f, z0 + 0.16f, x0 + 0.16f, groundY + 0.004f, z1 - 0.16f, x1 - 0.16f, groundY + 0.004f, z1 - 0.16f, x1 - 0.16f, groundY + 0.004f, z0 + 0.16f, 0f, 1f, 0f, stoneUv, shade(fogMul, 0.38f));
-			if (furrowed && mainSheetPass) {
+			if (furrowed) {
 				Color soil = shade(fogMul, 0.55f);
 				for (int rI = 0; rI < 2; rI++) {
 					float rz = z0 + 0.30f + rI * 0.40f;
@@ -1301,29 +1335,28 @@ public class DungeonLevel3DRenderer {
 			float lum = bladeAvg != null ? Math.min(1.15f, Math.max(0.55f, (bladeAvg.r + bladeAvg.g + bladeAvg.b) / 3f * 1.6f)) : 0.9f;
 			float baseY = groundY;
 			int seedG = (tx * 73856093) ^ (ty * 19349663) ^ (visual * 83492791);
-			int blades = furrowed ? 7 : 8;
+			int blades = furrowed ? 12 : 14;
 			for (int t = 0; t < blades; t++) {
 				int ss = seedG + t * 40503 + t * t * 97;
-				float gx = x0 + 0.18f + (((ss >>> 3) & 0xFF) / 255f) * 0.64f;
-				float gz = z0 + 0.18f + (((ss >>> 11) & 0xFF) / 255f) * 0.64f;
-				float th = 0.55f + (((ss >>> 5) & 0x3F) / 63f) * 0.45f; //0.55..1.00 tall: about half a tile, reads at phone size
+				float gx = x0 + 0.14f + (((ss >>> 3) & 0xFF) / 255f) * 0.72f;
+				float gz = z0 + 0.14f + (((ss >>> 11) & 0xFF) / 255f) * 0.72f;
+				float th = 0.42f + (((ss >>> 5) & 0x3F) / 63f) * 0.42f; //varied heights 0.42..0.84
 				float th2 = th;
-				float tw2 = 0.055f + (((ss >>> 13) & 0x1F) / 31f) * 0.040f; //half width 0.055..0.095: a chunky tuft, not a speck
+				float tw2 = 0.018f + (((ss >>> 13) & 0x1F) / 31f) * 0.016f; //half width 0.018..0.034: narrow blade, gaps between blades
 				float leanX = ((((ss >>> 17) & 0xFF) / 255f) - 0.5f) * 0.24f;
 				float leanZ = ((((ss >>> 19) & 0xFF) / 255f) - 0.5f) * 0.24f;
 				float y1t = baseY + th;
-				Color tc = bladeSolid != null ? shade(bladeSolid, 0.85f + (((ss >>> 7) & 0xF) / 15f) * 0.30f) : shade(fogMul, lum * (0.85f + (((ss >>> 7) & 0xF) / 15f) * 0.30f));
-				//fogMul multiply so blades take the same light/fog as walls:
+				//per-blade shade from the darker green pixels of this tile:
+				//some blades darker, some lighter, none a flat bright fill.
+				float tone = 0.65f + (((ss >>> 7) & 0xF) / 15f) * 0.55f; //0.65..1.20
+				Color tc = bladeSolid != null ? shade(bladeSolid, tone) : shade(fogMul, lum * tone);
 				if (bladeSolid != null) { tc.r *= fogMul.r; tc.g *= fogMul.g; tc.b *= fogMul.b; }
-				//saturated grass green (silhouette against grey stone).
-				//Crop fix: boost the green so the tuft reads against dark stone.
-				float grn = Math.min(1f, Math.max(tc.g * 1.7f, 0.75f));
-				tc.r = Math.min(tc.r, grn * 0.45f); tc.g = grn; tc.b = Math.min(tc.b, grn * 0.35f);
-				//visible shadow spot at the base of this tuft
-				quadUV(part, gx - tw2 - 0.05f, baseY + 0.006f, gz - tw2 - 0.05f, gx - tw2 - 0.05f, baseY + 0.006f, gz + tw2 + 0.05f, gx + tw2 + 0.05f, baseY + 0.006f, gz + tw2 + 0.05f, gx + tw2 + 0.05f, baseY + 0.006f, gz - tw2 - 0.05f, 0f,1f,0f, stoneUv, shade(fogMul, 0.30f));
+				//keep the tile's own green ratio; only a small lift so dark
+				//blades still read against dark stone.
+				tc.r = Math.min(tc.r * 1.15f, 1f); tc.g = Math.min(tc.g * 1.25f, 1f); tc.b = Math.min(tc.b * 1.10f, 1f);
 				float bx0 = gx - tw2, bx1 = gx + tw2, bz0 = gz - tw2, bz1 = gz + tw2;
 				float tipX = gx + leanX, tipZ = gz + leanZ;
-				float q = Math.max(0.020f, tw2 * 0.50f); //chunky tip so the tuft reads solid
+				float q = 0.002f; //near-pointed tip
 				quadUV(part, bx0, baseY, bz1, bx1, baseY, bz1, tipX + q, y1t, tipZ + q, tipX - q, y1t, tipZ + q, 0f,0f,1f, bladeUv, shade(tc, SHADE_SOUTH));
 				quadUV(part, bx1, baseY, bz0, bx0, baseY, bz0, tipX - q, y1t, tipZ - q, tipX + q, y1t, tipZ - q, 0f,0f,-1f, bladeUv, shade(tc, SHADE_NORTH));
 				quadUV(part, bx1, baseY, bz1, bx1, baseY, bz0, tipX + q, y1t, tipZ - q, tipX + q, y1t, tipZ + q, 1f,0f,0f, bladeUv, shade(tc, SHADE_EAST));
@@ -1474,7 +1507,7 @@ public class DungeonLevel3DRenderer {
 				int px = pm.getPixel(xx, yy);
 				if ((px & 0xFF) < 40) continue;
 				int rr = (px >>> 24) & 0xFF, gg = (px >>> 16) & 0xFF, bb = (px >>> 8) & 0xFF;
-				if (gg > rr + 15 && gg > bb + 8 && gg > 55) { r += rr; g += gg; b += bb; n++; }
+				if (gg > rr + 15 && gg > bb + 8 && gg > 40) { r += rr; g += gg; b += bb; n++; }
 			}
 			if (n < 4) return null;
 			return new Color(r / (float) n / 255f, g / (float) n / 255f, b / (float) n / 255f, 1f);
