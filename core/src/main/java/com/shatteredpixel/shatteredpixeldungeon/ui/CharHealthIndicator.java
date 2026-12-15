@@ -27,6 +27,8 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 
 public class CharHealthIndicator extends HealthBar {
 	
+	private static boolean flatBarLogged;
+		
 	private static final int HEIGHT = 1;
 	
 	private Char target;
@@ -46,6 +48,20 @@ public class CharHealthIndicator extends HealthBar {
 	public void update() {
 		super.update();
 		
+		//Cleanup fix: the flat green health bar is a 2D layer. In the 3D
+		//view its 2D position reads as a flat card lying on the floor.
+		//Hide it in 3D (the 3D mob already shows its state); 2D unchanged.
+		//Logged once so the cause is on record in the console.
+		if (GameScene.isView3D()) {
+			if (!flatBarLogged) {
+				flatBarLogged = true;
+				String spr = "?";
+				try { spr = target != null ? target.getClass().getSimpleName() + "/" + target.sprite.getClass().getSimpleName() : "none"; } catch (Exception e) {}
+				System.err.println("WEBBENCH FLATBAR cause=CharHealthIndicator sprite=" + spr + " fix=hide-in-3D");
+			}
+			visible = false;
+			return;
+		}
 		if (target != null && target.isAlive() && target.isActive() && target.sprite.visible) {
 			CharSprite sprite = target.sprite;
 			width = sprite.width()*(4/6f);

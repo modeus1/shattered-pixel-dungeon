@@ -22,9 +22,12 @@
 package com.shatteredpixel.shatteredpixeldungeon.ui;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 
 public class TargetHealthIndicator extends HealthBar {
+	
+	private static boolean flatBarLogged;
 	
 	public static TargetHealthIndicator instance;
 	
@@ -40,6 +43,16 @@ public class TargetHealthIndicator extends HealthBar {
 	public void update() {
 		super.update();
 		
+		//Cleanup fix: same flat green 2D bar as CharHealthIndicator.
+		//Hide it in the 3D view; 2D unchanged.
+		if (GameScene.isView3D()) {
+			if (!flatBarLogged) {
+				flatBarLogged = true;
+				System.err.println("WEBBENCH FLATBAR cause=TargetHealthIndicator fix=hide-in-3D");
+			}
+			visible = false;
+			return;
+		}
 		if (target != null && target.isAlive() && target.isActive()
 				&& target.sprite != null && target.sprite.visible) {
 			CharSprite sprite = target.sprite;

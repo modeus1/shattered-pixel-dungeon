@@ -130,11 +130,14 @@ public class DungeonLevel3DRenderer {
 	//never allowed to cover the tile behind it.
 	private static final float MAX_BILLBOARD_H = 1.9f;
 
-	private Model levelModel;
+			private Model levelModel;
 	private ModelInstance levelInstance;
-	//raised terrain uses its OWN sheet (Assets.Environment.RAISED_TERRAIN), never the main tileset
+	private Model levelSideModel;
+	private ModelInstance levelSideInstance;
 	private Model raisedModel;
 	private ModelInstance raisedInstance;
+	private Model raisedSideModel;
+	private ModelInstance raisedSideInstance;
 	//water is a flat animated layer on the level water texture (one of water0..4 by depth)
 	private Model waterModel;
 	//Water fix: scroll by UV offset only. Base verts stored once; per frame
@@ -424,17 +427,29 @@ public class DungeonLevel3DRenderer {
 			TextureAttribute.createDiffuse(sideGdx != null ? sideGdx : gdxTex),
 			ColorAttribute.createDiffuse(Color.WHITE),
 			IntAttribute.createCullFace(0));
+		//Cleanup fix (element buffer): a mesh with two parts draws its
+		//second part with no element buffer bound on some WebGL drivers
+		//(the library binds the buffer only when the mesh changes, and
+		//the two parts share one mesh). That fired thousands of
+		//glDrawElements warnings. Give the side faces their own mesh
+		//so every mesh has one part and binds its own buffer once.
 		ModelBuilder mb = new ModelBuilder();
 		mb.begin();
 		MeshPartBuilder part = mb.part("level", GL20.GL_TRIANGLES, attrs, mat);
-		MeshPartBuilder sidePart = mb.part("sides", GL20.GL_TRIANGLES, attrs, sideMat);
-
 		//ground (thin blocks) then walls (full height), both on the main tileset.
 		//Water tiles are skipped here: they are the flat animated layer below.
-		addLayer(part, sidePart, ground, film, tilesTex, w, h, true);
-		addLayer(part, sidePart, walls, film, tilesTex, w, h, false);
+		addLayer(part, null, ground, film, tilesTex, w, h, true);
+		addLayer(part, null, walls, film, tilesTex, w, h, false);
 		levelModel = mb.end();
 		levelInstance = new ModelInstance(levelModel);
+		ModelBuilder smb = new ModelBuilder();
+		smb.begin();
+		MeshPartBuilder sidePart = smb.part("sides", GL20.GL_TRIANGLES, attrs, sideMat);
+		mainSheetPass = true;
+		addLayer(null, sidePart, ground, film, tilesTex, w, h, true);
+		addLayer(null, sidePart, walls, film, tilesTex, w, h, false);
+		levelSideModel = smb.end();
+		levelSideInstance = new ModelInstance(levelSideModel);
 
 		//raised terrain pass: its OWN texture (environment/raised_terrain.png)
 		SmartTexture raisedTex = TextureCache.get(Assets.Environment.RAISED_TERRAIN);
@@ -449,13 +464,20 @@ public class DungeonLevel3DRenderer {
 		ModelBuilder rmb = new ModelBuilder();
 		rmb.begin();
 		MeshPartBuilder rpart = rmb.part("raised", GL20.GL_TRIANGLES, attrs, raisedMat);
-		MeshPartBuilder rsidePart = rmb.part("raisedSides", GL20.GL_TRIANGLES, attrs, raisedSideMat);
 		TextureFilm rfilm = new TextureFilm(Assets.Environment.RAISED_TERRAIN, DungeonTilemap.SIZE, DungeonTilemap.SIZE);
 		mainSheetPass = false;
-		addLayer(rpart, rsidePart, raised, rfilm, raisedTex, w, h, false);
+		addLayer(rpart, null, raised, rfilm, raisedTex, w, h, false);
 		mainSheetPass = true;
 		raisedModel = rmb.end();
 		raisedInstance = new ModelInstance(raisedModel);
+		ModelBuilder rsmb = new ModelBuilder();
+		rsmb.begin();
+		MeshPartBuilder rsidePart = rsmb.part("raisedSides", GL20.GL_TRIANGLES, attrs, raisedSideMat);
+		mainSheetPass = false;
+		addLayer(null, rsidePart, raised, rfilm, raisedTex, w, h, false);
+		mainSheetPass = true;
+		raisedSideModel = rsmb.end();
+		raisedSideInstance = new ModelInstance(raisedSideModel);
 
 		buildWater(0f);
 	}
@@ -947,6 +969,7 @@ public class DungeonLevel3DRenderer {
 	                    float x1, float y1, float z1, float x2, float y2, float z2,
 	                    float x3, float y3, float z3, float x4, float y4, float z4,
 	                    float nx, float ny, float nz, RectF uv, Color col) {
+		if (part == null) return; //cleanup fix: side/top passes split into own meshes
 		short i1 = part.vertex(x1, y1, z1, nx, ny, nz, uv.left, uv.top, col.r, col.g, col.b, col.a);
 		short i2 = part.vertex(x2, y2, z2, nx, ny, nz, uv.right, uv.top, col.r, col.g, col.b, col.a);
 		short i3 = part.vertex(x3, y3, z3, nx, ny, nz, uv.right, uv.bottom, col.r, col.g, col.b, col.a);
@@ -1766,7 +1789,9 @@ public class DungeonLevel3DRenderer {
 
 		ModelBatch3D.get().begin(cam3d.camera);
 		ModelBatch3D.get().render(levelInstance);
+		if (levelSideInstance != null) ModelBatch3D.get().render(levelSideInstance);
 		if (raisedInstance != null) ModelBatch3D.get().render(raisedInstance);
+		if (raisedSideInstance != null) ModelBatch3D.get().render(raisedSideInstance);
 
 		//advance the water scroll exactly as GameScene does for its
 		//SkinnedBlock: -5 px/sec of Game.elapsed, frozen while emitters freeze
@@ -1811,7 +1836,9 @@ public class DungeonLevel3DRenderer {
 
 		ModelBatch3D.get().begin(cam3d.camera);
 		ModelBatch3D.get().render(levelInstance);
+		if (levelSideInstance != null) ModelBatch3D.get().render(levelSideInstance);
 		if (raisedInstance != null) ModelBatch3D.get().render(raisedInstance);
+		if (raisedSideInstance != null) ModelBatch3D.get().render(raisedSideInstance);
 
 		if (!Emitter.freezeEmitters) {
 			waterOfsPx -= 4.0f * Game.elapsed; //second-pass 3: slower scroll reads as ripple at phone size (2D keeps -5)
