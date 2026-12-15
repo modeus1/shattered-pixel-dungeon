@@ -490,11 +490,34 @@ public class DungeonLevel3DRenderer {
 				//Map-fix 4: never draw a lone slab in the void. A tile with
 				//some fog but no lit neighbour within 1 tile is hidden.
 				if (!hasLitNeighbour(x, y, w, h)) continue;
+				//Depth 6c: nothing outside the room's wall ring, and no
+				//unexplored wall block in the dark. A wall-layer tile
+				//whose own tile is unseen (fog zero) or whose ground is
+				//unseen is skipped; remembered (visited/mapped) tiles
+				//in the ring still draw.
+				if (!isGround) {
+					if (fogTint(pos) <= 0f) continue;
+					int terr = (pos < Dungeon.level.map.length) ? Dungeon.level.map[pos] : -1;
+					if (terr == Terrain.WALL || terr == Terrain.WALL_DECO
+							|| terr == Terrain.BOOKSHELF || terr == Terrain.SECRET_DOOR
+							|| terr == Terrain.DOOR || terr == Terrain.LOCKED_DOOR
+							|| terr == Terrain.HERO_LKD_DR || terr == Terrain.CRYSTAL_DOOR
+							|| terr == Terrain.LOCKED_EXIT) {
+						if (fogTint(pos) < 0.05f) continue;
+					}
+				}
 
 				//water visuals (32..47) on the ground layer are animated separately
 				if (isGround && visual >= DungeonTileSheet.WATER && visual < DungeonTileSheet.WATER + 16) continue;
 
 				if (!isGround) visual = wallVisualRemap(visual, pos, w, h); //second-pass 1
+				//Depth 6a: transparent ghost indices (their pixels hold
+				//RGB with alpha 0, sewers 13/14/15/21/29/30/31/68) showed
+				//as a blank light-grey square. Use the plain floor tile.
+				if (visual == 13 || visual == 14 || visual == 15 || visual == 21
+						|| visual == 29 || visual == 30 || visual == 31 || visual == 68) {
+					visual = 0;
+				}
 				DungeonTileTable3D.Entry e = DungeonTileTable3D.forVisual(visual);
 				if (e.look == DungeonTileTable3D.Look.HOLE) {
 					//chasm: no floor, but dark inner sides on the pit walls
@@ -529,6 +552,13 @@ public class DungeonLevel3DRenderer {
 					height = Math.min(height, 0.45f); //map-fix 1: taller stub keeps brick face readable
 				}
 
+				//Depth 1: tiny per-tile floor height variation (+/-0.02),
+				//deterministic per tile so rebuilds stack the same way.
+				if (isGround && e.look == DungeonTileTable3D.Look.FLAT && visual != 32) {
+					int seedF = (int) ((x * 2654435761L) ^ (y * 40503L) ^ (visual * 97L));
+					float vf = ((seedF & 0xFFFF) / 32768f - 1f) * 0.02f;
+					height = Math.max(0.12f, height + vf);
+				}
 				RectF suv = sideUv(tilesTex, visual, uv);
 				//Second-pass 2 bridge: FLOOR_SP next to water keeps its flat
 				//floor height and shape; only the plank top striping in
@@ -698,15 +728,22 @@ public class DungeonLevel3DRenderer {
 
 	//Per-face light (vertex colour only, no shader): top full, south
 	//slightly darker, east darker, north/west darkest. Fog multiplies after.
+	//Depth pass: one light from the upper left. Tops brightest (1.0),
+	//north and west faces mid, south and east faces darkest.
 	private static final float SHADE_TOP = 1.00f;
-	private static final float SHADE_SOUTH = 0.90f;
-	private static final float SHADE_EAST = 0.84f;
-	private static final float SHADE_NORTH = 0.86f;
+	private static final float SHADE_SOUTH = 0.62f;
+	private static final float SHADE_EAST = 0.68f;
+	private static final float SHADE_NORTH = 0.88f;
 	private static final float SHADE_WEST = 0.82f;
+	private static final float FLOOR_TOP = 0.18f; //depth pass 1: floor tiles are 0.18 high blocks
+	private static final float WATER_BED = -0.07f; //depth pass 2: bed under the floor top, surface at -0.05
+	private static final float WATER_SURF = -0.05f;
 
 	//Voxel actor cache: key = texture id + frame rect + scaled size + depth.
 	//Built once per sprite frame; instances are placed every frame.
 	private final SparseArray<Model> voxelCache = new SparseArray<>();
+	private Model shadowModel; //depth pass 5: soft dark quad under each actor/item
+	private static int depthShadowCount;
 	//Side-texture atlas: one 16x16 cell per tile visual, texture id -> Texture.
 	private static final IdentityHashMap<SmartTexture, Texture> sideTexCache = new IdentityHashMap<>();
 	private static final IdentityHashMap<SmartTexture, RectF[]> sideUvCache = new IdentityHashMap<>();
@@ -862,21 +899,30 @@ public class DungeonLevel3DRenderer {
 		if (fw <= 0 || fh <= 0) return null;
 		if (copyBlank(src)) return null;
 
-		//Fix wave 2 (bugs 1+5): step 2 on >32px frames only, so faces stay
-		//readable at phone size. Bug 4: if the coarse scan finds almost
-		//nothing (thin sprite), rescan at step 1 before giving up, so the
-		//caller falls back to the flat card instead of hiding the actor.
-		int step = (fw > 32 || fh > 32) ? 2 : 1;
+		//Depth pass 5: cubes about 0.04 tiles wide where the frame allows.
+		//gw targets wTiles/0.04 columns (min step 1). Horizontal runs of
+		//the same rough pixel colour merge into one front quad, so a
+		//hero is a few hundred quads, not thousands, and every source
+		//pixel cell keeps its own colour on its sides.
+		int step = 1;
+		if (fw > 1 && wTiles > 0f) {
+			float want = wTiles / 0.04f;
+			if (want > 8f) step = Math.max(1, Math.round(fw / want));
+		}
+		if ((fw > 32 || fh > 32) && step < 2) step = 2;
 		boolean[] opaque = null;
+		int[] cellPx = null; //depth pass 5: sampled RGBA per grid cell, for run merging
 		int gw = 0, gh = 0, opaqueCount = 0;
 		for (int attempt = 0; attempt < 2; attempt++) {
 			gw = (fw + step - 1) / step; gh = (fh + step - 1) / step;
 			opaque = new boolean[gw * gh];
+			cellPx = new int[gw * gh];
 			opaqueCount = 0;
 			for (int gy = 0; gy < gh; gy++) {
 				for (int gx = 0; gx < gw; gx++) {
 					int sx = fx0 + gx * step, sy = fy0 + gy * step;
 					int c = src.getPixel(Math.min(sx, tw - 1), Math.min(sy, th - 1));
+					cellPx[gy * gw + gx] = c;
 					if ((c & 0xFF) >= 40) { opaque[gy * gw + gx] = true; opaqueCount++; } //RGBA packing: alpha is the low byte
 				}
 			}
@@ -911,12 +957,21 @@ public class DungeonLevel3DRenderer {
 				float u0 = (fx0 + gx * step) / (float) tw, u1 = u0 + uStep;
 				float v0 = (fy0 + gy * step) / (float) th, v1 = v0 + vStep;
 				Color front = tint;
-				//Bug 1 (double copy): NO back face. The old back face at
-				//-hd, textured with the same pixels, projected above the
-				//front face at tilt and read as a second stacked copy.
-				//One textured front face per pixel now; sides span the
-				//full depth so the block still has thickness.
-				voxQuad(part, x0, y0, x1, y1, hd, 0f, 0f, 1f, u0, v0, u1, v1, front); tris += 2;
+				//Depth pass 5: front faces merge horizontally over runs
+				//with the same rough colour (top bits of RGBA). Each cell
+				//still gets its silhouette sides below, so the merged
+				//front keeps full 3D thickness on every cube edge.
+				int runEnd = gx;
+				int c0 = cellPx[gy * gw + gx];
+				while (runEnd + 1 < gw && opaque[gy * gw + runEnd + 1]
+						&& ((cellPx[gy * gw + runEnd + 1] >>> 4) == (c0 >>> 4))) runEnd++;
+				if (runEnd > gx) {
+					float rx1 = -wTiles / 2f + (runEnd + 1) * cw;
+					float ru1 = (fx0 + (runEnd + 1) * step) / (float) tw;
+					voxQuad(part, x0, y0, rx1, y1, hd, 0f, 0f, 1f, u0, v0, ru1, v1, front); tris += 2;
+				} else {
+					voxQuad(part, x0, y0, x1, y1, hd, 0f, 0f, 1f, u0, v0, u1, v1, front); tris += 2;
+				}
 				if (gy == 0 || !opaque[(gy - 1) * gw + gx]) {
 					voxSideQuad(part, x0, y1, x1, y1, hd, 0f, 1f, 0f, u0, v0, u1, v1, shade(front, SHADE_TOP)); tris += 2;
 				}
@@ -940,29 +995,29 @@ public class DungeonLevel3DRenderer {
 
 	private static float voxelDepthForItem(Item item) {
 		//Bug 5: depths roughly halved so sprite faces stay readable.
-		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Whip) return 0.06f;
-		if (item instanceof Spear || item instanceof Glaive) return 0.08f;
-		if (item instanceof Greataxe || item instanceof Greatsword) return 0.12f;
-		if (item instanceof MeleeWeapon) return 0.09f;
-		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon) return 0.06f;
-		if (item instanceof MagesStaff || item instanceof Quarterstaff) return 0.11f;
-		if (item instanceof Wand) return 0.08f;
-		if (item instanceof Armor) return 0.14f;
-		if (item instanceof Potion) return 0.16f;
-		if (item instanceof Ring) return 0.05f;
-		if (item instanceof Scroll) return 0.04f;
-		if (item instanceof Food) return 0.12f;
-		return 0.10f;
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Whip) return 0.16f;
+		if (item instanceof Spear || item instanceof Glaive) return 0.22f;
+		if (item instanceof Greataxe || item instanceof Greatsword) return 0.32f;
+		if (item instanceof MeleeWeapon) return 0.26f;
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon) return 0.18f;
+		if (item instanceof MagesStaff || item instanceof Quarterstaff) return 0.30f;
+		if (item instanceof Wand) return 0.22f;
+		if (item instanceof Armor) return 0.38f;
+		if (item instanceof Potion) return 0.40f;
+		if (item instanceof Ring) return 0.18f;
+		if (item instanceof Scroll) return 0.16f;
+		if (item instanceof Food) return 0.32f;
+		return 0.28f;
 	}
 
-	private Model voxelHeapModel(Heap heap, Image sprite, RectF frame, float wTiles, float hTiles) { //bug 5: depths halved below
+	private Model voxelHeapModel(Heap heap, Image sprite, RectF frame, float wTiles, float hTiles) { //depth pass 5: deeper bodies
 		Item item = null;
 		try { item = heap != null ? heap.peek() : null; } catch (Exception ignored) { }
 		float depth;
 		switch (heap != null ? heap.type : Heap.Type.HEAP) {
-			case CHEST: case LOCKED_CHEST: case CRYSTAL_CHEST: depth = 0.22f; break;
-			case TOMB: depth = 0.20f; break;
-			case SKELETON: case REMAINS: depth = 0.12f; break;
+			case CHEST: case LOCKED_CHEST: case CRYSTAL_CHEST: depth = 0.42f; break;
+			case TOMB: depth = 0.36f; break;
+			case SKELETON: case REMAINS: depth = 0.22f; break;
 			default: depth = voxelDepthForItem(item); break;
 		}
 		return voxelModel(sprite.texture, frame, wTiles, hTiles, depth, spriteDiffuse(sprite));
@@ -1107,33 +1162,41 @@ public class DungeonLevel3DRenderer {
 		}
 
 		if (look == DungeonTileTable3D.Look.GRASSBLADES) {
-			//Second-pass 3: green grass ground over the whole tile at
-			//floor level (GRASS sprite, index 2, on the main sheet only).
+			//Depth 4+3 green ground: whole tile green at floor level.
+			//mainSheetPass draws the GRASS ground sprite (index 2);
+			//the raised pass draws too (its ground is under the tufts),
+			//but only on that pass's own top, below the tuft bases.
+			float groundY = mainSheetPass ? FLOOR_TOP : yTop;
 			if (mainSheetPass) {
 				RectF guv = new RectF(2f / 16f, 0f, 3f / 16f, 1f / 16f);
-				quadUV(part, x0, 0.255f, z0, x0, 0.255f, z1, x1, 0.255f, z1, x1, 0.255f, z0, 0f, 1f, 0f, guv, topCol);
+				quadUV(part, x0, groundY - 0.01f, z0, x0, groundY - 0.01f, z1, x1, groundY - 0.01f, z1, x1, groundY - 0.01f, z0, 0f, 1f, 0f, guv, topCol);
+			} else {
+				quadUV(part, x0, groundY - 0.01f, z0, x0, groundY - 0.01f, z1, x1, groundY - 0.01f, z1, x1, groundY - 0.01f, z0, 0f, 1f, 0f, uv, topCol);
 			}
-			//ground slab (textured top + sides)
-			quadUV(part, x0, yTop, z0, x0, yTop, z1, x1, yTop, z1, x1, yTop, z0,
-				0f, 1f, 0f, uv, topCol);
-			quadUV(sidePart, x0, yBot, z1, x1, yBot, z1, x1, yTop, z1, x0, yTop, z1,
+			//ground slab sides (front edge reads as a low grass block)
+			quadUV(sidePart, x0, yBot, z1, x1, yBot, z1, x1, groundY, z1, x0, groundY, z1,
 				0f, 0f, 1f, sideUvRect, southCol);
-			//crossed blade cards (textured, double-sided via cull off on this part)
-			//Bug 2: blades only on seen tiles. addLayer already skips
-			//tiles whose fog colour is zero (unseen), so no card is built
-			//there. Blades now sit low at slab top, shorter, so they no
-			//longer float as bright strokes over the void at the edge.
-			//Map-fix 3: dense high grass. The tile UV is the flat high-grass
-			//sprite (all opaque) / raised sprite; draw it large on three
-			//full-width crossed cards so the tile fills with green.
-			float bh = 0.72f;
-			float cx = (x0 + x1) * 0.5f, cz = (z0 + z1) * 0.5f;
-			for (int k = 0; k < 3; k++) {
-				float off = (k - 1) * 0.24f;
-				quadUV(part, x0 + 0.04f, yTop, cz + off, x1 - 0.04f, yTop, cz + off, x1 - 0.04f, yTop + bh, cz + off, x0 + 0.04f, yTop + bh, cz + off,
-					0f, 0f, 1f, uv, southCol);
-				quadUV(part, cx + off, yTop, z0 + 0.04f, cx + off, yTop, z1 - 0.04f, cx + off, yTop + bh, z1 - 0.04f, cx + off, yTop + bh, z0 + 0.04f,
-					1f, 0f, 0f, uv, eastCol);
+			//Depth 4: real 3D tufts. Each tuft is a small tapered box
+			//(4 thin side faces + top) built from the tile sprite's own
+			//green, no crossed flat cards. Deterministic per tile.
+			float baseY = groundY;
+			int seedG = (tx * 73856093) ^ (ty * 19349663) ^ (visual * 83492791);
+			for (int t = 0; t < 7; t++) {
+				int ss = seedG + t * 40503;
+				float gx = x0 + 0.16f + (((ss >>> 3) & 0xFF) / 255f) * 0.68f;
+				float gz = z0 + 0.16f + (((ss >>> 11) & 0xFF) / 255f) * 0.68f;
+				float th = 0.34f + (((ss >>> 5) & 0x3F) / 63f) * 0.30f; //0.34..0.64 tall
+				float tw2 = 0.07f + (((ss >>> 13) & 0x1F) / 31f) * 0.05f; //half width 0.07..0.12
+				float y1t = baseY + th;
+				Color tc = shade(fogMul, 0.85f + (((ss >>> 7) & 0xF) / 15f) * 0.30f);
+				//four faces (taper: top smaller than base)
+				float bx0 = gx - tw2, bx1 = gx + tw2, bz0 = gz - tw2, bz1 = gz + tw2;
+				float q = tw2 * 0.35f;
+				quadUV(part, bx0, baseY, bz1, bx1, baseY, bz1, gx + q, y1t, gz + q, gx - q, y1t, gz + q, 0f,0f,1f, uv, shade(tc, SHADE_SOUTH));
+				quadUV(part, bx1, baseY, bz0, bx0, baseY, bz0, gx - q, y1t, gz - q, gx + q, y1t, gz - q, 0f,0f,-1f, uv, shade(tc, SHADE_NORTH));
+				quadUV(part, bx1, baseY, bz1, bx1, baseY, bz0, gx + q, y1t, gz - q, gx + q, y1t, gz + q, 1f,0f,0f, uv, shade(tc, SHADE_EAST));
+				quadUV(part, bx0, baseY, bz0, bx0, baseY, bz1, gx - q, y1t, gz + q, gx - q, y1t, gz - q, -1f,0f,0f, uv, shade(tc, SHADE_WEST));
+				quadUV(part, gx - q, y1t, gz - q, gx - q, y1t, gz + q, gx + q, y1t, gz + q, gx + q, y1t, gz - q, 0f,1f,0f, uv, shade(tc, SHADE_TOP));
 			}
 			return;
 		}
@@ -1142,18 +1205,48 @@ public class DungeonLevel3DRenderer {
 		//the old flat build. Thin slab top only, plank gaps by shade;
 		//no raised sides and no rails.
 		if ((visual == 4 || visual == 10) && look == DungeonTileTable3D.Look.BARRICADE) {
-			float slabH = Math.min(yTop, 0.26f);
+			//Depth 3: real planks. Four separate strips across the tile,
+			//small gaps between them, tiny height steps, edge sides on
+			//every strip, sitting level with the floor (0.18) or 0.02
+			//above. No box, no rails.
+			float baseH = FLOOR_TOP + 0.02f;
+			int seedP = (tx * 73856093) ^ (ty * 19349663) ^ (visual * 83492791);
 			for (int k = 0; k < 4; k++) {
-				float sz0 = z0 + k * 0.25f, sz1 = sz0 + 0.25f;
-				Color pc = (k % 2 == 0) ? topCol : shade(fogMul, 0.80f);
+				int ss = seedP + k * 40503;
+				float step = (((ss & 0xFF) / 255f) - 0.5f) * 0.02f; //+/-0.01 steps
+				float ph = baseH + step;
+				float gap = 0.035f;
+				float sz0 = z0 + k * 0.25f + gap * 0.5f, sz1 = sz0 + 0.25f - gap;
+				float px0 = x0 + 0.03f, px1 = x1 - 0.03f;
 				float v0 = uv.top + (uv.bottom - uv.top) * k / 4f;
 				float v1 = uv.top + (uv.bottom - uv.top) * (k + 1) / 4f;
 				RectF puv = new RectF(uv.left, v0, uv.right, v1);
-				quadUV(part, x0, slabH, sz0, x0, slabH, sz1, x1, slabH, sz1, x1, slabH, sz0, 0f,1f,0f, puv, pc);
+				Color pc = shade(fogMul, 1.0f - (((ss >>> 4) & 0xF) / 15f) * 0.18f);
+				quadUV(part, px0, ph, sz0, px0, ph, sz1, px1, ph, sz1, px1, ph, sz0, 0f,1f,0f, puv, pc);
+				//edge sides down to the water bed line
+				float eBot = WATER_BED + 0.05f;
+				quadUV(sidePart, px0, eBot, sz1, px1, eBot, sz1, px1, ph, sz1, px0, ph, sz1, 0f,0f,1f, sideUvRect, shade(pc, SHADE_SOUTH));
+				quadUV(sidePart, px1, eBot, sz0, px0, eBot, sz0, px0, ph, sz0, px1, ph, sz0, 0f,0f,-1f, sideUvRect, shade(pc, SHADE_NORTH));
+				quadUV(sidePart, px1, eBot, sz1, px1, eBot, sz0, px1, ph, sz0, px1, ph, sz1, 1f,0f,0f, sideUvRect, shade(pc, SHADE_EAST));
+				quadUV(sidePart, px0, eBot, sz0, px0, eBot, sz1, px0, ph, sz1, px0, ph, sz0, -1f,0f,0f, sideUvRect, shade(pc, SHADE_WEST));
 			}
 			return;
 		}
 
+		//Depth 1: floor tiles are low stone blocks with a grout seam.
+		if (look == DungeonTileTable3D.Look.FLAT && mainSheetPass) {
+			float seam = 0.045f;
+			float fx0 = x0 + seam, fx1 = x1 - seam, fz0 = z0 + seam, fz1 = z1 - seam;
+			//dark grout bed under the seam gap (visible only in the gap)
+			Color grout = shade(fogMul, 0.45f);
+			quadUV(part, fx0, yTop - 0.03f, fz0, fx0, yTop - 0.03f, fz1, fx1, yTop - 0.03f, fz1, fx1, yTop - 0.03f, fz0, 0f,1f,0f, uv, grout);
+			quadUV(part, fx0, yTop, fz0, fx0, yTop, fz1, fx1, yTop, fz1, fx1, yTop, fz0, 0f,1f,0f, uv, topCol);
+			quadUV(sidePart, fx0, yBot, fz1, fx1, yBot, fz1, fx1, yTop, fz1, fx0, yTop, fz1, 0f,0f,1f, sideUvRect, southCol);
+			quadUV(sidePart, fx1, yBot, fz0, fx0, yBot, fz0, fx0, yTop, fz0, fx1, yTop, fz0, 0f,0f,-1f, sideUvRect, northCol);
+			quadUV(sidePart, fx1, yBot, fz1, fx1, yBot, fz0, fx1, yTop, fz0, fx1, yTop, fz1, 1f,0f,0f, sideUvRect, eastCol);
+			quadUV(sidePart, fx0, yBot, fz0, fx0, yBot, fz1, fx0, yTop, fz1, fx0, yTop, fz0, -1f,0f,0f, sideUvRect, westCol);
+			return;
+		}
 		//BOX-like shapes: BLOCK, COLUMN (inset + cap), PEDESTAL (inset + wide cap),
 		//BARRICADE (low, slightly inset), FLAT (thin slab, full footprint).
 		float inset = 0f;
@@ -1260,7 +1353,8 @@ public class DungeonLevel3DRenderer {
 		gt.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
 		Material mat = new Material(
 			TextureAttribute.createDiffuse(gt),
-			ColorAttribute.createDiffuse(Color.WHITE));
+			ColorAttribute.createDiffuse(Color.WHITE),
+			new BlendingAttribute(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA));
 		VertexAttributes attrs = new VertexAttributes(
 			VertexAttribute.Position(), VertexAttribute.Normal(), VertexAttribute.TexCoords(0), VertexAttribute.ColorUnpacked());
 		ModelBuilder mb = new ModelBuilder();
@@ -1273,12 +1367,17 @@ public class DungeonLevel3DRenderer {
 		while (offPx > 32f) offPx -= 32f;
 		while (offPx < -32f) offPx += 32f;
 		float off = offPx / 32f;
+		float off2 = off * 0.6f + 0.25f; //depth 2: second layer, slower + phase-shifted
 		for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
 			int pos = x + y * w;
 			if (Dungeon.level.map[pos] != com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.WATER) continue;
-			Color c = tileColour(pos); //map-fix 2: fog dims water like tiles
+			Color c = tileColour(pos); //fog dims water like tiles
 			if (Math.max(c.r, Math.max(c.g, c.b)) <= 0f) continue;
-	float x0 = x, x1 = x + 1, z0 = y, z1 = y + 1, yy = 0.18f;
+			//Depth 2+6b: nothing outside the wall ring. A water tile
+			//with no seen non-water neighbour within 2 tiles is an
+			//isolated pond in the black; skip it.
+			if (!hasLitNeighbour(x, y, w, h) && !hasLitNeighbour(x - 1, y, w, h) && !hasLitNeighbour(x + 1, y, w, h)) continue;
+	float x0 = x, x1 = x + 1, z0 = y, z1 = y + 1, yy = WATER_SURF;
 			//UVs in level space, like the single 2D SkinnedBlock: the 32px
 			//texture repeats every 2 tiles, v scrolls by the pixel offset.
 			//Colour attr is not in this mesh layout; fog needs colour, so
@@ -1288,15 +1387,65 @@ public class DungeonLevel3DRenderer {
 			// accepted, water is flat and shallow.)
 			float u0 = x * 0.5f, u1 = (x + 1) * 0.5f;
 			float v0 = off + y * 0.5f, v1 = off + (y + 1) * 0.5f;
-			short i1 = part.vertex(x0, yy, z0, 0f, 1f, 0f, u0, v0, c.r, c.g, c.b, c.a);
-			short i2 = part.vertex(x0, yy, z1, 0f, 1f, 0f, u0, v1, c.r, c.g, c.b, c.a);
-			short i3 = part.vertex(x1, yy, z1, 0f, 1f, 0f, u1, v1, c.r, c.g, c.b, c.a);
-			short i4 = part.vertex(x1, yy, z0, 0f, 1f, 0f, u1, v0, c.r, c.g, c.b, c.a);
+			//dark bed first (sunken 0.25 under floor top), then surface
+			Color bed = shade(c, 0.42f);
+			short b1 = part.vertex(x0, WATER_BED, z0, 0f, 1f, 0f, u0, v0 + 0.13f, bed.r, bed.g, bed.b, 1f);
+			short b2 = part.vertex(x0, WATER_BED, z1, 0f, 1f, 0f, u0, v1 + 0.13f, bed.r, bed.g, bed.b, 1f);
+			short b3 = part.vertex(x1, WATER_BED, z1, 0f, 1f, 0f, u1, v1 + 0.13f, bed.r, bed.g, bed.b, 1f);
+			short b4 = part.vertex(x1, WATER_BED, z0, 0f, 1f, 0f, u1, v0 + 0.13f, bed.r, bed.g, bed.b, 1f);
+			part.rect(b1, b2, b3, b4);
+			Color surfC = new Color(c.r, c.g, c.b, 0.72f);
+			short i1 = part.vertex(x0, yy, z0, 0f, 1f, 0f, u0, v0, surfC.r, surfC.g, surfC.b, surfC.a);
+			short i2 = part.vertex(x0, yy, z1, 0f, 1f, 0f, u0, v1, surfC.r, surfC.g, surfC.b, surfC.a);
+			short i3 = part.vertex(x1, yy, z1, 0f, 1f, 0f, u1, v1, surfC.r, surfC.g, surfC.b, surfC.a);
+			short i4 = part.vertex(x1, yy, z0, 0f, 1f, 0f, u1, v0, surfC.r, surfC.g, surfC.b, surfC.a);
 			part.rect(i1, i2, i3, i4);
+			//second scrolling layer just above, more transparent
+			float v0b = off2 + y * 0.5f, v1b = off2 + (y + 1) * 0.5f;
+			Color surf2 = new Color(c.r * 0.85f, c.g * 0.9f, c.b, 0.45f);
+			short j1 = part.vertex(x0, yy + 0.03f, z0, 0f, 1f, 0f, u0, v0b, surf2.r, surf2.g, surf2.b, surf2.a);
+			short j2 = part.vertex(x0, yy + 0.03f, z1, 0f, 1f, 0f, u0, v1b, surf2.r, surf2.g, surf2.b, surf2.a);
+			short j3 = part.vertex(x1, yy + 0.03f, z1, 0f, 1f, 0f, u1, v1b, surf2.r, surf2.g, surf2.b, surf2.a);
+			short j4 = part.vertex(x1, yy + 0.03f, z0, 0f, 1f, 0f, u1, v0b, surf2.r, surf2.g, surf2.b, surf2.a);
+			part.rect(j1, j2, j3, j4);
 			//Map-fix 2 shore edge: darker inset strip where water meets
 			//non-water (stitched-edge read from the 2D tile).
 			Color dark = shade(c, 0.32f); //second-pass 3: stronger shore line
 			float in = 0.22f; //second-pass 3: wider shore at phone size
+			//Depth 2 shore lip: real edge wall from floor top (0.18)
+			//down to the bed, on each side facing non-water.
+			{
+				Color lip = shade(c, 0.55f);
+				float lipT = FLOOR_TOP, lipB = WATER_BED;
+				if (y > 0 && Dungeon.level.map[pos - w] != Terrain.WATER) {
+					short a1 = part.vertex(x0, lipB, z0, 0f,1f,0f, u0, v0, lip.r,lip.g,lip.b,1f);
+					short a2 = part.vertex(x1, lipB, z0, 0f,1f,0f, u1, v0, lip.r,lip.g,lip.b,1f);
+					short a3 = part.vertex(x1, lipT, z0, 0f,1f,0f, u1, v0, lip.r,lip.g,lip.b,1f);
+					short a4 = part.vertex(x0, lipT, z0, 0f,1f,0f, u0, v0, lip.r,lip.g,lip.b,1f);
+					part.rect(a1, a2, a3, a4);
+				}
+				if (y + 1 < h && Dungeon.level.map[pos + w] != Terrain.WATER) {
+					short a1 = part.vertex(x0, lipB, z1, 0f,1f,0f, u0, v1, lip.r,lip.g,lip.b,1f);
+					short a2 = part.vertex(x1, lipB, z1, 0f,1f,0f, u1, v1, lip.r,lip.g,lip.b,1f);
+					short a3 = part.vertex(x1, lipT, z1, 0f,1f,0f, u1, v1, lip.r,lip.g,lip.b,1f);
+					short a4 = part.vertex(x0, lipT, z1, 0f,1f,0f, u0, v1, lip.r,lip.g,lip.b,1f);
+					part.rect(a1, a2, a3, a4);
+				}
+				if (x > 0 && Dungeon.level.map[pos - 1] != Terrain.WATER) {
+					short a1 = part.vertex(x0, lipB, z0, 0f,1f,0f, u0, v0, lip.r,lip.g,lip.b,1f);
+					short a2 = part.vertex(x0, lipB, z1, 0f,1f,0f, u0, v1, lip.r,lip.g,lip.b,1f);
+					short a3 = part.vertex(x0, lipT, z1, 0f,1f,0f, u0, v1, lip.r,lip.g,lip.b,1f);
+					short a4 = part.vertex(x0, lipT, z0, 0f,1f,0f, u0, v0, lip.r,lip.g,lip.b,1f);
+					part.rect(a1, a2, a3, a4);
+				}
+				if (x + 1 < w && Dungeon.level.map[pos + 1] != Terrain.WATER) {
+					short a1 = part.vertex(x1, lipB, z0, 0f,1f,0f, u1, v0, lip.r,lip.g,lip.b,1f);
+					short a2 = part.vertex(x1, lipB, z1, 0f,1f,0f, u1, v1, lip.r,lip.g,lip.b,1f);
+					short a3 = part.vertex(x1, lipT, z1, 0f,1f,0f, u1, v1, lip.r,lip.g,lip.b,1f);
+					short a4 = part.vertex(x1, lipT, z0, 0f,1f,0f, u1, v0, lip.r,lip.g,lip.b,1f);
+					part.rect(a1, a2, a3, a4);
+				}
+			}
 			if (y > 0 && Dungeon.level.map[pos - w] != Terrain.WATER) {
 				short a = part.vertex(x0, yy + 0.012f, z0, 0f,1f,0f, u0, v0, dark.r,dark.g,dark.b,1f);
 				short b = part.vertex(x1, yy + 0.012f, z0, 0f,1f,0f, u1, v0, dark.r,dark.g,dark.b,1f);
@@ -1715,9 +1864,10 @@ public class DungeonLevel3DRenderer {
 		Model model = voxelHeapModel(heap, sprite, frame, wTiles, hTiles);
 		if (model == null) model = billboardModel(sprite, frame, wTiles, hTiles);
 		if (model == null) return;
+		addShadow(out, cx, cz, Math.max(wTiles, 0.5f));
 		ModelInstance inst = new ModelInstance(model);
 		float yaw = (float) Math.atan2(-right.z, right.x);
-		inst.transform.setToTranslation(new Vector3(cx, lift, cz));
+		inst.transform.setToTranslation(new Vector3(cx, FLOOR_TOP + lift, cz));
 		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
 		if (sprite.flipHorizontal) inst.transform.scale(-1f, 1f, 1f);
 		out.add(inst);
@@ -1739,12 +1889,13 @@ public class DungeonLevel3DRenderer {
 		int ty = pos / Dungeon.level.width();
 		float cx = (tx + 0.5f) * TILE;
 		float cz = (ty + 0.5f) * TILE;
-		Model model = voxelModel(sprite.texture, frame, wTiles, hTiles, 0.20f, spriteDiffuse(sprite));
+		Model model = voxelModel(sprite.texture, frame, wTiles, hTiles, 0.36f, spriteDiffuse(sprite));
 		if (model == null) model = billboardModel(sprite, frame, wTiles, hTiles);
 		if (model == null) return;
+		addShadow(out, cx, cz, Math.max(wTiles, 0.5f));
 		ModelInstance inst = new ModelInstance(model);
 		float yaw = (float) Math.atan2(-right.z, right.x);
-		inst.transform.setToTranslation(new Vector3(cx, lift, cz));
+		inst.transform.setToTranslation(new Vector3(cx, FLOOR_TOP + lift, cz));
 		inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
 		if (sprite.flipHorizontal) inst.transform.scale(-1f, 1f, 1f);
 		out.add(inst);
@@ -2192,10 +2343,47 @@ public class DungeonLevel3DRenderer {
 			addHeapCutout(instances, heap, right);
 		}
 
+		//Depth 5: far-to-near by tile row (south larger z drawn last),
+		//so actors/items stand above the floor and never under a wall.
+		instances.sort((a, b) -> Float.compare(a.transform.val[14], b.transform.val[14]));
 		for (ModelInstance inst : instances) {
 			ModelBatch3D.get().render(inst);
 		}
 		instances.clear();
+	}
+
+	/** Depth 5: one soft dark contact-shadow quad (unit, scaled per use).
+	 *  Built once; every actor/item gets an instance at the floor top. */
+	private Model shadowModel() {
+		if (shadowModel != null) return shadowModel;
+		VertexAttributes attrs = new VertexAttributes(
+			VertexAttribute.Position(), VertexAttribute.Normal(),
+			VertexAttribute.TexCoords(0), VertexAttribute.ColorUnpacked());
+		Material mat = new Material(
+			ColorAttribute.createDiffuse(new Color(0f, 0f, 0f, 0.42f)),
+			new BlendingAttribute(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA),
+			IntAttribute.createCullFace(0));
+		ModelBuilder mb = new ModelBuilder();
+		mb.begin();
+		MeshPartBuilder part = mb.part("shadow", GL20.GL_TRIANGLES, attrs, mat);
+		Color c = new Color(0f, 0f, 0f, 0.42f);
+		short i1 = part.vertex(-0.5f, 0f, -0.5f, 0f,1f,0f, 0f,0f, c.r,c.g,c.b,c.a);
+		short i2 = part.vertex(-0.5f, 0f, 0.5f, 0f,1f,0f, 0f,1f, c.r,c.g,c.b,c.a);
+		short i3 = part.vertex(0.5f, 0f, 0.5f, 0f,1f,0f, 1f,1f, c.r,c.g,c.b,c.a);
+		short i4 = part.vertex(0.5f, 0f, -0.5f, 0f,1f,0f, 1f,0f, c.r,c.g,c.b,c.a);
+		part.rect(i1, i2, i3, i4);
+		shadowModel = mb.end();
+		depthShadowCount++;
+		return shadowModel;
+	}
+
+	private void addShadow(ArrayList<ModelInstance> out, float cx, float cz, float size) {
+		Model m = shadowModel();
+		if (m == null) return;
+		ModelInstance inst = new ModelInstance(m);
+		inst.transform.setToTranslation(new Vector3(cx, FLOOR_TOP + 0.02f, cz));
+		inst.transform.scale(size, 1f, size * 0.8f);
+		out.add(inst);
 	}
 
 	private void addCutout(ArrayList<ModelInstance> out, Image sprite, int pos, Vector3 right, boolean actor) {
@@ -2234,17 +2422,18 @@ public class DungeonLevel3DRenderer {
 		//would vanish. Lie the card down on the floor (rotated 90 degrees
 		//into the ground plane), so the hero and mobs stay readable as
 		//flat figures seen from above, like the 2D map.
-		float baseY = actor ? 0f : 0.02f;
+		float baseY = actor ? FLOOR_TOP : FLOOR_TOP + 0.02f; //depth 5: stand on the floor top
 		float yaw = (float) Math.atan2(-right.z, right.x);
 		float cx0 = (pos % Dungeon.level.width() + 0.5f) * TILE;
 		float cz0 = (pos / Dungeon.level.width() + 0.5f) * TILE;
 		if (flatCards) {
 			Model model = billboardModel(sprite, frame, wTiles, hTiles);
 			if (model == null) return;
+			addShadow(out, cx0, cz0, Math.max(wTiles, 0.55f));
 			ModelInstance inst = new ModelInstance(model);
 			//lay the card flat: tip it toward the south (+z) so the sprite's
 			//head points north on screen, matching the 2D orientation
-			inst.transform.setToTranslation(new Vector3(cx0, 0.06f, cz0));
+			inst.transform.setToTranslation(new Vector3(cx0, FLOOR_TOP + 0.06f, cz0));
 			inst.transform.rotate(Vector3.X, -90f);
 			//card geometry runs y=0..h from its base; after the -90 tip it runs
 			//north from the tile centre, so shift half its height south to
@@ -2259,10 +2448,11 @@ public class DungeonLevel3DRenderer {
 		float cx = (tx + 0.5f) * TILE;
 		float cz = (ty + 0.5f) * TILE;
 
-		Model model = voxelModel(sprite.texture, frame, wTiles, hTiles, actor ? 0.16f : 0.10f, spriteDiffuse(sprite)); //bug 5: shallower, faces read at phone size
+		Model model = voxelModel(sprite.texture, frame, wTiles, hTiles, actor ? 0.30f : 0.18f, spriteDiffuse(sprite)); //bug 5: shallower, faces read at phone size
 		if (model == null) model = billboardModel(sprite, frame, wTiles, hTiles);
 		if (model == null) return;
 
+		addShadow(out, cx, cz, Math.max(wTiles, 0.55f));
 		ModelInstance inst = new ModelInstance(model);
 		//yaw the card so its local +x runs along the camera right vector
 		inst.transform.setToTranslation(new Vector3(cx, baseY, cz));

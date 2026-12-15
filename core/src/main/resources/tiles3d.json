@@ -5,14 +5,14 @@
   {
    "index": 0,
    "name": "FLOOR",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 1,
    "name": "FLOOR_DECO",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
@@ -26,35 +26,35 @@
   {
    "index": 3,
    "name": "EMBERS",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 4,
    "name": "FLOOR_SP",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 5,
    "name": "MINE_FLOOR_DECO_HEAVY",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 6,
    "name": "FLOOR_ALT_1",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 7,
    "name": "FLOOR_DECO_ALT",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
@@ -68,49 +68,49 @@
   {
    "index": 9,
    "name": "EMBERS_ALT",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 10,
    "name": "FLOOR_SP_ALT",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 11,
    "name": "MINE_FLOOR_DECO_HEAVY_ALT",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 12,
    "name": "FLOOR_ALT_2",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 13,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 14,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 15,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
@@ -131,14 +131,14 @@
   {
    "index": 18,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 19,
    "name": "EMPTY_WELL",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
@@ -152,7 +152,7 @@
   {
    "index": 21,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
@@ -166,7 +166,7 @@
   {
    "index": 23,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
@@ -208,21 +208,21 @@
   {
    "index": 29,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 30,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 31,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
@@ -236,105 +236,105 @@
   {
    "index": 33,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 34,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 35,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 36,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 37,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 38,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 39,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 40,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 41,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 42,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 43,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 44,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 45,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 46,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
   {
    "index": 47,
    "name": "",
-   "height": 0.25,
+   "height": 0.18,
    "look": "FLAT",
    "sideColorSource": "palette"
   },
@@ -1808,14 +1808,14 @@
     {
      "index": 0,
      "name": "FLOOR",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 1,
      "name": "FLOOR_DECO",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -1829,35 +1829,35 @@
     {
      "index": 3,
      "name": "EMBERS",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 4,
      "name": "FLOOR_SP",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 5,
      "name": "MINE_FLOOR_DECO_HEAVY",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 6,
      "name": "FLOOR_ALT_1",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 7,
      "name": "FLOOR_DECO_ALT",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -1871,49 +1871,49 @@
     {
      "index": 9,
      "name": "EMBERS_ALT",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 10,
      "name": "FLOOR_SP_ALT",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 11,
      "name": "MINE_FLOOR_DECO_HEAVY_ALT",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 12,
      "name": "FLOOR_ALT_2",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 13,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 14,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 15,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -1934,14 +1934,14 @@
     {
      "index": 18,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 19,
      "name": "EMPTY_WELL",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -1955,7 +1955,7 @@
     {
      "index": 21,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -1969,7 +1969,7 @@
     {
      "index": 23,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -2011,21 +2011,21 @@
     {
      "index": 29,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 30,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 31,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -2039,105 +2039,105 @@
     {
      "index": 33,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 34,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 35,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 36,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 37,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 38,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 39,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 40,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 41,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 42,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 43,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 44,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 45,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 46,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 47,
      "name": "",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -3621,14 +3621,14 @@
     {
      "index": 0,
      "name": "FLOOR",
-     "height": 0.28,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 1,
      "name": "FLOOR_DECO",
-     "height": 0.28,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -3642,49 +3642,49 @@
     {
      "index": 3,
      "name": "EMBERS",
-     "height": 0.08,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 4,
      "name": "FLOOR_SP",
-     "height": 0.28,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 6,
      "name": "FLOOR_ALT_1",
-     "height": 0.28,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 7,
      "name": "FLOOR_DECO_ALT",
-     "height": 0.28,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 9,
      "name": "EMBERS_ALT",
-     "height": 0.08,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 10,
      "name": "FLOOR_SP_ALT",
-     "height": 0.28,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 12,
      "name": "FLOOR_ALT_2",
-     "height": 0.28,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -3705,7 +3705,7 @@
     {
      "index": 19,
      "name": "EMPTY_WELL",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -4220,14 +4220,14 @@
     {
      "index": 0,
      "name": "FLOOR",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 1,
      "name": "FLOOR_DECO",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -4241,49 +4241,49 @@
     {
      "index": 3,
      "name": "EMBERS",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 4,
      "name": "FLOOR_SP",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 6,
      "name": "FLOOR_ALT_1",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 7,
      "name": "FLOOR_DECO_ALT",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 9,
      "name": "EMBERS_ALT",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 10,
      "name": "FLOOR_SP_ALT",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 12,
      "name": "FLOOR_ALT_2",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -4304,7 +4304,7 @@
     {
      "index": 19,
      "name": "EMPTY_WELL",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -4777,14 +4777,14 @@
     {
      "index": 0,
      "name": "FLOOR",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 1,
      "name": "FLOOR_DECO",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -4798,49 +4798,49 @@
     {
      "index": 3,
      "name": "EMBERS",
-     "height": 0.12,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 4,
      "name": "FLOOR_SP",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 6,
      "name": "FLOOR_ALT_1",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 7,
      "name": "FLOOR_DECO_ALT",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 9,
      "name": "EMBERS_ALT",
-     "height": 0.12,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 10,
      "name": "FLOOR_SP_ALT",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
     {
      "index": 12,
      "name": "FLOOR_ALT_2",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
@@ -4861,7 +4861,7 @@
     {
      "index": 19,
      "name": "EMPTY_WELL",
-     "height": 0.25,
+     "height": 0.18,
      "look": "FLAT",
      "sideColorSource": "palette"
     },
