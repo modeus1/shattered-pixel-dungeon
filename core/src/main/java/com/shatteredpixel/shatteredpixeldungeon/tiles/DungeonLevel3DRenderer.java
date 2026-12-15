@@ -483,6 +483,16 @@ public class DungeonLevel3DRenderer {
 	}
 
 	private boolean mainSheetPass = true;
+	//Crop-fix round: one-time branch logs. GrassLog fires once per visual
+	//id; itemLog fires once per (item class, branch) so a live run can
+	//prove no floor item takes the card fallback.
+	private static final java.util.Set<String> grassLogged = new java.util.HashSet<>();
+	private static final java.util.Set<String> itemLogged = new java.util.HashSet<>();
+	private void logItemBranch(Item item, String branch) {
+		String cls = item != null ? item.getClass().getSimpleName() : "none";
+		String key = cls + ":" + branch;
+		if (itemLogged.add(key)) System.err.println("WEBBENCH ITEMBRANCH kind=" + cls + " branch=" + branch);
+	}
 
 	//Blank-picture fix 1: a cell counts as blank when it is fully clear or
 	//one flat colour (clear, pure black, one solid tone). Sparse cards
@@ -1259,11 +1269,9 @@ public class DungeonLevel3DRenderer {
 		}
 
 		if (look == DungeonTileTable3D.Look.GRASSBLADES) {
-			//Grass fix v2: slender blades only, stone shows between them.
-			//The raised pass duplicates the ground pass for high grass
-			//(same tile in both layers), so it draws nothing here; the
-			//ground pass owns every grass tile (visuals 2, 8, 66, 67, 69,
-			//70, 122, 123, 125, 126, 234, 237 all share this look).
+			//Crop fix: visible tufts. Log once per visual id that this branch
+			//runs, then build bigger tufts standing on the stone slab.
+			if (grassLogged.add("v" + visual + ":" + mainSheetPass)) System.err.println("WEBBENCH GRASSLOG visual=" + visual + " mainSheet=" + mainSheetPass);
 			float groundY = FLOOR_TOP;
 			RectF stoneUv = new RectF(0f, 0f, 1f / 16f, 1f / 16f);
 			//raised pass: ground pass already drew stone+contact; blades only
@@ -1293,26 +1301,29 @@ public class DungeonLevel3DRenderer {
 			float lum = bladeAvg != null ? Math.min(1.15f, Math.max(0.55f, (bladeAvg.r + bladeAvg.g + bladeAvg.b) / 3f * 1.6f)) : 0.9f;
 			float baseY = groundY;
 			int seedG = (tx * 73856093) ^ (ty * 19349663) ^ (visual * 83492791);
-			int blades = furrowed ? 8 : 9;
+			int blades = furrowed ? 7 : 8;
 			for (int t = 0; t < blades; t++) {
 				int ss = seedG + t * 40503 + t * t * 97;
 				float gx = x0 + 0.18f + (((ss >>> 3) & 0xFF) / 255f) * 0.64f;
 				float gz = z0 + 0.18f + (((ss >>> 11) & 0xFF) / 255f) * 0.64f;
-				float th = 0.48f + (((ss >>> 5) & 0x3F) / 63f) * 0.40f; //0.48..0.88 tall
+				float th = 0.55f + (((ss >>> 5) & 0x3F) / 63f) * 0.45f; //0.55..1.00 tall: about half a tile, reads at phone size
 				float th2 = th;
-				float tw2 = 0.032f + (((ss >>> 13) & 0x1F) / 31f) * 0.023f; //half width 0.032..0.055 solid tuft
-				float leanX = ((((ss >>> 17) & 0xFF) / 255f) - 0.5f) * 0.20f;
-				float leanZ = ((((ss >>> 19) & 0xFF) / 255f) - 0.5f) * 0.20f;
+				float tw2 = 0.055f + (((ss >>> 13) & 0x1F) / 31f) * 0.040f; //half width 0.055..0.095: a chunky tuft, not a speck
+				float leanX = ((((ss >>> 17) & 0xFF) / 255f) - 0.5f) * 0.24f;
+				float leanZ = ((((ss >>> 19) & 0xFF) / 255f) - 0.5f) * 0.24f;
 				float y1t = baseY + th;
 				Color tc = bladeSolid != null ? shade(bladeSolid, 0.85f + (((ss >>> 7) & 0xF) / 15f) * 0.30f) : shade(fogMul, lum * (0.85f + (((ss >>> 7) & 0xF) / 15f) * 0.30f));
 				//fogMul multiply so blades take the same light/fog as walls:
 				if (bladeSolid != null) { tc.r *= fogMul.r; tc.g *= fogMul.g; tc.b *= fogMul.b; }
-				//saturated grass green (silhouette against grey stone)
-				float grn = Math.min(1f, Math.max(tc.g, 0.42f));
-				tc.r = Math.min(tc.r, grn * 0.62f); tc.g = grn; tc.b = Math.min(tc.b, grn * 0.55f);
+				//saturated grass green (silhouette against grey stone).
+				//Crop fix: boost the green so the tuft reads against dark stone.
+				float grn = Math.min(1f, Math.max(tc.g * 1.7f, 0.75f));
+				tc.r = Math.min(tc.r, grn * 0.45f); tc.g = grn; tc.b = Math.min(tc.b, grn * 0.35f);
+				//visible shadow spot at the base of this tuft
+				quadUV(part, gx - tw2 - 0.05f, baseY + 0.006f, gz - tw2 - 0.05f, gx - tw2 - 0.05f, baseY + 0.006f, gz + tw2 + 0.05f, gx + tw2 + 0.05f, baseY + 0.006f, gz + tw2 + 0.05f, gx + tw2 + 0.05f, baseY + 0.006f, gz - tw2 - 0.05f, 0f,1f,0f, stoneUv, shade(fogMul, 0.30f));
 				float bx0 = gx - tw2, bx1 = gx + tw2, bz0 = gz - tw2, bz1 = gz + tw2;
 				float tipX = gx + leanX, tipZ = gz + leanZ;
-				float q = Math.max(0.008f, tw2 * 0.45f); //chunky tip so the tuft reads solid
+				float q = Math.max(0.020f, tw2 * 0.50f); //chunky tip so the tuft reads solid
 				quadUV(part, bx0, baseY, bz1, bx1, baseY, bz1, tipX + q, y1t, tipZ + q, tipX - q, y1t, tipZ + q, 0f,0f,1f, bladeUv, shade(tc, SHADE_SOUTH));
 				quadUV(part, bx1, baseY, bz0, bx0, baseY, bz0, tipX - q, y1t, tipZ - q, tipX + q, y1t, tipZ - q, 0f,0f,-1f, bladeUv, shade(tc, SHADE_NORTH));
 				quadUV(part, bx1, baseY, bz1, bx1, baseY, bz0, tipX + q, y1t, tipZ - q, tipX + q, y1t, tipZ + q, 1f,0f,0f, bladeUv, shade(tc, SHADE_EAST));
@@ -2071,6 +2082,10 @@ public class DungeonLevel3DRenderer {
 		addHeapCard(out, heap, heap.sprite, heap.pos, right, hl[0], hl[1]);
 	}
 
+	private Item peekItemQuiet(Heap heap) {
+		try { return heap != null ? heap.peek() : null; } catch (Exception ignored) { return null; }
+	}
+
 	private void addHeapCard(ArrayList<ModelInstance> out, Heap heap, Image sprite, int pos, Vector3 right, float hTiles, float lift) {
 		if (sprite == null || sprite.texture == null) return;
 		RectF frame = sprite.frame();
@@ -2086,7 +2101,8 @@ public class DungeonLevel3DRenderer {
 		float cx = (tx + 0.5f) * TILE;
 		float cz = (ty + 0.5f) * TILE;
 		Model model = voxelHeapModel(heap, sprite, frame, wTiles, hTiles);
-		if (model == null) model = billboardModel(sprite, frame, wTiles, hTiles);
+		if (model == null) { logItemBranch(peekItemQuiet(heap), "card"); model = billboardModel(sprite, frame, wTiles, hTiles); }
+		else logItemBranch(peekItemQuiet(heap), "voxel");
 		if (model == null) return;
 		addShadow(out, cx, cz, Math.max(wTiles, 0.5f));
 		ModelInstance inst = new ModelInstance(model);
@@ -2114,7 +2130,7 @@ public class DungeonLevel3DRenderer {
 		float cx = (tx + 0.5f) * TILE;
 		float cz = (ty + 0.5f) * TILE;
 		Model model = voxelModel(sprite.texture, frame, wTiles, hTiles, 0.34f, spriteDiffuse(sprite));
-		if (model == null) model = billboardModel(sprite, frame, wTiles, hTiles);
+		if (model == null) { System.err.println("WEBBENCH ITEMBRANCH kind=addItemCard branch=card"); model = billboardModel(sprite, frame, wTiles, hTiles); }
 		if (model == null) return;
 		addShadow(out, cx, cz, Math.max(wTiles, 0.5f));
 		ModelInstance inst = new ModelInstance(model);
@@ -2696,7 +2712,7 @@ public class DungeonLevel3DRenderer {
 		float cz = (ty + 0.5f) * TILE;
 
 		Model model = voxelModel(sprite.texture, frame, wTiles, hTiles, actor ? 0.30f : 0.28f, spriteDiffuse(sprite)); //items (non-actor) keep at least 0.25 depth; actors stay shallower so faces read
-		if (model == null) model = billboardModel(sprite, frame, wTiles, hTiles);
+		if (model == null) { if (!actor) System.err.println("WEBBENCH ITEMBRANCH kind=addCutout branch=card"); model = billboardModel(sprite, frame, wTiles, hTiles); }
 		if (model == null) return;
 
 		addShadow(out, cx, cz, Math.max(wTiles, 0.55f));

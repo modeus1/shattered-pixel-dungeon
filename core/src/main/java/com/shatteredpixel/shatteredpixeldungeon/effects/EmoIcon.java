@@ -44,10 +44,14 @@ public class EmoIcon extends Image {
 		
 		this.owner = owner;
 		GameScene.add( this );
+		//3D view: the flat 2D position sits over the wrong tile in 3D (a
+		//float over water). Keep the icon only in the 2D view.
+		visible = !GameScene.isView3D();
 	}
 	
 	@Override
 	public void update() {
+		visible = !GameScene.isView3D();
 		super.update();
 
 		if (visible) {
