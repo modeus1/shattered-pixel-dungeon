@@ -658,6 +658,12 @@ public class DungeonLevel3DRenderer {
 				if (isGround && (visual == 4 || visual == 10) && touchesWater(x, y, w, h)) {
 					useLook = DungeonTileTable3D.Look.BARRICADE; //marker for flat plank top only
 				}
+				//Grass fix v2c: raised grass offsets (0-3, 8-11) map to
+				//FLOOR/GRASS in the base table; route them to the blade
+				//branch so raised grass stands as 3D tufts, not flat cards.
+				if (!mainSheetPass && ((visual >= 0 && visual <= 3) || (visual >= 8 && visual <= 11))) {
+					useLook = DungeonTileTable3D.Look.GRASSBLADES;
+				}
 				addShapedBlock(part, sidePart, x, y, height, uv, suv, visual, useLook, fogMul);
 			}
 		}
@@ -1085,20 +1091,20 @@ public class DungeonLevel3DRenderer {
 	}
 
 	private static float voxelDepthForItem(Item item) {
-		//Bug 5: depths roughly halved so sprite faces stay readable.
-		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Whip) return 0.16f;
-		if (item instanceof Spear || item instanceof Glaive) return 0.22f;
-		if (item instanceof Greataxe || item instanceof Greatsword) return 0.32f;
-		if (item instanceof MeleeWeapon) return 0.26f;
-		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon) return 0.18f;
-		if (item instanceof MagesStaff || item instanceof Quarterstaff) return 0.30f;
-		if (item instanceof Wand) return 0.22f;
-		if (item instanceof Armor) return 0.38f;
-		if (item instanceof Potion) return 0.40f;
-		if (item instanceof Ring) return 0.18f;
-		if (item instanceof Scroll) return 0.16f;
-		if (item instanceof Food) return 0.32f;
-		return 0.28f;
+		//Grass/item volume fix: every floor item is at least 0.25 tile deep.
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Whip) return 0.26f;
+		if (item instanceof Spear || item instanceof Glaive) return 0.30f;
+		if (item instanceof Greataxe || item instanceof Greatsword) return 0.38f;
+		if (item instanceof MeleeWeapon) return 0.32f;
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon) return 0.26f;
+		if (item instanceof MagesStaff || item instanceof Quarterstaff) return 0.34f;
+		if (item instanceof Wand) return 0.28f;
+		if (item instanceof Armor) return 0.42f;
+		if (item instanceof Potion) return 0.42f;
+		if (item instanceof Ring) return 0.26f;
+		if (item instanceof Scroll) return 0.26f;
+		if (item instanceof Food) return 0.36f;
+		return 0.32f;
 	}
 
 	private Model voxelHeapModel(Heap heap, Image sprite, RectF frame, float wTiles, float hTiles) { //depth pass 5: deeper bodies
@@ -1108,7 +1114,7 @@ public class DungeonLevel3DRenderer {
 		switch (heap != null ? heap.type : Heap.Type.HEAP) {
 			case CHEST: case LOCKED_CHEST: case CRYSTAL_CHEST: depth = 0.42f; break;
 			case TOMB: depth = 0.36f; break;
-			case SKELETON: case REMAINS: depth = 0.22f; break;
+			case SKELETON: case REMAINS: depth = 0.28f; break;
 			default: depth = voxelDepthForItem(item); break;
 		}
 		return voxelModel(sprite.texture, frame, wTiles, hTiles, depth, spriteDiffuse(sprite));
@@ -1253,41 +1259,65 @@ public class DungeonLevel3DRenderer {
 		}
 
 		if (look == DungeonTileTable3D.Look.GRASSBLADES) {
-			//Depth 4+3 green ground: whole tile green at floor level.
-			//mainSheetPass draws the GRASS ground sprite (index 2);
-			//the raised pass draws too (its ground is under the tufts),
-			//but only on that pass's own top, below the tuft bases.
-			float groundY = mainSheetPass ? FLOOR_TOP : yTop;
+			//Grass fix v2: slender blades only, stone shows between them.
+			//The raised pass duplicates the ground pass for high grass
+			//(same tile in both layers), so it draws nothing here; the
+			//ground pass owns every grass tile (visuals 2, 8, 66, 67, 69,
+			//70, 122, 123, 125, 126, 234, 237 all share this look).
+			float groundY = FLOOR_TOP;
+			RectF stoneUv = new RectF(0f, 0f, 1f / 16f, 1f / 16f);
+			//raised pass: ground pass already drew stone+contact; blades only
 			if (mainSheetPass) {
-				RectF guv = new RectF(2f / 16f, 0f, 3f / 16f, 1f / 16f);
-				quadUV(part, x0, groundY - 0.01f, z0, x0, groundY - 0.01f, z1, x1, groundY - 0.01f, z1, x1, groundY - 0.01f, z0, 0f, 1f, 0f, guv, topCol);
-			} else {
-				quadUV(part, x0, groundY - 0.01f, z0, x0, groundY - 0.01f, z1, x1, groundY - 0.01f, z1, x1, groundY - 0.01f, z0, 0f, 1f, 0f, uv, topCol);
-			}
-			//ground slab sides (front edge reads as a low grass block)
+			quadUV(part, x0, groundY - 0.01f, z0, x0, groundY - 0.01f, z1, x1, groundY - 0.01f, z1, x1, groundY - 0.01f, z0, 0f, 1f, 0f, stoneUv, topCol);
 			quadUV(sidePart, x0, yBot, z1, x1, yBot, z1, x1, groundY, z1, x0, groundY, z1,
 				0f, 0f, 1f, sideUvRect, southCol);
-			//Depth 4: real 3D tufts. Each tuft is a small tapered box
-			//(4 thin side faces + top) built from the tile sprite's own
-			//green, no crossed flat cards. Deterministic per tile.
+			} // end mainSheetPass stone
+			int terrHere = (tx + ty * Dungeon.level.width()) < Dungeon.level.map.length ? Dungeon.level.map[tx + ty * Dungeon.level.width()] : -1;
+			boolean furrowed = terrHere == Terrain.FURROWED_GRASS || visual == 67 || visual == 70 || visual == 123 || visual == 126;
+			//dark stone contact patch (stone picture, dark shade)
+			if (mainSheetPass) quadUV(part, x0 + 0.16f, groundY + 0.004f, z0 + 0.16f, x0 + 0.16f, groundY + 0.004f, z1 - 0.16f, x1 - 0.16f, groundY + 0.004f, z1 - 0.16f, x1 - 0.16f, groundY + 0.004f, z0 + 0.16f, 0f, 1f, 0f, stoneUv, shade(fogMul, 0.38f));
+			if (furrowed && mainSheetPass) {
+				Color soil = shade(fogMul, 0.55f);
+				for (int rI = 0; rI < 2; rI++) {
+					float rz = z0 + 0.30f + rI * 0.40f;
+					quadUV(part, x0 + 0.06f, groundY + 0.025f, rz - 0.03f, x0 + 0.06f, groundY + 0.025f, rz + 0.03f, x1 - 0.06f, groundY + 0.025f, rz + 0.03f, x1 - 0.06f, groundY + 0.025f, rz - 0.03f, 0f,1f,0f, stoneUv, soil);
+					quadUV(sidePart, x0 + 0.06f, groundY, rz + 0.03f, x1 - 0.06f, groundY, rz + 0.03f, x1 - 0.06f, groundY + 0.025f, rz + 0.03f, x0 + 0.06f, groundY + 0.025f, rz + 0.03f, 0f,0f,1f, sideUvRect, shade(soil, SHADE_SOUTH));
+				}
+			}
+			//solid blade colour: the whole-cell grass texture paints slabs
+			//(this sheet's grass cells are mostly mossy stone, opaque 256).
+			//Colour comes from the green pixels of this tile's own cell.
+			Color bladeSolid = grassBladeColour(uv);
+			RectF bladeUv = grassBladeUv(uv);
+			Color bladeAvg = sampleBladeColour(uv);
+			float lum = bladeAvg != null ? Math.min(1.15f, Math.max(0.55f, (bladeAvg.r + bladeAvg.g + bladeAvg.b) / 3f * 1.6f)) : 0.9f;
 			float baseY = groundY;
 			int seedG = (tx * 73856093) ^ (ty * 19349663) ^ (visual * 83492791);
-			for (int t = 0; t < 7; t++) {
-				int ss = seedG + t * 40503;
-				float gx = x0 + 0.16f + (((ss >>> 3) & 0xFF) / 255f) * 0.68f;
-				float gz = z0 + 0.16f + (((ss >>> 11) & 0xFF) / 255f) * 0.68f;
-				float th = 0.34f + (((ss >>> 5) & 0x3F) / 63f) * 0.30f; //0.34..0.64 tall
-				float tw2 = 0.07f + (((ss >>> 13) & 0x1F) / 31f) * 0.05f; //half width 0.07..0.12
+			int blades = furrowed ? 8 : 9;
+			for (int t = 0; t < blades; t++) {
+				int ss = seedG + t * 40503 + t * t * 97;
+				float gx = x0 + 0.18f + (((ss >>> 3) & 0xFF) / 255f) * 0.64f;
+				float gz = z0 + 0.18f + (((ss >>> 11) & 0xFF) / 255f) * 0.64f;
+				float th = 0.48f + (((ss >>> 5) & 0x3F) / 63f) * 0.40f; //0.48..0.88 tall
+				float th2 = th;
+				float tw2 = 0.032f + (((ss >>> 13) & 0x1F) / 31f) * 0.023f; //half width 0.032..0.055 solid tuft
+				float leanX = ((((ss >>> 17) & 0xFF) / 255f) - 0.5f) * 0.20f;
+				float leanZ = ((((ss >>> 19) & 0xFF) / 255f) - 0.5f) * 0.20f;
 				float y1t = baseY + th;
-				Color tc = shade(fogMul, 0.85f + (((ss >>> 7) & 0xF) / 15f) * 0.30f);
-				//four faces (taper: top smaller than base)
+				Color tc = bladeSolid != null ? shade(bladeSolid, 0.85f + (((ss >>> 7) & 0xF) / 15f) * 0.30f) : shade(fogMul, lum * (0.85f + (((ss >>> 7) & 0xF) / 15f) * 0.30f));
+				//fogMul multiply so blades take the same light/fog as walls:
+				if (bladeSolid != null) { tc.r *= fogMul.r; tc.g *= fogMul.g; tc.b *= fogMul.b; }
+				//saturated grass green (silhouette against grey stone)
+				float grn = Math.min(1f, Math.max(tc.g, 0.42f));
+				tc.r = Math.min(tc.r, grn * 0.62f); tc.g = grn; tc.b = Math.min(tc.b, grn * 0.55f);
 				float bx0 = gx - tw2, bx1 = gx + tw2, bz0 = gz - tw2, bz1 = gz + tw2;
-				float q = tw2 * 0.35f;
-				quadUV(part, bx0, baseY, bz1, bx1, baseY, bz1, gx + q, y1t, gz + q, gx - q, y1t, gz + q, 0f,0f,1f, uv, shade(tc, SHADE_SOUTH));
-				quadUV(part, bx1, baseY, bz0, bx0, baseY, bz0, gx - q, y1t, gz - q, gx + q, y1t, gz - q, 0f,0f,-1f, uv, shade(tc, SHADE_NORTH));
-				quadUV(part, bx1, baseY, bz1, bx1, baseY, bz0, gx + q, y1t, gz - q, gx + q, y1t, gz + q, 1f,0f,0f, uv, shade(tc, SHADE_EAST));
-				quadUV(part, bx0, baseY, bz0, bx0, baseY, bz1, gx - q, y1t, gz + q, gx - q, y1t, gz - q, -1f,0f,0f, uv, shade(tc, SHADE_WEST));
-				quadUV(part, gx - q, y1t, gz - q, gx - q, y1t, gz + q, gx + q, y1t, gz + q, gx + q, y1t, gz - q, 0f,1f,0f, uv, shade(tc, SHADE_TOP));
+				float tipX = gx + leanX, tipZ = gz + leanZ;
+				float q = Math.max(0.008f, tw2 * 0.45f); //chunky tip so the tuft reads solid
+				quadUV(part, bx0, baseY, bz1, bx1, baseY, bz1, tipX + q, y1t, tipZ + q, tipX - q, y1t, tipZ + q, 0f,0f,1f, bladeUv, shade(tc, SHADE_SOUTH));
+				quadUV(part, bx1, baseY, bz0, bx0, baseY, bz0, tipX - q, y1t, tipZ - q, tipX + q, y1t, tipZ - q, 0f,0f,-1f, bladeUv, shade(tc, SHADE_NORTH));
+				quadUV(part, bx1, baseY, bz1, bx1, baseY, bz0, tipX + q, y1t, tipZ - q, tipX + q, y1t, tipZ + q, 1f,0f,0f, bladeUv, shade(tc, SHADE_EAST));
+				quadUV(part, bx0, baseY, bz0, bx0, baseY, bz1, tipX - q, y1t, tipZ + q, tipX - q, y1t, tipZ - q, -1f,0f,0f, bladeUv, shade(tc, SHADE_WEST));
+				quadUV(part, tipX - q, y1t, tipZ - q, tipX - q, y1t, tipZ + q, tipX + q, y1t, tipZ + q, tipX + q, y1t, tipZ - q, 0f,1f,0f, bladeUv, shade(tc, SHADE_TOP));
 			}
 			return;
 		}
@@ -1410,6 +1440,76 @@ public class DungeonLevel3DRenderer {
 		}
 		if (n == 0) return 0xFF8A7A5F;
 		return 0xFF000000 | (((int) (r / n)) << 16) | (((int) (g / n)) << 8) | (int) (b / n);
+	}
+
+
+	/** Average colour of the opaque pixels in one tile cell of the
+	 *  current pass sheet; null when the cell is clear (sparse art).
+	 *  Reads the pixmap directly so the side-colour cache (keyed by
+	 *  visual only) is never poisoned across sheets. */
+
+	//Grass fix v2b: solid blade colour from the green pixels of this
+	//tile's own cell (furrowed soil cells have none: brown fallback).
+	private Color grassBladeColour(RectF uvOf) {
+		try {
+			SmartTexture st = TextureCache.get(mainSheetPass ? Dungeon.level.tilesTex() : Assets.Environment.RAISED_TERRAIN);
+			if (st == null || st.bitmap == null || uvOf == null) return null;
+			Pixmap pm = st.bitmap;
+			int x0 = (int) (uvOf.left * pm.getWidth()), y0 = (int) (uvOf.top * pm.getHeight());
+			int x1 = (int) (uvOf.right * pm.getWidth()), y1 = (int) (uvOf.bottom * pm.getHeight());
+			long r = 0, g = 0, b = 0, n = 0;
+			for (int yy = y0; yy < y1; yy++) for (int xx = x0; xx < x1; xx++) {
+				if (xx < 0 || yy < 0 || xx >= pm.getWidth() || yy >= pm.getHeight()) continue;
+				int px = pm.getPixel(xx, yy);
+				if ((px & 0xFF) < 40) continue;
+				int rr = (px >>> 24) & 0xFF, gg = (px >>> 16) & 0xFF, bb = (px >>> 8) & 0xFF;
+				if (gg > rr + 15 && gg > bb + 8 && gg > 55) { r += rr; g += gg; b += bb; n++; }
+			}
+			if (n < 4) return null;
+			return new Color(r / (float) n / 255f, g / (float) n / 255f, b / (float) n / 255f, 1f);
+		} catch (Exception e) { return null; }
+	}
+
+	//One-pixel UV rect at the first strong green pixel of the cell, so
+	//blade faces sample pure green and take only the face shade.
+	private RectF grassBladeUv(RectF uvOf) {
+		try {
+			SmartTexture st = TextureCache.get(mainSheetPass ? Dungeon.level.tilesTex() : Assets.Environment.RAISED_TERRAIN);
+			if (st == null || st.bitmap == null || uvOf == null) return uvOf;
+			Pixmap pm = st.bitmap;
+			int W = pm.getWidth(), H = pm.getHeight();
+			int x0 = (int) (uvOf.left * W), y0 = (int) (uvOf.top * H);
+			int x1 = (int) (uvOf.right * W), y1 = (int) (uvOf.bottom * H);
+			for (int yy = y0; yy < y1; yy++) for (int xx = x0; xx < x1; xx++) {
+				if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+				int px = pm.getPixel(xx, yy);
+				if ((px & 0xFF) < 40) continue;
+				int rr = (px >>> 24) & 0xFF, gg = (px >>> 16) & 0xFF, bb = (px >>> 8) & 0xFF;
+				if (gg > rr + 25 && gg > bb + 15 && gg > 70) {
+					return new RectF((xx + 0.5f) / W, (yy + 0.5f) / H, (xx + 1.5f) / W, (yy + 1.5f) / H);
+				}
+			}
+		} catch (Exception e) { }
+		return uvOf;
+	}
+
+	private Color sampleBladeColour(RectF uvOf) {
+		try {
+			SmartTexture st = TextureCache.get(mainSheetPass ? Dungeon.level.tilesTex() : Assets.Environment.RAISED_TERRAIN);
+			if (st == null || st.bitmap == null || uvOf == null) return null;
+			Pixmap pm = st.bitmap;
+			int x0 = (int) (uvOf.left * pm.getWidth()), y0 = (int) (uvOf.top * pm.getHeight());
+			int x1 = (int) (uvOf.right * pm.getWidth()), y1 = (int) (uvOf.bottom * pm.getHeight());
+			long r = 0, g = 0, b = 0, n = 0;
+			for (int yy = y0; yy < y1; yy++) for (int xx = x0; xx < x1; xx++) {
+				if (xx < 0 || yy < 0 || xx >= pm.getWidth() || yy >= pm.getHeight()) continue;
+				int px = pm.getPixel(xx, yy);
+				if ((px & 0xFF) < 40) continue;
+				r += (px >>> 24) & 0xFF; g += (px >>> 16) & 0xFF; b += (px >>> 8) & 0xFF; n++;
+			}
+			if (n < 4) return null;
+			return new Color(r / (float) n / 255f, g / (float) n / 255f, b / (float) n / 255f, 1f);
+		} catch (Exception e) { return null; }
 	}
 
 	private int[] layerData(Tilemap layer) {
@@ -2013,7 +2113,7 @@ public class DungeonLevel3DRenderer {
 		int ty = pos / Dungeon.level.width();
 		float cx = (tx + 0.5f) * TILE;
 		float cz = (ty + 0.5f) * TILE;
-		Model model = voxelModel(sprite.texture, frame, wTiles, hTiles, 0.36f, spriteDiffuse(sprite));
+		Model model = voxelModel(sprite.texture, frame, wTiles, hTiles, 0.34f, spriteDiffuse(sprite));
 		if (model == null) model = billboardModel(sprite, frame, wTiles, hTiles);
 		if (model == null) return;
 		addShadow(out, cx, cz, Math.max(wTiles, 0.5f));
@@ -2595,7 +2695,7 @@ public class DungeonLevel3DRenderer {
 		float cx = (tx + 0.5f) * TILE;
 		float cz = (ty + 0.5f) * TILE;
 
-		Model model = voxelModel(sprite.texture, frame, wTiles, hTiles, actor ? 0.30f : 0.18f, spriteDiffuse(sprite)); //bug 5: shallower, faces read at phone size
+		Model model = voxelModel(sprite.texture, frame, wTiles, hTiles, actor ? 0.30f : 0.28f, spriteDiffuse(sprite)); //items (non-actor) keep at least 0.25 depth; actors stay shallower so faces read
 		if (model == null) model = billboardModel(sprite, frame, wTiles, hTiles);
 		if (model == null) return;
 
