@@ -83,6 +83,20 @@ public class NoosaScript extends Script {
 			aUV.vertexPointer( 2, 4, vertices );
 		}
 
+		//WebGL bench: the client-index draw below is illegal on WebGL1
+		//(no element buffer bound = GL_INVALID_OPERATION on every call).
+		//Flare (the only caller) passes its own fan indices, so upload
+		//them into a scratch element buffer and draw from there.
+		//Web-gated; other platforms unchanged.
+		if (webglFallback()) {
+			if (scratchIBO == 0) scratchIBO = Gdx.gl.glGenBuffer();
+			((Buffer)indices).position(0);
+			Gdx.gl.glBindBuffer(Gdx.gl.GL_ELEMENT_ARRAY_BUFFER, scratchIBO);
+			Gdx.gl.glBufferData(Gdx.gl.GL_ELEMENT_ARRAY_BUFFER, size * 2, indices, Gdx.gl.GL_DYNAMIC_DRAW);
+			Gdx.gl20.glDrawElements( Gdx.gl20.GL_TRIANGLES, size, Gdx.gl20.GL_UNSIGNED_SHORT, 0 );
+			Quad.bindIndices();
+			return;
+		}
 		Quad.releaseIndices();
 		Gdx.gl20.glDrawElements( Gdx.gl20.GL_TRIANGLES, size, Gdx.gl20.GL_UNSIGNED_SHORT, indices );
 		Quad.bindIndices();
@@ -113,6 +127,7 @@ public class NoosaScript extends Script {
 	}
 
 	private int scratchVBO = 0;
+	private int scratchIBO = 0;
 
 	//WebGL bench: the libGDX 3D ModelBatch pass unbinds the element array
 	//buffer and leaves it unbound. The 2D draw paths other than

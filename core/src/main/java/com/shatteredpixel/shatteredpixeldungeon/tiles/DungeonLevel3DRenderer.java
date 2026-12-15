@@ -152,6 +152,69 @@ public class DungeonLevel3DRenderer {
 	private int waterVertOff, waterVertCount;
 	private ModelInstance waterInstance;
 	private int lastFogHeroPos = -1;
+	//GLSTAT: web-only draw/error counter. The web backend ids buffers
+	//from 1 (id 0 maps to null), so a mesh whose index buffer later
+	//gets id 0 (deleted ids are never reused, but a cleared 2D buffer
+	//list can leave stale objects behind) binds null and draws with
+	//no element buffer. Count every ModelBatch render, drain GL
+	//errors per frame, and log once per second with the mesh names
+	//that errored. Web-gated: zero cost on desktop/Android.
+	private static final boolean GLSTAT_WEB = isWebGLApp();
+	private static int glDraws;
+	private static int glErrors;
+	private static long glLastLogMs;
+	private static String glLastErrorMesh = "none";
+	private static String glLastErrorSprite = "none";
+	private static String glErrorMeshes = "";
+	private static boolean isWebGLApp() {
+		try { return Gdx.app != null && Gdx.app.getType() == com.badlogic.gdx.Application.ApplicationType.WebGL; }
+		catch (Throwable t) { return false; }
+	}
+	private static void glTick(String mesh, ModelInstance inst) {
+		glDraws++;
+		if (!GLSTAT_WEB) return;
+		try {
+			String name = mesh;
+			if (inst != null && inst.model != null && inst.model.meshParts != null && inst.model.meshParts.size > 0) {
+				com.badlogic.gdx.graphics.g3d.model.MeshPart mp = inst.model.meshParts.get(0);
+				if (mp != null && mp.id != null) name = mp.id;
+			}
+			int err = Gdx.gl.glGetError();
+			if (err != 0) {
+				glErrors++;
+				glLastErrorMesh = name;
+				glLastErrorSprite = name;
+				if (glErrorMeshes.length() < 200 && !glErrorMeshes.contains(name)) glErrorMeshes += name + ",";
+			}
+			long now = com.badlogic.gdx.utils.TimeUtils.millis();
+			if (now - glLastLogMs >= 1000) {
+				glLastLogMs = now;
+				int[] bid = new int[1];
+				try { java.nio.IntBuffer ib = java.nio.IntBuffer.wrap(bid); Gdx.gl.glGetIntegerv(Gdx.gl.GL_ELEMENT_ARRAY_BUFFER_BINDING, ib); } catch (Throwable t2) { }
+				System.err.println("WEBBENCH GLSTAT draws=" + glDraws + " errors=" + glErrors
+						+ " bufferId=" + bid[0]
+						+ " mesh=" + glLastErrorMesh + " sprite=" + glLastErrorSprite
+						+ " meshes=" + glErrorMeshes);
+			}
+		} catch (Throwable t) { }
+	}
+	private void glRender(String mesh, ModelInstance inst) {
+		if (inst == null) return;
+		//Skip empty parts: a part with size 0 still binds/unbinds and can
+		//leave no element buffer bound on strict WebGL drivers.
+		try {
+			if (inst.model != null && inst.model.meshParts != null) {
+				boolean any = false;
+				for (com.badlogic.gdx.graphics.g3d.model.MeshPart mp : inst.model.meshParts) if (mp != null && mp.size > 0) { any = true; break; }
+				if (!any) { glDraws++; return; }
+			}
+		} catch (Throwable t) { }
+		ModelBatch3D.get().render(inst);
+		glTick(mesh, inst);
+	}
+	private void glRenderList(String mesh, java.util.List<ModelInstance> list) {
+		for (ModelInstance i : list) glRender(mesh, i);
+	}
 	//Part 4 cut-away: the last tile the player tapped (set from GameScene's
 	//pick), the camera yaw step the mesh was built for, and the attack
 	//target the mesh was built for. A wall that stands on the line from
@@ -395,10 +458,23 @@ public class DungeonLevel3DRenderer {
 			raisedModel = null;
 			raisedInstance = null;
 		}
+		if (levelSideModel != null) {
+			levelSideModel.dispose();
+			levelSideModel = null;
+			levelSideInstance = null;
+		}
+		if (raisedSideModel != null) {
+			raisedSideModel.dispose();
+			raisedSideModel = null;
+			raisedSideInstance = null;
+		}
 		if (waterModel != null) {
 			waterModel.dispose();
 			waterModel = null;
 			waterInstance = null;
+			waterMesh = null;
+			waterBaseVerts = null;
+			waterVerts = null;
 		}
 		builtTexPath = tex;
 		builtW = w;
@@ -1788,10 +1864,10 @@ public class DungeonLevel3DRenderer {
 		Gdx.gl.glDepthMask(true);
 
 		ModelBatch3D.get().begin(cam3d.camera);
-		ModelBatch3D.get().render(levelInstance);
-		if (levelSideInstance != null) ModelBatch3D.get().render(levelSideInstance);
-		if (raisedInstance != null) ModelBatch3D.get().render(raisedInstance);
-		if (raisedSideInstance != null) ModelBatch3D.get().render(raisedSideInstance);
+		glRender("level", levelInstance);
+		glRender("levelSide", levelSideInstance);
+		glRender("raised", raisedInstance);
+		glRender("raisedSide", raisedSideInstance);
 
 		//advance the water scroll exactly as GameScene does for its
 		//SkinnedBlock: -5 px/sec of Game.elapsed, frozen while emitters freeze
@@ -1804,7 +1880,7 @@ public class DungeonLevel3DRenderer {
 			//built once per level (UV from one tile of the texture) and the
 			//texture offset moves. No full rebuild per frame.
 		applyWaterScroll();
-		if (waterInstance != null) ModelBatch3D.get().render(waterInstance);
+		glRender("water", waterInstance);
 
 		drawCutouts(cam3d.rightVector());
 		drawEffects(effects, cam3d.rightVector());
@@ -1835,10 +1911,10 @@ public class DungeonLevel3DRenderer {
 		Gdx.gl.glDepthMask(true);
 
 		ModelBatch3D.get().begin(cam3d.camera);
-		ModelBatch3D.get().render(levelInstance);
-		if (levelSideInstance != null) ModelBatch3D.get().render(levelSideInstance);
-		if (raisedInstance != null) ModelBatch3D.get().render(raisedInstance);
-		if (raisedSideInstance != null) ModelBatch3D.get().render(raisedSideInstance);
+		glRender("level", levelInstance);
+		glRender("levelSide", levelSideInstance);
+		glRender("raised", raisedInstance);
+		glRender("raisedSide", raisedSideInstance);
 
 		if (!Emitter.freezeEmitters) {
 			waterOfsPx -= 4.0f * Game.elapsed; //second-pass 3: slower scroll reads as ripple at phone size (2D keeps -5)
@@ -1846,7 +1922,7 @@ public class DungeonLevel3DRenderer {
 			while (waterOfsPx < -32f) waterOfsPx += 32f;
 		}
 		applyWaterScroll();
-		if (waterInstance != null) ModelBatch3D.get().render(waterInstance);
+		glRender("water", waterInstance);
 
 		Vector3 right = cam3d.rightVector();
 		drawCutouts(right);
@@ -1907,7 +1983,7 @@ public class DungeonLevel3DRenderer {
 		instances.clear();
 		collectEffects(group, right, instances, 0);
 		for (ModelInstance inst : instances) {
-			ModelBatch3D.get().render(inst);
+			glRender("effect", inst);
 		}
 		instances.clear();
 	}
@@ -2582,7 +2658,7 @@ public class DungeonLevel3DRenderer {
 			inst.transform.rotate(Vector3.Y, MathUtils.radiansToDegrees * yaw);
 			inst.transform.rotate(Vector3.Z, ms.angle);
 			if (ms.flipHorizontal) inst.transform.scale(-1f, 1f, 1f);
-			ModelBatch3D.get().render(inst);
+			glRender("missile", inst);
 		}
 	}
 
@@ -2607,7 +2683,7 @@ public class DungeonLevel3DRenderer {
 		ArrayList<ModelInstance> instances = effectInstances;
 		instances.clear();
 		collectEffects(emitters, right, instances, 0, mul);
-		for (ModelInstance inst : instances) ModelBatch3D.get().render(inst);
+		glRenderList("emitter", instances);
 		instances.clear();
 	}
 
@@ -2670,7 +2746,7 @@ public class DungeonLevel3DRenderer {
 		//so actors/items stand above the floor and never under a wall.
 		instances.sort((a, b) -> Float.compare(a.transform.val[14], b.transform.val[14]));
 		for (ModelInstance inst : instances) {
-			ModelBatch3D.get().render(inst);
+			glRender("cutout", inst);
 		}
 		instances.clear();
 	}
@@ -2924,28 +3000,31 @@ public class DungeonLevel3DRenderer {
 			levelModel = null;
 			levelInstance = null;
 		}
+		if (levelSideModel != null) {
+			levelSideModel.dispose();
+			levelSideModel = null;
+			levelSideInstance = null;
+		}
 		if (raisedModel != null) {
 			raisedModel.dispose();
 			raisedModel = null;
 			raisedInstance = null;
 		}
+		if (raisedSideModel != null) {
+			raisedSideModel.dispose();
+			raisedSideModel = null;
+			raisedSideInstance = null;
+		}
 		if (waterModel != null) {
 			waterModel.dispose();
 			waterModel = null;
 			waterInstance = null;
+			waterMesh = null;
+			waterBaseVerts = null;
+			waterVerts = null;
 		}
 		lastFogHeroPos = -1;
 		lastWaterFrame = -1f;
-		if (raisedModel != null) {
-			raisedModel.dispose();
-			raisedModel = null;
-			raisedInstance = null;
-		}
-		if (waterModel != null) {
-			waterModel.dispose();
-			waterModel = null;
-			waterInstance = null;
-		}
 		for (Model m : billboardCache.valueList()) {
 			if (m != null) m.dispose();
 		}

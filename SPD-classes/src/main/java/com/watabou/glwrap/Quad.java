@@ -59,8 +59,16 @@ public class Quad {
 	//sets up for drawing up to 32k quads in one command, shouldn't ever need to exceed this
 	public static void setupIndices(){
 		ShortBuffer indices = getIndices( Short.MAX_VALUE );
-		if (bufferIndex == -1){
+		//WebGL bench: bufferIndex 0 is the true "no buffer" id in GL, and
+		//the TeaVM web backend maps id 0 to null (unbind). If an earlier
+		//buffer was deleted (scene switch clears the 2D buffer list),
+		//regenid can hand back 0 on the next setup. Force a fresh,
+		//non-zero id: gen again until non-zero (backend ids never
+		//repeat, so this runs once). Guard is web-only in effect:
+		//desktop/Android genBuffer never returns 0 for a live request.
+		if (bufferIndex == -1 || bufferIndex == 0){
 			bufferIndex = Gdx.gl.glGenBuffer();
+			while (bufferIndex == 0) bufferIndex = Gdx.gl.glGenBuffer();
 		}
 		Gdx.gl.glBindBuffer(Gdx.gl.GL_ELEMENT_ARRAY_BUFFER, bufferIndex);
 		Gdx.gl.glBufferData(Gdx.gl.GL_ELEMENT_ARRAY_BUFFER, (indices.capacity()*2), indices, Gdx.gl.GL_STATIC_DRAW);
