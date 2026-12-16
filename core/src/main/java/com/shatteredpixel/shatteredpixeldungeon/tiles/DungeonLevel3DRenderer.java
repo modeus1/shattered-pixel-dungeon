@@ -1186,9 +1186,10 @@ public class DungeonLevel3DRenderer {
 				if (gy == 0 || !opaque[(gy - 1) * gw + gx]) {
 					voxSideQuad(part, x0, y1, x1, y1, hd, 0f, 1f, 0f, u0, v0, u1, v1, shade(front, SHADE_TOP)); tris += 2;
 				}
-				if (gy == gh - 1 || !opaque[(gy + 1) * gw + gx]) {
-					voxSideQuad(part, x0, y0, x1, y0, hd, 0f, -1f, 0f, u0, v0, u1, v1, shade(front, SHADE_WEST)); tris += 2;
-				}
+				//No underside quad: the camera is always above the floor, so a
+				//downward-facing quad is never seen from the front. Without this
+				//skip, a thin silhouette part (the rat's tail) gets a full-depth
+				//plank under it that shows from above as a solid box.
 				if (gx == 0 || !opaque[gy * gw + gx - 1]) {
 					voxSideQuad(part, x0, y0, x0, y1, hd, -1f, 0f, 0f, u0, v0, u1, v1, shade(front, SHADE_WEST)); tris += 2;
 				}
@@ -2710,6 +2711,18 @@ public class DungeonLevel3DRenderer {
 		return fogTint(pos) > 0f;
 	}
 
+	/** Mobs stand on water in the original game (water is passable), so a mob
+	 *  on a seen water tile is drawn, like 2D. Chasms and solid tiles stay
+	 *  excluded; heap items keep the stricter spriteTileOk rule (never on
+	 *  water or chasm). */
+	private boolean mobTileOk(int pos) {
+		if (Dungeon.level == null || pos < 0) return false;
+		int[] map = Dungeon.level.map;
+		if (map == null || pos >= map.length) return false;
+		if (map[pos] == Terrain.WATER) return fogTint(pos) > 0f;
+		return spriteTileOk(pos);
+	}
+
 	private void drawCutouts(Vector3 right) {
 		if (Dungeon.level == null) return;
 
@@ -2730,7 +2743,7 @@ public class DungeonLevel3DRenderer {
 			//Bug 4: also draw mobs on visited (fog-tinted) tiles, not only
 			//heroFOV. The 2D health indicator group stays visible over 3D,
 			//so a mob skipped here showed as a lone green bar with no body.
-			if (!spriteTileOk(mob.pos)) continue; //fix 1: never in the void, even when visibleOutOfFFOV
+			if (!mobTileOk(mob.pos)) continue; //fix 1: never in the void, even when visibleOutOfFFOV
 			addCutout(instances, mob.sprite, mob.pos, right, true);
 		}
 

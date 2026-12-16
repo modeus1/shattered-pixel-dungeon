@@ -332,11 +332,21 @@ public class FogOfWar extends Image {
 		fog.fillRectangle(x * PIX_PER_TILE, y*PIX_PER_TILE, PIX_PER_TILE, PIX_PER_TILE);
 	}
 
+	private static int fogDbgCount;
 	@Override
 	public void draw() {
-
+		if ((fogDbgCount++ % 120) == 1) {
+			System.err.println("WEBBENCH FOGDBG draw toUpdate=" + toUpdate.size() + " vis=" + isVisible()
+					+ " cell=" + (Dungeon.hero != null ? Dungeon.hero.pos : -1)
+					+ " hasVisible=" + (visible != null));
+		}
 		if (!toUpdate.isEmpty()){
 			updateTexture(Dungeon.level.heroFOV, Dungeon.level.visited, Dungeon.level.mapped);
+			if ((fogDbgCount % 120) == 2) {
+				int c = Dungeon.hero != null ? Dungeon.hero.pos : -1;
+				System.err.println("WEBBENCH FOGDBG tex cell=" + c + " fog=" + (c >= 0 && visible != null ? getCellFog(c) : -99)
+						+ " inFov=" + (c >= 0 && Dungeon.level.heroFOV != null && Dungeon.level.heroFOV[c]));
+			}
 		}
 
 		super.draw();
