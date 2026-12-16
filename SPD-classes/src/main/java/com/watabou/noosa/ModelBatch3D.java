@@ -24,6 +24,7 @@ package com.watabou.noosa;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g3d.ModelBatch;
+import com.watabou.glwrap.Blending;
 
 /**
  * Holder for the single {@link ModelBatch} used by the optional 3D view.
@@ -77,6 +78,12 @@ public class ModelBatch3D {
 			if (Gdx.gl30 != null) {
 				Gdx.gl30.glBindVertexArray(0);
 			}
+			//WebGL bench: ModelBatch leaves GL_BLEND disabled when it ends
+			//(the 2D pass enables blending once at startup and nothing puts
+			//it back). Without this the semi-transparent 2D fog of war drew
+			//as an opaque black sheet, so the 2D view went black after any
+			//3D frame (and text drew without alpha). Restore the default.
+			Blending.useDefault();
 		}
 	}
 }

@@ -906,18 +906,9 @@ public class GameScene extends PixelScene {
 
 	private static float waterOfs = 0;
 
-	private static int viewDbgTick;
 	@Override
 	public synchronized void update() {
 		lastOffset = null;
-		if ((viewDbgTick++ % 120) == 0) {
-			System.err.println("WEBBENCH VIEWDBG tick 3d=" + view3DActive
-					+ " terrainVis=" + (terrain != null && terrain.isVisible())
-					+ " tilesVis=" + (tiles != null && tiles.isVisible())
-					+ " mobsVis=" + (mobs != null && mobs.isVisible())
-					+ " fogVis=" + (fog != null && ((Gizmo) fog).isVisible())
-					+ " heroVis=" + (Dungeon.hero != null && Dungeon.hero.sprite != null && Dungeon.hero.sprite.isVisible()));
-		}
 
 		if (updateItemDisplays){
 			updateItemDisplays = false;
@@ -1469,15 +1460,6 @@ public class GameScene extends PixelScene {
 				camera3D.snapToTarget();
 			}
 		}
-		System.err.println("WEBBENCH VIEWDBG apply on=" + on + " terrain=" + (terrain != null ? terrain.visible : false)
-				+ " terrainVis=" + (terrain != null && terrain.isVisible())
-				+ " tiles=" + (tiles != null ? tiles.visible : false)
-				+ " tilesVis=" + (tiles != null && tiles.isVisible())
-				+ " mobs=" + (mobs != null ? mobs.visible : false)
-				+ " mobsVis=" + (mobs != null && mobs.isVisible())
-				+ " fog=" + (fog != null ? ((Gizmo) fog).visible : false)
-				+ " fogVis=" + (fog != null && ((Gizmo) fog).isVisible())
-				+ " walls=" + (walls != null ? walls.visible : false));
 	}
 
 	public static void setView3D(boolean on) {
